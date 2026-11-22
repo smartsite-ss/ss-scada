@@ -5,7 +5,7 @@
 import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import { AppModule, getProductMode } from './app.module';
-import { ValidationPipe, Logger } from '@nestjs/common';
+import { ValidationPipe, Logger, LoggerService } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { WinstonModule } from 'nest-winston';
 import * as winston from 'winston';
@@ -172,8 +172,9 @@ async function bootstrap() {
   // ──────── Phase 1: NestFactory.create (module load + DI container init + onModuleInit) ────────
   const endPhase1 = startPhase('Phase 1: NestFactory.create（模块加载/DI/onModuleInit）');
 
-  const app = await NestFactory.create(AppModule, {
-    logger: WinstonModule.createLogger({
+  // Unified logger: Nest and every @nestjs/common copy loaded in this process must share it
+  // (see applyLoggerToAllNestCommonCopies for the pnpm duplicate-instance problem)
+  const winstonLogger = WinstonModule.createLogger({
       transports: [
         // P1 optimization: disable the Console transport in production, keep only the file transport
         // Eliminates the log stalling caused by Winston's Console (internal synchronous process.stdout.write)
@@ -205,9 +206,22 @@ async function bootstrap() {
         // Application-log transport: app/app-%DATE%.log (daily + size rotation, gzip-compressed)
         createAppFileTransport(logConfig),
       ],
-    }),
   });
+
+  const app = await NestFactory.create(AppModule, { logger: winstonLogger });
   endPhase1();
+
+  // pnpm resolves several @nestjs/common copies (one per peer-dependency hash). Nest only
+  // overrides the Logger singleton of the copy it resolves, so loggers created inside
+  // @ss-node/ss-collector-sdk kept using the default ConsoleLogger: own format, LOG_LEVEL
+  // ignored, nothing written to the log files. Point every copy at the same winston logger.
+  const loggerCopies = applyLoggerToAllNestCommonCopies(winstonLogger);
+  if (loggerCopies > 1) {
+    // eslint-disable-next-line no-console
+    console.log(
+      `[${STARTUP_TAG}] Logger unified across ${loggerCopies} @nestjs/common copies`,
+    );
+  }
 
   // ──────── Phase 1.5: database migration (authoritative entry for schema changes) ────────
   // CODE-08: in production synchronize=false; schema changes rely entirely on migrations;
@@ -573,10 +587,35 @@ async function bootstrap() {
     // Fall back to a simple banner when the file does not exist
     console.log('');
     console.log('  ╔══════════════════════════════════════╗');
-    console.log('  ║          Smart Site  v7              ║');
+    console.log('  ║          Smart Site                ║');
     console.log('  ╚══════════════════════════════════════╝');
     console.log('');
   }
+}
+
+/**
+ * Point every loaded @nestjs/common copy at the same logger
+ *
+ * pnpm resolves several copies of @nestjs/common, one per peer-dependency hash. Each copy owns its
+ * own `Logger` static singleton and `NestFactory.create({ logger })` only overrides the copy that
+ * the application itself resolves. Packages such as @ss-node/ss-collector-sdk resolve another copy,
+ * so their logs bypass winston entirely: different format, `LOG_LEVEL` ignored, nothing written to
+ * the log files. Redirecting every copy keeps a single format and a single log-level switch.
+ *
+ * @param logger logger service that Nest itself uses
+ * @returns number of @nestjs/common copies found in the module cache and redirected
+ */
+function applyLoggerToAllNestCommonCopies(logger: LoggerService): number {
+  let copies = 0;
+  for (const [moduleId, cachedModule] of Object.entries(require.cache)) {
+    if (!/node_modules[\\/]@nestjs[\\/]common[\\/]/.test(moduleId)) continue;
+    const nestLogger = (cachedModule as { exports?: { Logger?: unknown } } | undefined)?.exports
+      ?.Logger as { overrideLogger?: (logger: LoggerService) => void } | undefined;
+    if (typeof nestLogger?.overrideLogger !== 'function') continue;
+    nestLogger.overrideLogger(logger);
+    copies++;
+  }
+  return copies;
 }
 
 bootstrap().catch((error: unknown) => {
