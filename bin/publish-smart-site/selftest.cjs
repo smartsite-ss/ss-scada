@@ -1,9 +1,10 @@
-// bin/publish-smart-site/selftest.cjs — 自测试（--self-test）：暂存副本真实启动 → health/首页/SPA 探活 → 清理，结果回写 VERSION.json
-// 由 bin/publish-smart-site.cjs 拆分而来（v7 模块布局）；共享状态经 ctx 注入。
+// bin/publish-smart-site/selftest.cjs — self test (--self-test): start a staged copy, probe health/index/SPA, clean up, write the result back to VERSION.json
+// Split out of bin/publish-smart-site.cjs (v7 module layout); shared state is injected through ctx.
 
 'use strict';
 
 module.exports = function make(ctx) {
+  const platformLib = require('./platform.cjs');
   const { fs, path, cp, os, ROOT, opt,
     C,
     info,
@@ -15,16 +16,16 @@ module.exports = function make(ctx) {
     readJson,
     mirror } = ctx;
 
-  // ─────────────────────────── 实现 ───────────────────────────
+  // ─────────────────────────── Implementation ───────────────────────────
 
 /**
- * 自测试（--self-test）：把产物复制到同级暂存目录真实启动一次。
+ * Self test (--self-test): copy the artifacts into a sibling staging directory and actually start it once.
  *
- * 为什么用暂存副本：不污染交付包（不产生 data/logs、WAL、测试数据），也不触碰
- * 打包机上正在运行的实例；用 Lite 档覆盖（REDIS_HOST 空 + sqlite）避免写入
- * 共享 Redis/InfluxDB。
+ * Why a staging copy: it keeps the delivery package clean (no data/logs, WAL or test data) and never touches
+ * an instance already running on the packer; Lite overrides (empty REDIS_HOST + sqlite) avoid writing to
+ * shared Redis/InfluxDB.
  *
- * 判定：/api/v1/system/health 200 + 首页 200 + SPA 深路由 200；全程超时 180s。
+ * Pass criteria: /api/v1/system/health 200 + index 200 + SPA deep route 200; overall timeout 180s.
  */
 function selfTestPackage(pkg) {
   const port = Number(pkg.port);
@@ -43,7 +44,9 @@ function selfTestPackage(pkg) {
     info(`Staged copy: ${path.relative(ROOT, staging)} (excluding base_services / rtdb)`);
     mirror(pkg.dir, staging, { excludeDirs: ['base_services', 'rtdb'] });
 
-    const nodeExe = pkg.withNode ? path.join(staging, 'node', 'node.exe') : process.execPath;
+    const nodeExe = pkg.withNode
+      ? path.join(staging, ...(pkg.platform === 'linux' ? ['node', 'bin', 'node'] : ['node', 'node.exe']))
+      : process.execPath;
     if (!fs.existsSync(nodeExe)) fail(`Self test: node executable not found ${nodeExe}`);
     const logFile = path.join(staging, 'selftest-stdout.log');
     const out = fs.openSync(logFile, 'w');
@@ -61,6 +64,8 @@ function selfTestPackage(pkg) {
       },
       stdio: ['ignore', out, out],
       windowsHide: true,
+      // POSIX: own process group so killTree(-pid) reaps the collector children too
+      detached: process.platform !== 'win32',
     });
 
     const deadline = Date.now() + 180000;
@@ -82,15 +87,12 @@ function selfTestPackage(pkg) {
       result.pass = result.checks.index === 200 && result.checks.spaDeepRoute === 200;
     }
 
-    // 停进程（/T 连子进程一起杀：采集隔离进程等）
+    // Kill the process tree (Windows: taskkill /T; POSIX: SIGKILL to the process group — the child must be started detached)
     if (child.exitCode === null) {
-      cp.spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], {
-        stdio: 'ignore',
-        windowsHide: true,
-      });
+      platformLib.killTree(child.pid);
     }
     fs.closeSync(out);
-    // 句柄释放有延迟，留出宽限时间，避免随后清理暂存目录 EPERM
+    // Handles are released with a delay, so allow a grace period before clearing the staging directory (avoids EPERM)
     sleepSync(2500);
 
     if (result.pass) {

@@ -68,9 +68,9 @@ function writeEnvToken(token) {
   fs.writeFileSync(ENV_FILE, out.join('\r\n'), 'utf8');
 }
 
-// ──────── 按项目建 bucket（与 ss-storage-influx influx-bucket.service.ts 同名规则）────────
-// 历史数据按项目分桶：bucket 名 = {INFLUXDB_BUCKET}_{safeProjectId}。此处启动时预建，
-// 避免首个写入周期 404；后端写入路径仍有兜底自动创建（influx-bucket.service）。
+// ──────── Create one bucket per project (same naming rule as ss-storage-influx influx-bucket.service.ts) ────────
+// Historical data is bucketed per project: bucket name = {INFLUXDB_BUCKET}_{safeProjectId}. It is pre-created at startup
+// to avoid a 404 on the first write cycle; the backend write path still auto-creates as a fallback (influx-bucket.service).
 const PROJECTS_DB = path.join(__dirname, 'data', 'db', 'ss-node.db');
 
 function listProjectIds() {
@@ -116,7 +116,7 @@ async function ensureProjectBuckets(token, orgID) {
     if (existing.has(name)) { skipped++; continue; }
     const resp = await request('POST', '/api/v2/buckets', { name: name, orgID: orgID, retentionRules: [] }, token);
     if (resp.status === 201) { created++; console.log('[OK] bucket created: ' + name); }
-    else if (resp.status === 422) { skipped++; } // 已存在（并发/重复启动）
+    else if (resp.status === 422) { skipped++; } // already exists (concurrent / repeated start)
     else { failed++; console.warn('[WARN] bucket create failed (' + resp.status + '): ' + name + ' — ' + resp.raw); }
   }
   console.log('[OK] per-project buckets: total=' + ids.length + ' created=' + created + ' skipped=' + skipped + (failed ? ' failed=' + failed : ''));
@@ -157,7 +157,7 @@ async function resolveOrgID(token) {
       try { probe = await request('GET', '/api/v2/orgs', null, existingToken); } catch (e) { probe = null; }
       if (probe && probe.status === 200) {
       console.log('[OK] InfluxDB already initialized and INFLUXDB_TOKEN is valid.');
-      // 已初始化：仍按项目补建 bucket（幂等，覆盖打包后新创建的项目）
+      // Already initialized: still create missing per-project buckets (idempotent; covers projects created after packaging)
       try {
         const orgID = await resolveOrgID(existingToken);
         if (orgID) await ensureProjectBuckets(existingToken, orgID);
@@ -192,7 +192,7 @@ async function resolveOrgID(token) {
   console.log('[OK] org=' + org + '  bucket=' + bucket + '  user=' + username);
   console.log('[OK] INFLUXDB_TOKEN written to .env');
   console.log('[NOTE] If the backend is already running, restart it to load the token (stop.bat -> start.bat).');
-  // 新初始化：按包内现有项目预建 per-project bucket
+  // Fresh initialization: pre-create per-project buckets for the projects present in the package
   try {
     const orgID = resp.body && resp.body.org && resp.body.org.id;
     if (orgID) await ensureProjectBuckets(token, orgID);

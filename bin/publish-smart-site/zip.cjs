@@ -1,48 +1,57 @@
-// bin/publish-smart-site/zip.cjs — 压缩分发（--zip）：tar.exe → 回退 Compress-Archive；输出 zip + sha256
-// 由 bin/publish-smart-site.cjs 拆分而来（v7 模块布局）；共享状态经 ctx 注入。
+// bin/publish-smart-site/zip.cjs — distribution archive (--zip): zip for Windows targets, tar.gz for Linux + sha256
+// Split out of bin/publish-smart-site.cjs (v7 module layout); shared state is injected through ctx.
+//
+// Platform differences are centralized in platform.cjs:
+//   - Windows target: zip (bsdtar -a → Info-ZIP zip → 7z → Compress-Archive fallback)
+//   - Linux target:   tar.gz (GNU tar has no -a, and exec bits + UTF-8 names must be preserved)
+// zip does not keep exec bits, so using zip for Linux would leave start.sh / node non-executable;
+// hence Linux always uses tar.gz (see the "dual-platform release" notes in docs).
 
 'use strict';
 
 module.exports = function make(ctx) {
-  const { ROOT, fs, path, cp, C, info,
-    fail,
-    sha256FileSync } = ctx;
+  const { ROOT, fs, path, C, info, fail, sha256FileSync, platform: targetPlatform } = ctx;
+  const platformLib = require('./platform.cjs');
+  const target = targetPlatform || platformLib.hostPlatform();
 
-  // ─────────────────────────── 实现 ───────────────────────────
+  // ─────────────────────────── Implementation ───────────────────────────
 
-/** 压缩分发（--zip）：tar.exe（Win10+ 自带，快）→ 回退 Compress-Archive；输出 <包名>.zip + .sha256 */
+/** Distribution archive (--zip): produce <package>.zip|.tar.gz + .sha256 */
 function zipPackage(dir) {
   const parent = path.dirname(dir);
   const base = path.basename(dir);
-  const zipPath = path.join(parent, `${base}.zip`);
-  if (fs.existsSync(zipPath)) fs.rmSync(zipPath, { force: true });
+  const ext = platformLib.archiveExt(target);
+  const archivePath = path.join(parent, `${base}${ext}`);
   const t0 = Date.now();
-  info(`Compressing: ${base}/ -> ${path.basename(zipPath)} (large packages may take several minutes)`);
-  const tar = cp.spawnSync('tar', ['-a', '-c', '-f', zipPath, '-C', parent, base], {
-    stdio: 'inherit',
-    windowsHide: true,
-  });
-  let ok = tar.status === 0 && fs.existsSync(zipPath);
-  if (!ok) {
-    info(C.warn('tar.exe compression failed, falling back to PowerShell Compress-Archive (slower)'));
-    const ps = `Compress-Archive -Path '${dir}' -DestinationPath '${zipPath}' -Force`;
-    const r = cp.spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', ps], {
-      stdio: 'inherit',
-      windowsHide: true,
-    });
-    ok = r.status === 0 && fs.existsSync(zipPath);
+  info(`Compressing: ${base}/ -> ${path.basename(archivePath)} (${platformLib.archiveLabel(target)}; large packages may take several minutes)`);
+
+  const res = platformLib.makeArchive(dir, target, (line) => info(C.dim(line)));
+  if (!res.ok || !fs.existsSync(archivePath)) {
+    info(
+      C.err(
+        target === 'linux'
+          ? '✗ Compression failed (tar missing?) — install tar/gzip, no sha256 generated'
+          : '✗ Compression failed (no sha256 generated)',
+      ),
+    );
+    return null;
   }
-  if (!ok) {
-    info(C.err('✗ Compression failed (no sha256 generated)'));
-    return;
-  }
-  const sizeMb = (fs.statSync(zipPath).size / 1048576).toFixed(1);
-  const hash = sha256FileSync(zipPath);
-  fs.writeFileSync(`${zipPath}.sha256`, `${hash}  ${path.basename(zipPath)}\r\n`, 'utf8');
-  info(C.ok(`✓ ${path.basename(zipPath)}  ${sizeMb} MB  in ${((Date.now() - t0) / 60000).toFixed(1)} min`));
+
+  const sizeMb = (fs.statSync(archivePath).size / 1048576).toFixed(1);
+  const hash = sha256FileSync(archivePath);
+  // Linux verifies with sha256sum -c, so line endings must be LF (CRLF makes sha256sum -c report a format error)
+  const eol = target === 'linux' ? '\n' : '\r\n';
+  fs.writeFileSync(`${archivePath}.sha256`, `${hash}  ${path.basename(archivePath)}${eol}`, 'utf8');
+  info(C.ok(`✓ ${path.basename(archivePath)}  ${sizeMb} MB  in ${((Date.now() - t0) / 60000).toFixed(1)} min`));
   info(`sha256 = ${hash}`);
-  info(`Checksum file: ${path.relative(ROOT, `${zipPath}.sha256`)}`);
-  info(C.dim(`Verify on target: certutil -hashfile ${path.basename(zipPath)} SHA256`));
+  info(`Checksum file: ${path.relative(ROOT, `${archivePath}.sha256`)}`);
+  if (target === 'linux') {
+    info(C.dim(`Verify on target: sha256sum -c ${path.basename(archivePath)}.sha256`));
+    info(C.dim(`Extract on target: tar -xzf ${path.basename(archivePath)}  (exec bits preserved)`));
+  } else {
+    info(C.dim(`Verify on target: certutil -hashfile ${path.basename(archivePath)} SHA256`));
+  }
+  return { file: archivePath, sha256: hash, size: fs.statSync(archivePath).size };
 }
 
 

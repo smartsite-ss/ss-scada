@@ -1,5 +1,5 @@
-// bin/publish-smart-site/deps.cjs — 生产依赖：工作区包扫描、基线自举、目标 node_modules 补齐（[5] 步骤）
-// 由 bin/publish-smart-site.cjs 拆分而来（v7 模块布局）；共享状态经 ctx 注入。
+// bin/publish-smart-site/deps.cjs — production dependencies: workspace package scan, baseline bootstrap, target node_modules fill ([5] step)
+// Split out of bin/publish-smart-site.cjs (v7 module layout); shared state is injected through ctx.
 
 'use strict';
 
@@ -19,14 +19,14 @@ module.exports = function make(ctx) {
     readJson,
     rmDirWithRetry } = ctx;
 
-  // ─────────────────────────── 实现 ───────────────────────────
+  // ─────────────────────────── Implementation ───────────────────────────
 
 /**
- * 扫描工作区中可覆盖进 node_modules 的包（@ss-node/* 且已有 dist）。
+ * Scan workspace packages that can be overlaid into node_modules (@ss-node/* with an existing dist).
  *
- * ⚠️ 注意：`packages/ss-storage/` 自身就是一个包，而其子目录
- * （ss-storage-influx / -influx3 / -tdengine）也是包 ⇒ **命中后仍必须继续下钻**，
- * 否则会漏掉嵌套层的工作区包，导致运行期 MODULE_NOT_FOUND。
+ * ⚠️ Note: `packages/ss-storage/` is itself a package while its subdirectories
+ * (ss-storage-influx / -influx3 / -tdengine) are packages too => **always keep descending after a hit**,
+ * otherwise nested workspace packages are missed and the runtime fails with MODULE_NOT_FOUND.
  */
 function scanWorkspacePackages() {
   const out = [];
@@ -62,7 +62,7 @@ function scanWorkspacePackages() {
           }
         }
       }
-      walk(full, depth + 1); // 继续下钻：嵌套工作区包（如 packages/ss-storage/*）
+      walk(full, depth + 1); // keep descending: nested workspace packages (e.g. packages/ss-storage/*)
     }
   };
   walk(path.join(SS_NODE, 'packages'), 0);
@@ -70,17 +70,17 @@ function scanWorkspacePackages() {
 }
 
 /**
- * 生产依赖基线自举（ss-scada 适配）。
+ * Production dependency baseline bootstrap (ss-scada adaptation).
  *
- * v7 打包器复用「已部署产物」ss-run/ss/services/ss-node/node_modules 作平面化生产依赖基线；
- * ss-scada 当前没有该基线 ⇒ 首次运行时用工作区清单 + 锁文件现场构建一个：
- *   1) 暂存目录只放清单（根 package.json / pnpm-workspace.yaml / .npmrc / pnpm-lock.yaml
- *      + 各工作区包的 package.json，不含源码）；
+ * The v7 packer reuses the deployed artifacts ss-run/ss/services/ss-node/node_modules as a flat production baseline;
+ * ss-scada has no such baseline yet => build one on first run from the workspace manifests + lockfile:
+ *   1) the staging directory holds manifests only (root package.json / pnpm-workspace.yaml / .npmrc / pnpm-lock.yaml
+ *      + each workspace package.json, no sources);
  *   2) pnpm install --frozen-lockfile --prod --ignore-scripts --config.node-linker=hoisted
- *      ⇒ 平面化（hoisted）生产 node_modules；工作区包以清单目录形式就位，dist 由步骤 [6] 覆盖；
- *   3) 原生模块（sqlite3）不出构建产物 ⇒ 从工作区 node_modules/.pnpm 复制已编译绑定；
- *   4) node_modules 移入 RUN_SS/services/ss-node（即 PROD_DEPS_SRC），暂存目录清理。
- * 幂等：基线已存在则直接返回。之后打包器按原逻辑复制基线，无需感知差异。
+ *      => flat (hoisted) production node_modules; workspace packages are manifest directories whose dist is overlaid in step [6];
+ *   3) native modules (sqlite3) are not build artifacts => copy the compiled binding from the workspace node_modules/.pnpm;
+ *   4) move node_modules into RUN_SS/services/ss-node (i.e. PROD_DEPS_SRC) and clean up the staging directory.
+ * Idempotent: returns immediately when the baseline exists. The packer then copies it as usual, unaware of the difference.
  */
 function ensureProdDepsBaseline() {
   if (fs.existsSync(PROD_DEPS_SRC)) return;
@@ -90,12 +90,12 @@ function ensureProdDepsBaseline() {
   const stageModules = path.join(stage, 'node_modules');
   try {
     ensureDir(stage);
-    // 1) 根清单
+    // 1) Root manifests
     for (const f of ['package.json', 'pnpm-workspace.yaml', '.npmrc', 'pnpm-lock.yaml']) {
       const src = path.join(SS_NODE, f);
       if (fs.existsSync(src)) fs.copyFileSync(src, path.join(stage, f));
     }
-    // 2) 各工作区包的 package.json（保持相对路径；跳过 node_modules/dist 等）
+    // 2) package.json of every workspace package (relative paths kept; node_modules/dist etc. skipped)
     const SKIP = new Set(['node_modules', 'dist', 'dist_test', 'coverage', 'scripts', '__tests__']);
     const collectManifests = (dir, rel, depth) => {
       if (depth > 4 || !fs.existsSync(dir)) return;
@@ -115,11 +115,11 @@ function ensureProdDepsBaseline() {
     collectManifests(path.join(SS_NODE, 'packages'), 'packages', 0);
     collectManifests(path.join(SS_NODE, 'apps'), 'apps', 0);
 
-    // 3) 平面化生产安装（跳过原生构建，绑定稍后从工作区复制）
+    // 3) Flat production install (skip native builds; bindings are copied from the workspace afterwards)
     run('pnpm', ['install', '--frozen-lockfile', '--prod', '--ignore-scripts', '--config.node-linker=hoisted'], stage);
     if (!fs.existsSync(stageModules)) fail('Baseline bootstrap: pnpm install produced no node_modules');
 
-    // 4) 复制已编译的 sqlite3 绑定（工作区 .pnpm 中现成可用；hoisted 布局无 .pnpm，需按版本散填）
+    // 4) Copy the compiled sqlite3 binding (available in the workspace .pnpm; a hoisted layout has no .pnpm, fill per version)
     const pnpmStore = path.join(SS_NODE, 'node_modules', '.pnpm');
     if (fs.existsSync(pnpmStore)) {
       const sqlite3Dirs = [];
@@ -161,7 +161,7 @@ function ensureProdDepsBaseline() {
       }
     }
 
-    // 5) node_modules 移入正式基线位置
+    // 5) Move node_modules into the official baseline location
     ensureDir(path.dirname(PROD_DEPS_SRC));
     if (fs.existsSync(PROD_DEPS_SRC)) fs.rmSync(PROD_DEPS_SRC, { recursive: true, force: true });
     fs.renameSync(stageModules, PROD_DEPS_SRC);
@@ -178,8 +178,8 @@ function ensureProdDepsBaseline() {
 }
 
 /**
- * 汇总「运行期需要的三方依赖」= 主应用 deps ∪ 各工作区包 deps。
- * 用于检测复用的依赖基线是否缺少新版代码新增的依赖。
+ * Collect "third-party dependencies needed at runtime" = main app deps ∪ workspace package deps.
+ * Used to detect whether the reused baseline lacks dependencies introduced by newer code.
  */
 function collectRequiredDeps(workspacePkgs) {
   const req = new Map();
@@ -199,13 +199,22 @@ function collectRequiredDeps(workspacePkgs) {
   function runDepsStep() {
     const { T, TOTAL } = ctx;
 
-// ── [5] 生产依赖 ──────────────────────────────────────────────
+// ── [5] Production dependencies ──────────────────────────────────────────────
 step(5, TOTAL, 'Preparing production dependencies node_modules');
 ensureProdDepsBaseline();
 const targetModules = path.join(T, 'node_modules');
 if (opt.server && opt.deps) {
   if (opt.linkDeps) {
     if (fs.existsSync(targetModules)) fs.rmSync(targetModules, { recursive: true, force: true });
+    // The guard must consider BOTH the target and the host platform:
+    // a junction is a packer-side directory link only (mklink /J is Windows-only); a Linux package needs real files,
+    // otherwise the tar.gz would carry a dangling link and node_modules would be unusable after extraction.
+    if (opt.platform === 'linux') {
+      fail(
+        '--link-deps cannot be used for a Linux target: a directory junction is Windows-only and cannot be ' +
+          'archived into a tar.gz. Drop --link-deps (copy the baseline instead).',
+      );
+    }
     if (process.platform !== 'win32') fail('--link-deps is Windows only (mklink /J)');
     const r = cp.spawnSync('cmd', ['/c', 'mklink', '/J', targetModules, PROD_DEPS_SRC], {
       stdio: 'inherit',
@@ -218,7 +227,7 @@ if (opt.server && opt.deps) {
     mirror(PROD_DEPS_SRC, targetModules);
   }
 
-  // ── [6] 用工作区最新 dist 覆盖 @ss-node/* ──────────────────
+  // ── [6] Overlay the latest workspace dist into @ss-node/* ──────────────────
   step(6, TOTAL, 'Overlaying workspace packages @ss-node/* (avoid stale published packages)');
   const pkgs = scanWorkspacePackages();
   const isJunction = opt.linkDeps;
@@ -226,7 +235,7 @@ if (opt.server && opt.deps) {
   for (const p of pkgs) {
     const dst = path.join(targetModules, ...p.name.split('/'));
     if (isJunction) {
-      // 联接模式下不能直接写进联接目录（会污染源），故跳过覆盖并提示
+      // In junction mode nothing can be written into the link (it would pollute the source), so skip the overlay
       continue;
     }
     ensureDir(dst);
@@ -246,14 +255,14 @@ if (opt.server && opt.deps) {
   } else {
     info(C.ok(`Overlaid ${overlaid} workspace packages (including new ones such as ss-collector-calc)`));
   }
-  // ── [6b] 补齐三方依赖缺口：复用的基线可能缺少「新版代码新增」的依赖 ──
-  // 典型：@ss-node/ss-core 新版引入 @modelcontextprotocol/sdk，而旧基线没有 ⇒
-  // 运行期 MODULE_NOT_FOUND（与 2026-09-04 部署清单漏项事故同类，见 ci_ss_backand.bat 注释）。
+  // ── [6b] Fill third-party dependency gaps: the reused baseline may lack deps added by newer code ──
+  // Typical: @ss-node/ss-core now needs @modelcontextprotocol/sdk while the old baseline lacks it =>
+  // runtime MODULE_NOT_FOUND (same class as the 2026-09-04 deployment manifest omission, see ci_ss_backand.bat comments).
   if (!isJunction) {
     const missing = [];
     for (const [name, range] of collectRequiredDeps(pkgs)) {
       const r = String(range);
-      if (r.startsWith('workspace:')) continue; // 工作区包由 overlay 提供
+      if (r.startsWith('workspace:')) continue; // provided by the workspace overlay
       try {
         require.resolve(name, { paths: [targetModules] });
       } catch {
@@ -288,7 +297,7 @@ if (opt.server && opt.deps) {
         'utf8',
       );
       run('npm', ['install', '--omit=dev', '--no-audit', '--no-fund'], staging);
-      // 合并进目标 node_modules（已存在的保持不动，避免污染复用基线）
+      // Merge into the target node_modules (keep existing entries to avoid polluting the reused baseline)
       let copied = 0;
       const merge = (src, dst) => {
         for (const e of fs.readdirSync(src, { withFileTypes: true })) {

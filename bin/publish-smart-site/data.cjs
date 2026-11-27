@@ -1,5 +1,5 @@
-// bin/publish-smart-site/data.cjs — 数据打包：copyDataDir / 数据库瘦身 / reset-admin / base_services / node 运行时
-// 由 bin/publish-smart-site.cjs 拆分而来（v7 模块布局）；共享状态经 ctx 注入。
+// bin/publish-smart-site/data.cjs — data packaging: copyDataDir / DB slimming / reset-admin / base_services / node runtime
+// Split out of bin/publish-smart-site.cjs (v7 module layout); shared state is injected through ctx.
 
 'use strict';
 
@@ -22,14 +22,19 @@ module.exports = function make(ctx) {
     BASE_SERVICE_ITEMS,
     BASE_SERVICE_EXCLUDE_DIRS,
     BASE_SERVICE_EXCLUDE_FILES,
+    BASE_SERVICE_BINARIES,
+    NODE_RUNTIME_BIN,
+    NATIVE_BINDINGS,
+    platform,
     run } = ctx;
+  const platformLib = require('./platform.cjs');
 
-  // ─────────────────────────── 实现 ───────────────────────────
+  // ─────────────────────────── Implementation ───────────────────────────
 
 /**
- * A05 剪枝：删除包内 data/ 中命中复刻证据模式的目录/文件（任意层级，按名称匹配）。
- * 与 /XD /XF 互补——robocopy 对中文 glob / 嵌套路径语义不稳定，这里做确定性兜底。
- * 只作用于发布包副本，源数据 ss-run/ss/data 不动。
+ * A05 pruning: delete directories/files under the packaged data/ that match replica evidence patterns (any depth, matched by name).
+ * Complements /XD /XF — robocopy is unreliable with CJK globs / nested paths, so this is the deterministic fallback.
+ * Only touches the release copy; the source ss-run/ss/data is never modified.
  */
 function pruneRiskPaths(rootDir) {
   const dirMatchers = A05_EXCLUDE_DIR_PATTERNS.map(wildcardToRegExp);
@@ -57,17 +62,17 @@ function pruneRiskPaths(rootDir) {
 }
 
 /**
- * 把 ss-run/ss/data 复制进包（--with-data）。
+ * Copy ss-run/ss/data into the package (--with-data).
  *
- * 复制规则：整目录镜像，排除运行期目录与 WAL/日志（见文件头 5)）；
- * --no-user-data 时额外排除 db/ projects/ plugin-configs/ graphic-plugins/。
+ * Copy rules: mirror the whole directory, excluding runtime dirs and WAL/logs (see file header 5));
+ * --no-user-data additionally excludes db/ projects/ plugin-configs/ graphic-plugins/.
  */
 function copyDataDir(dst) {
   const src = path.join(RUN_SS, 'data');
   if (!fs.existsSync(src)) fail(`Data directory does not exist: ${src}`);
   const excludeDirs = [...DATA_EXCLUDE_DIRS];
   if (!opt.userData) excludeDirs.push(...DATA_USER_DIRS);
-  // --data-exclude=<a,b>：额外排除（典型用法：images,images-lg,projects 瘦身交付）
+  // --data-exclude=<a,b>: extra exclusions (typical use: images,images-lg,projects for a slim delivery)
   for (const name of opt.dataExclude) {
     if (!excludeDirs.includes(name)) excludeDirs.push(name);
     const probe = path.join(src, name);
@@ -76,18 +81,20 @@ function copyDataDir(dst) {
     }
   }
   if (fs.existsSync(dst)) {
-    // 先清空再镜像：避免上次打包的残留（尤其是 --no-user-data / --data-exclude 时的旧目录；
-    // ⚠️ robocopy /MIR 不会删除被 /XD 排除掉的旧目录，所以这一步不能省）
+    // Clear before mirroring: drop leftovers from a previous run (especially with --no-user-data / --data-exclude;
+    // ⚠️ robocopy /MIR does not delete old directories excluded by /XD, so this step cannot be skipped)
     info(C.dim('Clearing target data/ before copying (avoid leftovers from previous packaging)'));
     if (!rmDirWithRetry(dst)) {
       fail(
-        `Cannot clear target data directory (in use or insufficient permissions): ${dst}\n  Action: stop the process using it (stop.bat / Task Manager), or repackage with --clean.`,
+        `Cannot clear target data directory (in use or insufficient permissions): ${dst}\n  Action: stop the process using it (${
+          platform === 'linux' ? './stop.sh / kill' : 'stop.bat / Task Manager'
+        }), or repackage with --clean.`,
       );
     }
   }
   const t0 = Date.now();
   mirror(src, dst, { excludeDirs, excludeFiles: DATA_EXCLUDE_FILES });
-  pruneRiskPaths(dst); // A05：确定性剪枝（任意层级按名称匹配，不依赖 robocopy glob）
+  pruneRiskPaths(dst); // A05: deterministic pruning (matched by name at any depth, no robocopy glob)
   info(
     `data ← ${path.relative(ROOT, src)} (${opt.userData ? 'including user data db/ projects/ etc.' : 'code assets only'}, ` +
       `elapsed ${((Date.now() - t0) / 1000).toFixed(1)}s)`,
@@ -105,10 +112,10 @@ function copyDataDir(dst) {
 }
 
 /**
- * 解析原生/依赖模块的可 require 完整路径（按模块独立解析）。
- * 本机 pnpm 隔离布局：node_modules/.pnpm/<pkg>@<v>/node_modules/<pkg>，
- * bcryptjs 与 sqlite3 分属不同 .pnpm 目录 ⇒ 不能返回单一目录，须返回 { 模块名: 完整路径 }。
- * 全部模块解析成功才返回对象；任一失败返回 null。
+ * Resolve require-able absolute paths of native/runtime modules (each module resolved independently).
+ * Local pnpm isolated layout: node_modules/.pnpm/<pkg>@<v>/node_modules/<pkg>,
+ * bcryptjs and sqlite3 live in different .pnpm directories => return { moduleName: absolutePath }, not a single directory.
+ * Returns the map only when every module resolves; null otherwise.
  */
 function resolveModulePaths(needs) {
   const candidates = [
@@ -137,7 +144,7 @@ function resolveModulePaths(needs) {
   return out;
 }
 
-/** 递归收集 data 目录下的 .db/.sqlite 文件（限深 4 层，跳过 -wal/-shm） */
+/** Recursively collect .db/.sqlite files under data (depth 4, skipping -wal/-shm) */
 function collectDbFiles(rootDir, maxDepth = 4) {
   const files = [];
   const walk = (dir, depth) => {
@@ -159,15 +166,15 @@ function collectDbFiles(rootDir, maxDepth = 4) {
 }
 
 /**
- * 数据库瘦身（--with-data 默认执行，--no-db-clean 关闭）：对**包内 data 副本**操作，
- * 清空 DB_PURGE_TABLES 中的表（存在才清）、复位 sqlite_sequence 高水位、
- * WAL checkpoint + VACUUM 收缩文件并删除残留 WAL/SHM。ss-run 源库不动。
- * 单库失败仅告警不中断发布。
+ * Database slimming (on by default with --with-data, disabled by --no-db-clean): operates on the PACKAGED data copy,
+ * truncates the tables in DB_PURGE_TABLES (only when present), resets the sqlite_sequence high-water marks,
+ * runs a WAL checkpoint + VACUUM to shrink the files and removes leftover WAL/SHM. The ss-run source DB is untouched.
+ * A per-database failure only warns and never aborts the release.
  */
 function purgeDataDatabases(pkgDataDir) {
-  // 数据库瘦身目标表（参照 v7：运行期累积的事件/日志/审计/AI 会话/报警记录）
+  // Tables targeted by slimming (per v7: runtime-accumulated events/logs/audit/AI sessions/alarm records)
   const DB_PURGE_TABLES = [
-    // ── 事件 / 操作 / 审计日志（全局库）──
+    // ── Event / operation / audit logs (global DB) ──
     'evt_event_log',
     'sys_operation_logs',
     'sys_error_logs',
@@ -179,9 +186,9 @@ function purgeDataDatabases(pkgDataDir) {
     'sys_ai_usage_logs',
     'prj_script_audit',
     'prj_script_executions',
-    // ── 运行记录（全局库同位表）──
+    // ── Job records (sibling tables in the global DB) ──
     'dev_device_status_log',
-    // ── 报警记录（体积最大）──
+    // ── Alarm records (largest) ──
     'alm_alarm_records',
   ];
   if (!fs.existsSync(pkgDataDir)) {
@@ -285,12 +292,12 @@ function purgeDataDatabases(pkgDataDir) {
 }
 
 /**
- * 重置包内全局库默认账号密码（--reset-admin[=user:password]，默认 admin:admin）。
+ * Reset the default account password in the packaged global DB (--reset-admin[=user:password], default admin:admin).
  *
- * 背景：--with-data 的包内 data/db/ss-node.db 是现网副本，admin 密码与打包机一致；
- * 交付包要求默认账号固定为已知密码（admin/admin），且每次打包都生效。
- * bcryptjs 10 轮（与 ss-system setup.service 同算法）+ sqlite3 直改 sys_users；
- * 以子进程执行（主流程同步，sqlite3 为异步 API）。用户不存在时报错终止（拼写检查）。
+ * Background: with --with-data the packaged data/db/ss-node.db is a copy of production, so the admin password equals the packer's;
+ * a delivery package requires a fixed known default credential (admin/admin), applied on every packaging run.
+ * bcryptjs with 10 rounds (same algorithm as ss-system setup.service) + a direct sqlite3 update of sys_users;
+ * executed in a child process (the main flow is synchronous, sqlite3 is an async API). A missing user aborts (typo guard).
  */
 function resetAdminPassword(pkgDataDir, resetAdminSpec) {
   const [username, password] = String(resetAdminSpec).split(':');
@@ -329,14 +336,30 @@ function resetAdminPassword(pkgDataDir, resetAdminSpec) {
 }
 
 /**
- * 把 base_services/{redis,influxdb2-2.7.8} 复制进包（--with-services）。
+ * Copy base_services/{redis,influxdb2-2.7.8} into the package (--with-services).
  *
- * 说明：influxd 的落盘路径由 config.yaml 的 `engine-path: ../../rtdb/influxdb2/...`（基准 =
- * influxd.exe 所在目录）决定 ⇒ 在包内自动落到 <pkg>/rtdb/influxdb2，与 .env 的
- * INFLUXDB_DATA_DIR 一致，故无需改配置（见 docs/00-全局/发布/单包发布方案.md §6.4）。
+ * Note: influxd resolves its on-disk paths from config.yaml `engine-path: ../../rtdb/influxdb2/...` (base =
+ * the directory of influxd.exe), so inside the package it lands in <pkg>/rtdb/influxdb2 — matching
+ * INFLUXDB_DATA_DIR in .env, hence no config change is needed (see the single-package release design doc §6.4).
  */
+/**
+ * Base service source directory (resolved per target platform).
+ *
+ * ss-run/ss/base_services is the "local deployment" copy (Windows .exe binaries),
+ * while a Linux package needs Linux binaries => prefer ss-run/ss-linux/base_services and
+ * fall back to the shared directory when absent (on a Linux packer that directory already holds Linux builds).
+ * The ELF/PE check below validates the fallback, so foreign-platform binaries are never mixed in silently.
+ */
+function baseServicesSourceRoot() {
+  const own = path.join(ROOT, 'ss-run', platform === 'linux' ? 'ss-linux' : 'ss-win', 'base_services');
+  const shared = path.join(RUN_SS, 'base_services');
+  if (platform === 'linux') return fs.existsSync(own) ? own : shared;
+  return shared;
+}
+
 function copyBaseServices(dstRoot) {
-  const srcRoot = path.join(RUN_SS, 'base_services');
+  const srcRoot = baseServicesSourceRoot();
+  const missingServices = [];
   if (!fs.existsSync(srcRoot)) fail(`Base services directory does not exist: ${srcRoot}`);
   for (const name of BASE_SERVICE_ITEMS) {
     const src = path.join(srcRoot, name);
@@ -346,7 +369,10 @@ function copyBaseServices(dstRoot) {
     }
     const dst = path.join(dstRoot, name);
     if (fs.existsSync(dst) && !rmDirWithRetry(dst)) {
-      fail(`Cannot clear ${dst} (in use or insufficient permissions): stop the base service first (end redis-server.exe / influxd.exe in Task Manager)`);
+      fail(
+        `Cannot clear ${dst} (in use or insufficient permissions): stop the base service first ` +
+          (platform === 'linux' ? '(./stop.sh, or kill the process holding the file)' : '(end redis-server.exe / influxd.exe in Task Manager)'),
+      );
     }
     mirror(src, dst, {
       excludeDirs: BASE_SERVICE_EXCLUDE_DIRS,
@@ -354,26 +380,135 @@ function copyBaseServices(dstRoot) {
     });
     info(`base_services/${name} ← ${path.relative(ROOT, src)}`);
   }
-  const redisExe = path.join(dstRoot, 'redis', 'redis-server.exe');
-  const influxdExe = path.join(dstRoot, 'influxdb2-2.7.8', 'influxd.exe');
-  if (fs.existsSync(redisExe)) info(C.ok('✓ base_services/redis/redis-server.exe'));
-  if (fs.existsSync(influxdExe)) info(C.ok('✓ base_services/influxdb2-2.7.8/influxd.exe'));
+
+  const bins = BASE_SERVICE_BINARIES[platform];
+  if (!bins) fail(`No base service binary map for platform "${platform}" (expected win | linux)`);
+  const mismatched = [];
+  for (const [label, rel] of Object.entries(bins)) {
+    const file = path.join(dstRoot, rel);
+    if (!fs.existsSync(file)) {
+      info(
+        C.warn(
+          `! base_services/${rel} missing (${label}): the target platform needs its own binaries. ` +
+            `Put the ${platform} build under ss-run/${platform === 'linux' ? 'ss-linux' : 'ss-win'}/base_services/` +
+            `${path.dirname(rel).split('/')[0]}/ or use --tier=lite.`,
+        ),
+      );
+      missingServices.push(rel);
+      continue;
+    }
+    platformLib.chmodExec(file);
+    const check = platformLib.checkBinaryPlatform(file, platform);
+    if (check.ok === false) {
+      mismatched.push(`${rel} (found ${check.actual}, expected ${check.expected})`);
+    } else if (check.ok === null) {
+      info(C.dim(`  ~ base_services/${rel} is a ${check.actual} wrapper, binary format not verified`));
+    } else {
+      info(C.ok(`✓ base_services/${rel} (${check.actual})`));
+    }
+  }
+
+  // A foreign-platform binary must fail hard: shipping it silently only yields `Exec format error` on the target,
+  // where bundled services appear to "silently not start" — far more expensive to diagnose than a packaging failure.
+  if (mismatched.length) {
+    fail(
+      `base_services binaries do not match the target platform "${platform}":\n` +
+        mismatched.map((m) => `        - ${m}`).join('\n') +
+        `\n        Source: ${path.relative(ROOT, srcRoot)}` +
+        `\n        Put the ${platform} builds under ss-run/${platform === 'linux' ? 'ss-linux' : 'ss-win'}/base_services/ (same layout), ` +
+        'package on a matching host, or drop --with-services (tier=lite needs no external services).',
+    );
+  }
+
+  if (missingServices.length) {
+    // Partial staging is legitimate (e.g. nanomq optional); zero runnable services is not:
+    // the package would ship a base_services/ folder that can never start anything.
+    if (missingServices.length === Object.keys(bins).length) {
+      fail(
+        `--with-services was requested but no binary for platform "${platform}" was found in ` +
+          `${path.relative(ROOT, srcRoot)} (missing: ${missingServices.join(', ')}).\n` +
+          `        Put the ${platform} builds under ss-run/${platform === 'linux' ? 'ss-linux' : 'ss-win'}/base_services/ ` +
+          'or drop --with-services (--tier=lite needs no external services).',
+      );
+    }
+    info(
+      C.warn(
+        `  ${missingServices.length} bundled service binar${missingServices.length > 1 ? 'ies are' : 'y is'} missing for platform "${platform}" ` +
+          `— the package will still build, but ${platform === 'linux' ? './start.sh' : 'start.bat'} can only start the services that exist.`,
+      ),
+    );
+  }
 }
 
 /**
- * 随包 Node（--with-node）：把**打包器自身正在使用的** node.exe 复制到 <pkg>/node。
- * 之所以用 process.execPath：这样包内 node 与产出 node_modules 原生模块
- * （sqlite3 / isolated-vm）的运行时完全一致，规避 ABI 不匹配（见 §11 坑 1）。
+ * Bundled Node (--with-node): copy the node runtime that the PACKER ITSELF is running into the package.
+ *
+ * process.execPath is used so the packaged node matches the ABI of the produced node_modules native modules (sqlite3)
+ * exactly, avoiding ABI mismatches (see §11 pitfall 1).
+ * Linux targets get node/bin/node (POSIX convention, callable directly from start.sh).
  */
 function copyNodeRuntime(dst) {
   const src = process.execPath;
   if (!fs.existsSync(src)) fail(`node executable not found: ${src}`);
+  const isLinux = platform === 'linux';
+  if (isLinux && process.platform === 'win32') {
+    fail(
+      '--with-node on a Linux target requires a Linux Node binary, but the packer runs on Windows. ' +
+        'Run the Linux packaging step on a Linux host (or drop --with-node and install Node on the target).',
+    );
+  }
+  if (!isLinux && process.platform !== 'win32') {
+    fail(
+      '--with-node on a Windows target requires node.exe, but the packer runs on Linux/POSIX. ' +
+        'Run the Windows packaging step on a Windows host (or drop --with-node).',
+    );
+  }
   if (fs.existsSync(dst)) fs.rmSync(dst, { recursive: true, force: true });
-  ensureDir(dst);
-  fs.copyFileSync(src, path.join(dst, 'node.exe'));
+  const relBin = isLinux ? path.join('bin', 'node') : 'node.exe';
+  ensureDir(path.dirname(path.join(dst, relBin)));
+  fs.copyFileSync(src, path.join(dst, relBin));
+  platformLib.chmodExec(path.join(dst, relBin));
   const sizeMb = (fs.statSync(src).size / 1048576).toFixed(1);
-  info(`node ← ${src}（${process.version}, ${sizeMb} MB）`);
-  info(C.dim('start.bat / service-run.bat prefer node\\node.exe automatically (no Node install needed on target)'));
+  info(`node ← ${src}（${process.version}, ${sizeMb} MB → ${NODE_RUNTIME_BIN[platform]}）`);
+  info(
+    C.dim(
+      isLinux
+        ? 'start.sh prefers node/bin/node automatically (no Node install needed on target)'
+        : 'start.bat / service-run.bat prefer node\\node.exe automatically (no Node install needed on target)',
+    ),
+  );
+}
+
+/**
+ * Back up native module bindings to runtime/native/<target-os>-<arch>/ and generate runtime/restore-native.cjs.
+ *
+ * Why: packaged node_modules can carry only ONE ABI variant; with a separate copy the target machine can
+ * self-heal a .node file lost to copying/antivirus/deletion (the same package also serves a future "one package, two platforms").
+ * The directory name must follow the TARGET platform: restore-native.cjs looks it up by process.platform on the target.
+ */
+function copyNativeBindings(pkgDir) {
+  const tag = platformLib.targetNativeTag(platform);
+  const dest = path.join(pkgDir, 'runtime', 'native', tag);
+  let copied = 0;
+  for (const rel of NATIVE_BINDINGS) {
+    const src = path.join(pkgDir, ...rel.split('/'));
+    if (!fs.existsSync(src)) continue;
+    const dst = path.join(dest, ...rel.split('/'));
+    ensureDir(path.dirname(dst));
+    fs.copyFileSync(src, dst);
+    copied++;
+  }
+  if (!copied) {
+    info(C.dim('No native binding to back up (node_modules not packaged or binding missing)'));
+    return 0;
+  }
+  const tpl = path.join(__dirname, 'templates', 'restore-native.cjs');
+  if (fs.existsSync(tpl)) {
+    ensureDir(path.join(pkgDir, 'runtime'));
+    fs.copyFileSync(tpl, path.join(pkgDir, 'runtime', 'restore-native.cjs'));
+  }
+  info(`runtime/native/${tag}/ ← ${copied} binding(s) (self-heal on first start)`);
+  return copied;
 }
 
 
@@ -384,5 +519,6 @@ function copyNodeRuntime(dst) {
     resetAdminPassword,
     copyBaseServices,
     copyNodeRuntime,
+    copyNativeBindings,
   };
 };

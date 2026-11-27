@@ -1,16 +1,16 @@
-// bin/publish-smart-site/build.cjs — [1] 构建步骤（后端 pnpm build / 前端 build:web + 插件尽力而为）
-// 由 bin/publish-smart-site.cjs 拆分而来（v7 模块布局）；共享状态经 ctx 注入。
+// bin/publish-smart-site/build.cjs — [1] Build step (backend pnpm build / frontend build:web + best-effort plugins)
+// Split out of bin/publish-smart-site.cjs (v7 module layout); shared state is injected through ctx.
 
 'use strict';
 
 module.exports = function make(ctx) {
-  const { ROOT, fs, path, cp, os, SS_NODE, SS_EDITOR, opt, BUILD_HEAP, BUILD_ENV, TOTAL, C, step, info, fail, run } = ctx;
+  const { ROOT, fs, path, cp, os, SS_NODE, SS_EDITOR, opt, BUILD_HEAP, BUILD_ENV, TOTAL, C, step, info, fail, run, runAllowFail } = ctx;
 
-  // ─────────────────────────── 实现 ───────────────────────────
+  // ─────────────────────────── Implementation ───────────────────────────
 
 
   function runBuildStep() {
-// ── [1] 构建 ──────────────────────────────────────────────────
+// ── [1] Build ──────────────────────────────────────────────────
 step(1, TOTAL, 'Building (backend / frontend)');
 let tempWebEnv = null;
 if (opt.build) {
@@ -29,7 +29,7 @@ if (opt.build) {
     run('pnpm', ['build'], SS_NODE, BUILD_ENV);
   }
   if (opt.web) {
-    // 前端必须同源（相对地址）构建，否则会烤入绝对 API 地址（见文件头说明 3）
+    // The frontend must be built same-origin (relative URLs), otherwise an absolute API base gets baked in (see header note 3)
     const envLocal = path.join(SS_EDITOR, 'apps', 'web', '.env.production.local');
     tempWebEnv = envLocal;
     fs.writeFileSync(
@@ -46,17 +46,14 @@ if (opt.build) {
     );
     info(C.warn(`Temporarily writing ${path.relative(ROOT, envLocal)} (VITE_API_BASE_URL cleared -> same origin)`));
     try {
-      // ss-scada 适配：目录插件的独立 ESM 产物（dist-plugins）依赖 importmap 单例机制，
-      // 而本仓多个插件直接 import @scada-editor/system（v7 插件不这么做，且 system/shared
-      // 尚无 importmap 单例产物）⇒ build:plugins 必然失败。应用内打包的插件（build:web
-      // 经 vite-plugin-bundled-plugins 编译进主包）才是单包发布的运行主体，故此处降级为
-      // 尽力而为：失败仅告警，不阻断发布（独立插件热更新发布流程为已知待办）。
+      // ss-scada adaptation: standalone ESM artifacts of directory plugins (dist-plugins) rely on
+      // the importmap singleton, while several plugins in this repo import @scada-editor/system directly
+      // (v7 plugins do not, and system/shared has no importmap singleton artifact yet) => build:plugins
+      // always fails. App-bundled plugins (build:web via vite-plugin-bundled-plugins) are what runs
+      // in a single-package release, so this step is best effort: warn only, never block a release (standalone plugin publishing is a known TODO).
       info('Frontend: pnpm build:plugins (standalone plugin artifacts; best effort, failures do not block)');
-      const r = cp.spawnSync('cmd', ['/d', '/s', '/c', 'pnpm build:plugins'], {
-        cwd: SS_EDITOR,
-        stdio: 'inherit',
-        env: { ...process.env, VITE_DEPLOY_BASE: '/', ...BUILD_ENV },
-      });
+      // Cross-platform: `cmd /c pnpm` only exists on Windows; runAllowFail handles both shells
+      const r = runAllowFail('pnpm', ['build:plugins'], SS_EDITOR, { VITE_DEPLOY_BASE: '/', ...BUILD_ENV });
       if (r.status !== 0) {
         info(
           C.warn(

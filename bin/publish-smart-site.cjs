@@ -58,12 +58,14 @@ const cp = require('child_process');
 const os = require('os');
 // cfg 路径常量（config.cjs）—— 参数解析（--target=path.resolve(ROOT,…)）即需使用，须在 M1 之前解构
 const {
-  ROOT, SS_NODE, SS_EDITOR, RUN_SS, RUN_WIN, RUN_WIN_MODE_DIRS,
+  ROOT, SS_NODE, SS_EDITOR, RUN_SS, RUN_WIN, RUN_LINUX, RUN_WIN_MODE_DIRS,
+  PLATFORM_ROOTS, PLATFORM_MODE_DIRS, NODE_RUNTIME_BIN, BASE_SERVICE_BINARIES, NATIVE_BINDINGS,
   LAUNCHER_SOURCE, LAUNCHER_BUILD_SCRIPT, SERVER_DIST_SRC, WEB_DIST_SRC, PLUGINS_DIST_SRC,
   PROD_DEPS_SRC, REF_ENV, I18N_SOURCES,
   DATA_EXCLUDE_DIRS, DATA_USER_DIRS, DATA_EXCLUDE_FILES,
   BASE_SERVICE_ITEMS, BASE_SERVICE_EXCLUDE_DIRS, BASE_SERVICE_EXCLUDE_FILES,
 } = require('./publish-smart-site/config.cjs');
+const platformLib = require('./publish-smart-site/platform.cjs');
 
 // 实现已按功能拆分至 bin/publish-smart-site/ 目录（v7 模块布局）：
 //   config.cjs（常量）/ util.cjs（通用工具）/ build.cjs（构建）/ artifacts.cjs（产物复制）
@@ -80,8 +82,9 @@ const argv = process.argv.slice(2);
 const opt = {
   port: '4200',
   mode: 'full',
-  launcher: 'node', // node（方式 4：start.bat 直启 node）| exe（方式 5：薄启动器 SmartSite.exe）
-  target: null, // 目标目录（未指定时按 launcher 落到 ss-run/ss-win/<方式子目录>）
+  platform: platformLib.hostPlatform(), // win | linux —— 产物运行平台（默认=打包机平台）
+  launcher: 'node', // node（方式 4：start.bat/start.sh 直启 node）| exe（方式 5：薄启动器 SmartSite.exe，仅 Windows）
+  target: null, // 目标目录（未指定时按 platform+launcher 落到 ss-run/ss-win|ss-linux/<子目录>）
   build: true,
   web: true,
   server: true,
@@ -117,6 +120,10 @@ for (const a of argv) {
   else if (a === '--standalone') {
     opt.withData = true;
     opt.withServices = true;
+  } else if (a.startsWith('--platform=')) {
+    const p = platformLib.normalizePlatform(a.slice('--platform='.length));
+    if (!p) failEarly(`--platform accepts only win | linux, got: ${a.slice('--platform='.length)}`);
+    opt.platform = p;
   } else if (a === '--exe') opt.launcher = 'exe';
   else if (a.startsWith('--launcher=')) opt.launcher = a.slice('--launcher='.length).trim();
   else if (a === '--with-node') opt.withNode = true;
@@ -171,15 +178,38 @@ if (!['node', 'exe'].includes(opt.launcher)) {
   console.error(`[ERROR] --launcher accepts only node | exe, got: ${opt.launcher}`);
   process.exit(1);
 }
+if (opt.platform === 'linux' && opt.launcher === 'exe') {
+  console.error(
+    '[ERROR] --exe (thin launcher SmartSite.exe) is Windows-only; drop --exe on a Linux target (use start.sh / systemd)',
+  );
+  process.exit(1);
+}
 if (opt.launcher === 'exe' && !opt.withNode) {
   console.error(
     '[ERROR] --exe requires --with-node: the thin launcher exe does not embed a Node runtime, node\\node.exe must be bundled',
   );
   process.exit(1);
 }
-// 未显式指定 --target 时，按发布方式落到 ss-run/ss-win 下的对应子目录
+
+/**
+ * 平台一致性守卫：原生模块（sqlite3）与随包 Node 都是「每个 OS/arch 一份」，
+ * 在 Windows 上打 Linux 包（或反之）只会得到装不上/跑不起来的产物 —— 直接拒绝，
+ * 除非显式 --no-deps 并自备目标平台绑定（转包/离线组装场景）。
+ */
+const HOST_PLATFORM = platformLib.hostPlatform();
+if (opt.platform !== HOST_PLATFORM && opt.deps) {
+  console.error(
+    `[ERROR] --platform=${opt.platform} cannot be packaged on a ${HOST_PLATFORM} host with dependency copying:\n` +
+      '        native modules (sqlite3 .node) and the bundled Node runtime belong to one OS/arch each.\n' +
+      `        Run this step on a ${opt.platform} machine (CI matrix), or pass --no-deps and supply\n` +
+      `        a ${opt.platform} node_modules baseline yourself.`,
+  );
+  process.exit(1);
+}
+
+// 未显式指定 --target 时，按「平台 + 发布方式」落到 ss-run/ss-win|ss-linux 下的对应子目录
 if (!opt.target) {
-  opt.target = path.join(RUN_WIN, RUN_WIN_MODE_DIRS[opt.launcher]);
+  opt.target = path.join(PLATFORM_ROOTS[opt.platform], PLATFORM_MODE_DIRS[opt.platform][opt.launcher] || 'node');
 }
 
 /**
@@ -248,6 +278,9 @@ Usage:
   node bin/publish-smart-site.cjs [options]
 
 Options:
+  --platform=<p>    Target platform win|linux (default: the host platform). Native modules and the
+                    bundled Node runtime are OS/arch specific, so a Linux package must be built on
+                    Linux and a Windows package on Windows (CI matrix).
   --port=<n>        Runtime port (default 4200, avoids conflict with the existing :4000 instance)
   --mode=<m>        Product mode full|scada|data (default full)
   --standalone      Self-contained package = --with-data + --with-services (copy the folder to the target machine and start with one click)
@@ -258,12 +291,15 @@ Options:
   --data-exclude=<a,b>
                     With --with-data, additionally exclude subdirectories under data/ (slim delivery).
                     Typical: --data-exclude=images,images-lg,projects
-  --with-node       Bundle node.exe (node\\node.exe) => no Node install needed on target, avoids native module ABI mismatch
-  --exe             Mode 5: build thin launcher SmartSite.exe (winexe, no console window, double-click to start).
+  --with-node       Bundle the Node runtime (Windows: node\\node.exe, Linux: node/bin/node) => no Node
+                    install needed on target, avoids native module ABI mismatch. Must be built on the
+                    same platform as the target.
+  --exe             Mode 5 (Windows only): build thin launcher SmartSite.exe (winexe, no console window).
                     Must be used with --with-node (launcher does not embed Node); start.bat will call it.
                     See the Windows exe release design doc under docs/ (option A: zero backend changes)
   --launcher=<x>    Launcher form node|exe (default node; --exe equals --launcher=exe)
-  --service         Generate install-service.bat / uninstall-service.bat (NSSM preferred, schtasks fallback)
+  --service         Windows: install-service.bat / uninstall-service.bat (NSSM preferred, schtasks fallback)
+                    Linux  : systemd/<unit>.service + install-service.sh / uninstall-service.sh
   --zip             Compress to <package>.zip and generate <package>.zip.sha256 after packaging
   --self-test       Self test: copy artifacts to a sibling staging dir and start once (Lite overrides,
                     external Redis/InfluxDB untouched), probe /api/v1/health, /, SPA deep route, then clean up,
@@ -288,6 +324,10 @@ Examples (Windows single-machine delivery):
   node bin/publish-smart-site.cjs --standalone --port=8080 --tier=standard
   node bin/publish-smart-site.cjs --standalone --port=8080 --with-node --exe   # Mode 5: exe launcher
   node bin/publish-smart-site.cjs --with-data --no-user-data --tier=lite   # Lite tier without user data
+
+Examples (Linux delivery, run on a Linux host):
+  bash bin/publish-smart-site.sh --platform=linux --standalone --port=4200
+  bash bin/publish-smart-site.sh --platform=linux --standalone --with-node --service --zip
 `);
 }
 
@@ -301,6 +341,7 @@ const T = opt.target;
 const TOTAL = 11;
 const ctx = {
   fs, path, cp, os, ...cfg, opt, T, TOTAL, BUILD_HEAP, BUILD_ENV, INTERNAL_PATHS,
+  platform: opt.platform,
   ENV_DATA_DIR, ENV_RUN_DIR, ENV_BASE_SERVICES_DIR,
 };
 Object.assign(ctx, require('./publish-smart-site/util.cjs')(ctx));
@@ -324,13 +365,13 @@ const {
   // deps
   scanWorkspacePackages, ensureProdDepsBaseline, collectRequiredDeps,
   // data
-  copyDataDir, purgeDataDatabases, resetAdminPassword, copyBaseServices, copyNodeRuntime,
+  copyDataDir, purgeDataDatabases, resetAdminPassword, copyBaseServices, copyNodeRuntime, copyNativeBindings,
   // selftest / zip
   selfTestPackage, zipPackage,
   // scripts / docs
   writeStartBat, writeStartBatExeLauncher, writeLauncherExe, writeStartServicesBat,
   writeSelfTestBat, writeServiceRunBat, writeServiceScripts, writeStopBat, writeStatusBat,
-  writeReadme,
+  writePlatformScripts, writeReadme,
 } = ctx;
 
 // ─────────────────────────── 主流程 ───────────────────────────
@@ -349,6 +390,7 @@ console.log('='.repeat(78));
 console.log(C.bold('  Smart Site single-package publisher (S1 single process, no Nginx)'));
 console.log('='.repeat(78));
 console.log(`  Target dir : ${T}`);
+console.log(`  Platform   : ${opt.platform}${opt.platform === HOST_PLATFORM ? ` (host ${process.platform}/${process.arch})` : C.warn(` (cross-pack: host is ${HOST_PLATFORM})`)}`);
 console.log(`  Mode       : ${opt.mode}`);
 console.log(`  Port       : ${opt.port}`);
 console.log(`  Form       : ${INTERNAL_PATHS ? C.bold('Self-contained (paths point inside the package)') : 'Reuse local ss-run'}`);
@@ -357,7 +399,7 @@ console.log(
   `  Extra      : ${
     [
       opt.withNode ? `Bundled node (${process.version})` : null,
-      opt.service ? 'Windows service scripts' : null,
+      opt.service ? (opt.platform === 'linux' ? 'systemd unit + install/uninstall' : 'Windows service scripts') : null,
       opt.selfTest ? 'Self test' : null,
       opt.zip ? 'zip + sha256' : null,
     ]
@@ -460,12 +502,23 @@ if (opt.withServices) {
 if (opt.withNode) {
   copyNodeRuntime(path.join(T, 'node'));
 } else {
-  info(C.dim('Skipping node/ (--with-node not set: target needs its own Node with a matching major version)'));
+  info(
+    C.dim(
+      `Skipping node/ (--with-node not set: target needs its own Node with a matching major version${
+        opt.platform === 'linux' ? '; start.sh falls back to PATH node' : ''
+      })`,
+    ),
+  );
 }
 
 
 // ── [5] 生产依赖（deps.cjs）──
 deps.runDepsStep();
+
+// ── [5b] 原生绑定备份（runtime/native/<os>-<arch>/ + runtime/restore-native.cjs）──
+// node_modules 只能放一套 ABI 绑定；备份后目标机丢失 .node 可自愈，也为将来
+// 「单包双平台」预留入口。
+copyNativeBindings(T);
 
 // ── [7] 生成 .env（env-config.cjs）──
 const envOut = envMod.generateEnv();
@@ -481,6 +534,7 @@ step(8, TOTAL, 'Generating start/stop scripts / README / VERSION.json');
 /** 生成器共享上下文：把"形态"一次性算好，避免各生成器重复判断 */
 const pkg = {
   dir: T,
+  platform: opt.platform,
   port: opt.port,
   mode: opt.mode,
   withData: opt.withData,
@@ -496,28 +550,15 @@ const pkg = {
   runDir: ENV_RUN_DIR,
   baseServicesDir: ENV_BASE_SERVICES_DIR,
 };
-if (opt.launcher === 'exe') {
-  // 方式 5：入口为薄启动器 exe；同时保留 node 形态脚本（start-node.bat）便于排障
-  writeStartBat(pkg, 'start-node.bat');
-  writeStartBatExeLauncher(pkg);
-  writeLauncherExe(pkg);
-} else {
-  writeStartBat(pkg);
-}
-writeStopBat(pkg);
-writeStatusBat(pkg);
-writeSelfTestBat(pkg);
-if (opt.service) {
-  writeServiceRunBat(pkg);
-  writeServiceScripts(pkg);
-  info('install-service.bat / uninstall-service.bat / service-run.bat');
-}
+// 平台分发：Windows 出 .bat（含 exe 形态），Linux 出 .sh + 可选 systemd unit
+writePlatformScripts(pkg);
 writeReadme(pkg, builtAt, inherited);
 fs.writeFileSync(
   path.join(T, 'VERSION.json'),
   JSON.stringify(
     {
       product: 'smart-site',
+      platform: opt.platform,
       form: opt.launcher === 'exe' ? 'thin-exe-launcher (S1-S5, no nginx)' : 'single-process (S1, no nginx)',
       launcher: opt.launcher,
       productMode: opt.mode,
@@ -536,9 +577,13 @@ fs.writeFileSync(
         zipped: opt.zip,
       },
       runtime: {
+        platform: opt.platform,
         nodeVersion: opt.withNode ? process.version : null,
-        nodeExe: opt.withNode ? 'node/node.exe' : null,
+        nodeExe: opt.withNode ? NODE_RUNTIME_BIN[opt.platform] : null,
+        // Target-OS tag (runtime/native/<tag> is read on the target machine, not on the packer)
+        nativeTag: platformLib.targetNativeTag(opt.platform),
         packedByNode: process.version,
+        packedOn: `${process.platform}/${process.arch}`,
       },
       build: opt.build
         ? {
@@ -567,9 +612,11 @@ fs.writeFileSync(
   'utf8',
 );
 info(
-  opt.launcher === 'exe'
-    ? 'SmartSite.exe / start.bat / start-node.bat / stop.bat / status.bat / README.md / VERSION.json'
-    : 'start.bat / stop.bat / status.bat / README.md / VERSION.json',
+  opt.platform === 'linux'
+    ? 'start.sh / stop.sh / status.sh / self-test.sh / README.md / VERSION.json'
+    : opt.launcher === 'exe'
+      ? 'SmartSite.exe / start.bat / start-node.bat / stop.bat / status.bat / README.md / VERSION.json'
+      : 'start.bat / stop.bat / status.bat / README.md / VERSION.json',
 );
 
 
@@ -607,7 +654,7 @@ if (opt.selfTest) {
 
 // ── [11] 压缩分发（--zip）─────────────────────────────────────
 if (opt.zip) {
-  step(11, TOTAL, 'Compressing (--zip: zip + sha256)');
+  step(11, TOTAL, `Compressing (--zip: ${opt.platform === 'linux' ? 'tar.gz' : 'zip'} + sha256)`);
   if (bad) {
     info(C.warn('Verification failures present, skipping compression (fix the ✗ items above first)'));
   } else {
@@ -627,14 +674,17 @@ if (bad) {
 }
 console.log('='.repeat(78));
 console.log(`  Output dir : ${T}`);
-console.log(`  Start      : ${path.join(T, 'start.bat')}`);
-console.log(`  Self test  : ${path.join(T, 'self-test.bat')}`);
+console.log(`  Platform   : ${opt.platform}`);
+console.log(`  Start      : ${path.join(T, opt.platform === 'linux' ? 'start.sh' : 'start.bat')}`);
+console.log(`  Self test  : ${path.join(T, opt.platform === 'linux' ? 'self-test.sh' : 'self-test.bat')}`);
 console.log(`  URL        : http://localhost:${opt.port}/`);
 console.log(`  Health     : http://localhost:${opt.port}/api/v1/system/health`);
 if (opt.zip) {
   // Next step of the release flow (see docs-e/publish/Releases发布方案-GitHub与Gitee.md)
   console.log(
-    `  Release it : bin\\publish-release.bat --tag=<tag> --dry-run   (then drop --dry-run to publish)`,
+    opt.platform === 'linux'
+      ? '  Release it : bash bin/pack-release.sh <tag> --platform=linux --no-build   (then publish)'
+      : '  Release it : bin\\pack-release.bat <tag> --no-build   (then bin\\publish-release.bat --tag=<tag>)',
   );
 }
 if (selfTestResult) {
@@ -650,9 +700,10 @@ if (selfTestResult) {
 }
 console.log('');
 console.log(C.warn('  Notes:'));
+const START_NAME = opt.platform === 'linux' ? './start.sh' : 'start.bat';
 if (INTERNAL_PATHS) {
-  console.log('   1) Self-contained: copy the whole folder to the target machine and double-click start.bat');
-  console.log(`      (${pkg.withData ? 'data/ bundled' : 'data/ points to ../data'}; ${pkg.withServices ? 'base_services/ bundled, start.bat starts redis/influxd first' : 'base_services/ not bundled'}).`);
+  console.log(`   1) Self-contained: copy the whole folder to the target machine and run ${START_NAME}`);
+  console.log(`      (${pkg.withData ? 'data/ bundled' : 'data/ points to ../data'}; ${pkg.withServices ? `base_services/ bundled, ${START_NAME} starts redis/influxd first` : 'base_services/ not bundled'}).`);
   console.log(`   2) Tier ${pkg.tier}: ${pkg.tier === 'lite' ? 'REDIS_HOST empty + HISTORICAL_DATA_BACKEND=sqlite (no external services)' : 'needs Redis :6379 / InfluxDB :8086 (bundled)'}.`);
   if (pkg.withData && pkg.userData) {
     const excluded = pkg.dataExclude && pkg.dataExclude.length ? `（已排除 ${pkg.dataExclude.join('/')}）` : '';

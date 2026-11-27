@@ -1,17 +1,17 @@
-// bin/publish-smart-site/artifacts.cjs — [2][3] 步骤：后端 dist / i18n 与前端 web / web/plugins 产物复制
-// 由 bin/publish-smart-site.cjs 拆分而来（v7 模块布局）；共享状态经 ctx 注入。
+// bin/publish-smart-site/artifacts.cjs — [2][3] step: copy backend dist / i18n and frontend web / web/plugins artifacts
+// Split out of bin/publish-smart-site.cjs (v7 module layout); shared state is injected through ctx.
 
 'use strict';
 
 module.exports = function make(ctx) {
   const { ROOT, fs, path, cp, os, mirror, cpSyncFiltered, ensureDir, SERVER_DIST_SRC, I18N_SOURCES, WEB_DIST_SRC, PLUGINS_DIST_SRC, opt, TOTAL, C, step, info, fail } = ctx;
 
-  // ─────────────────────────── 实现 ───────────────────────────
+  // ─────────────────────────── Implementation ───────────────────────────
 
 
   function runArtifactsStep() {
     const { T } = ctx;
-// ── [2] 后端产物 ──────────────────────────────────────────────
+// ── [2] Backend artifacts ──────────────────────────────────────────────
 step(2, TOTAL, 'Copying backend artifacts (dist / i18n)');
 if (opt.server) {
   mirror(SERVER_DIST_SRC, path.join(T, 'dist'));
@@ -24,24 +24,24 @@ if (opt.server) {
   info(C.dim('Skipped (--no-server)'));
 }
 
-// ── [3] 前端产物 ──────────────────────────────────────────────
+// ── [3] Frontend artifacts ─────────────────────────────────────────────
 step(3, TOTAL, 'Copying frontend artifacts (web / web/plugins)');
 if (opt.web) {
   if (!fs.existsSync(path.join(WEB_DIST_SRC, 'index.html'))) {
-    fail(`Frontend artifact missing: ${WEB_DIST_SRC}\\index.html (build first, or drop --no-build)`);
+    fail(`Frontend artifact missing: ${path.join(WEB_DIST_SRC, 'index.html')} (build first, or drop --no-build)`);
   }
   mirror(WEB_DIST_SRC, path.join(T, 'web'));
   info(`web ← ${path.relative(ROOT, WEB_DIST_SRC)}`);
-  // 剔除开发态 importmap：apps/web/public/import-map.json 是 Vite dev server 的 @fs
-  // 映射（含打包机绝对路径），生产 importmap 已由 shared-deps 插件内联进 index.html。
+  // Drop the dev-time importmap: apps/web/public/import-map.json is the Vite dev server @fs
+  // mapping (contains packer absolute paths); the production importmap is inlined into index.html by the shared-deps plugin.
   const devImportMap = path.join(T, 'web', 'import-map.json');
   if (fs.existsSync(devImportMap)) {
     fs.rmSync(devImportMap, { force: true });
     info('Removed web/import-map.json (dev @fs mapping; production uses an inline importmap)');
   }
   if (fs.existsSync(PLUGINS_DIST_SRC)) {
-    // ⚠️ purge:false —— 叠加而非镜像：web/dist/plugins 里还带 capability.json / plugin-overrides.json
-    // （AI 页面生成与 MCP component_* 的能力快照），/MIR 会把它们删掉。
+    // ⚠️ purge:false — overlay instead of mirror: web/dist/plugins also carries capability.json / plugin-overrides.json
+    // (capability snapshots for AI page generation and MCP component_*), and a /MIR would delete them.
     mirror(PLUGINS_DIST_SRC, path.join(T, 'web', 'plugins'), { purge: false });
     info(`web/plugins ← ${path.relative(ROOT, PLUGINS_DIST_SRC)} (overlay mode, capability.json preserved)`);
     const capabilityJson = path.join(T, 'web', 'plugins', 'capability.json');

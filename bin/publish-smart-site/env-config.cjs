@@ -1,5 +1,5 @@
-// bin/publish-smart-site/env-config.cjs — [7] 步骤：生成运行时 .env（含 --lang=en 英文版语言键、继承生产配置、JWT 守卫）
-// 由 bin/publish-smart-site.cjs 拆分而来（v7 模块布局）；共享状态经 ctx 注入。
+// bin/publish-smart-site/env-config.cjs — [7] step: generate the runtime .env (--lang=en locale keys, inherited production config, JWT guard)
+// Split out of bin/publish-smart-site.cjs (v7 module layout); shared state is injected through ctx.
 
 'use strict';
 
@@ -8,12 +8,12 @@ module.exports = function make(ctx) {
     run 
   } = ctx;
 
-  // ─────────────────────────── 实现 ───────────────────────────
+  // ─────────────────────────── Implementation ───────────────────────────
 
 
   function generateEnv() {
     const { T } = ctx;
-// ── [7] 生成 .env ─────────────────────────────────────────────
+// ── [7] Generate .env ─────────────────────────────────────────────
 step(
   7,
   TOTAL,
@@ -24,7 +24,7 @@ step(
 const ref = parseEnvFile(REF_ENV);
 const builtAt = new Date().toISOString();
 
-/** 有序配置项：{key, value, comment?}；重复 key 后写覆盖前写 */
+/** Ordered config items: {key, value, comment?}; a later duplicate key overrides an earlier one */
 const items = [];
 const index = new Map();
 const set = (key, value, comment) => {
@@ -97,7 +97,7 @@ set('WIDGET_TEMPLATES_DIR', '${DATA_DIR}/canvas-templates');
 set('CANVAS_TEMPLATE_MODE', 'reference');
 set('IMAGES_DIR', '${DATA_DIR}/images');
 set('KB_ROOT', '${DATA_DIR}/faq');
-// --lang=en（英文版发布）：默认语言与回退语言切换为 en-US（zh 走后端默认 zh-CN，不写键）
+// --lang=en (English release): switch the default and fallback language to en-US (zh keeps the backend default zh-CN, no keys written)
 if (opt.lang === 'en') {
   set('KB_DEFAULT_LANG', 'en-US', '英文版发布（--lang=en）');
   set('I18N_FALLBACK_LANGUAGE', 'en-US', '英文版发布（--lang=en）');
@@ -112,9 +112,9 @@ set('KB_AI_BUILD_ENABLED', 'false');
 set('I18N_WATCH', 'false');
 set('I18N_RESPONSE_HEADER', 'false');
 
-// 基础服务：由 start.bat 统一拉起（一键启动），故此处保持 false，避免"双起点"抢端口。
-// ⚠️ 注意：该键目前仅是 config-metadata 中的元数据（BaseServicesService.autoStartServices()
-//    只认 DB 的 sys_base_services.auto_start 列），置 true 并不会自动拉起服务。
+// Base services: start.bat starts them (one-click start), so keep this false to avoid a "double start" port race.
+// ⚠️ Note: this key is currently metadata in config-metadata only (BaseServicesService.autoStartServices()
+//    reads the sys_base_services.auto_start column), so true does not actually start the services.
 set('AUTO_START_BASE_SERVICES', 'false', '元数据项：是否由后端自动拉起基础服务（当前实现不读取）');
 const isLite = opt.tier === 'lite';
 set('REDIS_HOST', isLite ? '' : 'localhost', isLite ? 'Lite 档：留空 ⇒ Redis 相关能力整体 no-op' : undefined);
@@ -149,11 +149,11 @@ set('MEMORY_CRITICAL_PERCENT', '85');
 set('DISK_WARN_PERCENT', '70');
 set('DISK_CRITICAL_PERCENT', '85');
 
-// 从现有生产 .env 继承「同源可用必需」的密钥/连接类配置。
+// Inherit the "required for compatibility" secret/connection settings from the existing production .env.
 //
-// ⚠️ 刻意不继承（避免把线上环境带入本地/内网单包）：
-//   - SCADA_SHELL_BASE_URL / SYSTEM_BASE_URL / WECHAT_*  → 线上域名，会导致回调与跳转指向错误环境
-//   - SWAGGER_USER / SWAGGER_PASSWORD                    → 继承后会在本包暴露 /api/docs
+// ⚠️ Deliberately NOT inherited (keeps the online environment out of a local/intranet single package):
+//   - SCADA_SHELL_BASE_URL / SYSTEM_BASE_URL / WECHAT_*  → online domains, would point callbacks and redirects at the wrong environment
+//   - SWAGGER_USER / SWAGGER_PASSWORD                    → inheriting them would expose /api/docs in this package
 const INHERIT_KEYS = [
   'JWT_SECRET',
   'JWT_EXPIRES_IN',
@@ -173,7 +173,7 @@ const INHERIT_KEYS = [
   'OPERATION_LOG_ENABLED',
   'OPERATION_LOG_RETENTION_DAYS',
 ];
-/** Lite 档：Redis / InfluxDB 相关键一律不继承（继承会把档位改回 Standard） */
+/** Lite tier: Redis / InfluxDB keys are never inherited (inheriting would switch the tier back to Standard) */
 const LITE_SKIP_KEYS = new Set([
   'REDIS_HOST',
   'REDIS_PORT',
@@ -186,16 +186,16 @@ const LITE_SKIP_KEYS = new Set([
   'HISTORICAL_DATA_BACKEND',
   'NANOMQ_PORT',
 ]);
-const inherited = []; // 纯键名（写入 VERSION.json）
-const inheritedLabel = []; // 带标注（写入 .env 注释）
+const inherited = []; // plain key names (written to VERSION.json)
+const inheritedLabel = []; // annotated names (written to .env comments)
 const inheritedSkipped = [];
 for (const k of INHERIT_KEYS) {
   if (isLite && LITE_SKIP_KEYS.has(k)) continue;
   const v = ref.get(k);
   if (v === undefined || v === '') continue;
-  // JWT_SECRET 特殊处理：main.ts 的 validateJwtSecret() 在生产模式下会拒绝
-  // 「已知默认值 / 占位特征」密钥并 process.exit(1)。历史生产配置里正是这类弱值，
-  // 直接继承会导致打好的包一启动就 FATAL ⇒ 弱值一律改用随机强密钥（需用户重新登录）。
+  // JWT_SECRET special case: in production main.ts validateJwtSecret() rejects
+  // "known default / placeholder" secrets and calls process.exit(1). Historical production configs hold exactly
+  // such weak values, so inheriting them would make the packaged app FATAL on first start => weak values are replaced with a random strong secret (users must log in again).
   if (k === 'JWT_SECRET' && isWeakSecret(v)) {
     inheritedSkipped.push(`${k}（值为已知默认/弱密钥，已改用随机强密钥）`);
     continue;
@@ -209,8 +209,8 @@ if (inheritedSkipped.length) {
   for (const s of inheritedSkipped) info(C.warn(`Inheritance skipped: ${s}`));
 }
 
-// ── 守卫：JWT_SECRET 必须「安全字符集 + ≥32 字符」 ──
-// 否则 .env 解析后被截短，生产启动即 FATAL（实测事故见 randomSecret 注释）。
+// ── Guard: JWT_SECRET must use the safe charset and be at least 32 chars ──
+// Otherwise .env parsing truncates it and production startup fails with FATAL (see the incident in the randomSecret comment).
 const jwtItem = items.find((it) => it.key === 'JWT_SECRET');
 if (jwtItem && !/^[A-Za-z0-9_-]{32,}$/.test(String(jwtItem.value))) {
   info(
@@ -234,7 +234,7 @@ const envLines = [
     ? '#  ✅ 自包含形态：DATA_DIR=./data、RUN_DIR=.、BASE_SERVICES_DIR=./base_services —— 整个目录可整体搬移。'
     : `#  ⚠️ 复用形态：DATA_DIR=${ENV_DATA_DIR}、BASE_SERVICES_DIR=${ENV_BASE_SERVICES_DIR}（按包目录层级反算）。`,
   INTERNAL_PATHS
-    ? '#     双击 start.bat 一键启动（start.bat 会拉起包内 redis/influxd 后再启动后端）。'
+    ? `#     一键启动：${opt.platform === 'linux' ? './start.sh（会先拉起包内 redis/influxd）' : '双击 start.bat（会拉起包内 redis/influxd）'}。`
     : '#     因此不要与其它实例（如 4000 端口的服务）同时运行并写同一套数据。',
   '# ===========================================================================',
   '',
@@ -256,7 +256,10 @@ if (inherited.length) {
   envLines.push('#      如需独立配置，直接修改本文件中对应行即可。');
 }
 envLines.push('');
-fs.writeFileSync(path.join(T, '.env'), envLines.join('\r\n'), 'utf8');
+// Linux targets require LF: CRLF makes `source .env` / systemd EnvironmentFile carry a trailing CR into values,
+// and makes `#!/usr/bin/env bash` scripts fail with `bad interpreter`. Windows keeps CRLF (Notepad friendly).
+const envEol = opt.platform === 'linux' ? '\n' : '\r\n';
+fs.writeFileSync(path.join(T, '.env'), envLines.join(envEol), 'utf8');
 info(`.env generated (${items.length} items, ${inherited.length} inherited)`);
 
     return { builtAt, inherited, inheritedLabel, inheritedSkipped };

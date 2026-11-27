@@ -1,5 +1,5 @@
-// bin/publish-smart-site/scripts.cjs — 生成器：start/stop/status/self-test/service 等 .bat（UTF-8 BOM + CRLF）
-// 由 bin/publish-smart-site.cjs 拆分而来（v7 模块布局）；共享状态经 ctx 注入。
+// bin/publish-smart-site/scripts.cjs — generators: start/stop/status/self-test/service .bat scripts (UTF-8 BOM + CRLF)
+// Split out of bin/publish-smart-site.cjs (v7 module layout); shared state is injected through ctx.
 
 'use strict';
 
@@ -8,21 +8,23 @@ module.exports = function make(ctx) {
     C,
     info,
     writeBat,
+    writeSh,
     LAUNCHER_SOURCE,
     LAUNCHER_BUILD_SCRIPT,
     SS_NODE,
     run } = ctx;
+  const platformLib = require('./platform.cjs');
 
-  // ─────────────────────────── 实现 ───────────────────────────
+  // ─────────────────────────── Implementation ───────────────────────────
 
 /**
- * start.bat：一键启动。
+ * start.bat: one-click start.
  *
- * 顺序：校验产物 → （Standard 档）拉起包内 redis/influxd 并等待端口就绪 → 前台启动后端
- * （后端托管前端 SPA ⇒ Web + API + WS 同端口）。
+ * Order: verify artifacts → (Standard tier) start bundled redis/influxd and wait for their ports → start the backend in the foreground
+ * (the backend serves the frontend SPA, so Web + API + WS share one port).
  *
- * 注：不依赖 `AUTO_START_BASE_SERVICES`（该键目前无消费方，见文件头 6)）；
- *     优先使用包内 node\node.exe（若随包带入），否则用 PATH 中的 node。
+ * Note: does not rely on `AUTO_START_BASE_SERVICES` (no consumer for that key yet, see file header 6));
+ *     prefers the bundled node\node.exe (when packaged), otherwise the node on PATH.
  */
 function writeStartBat(pkg, fileName = 'start.bat') {
   const port = pkg.port;
@@ -67,7 +69,7 @@ function writeStartBat(pkg, fileName = 'start.bat') {
 
   if (pkg.withServices) {
     writeStartServicesBat(pkg);
-    // InfluxDB 一次性初始化（幂等）：setup 创建 org/bucket 并把 token 写回 .env（v7 同款模板）
+    // One-time InfluxDB initialization (idempotent): setup creates the org/bucket and writes the token back to .env (same template as v7)
     const tplDir = path.join(__dirname, 'templates');
     for (const f of ['init-influxdb.bat', 'init-influxdb.cjs']) {
       const src = path.join(tplDir, f);
@@ -111,11 +113,11 @@ function writeStartBat(pkg, fileName = 'start.bat') {
 }
 
 /**
- * start.bat（--exe 形态）：一键启动 = 调用薄启动器 SmartSite.exe。
+ * start.bat (--exe form): one-click start = invoke the thin launcher SmartSite.exe.
  *
- * 与 node 形态的差别只有一处：**入口换成 exe**（无控制台窗口，日志落 data/logs/launcher.log）。
- * 基础服务仍由启动器自己调用 _start-services.bat 拉起，后端行为与 node 形态完全一致。
- * 排障时可改用 start-node.bat（保留可见日志的经典 node 启动方式）。
+ * The only difference from the node form: **the entry point becomes the exe** (no console window, logs go to data/logs/launcher.log).
+ * Base services are still started by the launcher itself through _start-services.bat; the backend behaves exactly as in the node form.
+ * For troubleshooting use start-node.bat instead (classic node start with visible logs).
  */
 function writeStartBatExeLauncher(pkg) {
   const port = pkg.port;
@@ -167,9 +169,9 @@ function writeStartBatExeLauncher(pkg) {
 }
 
 /**
- * 编译薄启动器（--exe）：调用 bin\build-launcher-exe.ps1，把 SmartSite.exe 放进包根。
+ * Build the thin launcher (--exe): calls bin\build-launcher-exe.ps1 and puts SmartSite.exe in the package root.
  *
- * 不自行内联 csc 命令，保证「命令行编译」与「打包编译」走**同一份参数**（避免两处漂移）。
+ * csc is not inlined here so the "command line build" and the "packaging build" share the SAME arguments (no drift between the two).
  */
 function writeLauncherExe(pkg) {
   if (!fs.existsSync(LAUNCHER_BUILD_SCRIPT)) {
@@ -195,12 +197,12 @@ function writeLauncherExe(pkg) {
 }
 
 /**
- * _start-services.bat：按 `.env` 档位拉起**包内**基础服务（start.bat 与 service-run.bat 共用）。
+ * _start-services.bat: start the BUNDLED base services according to the .env tier (shared by start.bat and service-run.bat).
  *
- * - `REDIS_HOST=localhost` → 起 base_services\redis\redis-server.exe（cwd 必须是 redis 目录：redis.conf 用 `dir ./`）
- * - `HISTORICAL_DATA_BACKEND=influxdb` → 起 base_services\influxdb2-2.7.8\influxd.exe（其 config.yaml 用相对 exe 的 ../../rtdb）
- * - 端口已在监听则跳过（避免与外部/已有实例冲突）
- * - 注：不依赖 `AUTO_START_BASE_SERVICES`（该键无消费方，见文件头 6)）
+ * - `REDIS_HOST=localhost` → start base_services\redis\redis-server.exe (cwd must be the redis directory: redis.conf uses `dir ./`)
+ * - `HISTORICAL_DATA_BACKEND=influxdb` → start base_services\influxdb2-2.7.8\influxd.exe (its config.yaml uses ../../rtdb relative to the exe)
+ * - skip when the port is already listening (avoids conflicts with external or already running instances)
+ * - note: does not rely on `AUTO_START_BASE_SERVICES` (no consumer for that key, see file header 6))
  */
 function writeStartServicesBat(pkg) {
   const lines = [
@@ -263,10 +265,10 @@ function writeStartServicesBat(pkg) {
 }
 
 /**
- * self-test.bat / _selftest-run.bat：**目标机**可执行的自检。
+ * self-test.bat / _selftest-run.bat: a self test that runs ON THE TARGET machine.
  *
- * 就地运行（不是暂存副本）：用 Lite 档覆盖起一次后端 → 探活 health / 首页 / SPA 深路由 →
- * 调 stop.bat 收尾。会写 `data\logs\selftest-stdout.log` 与少量运行期数据，属预期。
+ * Runs in place (not on a staged copy): start the backend once with Lite overrides → probe health / index / SPA deep route →
+ * finish with stop.bat. It writes `data\logs\selftest-stdout.log` and a little runtime data, which is expected.
  */
 function writeSelfTestBat(pkg) {
   const port = pkg.port;
@@ -352,7 +354,7 @@ function writeSelfTestBat(pkg) {
   writeBat(path.join(pkg.dir, 'self-test.bat'), lines);
 }
 
-/** service-run.bat：后台运行器（Windows 服务 / 计划任务调用；先拉基础服务再前台跑后端） */
+/** service-run.bat: background runner (called by the Windows service / scheduled task; starts base services, then runs the backend in the foreground) */
 function writeServiceRunBat(pkg) {
   const lines = [
     '@echo off',
@@ -379,10 +381,10 @@ function writeServiceRunBat(pkg) {
 }
 
 /**
- * install-service.bat / uninstall-service.bat：注册为开机自启。
+ * install-service.bat / uninstall-service.bat: register the package for auto-start on boot.
  *
- * NSSM 优先（崩溃自动重启 + 日志重定向 + 轮转）；找不到 nssm.exe 时回退到
- * 「计划任务 ONSTART + SYSTEM」——两种方式都**不需要**目标机预装第三方程序。
+ * NSSM is preferred (auto restart on crash + log redirection + rotation); when nssm.exe is missing it falls back to
+ * "scheduled task ONSTART + SYSTEM" — neither requires third-party software on the target.
  */
 function writeServiceScripts(pkg) {
   const ssh = `SmartSite-${pkg.port}`;
@@ -475,7 +477,7 @@ function writeServiceScripts(pkg) {
   writeBat(path.join(pkg.dir, 'uninstall-service.bat'), uninstall);
 }
 
-/** stop.bat：只停「本包」的 node/redis/influxd（按可执行文件所在目录匹配，避免误杀其它实例） */
+/** stop.bat: stop only THIS package's node/redis/influxd (matched by the executable directory, so other instances are not killed) */
 function writeStopBat(pkg) {
   const names = pkg.withServices
     ? "@('node.exe','redis-server.exe','influxd.exe','nanomq.exe')"
@@ -542,6 +544,433 @@ function writeStatusBat(pkg) {
   writeBat(path.join(pkg.dir, 'status.bat'), lines);
 }
 
+// ═══════════════════════ Linux (.sh) generators ═══════════════════════
+//
+// Design notes:
+//   - LF only, no BOM (a CRLF shebang fails with `bad interpreter`).
+//   - Port probing uses bash /dev/tcp, so neither netstat nor ss is required.
+//   - Process ownership is matched by the absolute package path in the command line
+//     (`pkill -f "$PKG_DIR/dist/main.js"`), the POSIX counterpart of stop.bat's
+//     "CommandLine contains package root" rule; bundled services match by their
+//     executable path under base_services/.
+//   - start.sh stays in the foreground (systemd Type=simple / docker friendly);
+//     bundled services are backgrounded by _start-services.sh.
+
+/** Generate the init-influxdb.sh wrapper (reuses templates/init-influxdb.cjs, same logic as Windows) */
+function writeInitInfluxSh(pkg) {
+  writeSh(path.join(pkg.dir, 'init-influxdb.sh'), [
+    '#!/usr/bin/env bash',
+    '# One-time InfluxDB initialization (idempotent) - wraps init-influxdb.cjs',
+    'set -euo pipefail',
+    'cd "$(dirname "${BASH_SOURCE[0]}")"',
+    'SS_NODE="${SS_NODE:-node}"',
+    '[ -x ./node/bin/node ] && SS_NODE=./node/bin/node',
+    'exec "$SS_NODE" ./init-influxdb.cjs "$@"',
+  ]);
+}
+
+/** start.sh: one-click start (runs the backend in the foreground, systemd / docker friendly) */
+function writeStartSh(pkg) {
+  const port = pkg.port;
+  const lines = [
+    '#!/usr/bin/env bash',
+    '# ============================================================',
+    '#  Smart Site - single-process launcher (Linux, S1, no Nginx)',
+    `#  Port: ${port}   Web+API: http://localhost:${port}/`,
+    `#  Mode: ${pkg.mode}   Tier: ${pkg.tier}   Self-contained: ${pkg.internalPaths ? 'yes' : 'no'}`,
+    '# ============================================================',
+    'set -euo pipefail',
+    '',
+    'PKG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"',
+    'cd "$PKG_DIR"',
+    '',
+    'export NODE_ENV=production',
+    'export UV_THREADPOOL_SIZE=8',
+    '',
+    'die() { echo "[ERROR] $*" >&2; exit 1; }',
+    '',
+    '[ -f dist/main.js ] || die "dist/main.js not found. Re-run bin/publish-smart-site.sh"',
+    '[ -d node_modules ] || die "node_modules not found. Re-run bin/publish-smart-site.sh"',
+    '[ -f .env ] || die ".env not found. Re-run bin/publish-smart-site.sh"',
+    '[ -f web/index.html ] || die "web/index.html not found - WEB_DIST_DIR hosting needs it"',
+    '',
+    'SS_NODE="${SS_NODE:-node}"',
+    'if [ -x "$PKG_DIR/node/bin/node" ]; then SS_NODE="$PKG_DIR/node/bin/node"; fi',
+    'if ! command -v "$SS_NODE" >/dev/null 2>&1 && [ ! -x "$SS_NODE" ]; then',
+    '    die "node not found: install Node 20+ or repackage with --with-node"',
+    'fi',
+    '',
+    '# self-heal native bindings (sqlite3) from runtime/native/<os>-<arch>/',
+    'if [ -f "$PKG_DIR/runtime/restore-native.cjs" ]; then',
+    '    "$SS_NODE" "$PKG_DIR/runtime/restore-native.cjs" || true',
+    'fi',
+  ];
+
+  if (pkg.withServices) {
+    writeStartServicesSh(pkg);
+    // One-time InfluxDB initialization (same as Windows: the template cjs is reused as is)
+    const tplDir = path.join(__dirname, 'templates');
+    for (const f of ['init-influxdb.cjs']) {
+      const src = path.join(tplDir, f);
+      if (fs.existsSync(src)) fs.copyFileSync(src, path.join(pkg.dir, f));
+      else info(C.warn(`! Template ${f} missing, InfluxDB init script not generated`));
+    }
+    writeInitInfluxSh(pkg);
+    lines.push(
+      '',
+      '# ---- bundled base services (redis :6379 / influxdb :8086 / nanomq :1883) ----',
+      'if [ -x "$PKG_DIR/_start-services.sh" ]; then',
+      '    "$PKG_DIR/_start-services.sh" || true',
+      'fi',
+      'if [ -x "$PKG_DIR/init-influxdb.sh" ]; then',
+      '    "$PKG_DIR/init-influxdb.sh" auto || true',
+      'fi',
+    );
+  }
+
+  lines.push(
+    '',
+    'echo "============================================================"',
+    'echo "  Smart Site (single-process, no Nginx)"',
+    'echo "============================================================"',
+    `echo "  Web / API : http://localhost:${port}/"`,
+    `echo "  Health    : http://localhost:${port}/api/v1/system/health"`,
+    pkg.internalPaths
+      ? 'echo "  Data dir  : ./data   (bundled with this package)"'
+      : `echo "  Data dir  : ${pkg.dataDir}   (shared, do NOT run together with :4000)"`,
+    pkg.withServices
+      ? 'echo "  Services  : bundled (redis :6379 / influxdb :8086 / nanomq :1883)"'
+      : `echo "  Services  : external / tier=${pkg.tier}"`,
+    'echo "============================================================"',
+    '"$SS_NODE" --version || true',
+    'exec "$SS_NODE" "$PKG_DIR/dist/main.js"',
+  );
+  writeSh(path.join(pkg.dir, 'start.sh'), lines);
+}
+
+/** _start-services.sh: start the bundled base services (called by start.sh) */
+function writeStartServicesSh(pkg) {
+  const lines = [
+    '#!/usr/bin/env bash',
+    '#  Started by start.sh / systemd unit - do not run directly',
+    'set -uo pipefail',
+    '',
+    'PKG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"',
+    'cd "$PKG_DIR"',
+    '',
+    'port_open() {',
+    '    (exec 3<>"/dev/tcp/127.0.0.1/$1") >/dev/null 2>&1',
+    '}',
+    '',
+    'wait_port() {',
+    '    local port="$1" secs="$2" i=0',
+    '    while [ "$i" -lt "$secs" ]; do',
+    '        port_open "$port" && return 0',
+    '        sleep 1',
+    '        i=$((i + 1))',
+    '    done',
+    '    echo "[WARN] port $port not listening after ${secs}s"',
+    '    return 0',
+    '}',
+    '',
+    'LOG_DIR="$PKG_DIR/data/logs"',
+    'mkdir -p "$LOG_DIR"',
+    '[ -f .env ] || exit 0',
+    '',
+    'if [ -x base_services/redis/redis-server ] && grep -q "^REDIS_HOST=localhost" .env && ! port_open 6379; then',
+    '    echo "[INFO] starting Redis (:6379) from base_services/redis ..."',
+    '    ( cd base_services/redis && nohup ./redis-server redis.conf >"$LOG_DIR/redis-stdout.log" 2>&1 & )',
+    '    wait_port 6379 30',
+    'fi',
+    '',
+    'if [ -x base_services/influxdb2-2.7.8/influxd ] && grep -q "^HISTORICAL_DATA_BACKEND=influxdb" .env && ! port_open 8086; then',
+    '    echo "[INFO] starting InfluxDB (:8086) from base_services/influxdb2-2.7.8 ..."',
+    '    ( cd base_services/influxdb2-2.7.8 && nohup ./influxd >"$LOG_DIR/influxd-stdout.log" 2>&1 & )',
+    '    wait_port 8086 60',
+    'fi',
+    '',
+    'if [ -x base_services/nanomq/bin/nanomq ] && grep -q "^NANOMQ_PORT=1883" .env && ! port_open 1883; then',
+    '    echo "[INFO] starting NanoMQ (:1883) from base_services/nanomq ..."',
+    '    ( cd base_services/nanomq/bin && nohup ./nanomq start --conf ../config/nanomq.conf >"$LOG_DIR/nanomq-stdout.log" 2>&1 & )',
+    '    wait_port 1883 30',
+    'fi',
+    '',
+    'exit 0',
+  ];
+  writeSh(path.join(pkg.dir, '_start-services.sh'), lines);
+}
+
+/** stop.sh: stop only this package's processes (matched by package path in the command line / executable path) */
+function writeStopSh(pkg) {
+  const lines = [
+    '#!/usr/bin/env bash',
+    '#  Stop processes owned by THIS package only (matched by absolute package path)',
+    'set -uo pipefail',
+    '',
+    'PKG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"',
+    'cd "$PKG_DIR"',
+    '',
+    'echo "[INFO] Stopping smart-site processes ..."',
+    '',
+    'stop_pat() {',
+    '    local pat="$1"',
+    '    if pgrep -f "$pat" >/dev/null 2>&1; then',
+    '        echo "[OK] kill: $pat"',
+    '        pkill -TERM -f "$pat" 2>/dev/null || true',
+    '        sleep 1',
+    '        pkill -KILL -f "$pat" 2>/dev/null || true',
+    '    fi',
+    '}',
+    '',
+    'if [ -f runtime/ss-node.pid ]; then',
+    '    pid="$(cat runtime/ss-node.pid 2>/dev/null || true)"',
+    '    if [ -n "${pid:-}" ] && kill -0 "$pid" 2>/dev/null; then',
+    '        echo "[OK] kill: PID $pid (runtime/ss-node.pid)"',
+    '        kill -TERM "-$pid" 2>/dev/null || kill -TERM "$pid" 2>/dev/null || true',
+    '        sleep 1',
+    '        kill -KILL "-$pid" 2>/dev/null || kill -KILL "$pid" 2>/dev/null || true',
+    '    fi',
+    '    rm -f runtime/ss-node.pid',
+    'fi',
+    '',
+    'stop_pat "$PKG_DIR/dist/main.js"',
+  ];
+  if (pkg.withServices) {
+    lines.push(
+      'stop_pat "$PKG_DIR/base_services/"',
+      'stop_pat "$PKG_DIR/base_services/redis/"',
+      'stop_pat "$PKG_DIR/base_services/influxdb2-2.7.8/"',
+      'stop_pat "$PKG_DIR/base_services/nanomq/"',
+    );
+  }
+  lines.push(
+    '',
+    'echo "[INFO] done."',
+    'echo "[INFO] NOTE: SQLite WAL is crash-safe; next start will replay/checkpoint it."',
+  );
+  writeSh(path.join(pkg.dir, 'stop.sh'), lines);
+}
+
+/** status.sh: process / port / health check / version */
+function writeStatusSh(pkg) {
+  const port = pkg.port;
+  const lines = [
+    '#!/usr/bin/env bash',
+    `#  Status of smart-site (port ${port})`,
+    'set -uo pipefail',
+    '',
+    'PKG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"',
+    'cd "$PKG_DIR"',
+    '',
+    'SS_NODE="${SS_NODE:-node}"',
+    '[ -x ./node/bin/node ] && SS_NODE=./node/bin/node',
+    '',
+    'http_code() {',
+    '    "$SS_NODE" -e \'const http=require("http");const u=process.argv[1];const r=http.get(u,res=>{console.log(res.statusCode);r.destroy();process.exit(0)});r.setTimeout(3000,()=>{r.destroy();console.log(0);process.exit(0)});r.on("error",()=>{console.log(0);process.exit(0)});\' "$1" 2>/dev/null || echo 0',
+    '}',
+    '',
+    'echo "============================================================"',
+    'echo "  Smart Site status"',
+    'echo "============================================================"',
+    'echo "[1] processes owned by this package:"',
+    'if pgrep -f "$PKG_DIR/dist/main.js" >/dev/null 2>&1; then',
+    '    pgrep -af "$PKG_DIR/dist/main.js" | sed "s/^/    /"',
+    'else',
+    '    echo "    (not running)"',
+    'fi',
+    `echo "[2] port ${port}:"`,
+    `if (exec 3<>"/dev/tcp/127.0.0.1/${port}") >/dev/null 2>&1; then echo "    listening"; else echo "    not listening"; fi`,
+  ];
+  if (pkg.withServices) {
+    lines.push(
+      'echo "[2b] base service ports 6379 / 8086 / 1883:"',
+      'for p in 6379 8086 1883; do',
+      '    if (exec 3<>"/dev/tcp/127.0.0.1/$p") >/dev/null 2>&1; then echo "    $p listening"; else echo "    $p not listening"; fi',
+      'done',
+    );
+  }
+  lines.push(
+    `echo "[3] health http://localhost:${port}/api/v1/system/health : $(http_code http://127.0.0.1:${port}/api/v1/system/health)"`,
+    `echo "[3b] page http://localhost:${port}/ : $(http_code http://127.0.0.1:${port}/)"`,
+    `echo "[3c] SPA fallback (deep route) : $(http_code http://127.0.0.1:${port}/system/device)"`,
+    'echo "[4] version:"',
+    'if [ -f VERSION.json ]; then cat VERSION.json; else echo "    VERSION.json missing"; fi',
+  );
+  writeSh(path.join(pkg.dir, 'status.sh'), lines);
+}
+
+/** self-test.sh: target-machine self test (start the backend once with Lite overrides → probe → stop) */
+function writeSelfTestSh(pkg) {
+  const port = pkg.port;
+  const lines = [
+    '#!/usr/bin/env bash',
+    '# ============================================================',
+    `#  Self test for the deployed package (port ${port})`,
+    '#  Starts the backend with Lite overrides (no Redis/InfluxDB),',
+    '#  probes health / index / SPA deep route, then stops it again.',
+    '# ============================================================',
+    'set -uo pipefail',
+    '',
+    'PKG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"',
+    'cd "$PKG_DIR"',
+    '',
+    '[ -f dist/main.js ] || { echo "[ERROR] dist/main.js missing"; exit 1; }',
+    '',
+    'SS_NODE="${SS_NODE:-node}"',
+    '[ -x ./node/bin/node ] && SS_NODE=./node/bin/node',
+    '',
+    'http_code() {',
+    '    "$SS_NODE" -e \'const http=require("http");const u=process.argv[1];const r=http.get(u,res=>{console.log(res.statusCode);r.destroy();process.exit(0)});r.setTimeout(4000,()=>{r.destroy();console.log(0);process.exit(0)});r.on("error",()=>{console.log(0);process.exit(0)});\' "$1" 2>/dev/null || echo 0',
+    '}',
+    '',
+    `if (exec 3<>"/dev/tcp/127.0.0.1/${port}") >/dev/null 2>&1; then`,
+    `    echo "[WARN] port ${port} is already listening - run ./stop.sh first, then retry."`,
+    '    exit 2',
+    'fi',
+    '',
+    'mkdir -p data/logs',
+    'echo "[INFO] starting backend for self test ..."',
+    'NODE_ENV=production UV_THREADPOOL_SIZE=8 REDIS_HOST= HISTORICAL_DATA_BACKEND=sqlite \\',
+    '    "$SS_NODE" "$PKG_DIR/dist/main.js" >> data/logs/selftest-stdout.log 2>&1 &',
+    'PID=$!',
+    'cleanup() {',
+    '    kill -TERM "$PID" 2>/dev/null || true',
+    '    sleep 1',
+    '    kill -KILL "$PID" 2>/dev/null || true',
+    '    pkill -KILL -f "$PKG_DIR/dist/main.js" 2>/dev/null || true',
+    '}',
+    'trap cleanup EXIT',
+    '',
+    'HEALTH=0',
+    'for i in $(seq 1 90); do',
+    `    HEALTH="$(http_code http://127.0.0.1:${port}/api/v1/system/health)"`,
+    '    [ "$HEALTH" = "200" ] && break',
+    '    sleep 2',
+    'done',
+    '',
+    'if [ "$HEALTH" != "200" ]; then',
+    '    echo "[FAIL] backend did not become healthy in 180s (health=$HEALTH)"',
+    '    echo "       see data/logs/selftest-stdout.log"',
+    '    exit 1',
+    'fi',
+    '',
+    `INDEX="$(http_code http://127.0.0.1:${port}/)"`,
+    `SPA="$(http_code http://127.0.0.1:${port}/system/device)"`,
+    'echo "[OK]   health     = $HEALTH"',
+    'echo "[OK]   index      = $INDEX"',
+    'echo "[OK]   SPA route  = $SPA"',
+    '',
+    'if [ "$INDEX" = "200" ] && [ "$SPA" = "200" ]; then',
+    '    echo "============================================================"',
+    '    echo "  SELF TEST PASSED"',
+    '    echo "============================================================"',
+    '    exit 0',
+    'fi',
+    'echo "============================================================"',
+    'echo "  SELF TEST FAILED - see data/logs/selftest-stdout.log"',
+    'echo "============================================================"',
+    'exit 1',
+  ];
+  writeSh(path.join(pkg.dir, 'self-test.sh'), lines);
+}
+
+/** systemd unit + install/uninstall scripts (--service, Linux target) */
+function writeServiceScriptsSh(pkg) {
+  const unitName = `smart-site-${pkg.port}.service`;
+  writeSh(path.join(pkg.dir, 'systemd', unitName), [
+    '[Unit]',
+    `Description=Smart Site (single package, port ${pkg.port})`,
+    'After=network-online.target',
+    'Wants=network-online.target',
+    '',
+    '[Service]',
+    'Type=simple',
+    'WorkingDirectory=__PKG_DIR__',
+    'Environment=NODE_ENV=production',
+    'Environment=UV_THREADPOOL_SIZE=8',
+    'ExecStartPre=/bin/mkdir -p __PKG_DIR__/data/logs',
+    'ExecStart=__PKG_DIR__/start.sh',
+    'Restart=on-failure',
+    'RestartSec=3',
+    'StandardOutput=append:__PKG_DIR__/data/logs/service-stdout.log',
+    'StandardError=append:__PKG_DIR__/data/logs/service-stderr.log',
+    '',
+    '[Install]',
+    'WantedBy=multi-user.target',
+  ]);
+
+  writeSh(path.join(pkg.dir, 'install-service.sh'), [
+    '#!/usr/bin/env bash',
+    `#  Install "${unitName}" (systemd). Requires root / sudo.`,
+    'set -euo pipefail',
+    'PKG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"',
+    'cd "$PKG_DIR"',
+    '',
+    `UNIT_NAME="${unitName}"`,
+    'UNIT_SRC="$PKG_DIR/systemd/$UNIT_NAME"',
+    'UNIT_DST="/etc/systemd/system/$UNIT_NAME"',
+    '',
+    '[ -f "$UNIT_SRC" ] || { echo "[ERROR] $UNIT_SRC missing"; exit 1; }',
+    'if [ "$(id -u)" -ne 0 ]; then SUDO="sudo"; else SUDO=""; fi',
+    '',
+    'sed "s|__PKG_DIR__|$PKG_DIR|g" "$UNIT_SRC" | $SUDO tee "$UNIT_DST" >/dev/null',
+    '$SUDO systemctl daemon-reload',
+    '$SUDO systemctl enable --now "$UNIT_NAME"',
+    'echo "[OK] systemd unit installed: $UNIT_DST"',
+    'echo "     logs : journalctl -u $UNIT_NAME -f   (and data/logs/service-stdout.log)"',
+    'echo "     status: systemctl status $UNIT_NAME"',
+  ]);
+
+  writeSh(path.join(pkg.dir, 'uninstall-service.sh'), [
+    '#!/usr/bin/env bash',
+    `#  Remove "${unitName}"`,
+    'set -uo pipefail',
+    `UNIT_NAME="${unitName}"`,
+    'if [ "$(id -u)" -ne 0 ]; then SUDO="sudo"; else SUDO=""; fi',
+    '$SUDO systemctl disable --now "$UNIT_NAME" 2>/dev/null || true',
+    '$SUDO rm -f "/etc/systemd/system/$UNIT_NAME"',
+    '$SUDO systemctl daemon-reload || true',
+    'echo "[INFO] systemd unit removed (if it existed). Leftover processes: ./stop.sh"',
+  ]);
+}
+
+/**
+ * Generate the full set of start/stop scripts for the current target platform.
+ *
+ * Windows: start.bat / start-node.bat (exe form) / stop.bat / status.bat / self-test.bat
+ * Linux  : start.sh / stop.sh / status.sh / self-test.sh / _start-services.sh / systemd unit
+ */
+function writePlatformScripts(pkg) {
+  if (pkg.platform === 'linux') {
+    writeStartSh(pkg);
+    writeStopSh(pkg);
+    writeStatusSh(pkg);
+    writeSelfTestSh(pkg);
+    if (pkg.service) {
+      writeServiceScriptsSh(pkg);
+      info(`systemd/${`smart-site-${pkg.port}.service`} + install-service.sh / uninstall-service.sh`);
+    }
+    info('start.sh / stop.sh / status.sh / self-test.sh');
+    return;
+  }
+
+  if (pkg.launcher === 'exe') {
+    writeStartBat(pkg, 'start-node.bat');
+    writeStartBatExeLauncher(pkg);
+    writeLauncherExe(pkg);
+  } else {
+    writeStartBat(pkg);
+  }
+  writeStopBat(pkg);
+  writeStatusBat(pkg);
+  writeSelfTestBat(pkg);
+  if (pkg.service) {
+    writeServiceRunBat(pkg);
+    writeServiceScripts(pkg);
+    info('install-service.bat / uninstall-service.bat / service-run.bat');
+  }
+}
+
   return {
     writeStartBat,
     writeStartBatExeLauncher,
@@ -552,5 +981,12 @@ function writeStatusBat(pkg) {
     writeServiceScripts,
     writeStopBat,
     writeStatusBat,
+    writeStartSh,
+    writeStartServicesSh,
+    writeStopSh,
+    writeStatusSh,
+    writeSelfTestSh,
+    writeServiceScriptsSh,
+    writePlatformScripts,
   };
 };

@@ -1,14 +1,15 @@
-// bin/publish-smart-site/util.cjs — 通用工具（颜色/日志/镜像复制/命令执行/HTTP 探测等）
-// 由 bin/publish-smart-site.cjs 拆分而来（v7 模块布局）；共享状态经 ctx 注入。
+// bin/publish-smart-site/util.cjs — shared utilities (colors / logging / mirror copy / command execution / HTTP probing, etc.)
+// Split out of bin/publish-smart-site.cjs (v7 module layout); shared state is injected through ctx.
 
 'use strict';
 
 module.exports = function make(ctx) {
   const { fs, path, cp, os, ROOT } = ctx;
+  const platform = require('./platform.cjs');
 
-  // ─────────────────────────── 实现 ───────────────────────────
+  // ─────────────────────────── Implementation ───────────────────────────
 
-// ─────────────────────────── 通用工具 ───────────────────────────
+// ─────────────────────────── Shared utilities ───────────────────────────
 const C = {
   ok: (s) => `\x1b[32m${s}\x1b[0m`,
   warn: (s) => `\x1b[33m${s}\x1b[0m`,
@@ -28,11 +29,11 @@ function fail(msg) {
 }
 
 /**
- * robocopy 拷贝（Windows，快）；非 Windows 或失败时回退 fs.cpSync。
+ * robocopy copy (Windows, fast); falls back to fs.cpSync on non-Windows hosts or on failure.
  *
- * purge=true（默认）：/MIR —— 目标多余的项会被删除；
- * purge=false：/E —— 只增量复制，**不删除**目标已有文件（用于"叠加"到已存在的目录，
- *   例如把 dist-plugins 叠加进 web/dist 自带的 web/plugins，避免 /MIR 误删 capability.json）。
+ * purge=true (default): /MIR — extra entries in the target are deleted;
+ * purge=false: /E — incremental copy only, **never deletes** existing target files (used to overlay onto an existing directory,
+ *   e.g. overlaying dist-plugins into the web/plugins that web/dist already ships, so a /MIR cannot delete capability.json).
  */
 function mirror(src, dst, { excludeDirs = [], excludeFiles = [], purge = true } = {}) {
   if (!fs.existsSync(src)) fail(`Source directory does not exist: ${src}`);
@@ -59,7 +60,7 @@ function mirror(src, dst, { excludeDirs = [], excludeFiles = [], purge = true } 
       args.push('/XF', ...excludeFiles);
     }
     const r = cp.spawnSync('robocopy', args, { stdio: 'inherit', windowsHide: true });
-    // robocopy 退出码 0-7 均为成功
+    // robocopy exit codes 0-7 all mean success
     if (r.status === null || r.status > 7) {
       info(C.warn(`robocopy exit code ${r.status}, falling back to fs.cpSync (with exclusions)`));
       cpSyncFiltered(src, dst, { excludeDirs, excludeFiles });
@@ -69,15 +70,15 @@ function mirror(src, dst, { excludeDirs = [], excludeFiles = [], purge = true } 
   cpSyncFiltered(src, dst, { excludeDirs, excludeFiles });
 }
 
-/** 通配符（仅支持 *）转正则，用于 fs.cpSync 的 filter */
+/** Convert a wildcard (only * is supported) to a RegExp, for the fs.cpSync filter */
 function wildcardToRegExp(pattern) {
   const escaped = String(pattern).replace(/[.+^${}()|[\]\\]/g, '\\$&');
   return new RegExp('^' + escaped.replace(/\*/g, '.*') + '$', 'i');
 }
 
 /**
- * fs.cpSync 回退拷贝：**必须**沿用 robocopy 的排除规则。
- * ⚠️ 无排除的 cpSync 会把 data/logs、_bak、rtdb、*.db-wal 一起拷进包（违反打包规则）。
+ * fs.cpSync fallback copy: it MUST apply the same exclusion rules as robocopy.
+ * ⚠️ cpSync without exclusions would copy data/logs, _bak, rtdb and *.db-wal into the package (violating the packaging rules).
  */
 function cpSyncFiltered(src, dst, { excludeDirs = [], excludeFiles = [] } = {}) {
   const dirSet = new Set(excludeDirs.map((d) => path.basename(d)));
@@ -96,10 +97,10 @@ function cpSyncFiltered(src, dst, { excludeDirs = [], excludeFiles = [] } = {}) 
 }
 
 /**
- * 运行外部命令（Windows 上 pnpm/npm 是 .cmd，必须经 cmd.exe 启动）。
+ * Run an external command (on Windows pnpm/npm are .cmd shims and must be launched through cmd.exe).
  *
- * 不使用 `shell: true` + args 数组：Node 会报 DEP0190（参数未转义，有注入风险）。
- * 改为显式 `cmd.exe /d /s /c "<已引号包裹的整条命令>"`。
+ * Do not use `shell: true` with an args array: Node emits DEP0190 (unescaped arguments, injection risk).
+ * Instead use an explicit `cmd.exe /d /s /c "<fully quoted command>"`.
  */
 function run(cmd, args, cwd, env) {
   info(C.dim(`$ ${cmd} ${args.join(' ')}`));
@@ -113,7 +114,7 @@ function run(cmd, args, cwd, env) {
       )
     : cp.spawnSync(cmd, args, { cwd, stdio: 'inherit', env: { ...process.env, ...(env || {}) } });
   if (r.status !== 0) {
-    // 134 / 0xC0000409 类信号 = V8 堆 OOM（前端构建最常见），单独给出可操作提示
+    // Signals such as 134 / 0xC0000409 mean a V8 heap OOM (most common in frontend builds); print an actionable hint
     if (r.status === 134 || r.status === 3221225477 || r.status === -1073740791) {
       console.error('');
       console.error(
@@ -144,7 +145,7 @@ function readJson(p) {
   }
 }
 
-/** 从 .env 文本解析键值（忽略注释与空行） */
+/** Parse key/value pairs from .env text (comments and blank lines ignored) */
 function parseEnvFile(p) {
   const map = new Map();
   if (!fs.existsSync(p)) return map;
@@ -168,8 +169,8 @@ function gitCommit() {
 }
 
 /**
- * 与 apps/ss-node-server/src/main.ts 的 validateJwtSecret() 同源的「弱密钥」启发式。
- * 生产模式下弱密钥会导致启动即 process.exit(1)，故继承前必须过滤。
+ * "Weak secret" heuristic aligned with validateJwtSecret() in apps/ss-node-server/src/main.ts.
+ * In production a weak secret makes startup call process.exit(1), so it must be filtered before inheritance.
  */
 function isWeakSecret(v) {
   const WEAK_SECRET_HINTS = [
@@ -188,11 +189,11 @@ function isWeakSecret(v) {
 }
 
 /**
- * 生成随机密钥。
+ * Generate a random secret.
  *
- * ⚠️ 字符集**只能**用 `A-Za-z0-9-_`：`.env` 里 `$` 会被 dotenv-expand 当变量引用（`$F6` → 空），
- * `#` 可能被当行内注释 ⇒ 值被截短。实测事故（2026-10-14）：随机密钥含 `$`/`#`，
- * 48 字符被解析成 25 字符，生产启动直接 `FATAL: JWT_SECRET 长度不足`。
+ * ⚠️ The charset MUST be `A-Za-z0-9-_` only: in `.env` a `$` is expanded by dotenv-expand (`$F6` → empty)
+ * and `#` may start an inline comment => the value gets truncated. Measured incident (2026-10-14): a random secret containing `$`/`#`
+ * was parsed as 25 of 48 chars and production startup aborted with a "JWT_SECRET too short" FATAL (the runtime message is localized).
  */
 function randomSecret(len) {
   const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_';
@@ -202,12 +203,22 @@ function randomSecret(len) {
   return s;
 }
 
-/** 生成 .bat：UTF-8 BOM + CRLF（项目规范：.bat 必须 UTF-8 BOM + chcp 65001） */
+/** Write a .bat file: UTF-8 BOM + CRLF (project rule: .bat must be UTF-8 BOM + chcp 65001) */
 function writeBat(file, lines) {
   fs.writeFileSync(file, '\ufeff' + lines.join('\r\n'), 'utf8');
 }
 
-/** 流式 sha256（避免 readFileSync 把整个 zip 读进内存） */
+/**
+ * Write a .sh file: LF + no BOM (CRLF causes `bad interpreter` / `$'\r': command not found`),
+ * and set the executable bit where possible (zip drops it, tar.gz keeps it).
+ */
+function writeSh(file, lines) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, lines.join('\n') + '\n', { encoding: 'utf8', mode: 0o755 });
+  platform.chmodExec(file);
+}
+
+/** Streaming sha256 (avoids reading the whole zip into memory) */
 function sha256FileSync(file) {
   const hash = require('crypto').createHash('sha256');
   const buf = Buffer.allocUnsafe(1024 * 1024);
@@ -223,16 +234,17 @@ function sha256FileSync(file) {
   return hash.digest('hex');
 }
 
-/** 同步睡眠（CJS 顶层流程无法 await，用 Atomics.wait 实现） */
+/** Synchronous sleep (the top-level CJS flow cannot await; implemented with Atomics.wait) */
 function sleepSync(ms) {
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 }
 
 /**
- * 删除目录（带重试）：Windows 上刚被 taskkill 的进程句柄释放有延迟，
- * 直接 rmSync 会 EPERM（实测：自测试通过后清理暂存目录失败）。
- * 兜底：PowerShell [IO.Directory]::Delete（不走回收站；部分环境 node 进程的
- * fs.rmSync 会被外层钩子强制重定向到回收站，在不支持的盘符上必然失败）。
+ * Remove a directory with retries: on Windows the handles of a just-killed process are released late,
+ * so a plain rmSync can hit EPERM (measured: cleaning the staging directory after a successful self test failed).
+ * Fallback: PowerShell [IO.Directory]::Delete (bypasses the recycle bin; in some environments node's fs.rmSync
+ * is forced to the recycle bin by an outer hook, which always fails on drives that do not support it).
+ * Non-Windows platforms have no such fallback; once the retries are exhausted the failure is reported directly.
  */
 function rmDirWithRetry(dir, attempts = 10) {
   for (let i = 1; i <= attempts; i++) {
@@ -241,6 +253,10 @@ function rmDirWithRetry(dir, attempts = 10) {
       return true;
     } catch (e) {
       if (i === attempts) {
+        if (process.platform !== 'win32') {
+          info(C.warn(`rmSync cleanup failed (${e.code}) after ${attempts} attempts: ${dir}`));
+          return false;
+        }
         info(C.warn(`rmSync cleanup failed (${e.code}), trying PowerShell .NET forced delete: ${dir}`));
         break;
       }
@@ -266,7 +282,7 @@ function rmDirWithRetry(dir, attempts = 10) {
   return false;
 }
 
-/** 同步 HTTP 状态码探测（子进程内用 http 模块请求；失败/超时返回 0） */
+/** Synchronous HTTP status probe (requests with the http module inside a child process; 0 on failure/timeout) */
 function httpStatusSync(url, timeoutSec = 5) {
   const script = [
     'const u = process.argv[1];',
@@ -283,11 +299,27 @@ function httpStatusSync(url, timeoutSec = 5) {
   return r.status === 0 && /^\d{3}$/.test(code) ? Number(code) : 0;
 }
 
-/** 端口是否已被监听（用于自测试前置预检，避免与在跑的实例冲突） */
+/**
+ * Whether a port is already listening (pre-check for the self test, avoiding a clash with a running instance).
+ * Uses the net probe from platform.cjs: no dependency on netstat / ss / lsof (netstat is often missing on Linux).
+ */
 function portListeningSync(port) {
-  const r = cp.spawnSync('netstat', ['-ano'], { encoding: 'utf8', windowsHide: true });
-  const re = new RegExp(`[:.]${port}\\s+\\S+\\s+LISTENING`, 'i');
-  return re.test(r.stdout || '');
+  return platform.isPortListening(port);
+}
+
+/** Run an external command but tolerate failure, returning the exit code (for best-effort steps such as build:plugins) */
+function runAllowFail(cmd, args, cwd, env) {
+  info(C.dim(`$ ${cmd} ${args.join(' ')}`));
+  const isWin = process.platform === 'win32';
+  const quote = (s) => (/[\s"]/.test(s) ? `"${String(s).replace(/"/g, '""')}"` : String(s));
+  const r = isWin
+    ? cp.spawnSync(
+        process.env.ComSpec || 'cmd.exe',
+        ['/d', '/s', '/c', [cmd, ...args].map(quote).join(' ')],
+        { cwd, stdio: 'inherit', env: { ...process.env, ...(env || {}) }, windowsHide: true },
+      )
+    : cp.spawnSync(cmd, args, { cwd, stdio: 'inherit', env: { ...process.env, ...(env || {}) } });
+  return { status: r.status, error: r.error };
 }
 
 
@@ -300,6 +332,7 @@ function portListeningSync(port) {
     wildcardToRegExp,
     cpSyncFiltered,
     run,
+    runAllowFail,
     ensureDir,
     readJson,
     parseEnvFile,
@@ -307,6 +340,7 @@ function portListeningSync(port) {
     isWeakSecret,
     randomSecret,
     writeBat,
+    writeSh,
     sha256FileSync,
     sleepSync,
     rmDirWithRetry,

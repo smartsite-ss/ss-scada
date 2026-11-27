@@ -1,32 +1,46 @@
-// bin/publish-smart-site/verify.cjs — [9] 步骤：产物完整性校验（关键文件 / 模块图门禁），返回未通过数
-// 由 bin/publish-smart-site.cjs 拆分而来（v7 模块布局）；共享状态经 ctx 注入。
+// bin/publish-smart-site/verify.cjs — [9] step: artifact completeness check (required files / module graph gate), returns the failure count
+// Split out of bin/publish-smart-site.cjs (v7 module layout); shared state is injected through ctx.
 
 'use strict';
 
 module.exports = function make(ctx) {
   const { ROOT, fs, path, cp, opt, TOTAL, C, step, info, fail,
-    run 
+    run, platform, BASE_SERVICE_BINARIES, NODE_RUNTIME_BIN
   } = ctx;
+  const platformLib = require('./platform.cjs');
 
-  // ─────────────────────────── 实现 ───────────────────────────
+  // ─────────────────────────── Implementation ───────────────────────────
 
 
   function runVerifyStep() {
     const { T, pkg, builtAt, inherited } = ctx;
-// ── [9] 校验与摘要 ────────────────────────────────────────────
+// ── [9] Verification and summary ────────────────────────────────────────────
 step(9, TOTAL, 'Verifying artifacts');
+const isLinux = platform === 'linux';
+const bins = BASE_SERVICE_BINARIES[platform];
+// Fail when the platform map is missing: the old fallback to win reported "linux package only lacks binaries" as a pass
+if (!bins) fail(`Verification: no base service binary map for platform "${platform}" (expected win | linux)`);
 const checks = [
   ['dist/main.js', '后端入口'],
   ['node_modules', '生产依赖'],
   ['i18n', '国际化资源'],
   ['web/index.html', '前端入口'],
   ['.env', '运行时配置'],
-  opt.launcher === 'exe'
-    ? ['start.bat', '启动脚本（薄启动器 exe）']
-    : ['start.bat', '启动脚本'],
-  ['self-test.bat', '目标机自检脚本'],
 ];
-if (opt.launcher === 'exe') {
+if (isLinux) {
+  checks.push(['start.sh', '启动脚本（Linux）']);
+  checks.push(['stop.sh', '停止脚本']);
+  checks.push(['status.sh', '状态脚本']);
+  checks.push(['self-test.sh', '目标机自检脚本']);
+} else {
+  checks.push(
+    opt.launcher === 'exe'
+      ? ['start.bat', '启动脚本（薄启动器 exe）']
+      : ['start.bat', '启动脚本'],
+  );
+  checks.push(['self-test.bat', '目标机自检脚本']);
+}
+if (!isLinux && opt.launcher === 'exe') {
   checks.push(['SmartSite.exe', '薄启动器可执行文件']);
   checks.push(['start-node.bat', 'node 形态启动脚本（排障用）']);
 }
@@ -36,20 +50,26 @@ if (opt.withData) {
   if (opt.userData) checks.push(['data/db/ss-node.db', '全局库（含现网数据）']);
 }
 if (opt.withServices) {
-  checks.push(['base_services/redis/redis-server.exe', 'Redis 二进制']);
-  checks.push(['base_services/influxdb2-2.7.8/influxd.exe', 'InfluxDB 二进制']);
+  checks.push([`base_services/${bins.redis}`, 'Redis 二进制']);
+  checks.push([`base_services/${bins.influxd}`, 'InfluxDB 二进制']);
   checks.push(['base_services/influxdb2-2.7.8/config.yaml', 'InfluxDB 配置（engine-path → ../../rtdb）']);
-  checks.push(['base_services/nanomq/bin/nanomq.exe', 'NanoMQ 二进制']);
+  checks.push([`base_services/${bins.nanomq}`, 'NanoMQ 二进制']);
   checks.push(['base_services/nanomq/config/nanomq.conf', 'NanoMQ 配置']);
   checks.push(['rtdb/influxdb2', '时序数据落点（空目录）']);
-  checks.push(['_start-services.bat', '基础服务引导脚本']);
-  checks.push(['init-influxdb.bat', 'InfluxDB 一次性初始化脚本']);
+  checks.push([isLinux ? '_start-services.sh' : '_start-services.bat', '基础服务引导脚本']);
+  checks.push([isLinux ? 'init-influxdb.sh' : 'init-influxdb.bat', 'InfluxDB 一次性初始化脚本']);
 }
-if (opt.withNode) checks.push(['node/node.exe', `随包 Node（${process.version}）`]);
+if (opt.withNode) checks.push([NODE_RUNTIME_BIN[platform], `随包 Node（${process.version}）`]);
 if (opt.service) {
-  checks.push(['install-service.bat', '服务安装脚本']);
-  checks.push(['uninstall-service.bat', '服务卸载脚本']);
-  checks.push(['service-run.bat', '服务后台运行器']);
+  if (isLinux) {
+    checks.push([`systemd/smart-site-${opt.port}.service`, 'systemd 单元文件']);
+    checks.push(['install-service.sh', '服务安装脚本']);
+    checks.push(['uninstall-service.sh', '服务卸载脚本']);
+  } else {
+    checks.push(['install-service.bat', '服务安装脚本']);
+    checks.push(['uninstall-service.bat', '服务卸载脚本']);
+    checks.push(['service-run.bat', '服务后台运行器']);
+  }
 }
 let bad = 0;
 for (const [rel, desc] of checks) {
@@ -57,9 +77,78 @@ for (const [rel, desc] of checks) {
   if (!ok) bad++;
   info(`${ok ? C.ok('✓') : C.err('✗')} ${rel.padEnd(34)} ${desc}`);
 }
+
+// ── Platform consistency gate (linux): executable bits ──────────────────────
+// Existence alone would accept a package whose start.sh lacks 0755 inside the tar.gz: users then hit Permission denied on ./start.sh.
+// NTFS has no POSIX exec bits, so cross-platform packaging cannot be judged; only a note is printed, no failure counted.
+if (isLinux) {
+  const execFiles = ['start.sh', 'stop.sh', 'status.sh', 'self-test.sh'];
+  if (opt.withServices) execFiles.push('_start-services.sh', 'init-influxdb.sh');
+  if (opt.service) execFiles.push('install-service.sh', 'uninstall-service.sh');
+  if (opt.withNode) execFiles.push(NODE_RUNTIME_BIN.linux);
+  if (process.platform === 'win32') {
+    info(
+      C.dim(
+        `- exec bits not verifiable on a ${process.platform} host (NTFS has no POSIX mode): ` +
+          `${execFiles.length} script(s) rely on writeSh() 0755 + tar.gz extraction; verify on Linux with \`ls -l start.sh\``,
+      ),
+    );
+  } else {
+    const notExec = execFiles.filter((rel) => {
+      const full = path.join(T, rel);
+      if (!fs.existsSync(full)) return false;
+      try {
+        fs.accessSync(full, fs.constants.X_OK);
+        return false;
+      } catch {
+        return true;
+      }
+    });
+    if (notExec.length) bad++;
+    info(
+      `${notExec.length ? C.err('✗') : C.ok('✓')} ${'executable bits (Linux)'.padEnd(34)} ${
+        notExec.length ? `not executable: ${notExec.join(', ')}` : `${execFiles.length} script(s)/binaries +x`
+      }`,
+    );
+  }
+}
+
+// ── Platform consistency gate: binary container format (ELF / PE) ───────────
+// Historical gap: base_services had a single source directory, so .exe files built on Windows slipped into a linux package and
+// the target got only "Exec format error" when ./start.sh tried to start base services (it looks like the service never started).
+const binTargets = [];
+if (opt.withServices) {
+  for (const rel of Object.values(bins)) binTargets.push(`base_services/${rel}`);
+}
+if (opt.withNode) binTargets.push(NODE_RUNTIME_BIN[platform]);
+let binChecked = 0;
+const binMismatch = [];
+for (const rel of binTargets) {
+  const full = path.join(T, rel);
+  if (!fs.existsSync(full)) continue;
+  const res = platformLib.checkBinaryPlatform(full, platform);
+  if (res.ok === false) binMismatch.push(`${rel} (found ${res.actual}, expected ${res.expected})`);
+  else if (res.ok === true) binChecked++;
+}
+if (binMismatch.length) {
+  bad++;
+  info(C.err(`✗ ${'binary platform (ELF/PE)'.padEnd(34)} ${binMismatch.join('; ')}`));
+  info(
+    C.warn(
+      `  Action: put ${platform} builds under ss-run/${platform === 'linux' ? 'ss-linux' : 'ss-win'}/base_services/, ` +
+        'or pack on a matching host.',
+    ),
+  );
+} else if (binTargets.length) {
+  info(
+    C.ok(
+      `✓ ${'binary platform (ELF/PE)'.padEnd(34)} ${binChecked} verified as ${platformLib.expectedBinaryFormat(platform)}`,
+    ),
+  );
+}
 const webPluginsOk = fs.existsSync(path.join(T, 'web', 'plugins'));
 info(`${webPluginsOk ? C.ok('✓') : C.warn('!')} ${'web/plugins'.padEnd(34)} plugin artifacts`);
-// --data-exclude 断言：指定排除的目录必须**不在**包内
+// --data-exclude assertion: the excluded directories must NOT be inside the package
 for (const name of opt.dataExclude) {
   const leaked = fs.existsSync(path.join(T, 'data', name));
   if (leaked) bad++;
@@ -74,9 +163,9 @@ if (opt.withData && !opt.userData && !fs.existsSync(path.join(T, 'data', 'db', '
   info(C.dim('- Global DB db/ss-node.db not included (--no-user-data): target creates it and runs migrations on first start'));
 }
 
-// ── 复用形态：.env 的 DATA_DIR 必须真的落在现有数据目录上 ──
-// 历史事故：DATA_DIR 写死 '../data'，而默认目标 ss-run/ss-win/04-win-node 比
-// ss-run/ss/<pkg> 深一层 ⇒ 包用 ss-run/ss-win/data 下的空库启动（登录恒 401）。
+// ── Reuse form: DATA_DIR in .env must really point at the existing data directory ──
+// Historical incident: DATA_DIR was hardcoded to '../data' while the default target ss-run/ss-win/04-win-node is one level deeper than
+// ss-run/ss/<pkg> => the package started against the empty DB under ss-run/ss-win/data (login always 401).
 if (!opt.withData) {
   const dataDirResolved = path.resolve(T, ctx.ENV_DATA_DIR);
   const dbResolved = path.join(dataDirResolved, 'db', 'ss-node.db');
@@ -93,9 +182,9 @@ if (!opt.withData) {
   );
 }
 
-// ── 目录插件清单与产物必须一致 ──
-// 历史事故：build:plugins 部分失败后旧清单仍留在 public/plugins 下，运行时按清单
-// 动态 import 一批不存在的 .mjs（SPA fallback 还会把 index.html 当模块返回）。
+// ── Directory plugin manifests must match their artifacts ──
+// Historical incident: after a partial build:plugins failure the old manifest stayed in public/plugins and the runtime imported
+// a batch of .mjs files that do not exist (and the SPA fallback returned index.html as a module).
 const pluginsRoot = path.join(T, 'web', 'plugins');
 if (fs.existsSync(pluginsRoot)) {
   const missing = [];
@@ -131,8 +220,8 @@ if (fs.existsSync(pluginsRoot)) {
     info(C.ok(`✓ ${'web/plugins manifest'.padEnd(34)} manifest matches artifacts`));
   }
 
-  // 源目录插件数 vs 清单条目数：防止 build:plugins 部分失败后被"静默瘦身"
-  //（结果数组错位、某分类整体失败等情况，清单看起来自洽但组件凭空消失）。
+  // Source plugin count vs manifest entries: prevents a "silent slim-down" after a partial build:plugins failure
+  // (array misalignment, a whole category failing, etc.: the manifest looks self-consistent while components vanish).
   const categoriesJson = path.join(ROOT, 'ss-editor', 'packages', 'plugins', 'categories.json');
   if (fs.existsSync(categoriesJson)) {
     let directoryCategories = [];
@@ -170,16 +259,16 @@ if (fs.existsSync(pluginsRoot)) {
   }
 }
 
-// ── 开发态 importmap 不得随包 ──
-// apps/web/public/import-map.json 是 Vite dev server 的 @fs 映射（含打包机绝对路径），
-// 生产用 index.html 内联的 importmap，此文件随包既泄漏路径又可能误导排障。
+// ── The dev importmap must not be packaged ──
+// apps/web/public/import-map.json is the Vite dev server @fs mapping (contains packer absolute paths);
+// production uses the importmap inlined in index.html, so shipping this file leaks paths and can mislead troubleshooting.
 if (fs.existsSync(path.join(T, 'web', 'import-map.json'))) {
   bad++;
   info(C.err(`✗ ${'web/import-map.json'.padEnd(34)} dev @fs mapping must not be bundled`));
 }
 
-// 模块图门禁：真正加载一次后端模块图，确保依赖完整。
-// 比“列目录”更能证明「能启动」——可捕获 MODULE_NOT_FOUND（依赖缺口）类事故。
+// Module graph gate: really load the backend module graph once to prove the dependencies are complete.
+// This proves "it can start" far better than listing directories — it catches MODULE_NOT_FOUND (missing dependency) incidents.
 if (fs.existsSync(path.join(T, 'dist', 'main.js')) && fs.existsSync(path.join(T, 'node_modules'))) {
   info('Module graph gate: loading dist/app.module.js (child process, does not pollute this process environment)...');
   const gate = cp.spawnSync(
