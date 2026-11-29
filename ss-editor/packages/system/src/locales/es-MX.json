@@ -1441,6 +1441,8 @@
       "cpuLoad": "Carga de CPU",
       "checkHealth": "Verificar estado de salud",
       "systemInfo": "Información del sistema",
+      "openSourceLicenses": "Licencias de código abierto",
+      "viewLicenseNotices": "Ver licencias",
       "app": "Aplicación",
       "version": "Versión",
       "backendVersion": "Versión del backend",

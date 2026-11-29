@@ -1441,6 +1441,8 @@
       "cpuLoad": "CPU 負荷",
       "checkHealth": "ヘルス状態を確認",
       "systemInfo": "システム情報",
+      "openSourceLicenses": "オープンソースライセンス",
+      "viewLicenseNotices": "ライセンス一覧を表示",
       "app": "アプリケーション",
       "version": "バージョン",
       "backendVersion": "バックエンドバージョン",

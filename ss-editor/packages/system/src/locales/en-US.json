@@ -1446,6 +1446,8 @@
       "cpuLoad": "CPU Load",
       "checkHealth": "Check Health",
       "systemInfo": "System Information",
+      "openSourceLicenses": "Open Source Licenses",
+      "viewLicenseNotices": "View License Notices",
       "app": "Application",
       "version": "Version",
       "backendVersion": "Backend Version",

@@ -1395,10 +1395,10 @@ defineExpose({
 <style scoped>
 .historical-trend-page {
   height: 100%;
+  width: 100%;
+  box-sizing: border-box;
   overflow-y: auto;
   padding: 20px 24px;
-  max-width: 1400px;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 12px;

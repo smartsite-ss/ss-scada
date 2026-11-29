@@ -1441,6 +1441,8 @@
       "cpuLoad": "ภาระ CPU",
       "checkHealth": "ตรวจสอบสถานะสุขภาพ",
       "systemInfo": "ข้อมูลระบบ",
+      "openSourceLicenses": "ใบอนุญาตโอเพนซอร์ส",
+      "viewLicenseNotices": "ดูใบอนุญาต",
       "app": "แอปพลิเคชัน",
       "version": "เวอร์ชัน",
       "backendVersion": "เวอร์ชันหลังบ้าน",

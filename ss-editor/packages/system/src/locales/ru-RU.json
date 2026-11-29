@@ -1441,6 +1441,8 @@
       "cpuLoad": "Загрузка CPU",
       "checkHealth": "Проверить состояние",
       "systemInfo": "Информация о системе",
+      "openSourceLicenses": "Лицензии с открытым исходным кодом",
+      "viewLicenseNotices": "Просмотр лицензий",
       "app": "Приложение",
       "version": "Версия",
       "backendVersion": "Версия серверной части",

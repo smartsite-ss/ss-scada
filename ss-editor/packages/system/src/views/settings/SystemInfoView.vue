@@ -194,6 +194,54 @@
         </button>
       </div>
     </div>
+
+    <div class="info-card">
+      <div class="card-header">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        ><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line
+          x1="8"
+          y1="13"
+          x2="16"
+          y2="13"
+        /><line
+          x1="8"
+          y1="17"
+          x2="16"
+          y2="17"
+        /></svg>
+        <h3>{{ $t('system.settings.openSourceLicenses') }}</h3>
+      </div>
+      <div class="card-body">
+        <a
+          :href="licensesUrl"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-secondary btn-sm"
+        >
+          {{ $t('system.settings.viewLicenseNotices') }}
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          ><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line
+            x1="10"
+            y1="14"
+            x2="21"
+            y2="3"
+          /></svg>
+        </a>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -216,6 +264,9 @@ const apiUrl =
   import.meta.env.VITE_API_BASE_URL ||
   (typeof window !== 'undefined' ? window.location.origin : '');
 const swaggerUrl = `${apiUrl}/api/docs`;
+
+// Static THIRD-PARTY-NOTICES.txt served by the web app (base-path aware)
+const licensesUrl = `${import.meta.env.BASE_URL}licenses/THIRD-PARTY-NOTICES.txt`;
 
 const sysInfo = ref<SystemInfo | null>(null);
 const health = ref<any>(null);
@@ -331,6 +382,14 @@ onMounted(() => {
 
 .info-link:hover {
   text-decoration: underline;
+}
+
+.info-card .card-body .btn {
+  text-decoration: none;
+}
+
+.info-card .card-body .btn:hover {
+  opacity: 0.85;
 }
 
 .btn {

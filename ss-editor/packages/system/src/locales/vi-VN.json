@@ -1441,6 +1441,8 @@
       "cpuLoad": "Tải CPU",
       "checkHealth": "Kiểm tra tình trạng",
       "systemInfo": "Thông tin hệ thống",
+      "openSourceLicenses": "Giấy phép mã nguồn mở",
+      "viewLicenseNotices": "Xem giấy phép",
       "app": "Ứng dụng",
       "version": "Phiên bản",
       "backendVersion": "Phiên bản backend",

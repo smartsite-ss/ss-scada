@@ -1441,6 +1441,8 @@
       "cpuLoad": "CPU yükü",
       "checkHealth": "Sağlık durumunu denetle",
       "systemInfo": "Sistem bilgisi",
+      "openSourceLicenses": "Açık Kaynak Lisansları",
+      "viewLicenseNotices": "Lisansları Görüntüle",
       "app": "Uygulama",
       "version": "Sürüm",
       "backendVersion": "Arka uç sürümü",

@@ -1,0 +1,6430 @@
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+==============================================================================
+
+Smart Site (SS) - Industrial SCADA and data visualization platform
+Copyright (c) 2025 stuhu
+
+This product includes software developed by third parties. The following
+table lists the open-source components distributed with this product,
+together with their versions and license identifiers. Each component is
+licensed under its respective license; the full license texts can be
+obtained from the project repositories listed below or from the package
+registries (npmjs.com).
+
+Generated from installed dependencies. 1104 unique packages.
+
+==============================================================================
+
+SUMMARY BY LICENSE
+------------------------------------------------------------------------------
+   911  MIT
+    80  ISC
+    47  Apache-2.0
+    23  BSD-3-Clause
+    19  BSD-2-Clause
+     5  BlueOak-1.0.0
+     4  UNKNOWN
+     2  0BSD
+     1  Apache-2.0 AND MIT
+     1  Python-2.0
+     1  (MPL-2.0 OR Apache-2.0)
+     1  (MIT OR WTFPL)
+     1  (MIT OR GPL-3.0-or-later)
+     1  Unicode-DFS-2016
+     1  (Apache-2.0 OR UPL-1.0)
+     1  (MIT AND Zlib)
+     1  (BSD-2-Clause OR MIT OR Apache-2.0)
+     1  (MIT AND BSD-3-Clause)
+     1  WTFPL OR MIT
+     1  Unlicense
+     1  (MIT OR CC0-1.0)
+
+==============================================================================
+
+PACKAGE LIST
+------------------------------------------------------------------------------
+
+Package:    @ampproject/remapping
+Version:    2.3.0
+License:    Apache-2.0
+Repository: git+https://github.com/ampproject/remapping.git
+Author:     Justin Ridgewell <jridgewell@google.com>
+
+Package:    @antfu/utils
+Version:    0.7.10
+License:    MIT
+Repository: git+https://github.com/antfu/utils.git
+Author:     Anthony Fu <anthonyfu117@hotmail.com>
+
+Package:    @babel/code-frame
+Version:    7.29.0
+License:    MIT
+Repository: https://github.com/babel/babel.git
+Author:     The Babel Team (https://babel.dev/team)
+
+Package:    @babel/helper-string-parser
+Version:    7.29.7
+License:    MIT
+Repository: https://github.com/babel/babel.git
+Author:     The Babel Team (https://babel.dev/team)
+
+Package:    @babel/helper-validator-identifier
+Version:    7.28.5
+License:    MIT
+Repository: https://github.com/babel/babel.git
+Author:     The Babel Team (https://babel.dev/team)
+
+Package:    @babel/helper-validator-identifier
+Version:    7.29.7
+License:    MIT
+Repository: https://github.com/babel/babel.git
+Author:     The Babel Team (https://babel.dev/team)
+
+Package:    @babel/parser
+Version:    7.29.2
+License:    MIT
+Repository: https://github.com/babel/babel.git
+Author:     The Babel Team (https://babel.dev/team)
+
+Package:    @babel/runtime
+Version:    7.29.2
+License:    MIT
+Repository: https://github.com/babel/babel.git
+Author:     The Babel Team (https://babel.dev/team)
+
+Package:    @babel/runtime
+Version:    7.29.7
+License:    MIT
+Repository: https://github.com/babel/babel.git
+Author:     The Babel Team (https://babel.dev/team)
+
+Package:    @babel/types
+Version:    7.29.0
+License:    MIT
+Repository: https://github.com/babel/babel.git
+Author:     The Babel Team (https://babel.dev/team)
+
+Package:    @bcoe/v8-coverage
+Version:    0.2.3
+License:    MIT
+Repository: git://github.com/demurgos/v8-coverage.git
+Author:     Charles Samborski <demurgos@demurgos.net> (https://demurgos.net)
+
+Package:    @borewit/text-codec
+Version:    0.2.2
+License:    MIT
+Repository: git+https://github.com/Borewit/text-codec.git
+Author:     Borewit
+
+Package:    @colors/colors
+Version:    1.6.0
+License:    MIT
+Repository: http://github.com/DABH/colors.js.git
+Author:     DABH
+
+Package:    @cspotcode/source-map-support
+Version:    0.8.1
+License:    MIT
+Repository: https://github.com/cspotcode/node-source-map-support
+
+Package:    @css-render/plugin-bem
+Version:    0.15.14
+License:    MIT
+Repository: https://github.com/07akioni/css-render
+Author:     07akioni
+
+Package:    @css-render/vue3-ssr
+Version:    0.15.14
+License:    MIT
+
+Package:    @dabh/diagnostics
+Version:    2.0.8
+License:    MIT
+Repository: git://github.com/DABH/diagnostics.git
+Author:     Arnout Kazemier
+
+Package:    @emotion/hash
+Version:    0.8.0
+License:    MIT
+Repository: https://github.com/emotion-js/emotion/tree/master/packages/hash
+
+Package:    @esbuild/win32-x64
+Version:    0.21.5
+License:    MIT
+Repository: git+https://github.com/evanw/esbuild.git
+
+Package:    @esbuild/win32-x64
+Version:    0.28.0
+License:    MIT
+Repository: git+https://github.com/evanw/esbuild.git
+
+Package:    @eslint-community/eslint-utils
+Version:    4.9.1
+License:    MIT
+Repository: https://github.com/eslint-community/eslint-utils
+Author:     Toru Nagashima
+
+Package:    @eslint-community/regexpp
+Version:    4.12.2
+License:    MIT
+Repository: https://github.com/eslint-community/regexpp
+Author:     Toru Nagashima
+
+Package:    @eslint/eslintrc
+Version:    2.1.4
+License:    MIT
+Repository: eslint/eslintrc
+Author:     Nicholas C. Zakas
+
+Package:    @eslint/js
+Version:    8.57.1
+License:    MIT
+Repository: https://github.com/eslint/eslint.git
+
+Package:    @gar/promisify
+Version:    1.1.3
+License:    MIT
+Repository: https://github.com/wraithgar/gar-promisify.git
+Author:     Gar <gar+npm@danger.computer>
+
+Package:    @humanwhocodes/config-array
+Version:    0.13.0
+License:    Apache-2.0
+Repository: git+https://github.com/humanwhocodes/config-array.git
+Author:     Nicholas C. Zakas
+
+Package:    @humanwhocodes/module-importer
+Version:    1.0.1
+License:    Apache-2.0
+Repository: git+https://github.com/humanwhocodes/module-importer.git
+Author:     Nicholas C. Zaks
+
+Package:    @humanwhocodes/object-schema
+Version:    2.0.3
+License:    BSD-3-Clause
+Repository: git+https://github.com/humanwhocodes/object-schema.git
+Author:     Nicholas C. Zakas
+
+Package:    @intlify/core-base
+Version:    9.14.5
+License:    MIT
+Repository: git+https://github.com/intlify/vue-i18n.git
+Author:     kazuya kawaguchi
+
+Package:    @intlify/message-compiler
+Version:    9.14.5
+License:    MIT
+Repository: git+https://github.com/intlify/vue-i18n.git
+Author:     kazuya kawaguchi
+
+Package:    @intlify/shared
+Version:    9.14.5
+License:    MIT
+Repository: git+https://github.com/intlify/vue-i18n.git
+Author:     kazuya kawaguchi
+
+Package:    @ioredis/commands
+Version:    1.10.0
+License:    MIT
+Repository: https://github.com/ioredis/commands.git
+Author:     Zihua Li <i@zihua.li> (http://zihua.li)
+
+Package:    @isaacs/cliui
+Version:    8.0.2
+License:    ISC
+Repository: yargs/cliui
+Author:     Ben Coe <ben@npmjs.com>
+
+Package:    @isaacs/fs-minipass
+Version:    4.0.1
+License:    ISC
+Repository: https://github.com/npm/fs-minipass.git
+Author:     Isaac Z. Schlueter
+
+Package:    @istanbuljs/schema
+Version:    0.1.6
+License:    MIT
+Repository: git+https://github.com/istanbuljs/schema.git
+Author:     Corey Farrell
+
+Package:    @jest/schemas
+Version:    29.6.3
+License:    MIT
+Repository: https://github.com/jestjs/jest.git
+
+Package:    @jridgewell/gen-mapping
+Version:    0.3.13
+License:    MIT
+Repository: git+https://github.com/jridgewell/sourcemaps.git
+Author:     Justin Ridgewell <justin@ridgewell.name>
+
+Package:    @jridgewell/resolve-uri
+Version:    3.1.2
+License:    MIT
+Repository: https://github.com/jridgewell/resolve-uri
+Author:     Justin Ridgewell <justin@ridgewell.name>
+
+Package:    @jridgewell/sourcemap-codec
+Version:    1.5.5
+License:    MIT
+Repository: git+https://github.com/jridgewell/sourcemaps.git
+Author:     Justin Ridgewell <justin@ridgewell.name>
+
+Package:    @jridgewell/trace-mapping
+Version:    0.3.31
+License:    MIT
+Repository: git+https://github.com/jridgewell/sourcemaps.git
+Author:     Justin Ridgewell <justin@ridgewell.name>
+
+Package:    @jridgewell/trace-mapping
+Version:    0.3.9
+License:    MIT
+Repository: git+https://github.com/jridgewell/trace-mapping.git
+Author:     Justin Ridgewell <justin@ridgewell.name>
+
+Package:    @juggle/resize-observer
+Version:    3.4.0
+License:    Apache-2.0
+Repository: git+ssh://git@github.com/juggle/resize-observer.git
+Author:     Juggle
+
+Package:    @leichtgewicht/ip-codec
+Version:    2.0.5
+License:    MIT
+Repository: git+https://github.com/martinheidegger/ip-codec.git
+Author:     Martin Heidegger
+
+Package:    @lukeed/csprng
+Version:    1.1.0
+License:    MIT
+Repository: lukeed/csprng
+Author:     Luke Edwards
+
+Package:    @messageformat/core
+Version:    3.4.0
+License:    MIT
+Repository: git+https://github.com/messageformat/messageformat.git
+
+Package:    @messageformat/date-skeleton
+Version:    1.1.0
+License:    MIT
+Repository: git+https://github.com/messageformat/messageformat.git
+
+Package:    @messageformat/number-skeleton
+Version:    1.2.0
+License:    MIT
+Repository: https://github.com/messageformat/messageformat.git
+
+Package:    @messageformat/parser
+Version:    5.1.1
+License:    MIT
+Repository: git+https://github.com/messageformat/messageformat.git
+
+Package:    @messageformat/runtime
+Version:    3.0.2
+License:    MIT
+Repository: git+https://github.com/messageformat/messageformat.git
+
+Package:    @microsoft/api-extractor
+Version:    7.43.0
+License:    MIT
+Repository: https://github.com/microsoft/rushstack.git
+
+Package:    @microsoft/api-extractor-model
+Version:    7.28.13
+License:    MIT
+Repository: https://github.com/microsoft/rushstack.git
+
+Package:    @microsoft/tsdoc
+Version:    0.14.2
+License:    MIT
+Repository: https://github.com/microsoft/tsdoc
+
+Package:    @microsoft/tsdoc
+Version:    0.15.1
+License:    MIT
+Repository: https://github.com/microsoft/tsdoc
+
+Package:    @microsoft/tsdoc-config
+Version:    0.16.2
+License:    MIT
+Repository: https://github.com/microsoft/tsdoc
+
+Package:    @monaco-editor/loader
+Version:    1.7.0
+License:    MIT
+Repository: git+https://github.com/suren-atoyan/monaco-loader.git
+Author:     Suren Atoyan <contact@surenatoyan.com>
+
+Package:    @nestjs/common
+Version:    10.4.22
+License:    MIT
+Repository: https://github.com/nestjs/nest.git
+Author:     Kamil Mysliwiec
+
+Package:    @nestjs/config
+Version:    3.3.0
+License:    MIT
+Repository: https://github.com/nestjs/config
+Author:     Kamil Mysliwiec
+
+Package:    @nestjs/core
+Version:    10.4.22
+License:    MIT
+Repository: https://github.com/nestjs/nest.git
+Author:     Kamil Mysliwiec
+
+Package:    @nestjs/event-emitter
+Version:    3.0.1
+License:    MIT
+Repository: https://github.com/nestjs/event-emitter
+Author:     Kamil Mysliwiec
+
+Package:    @nestjs/jwt
+Version:    10.2.0
+License:    MIT
+Repository: https://github.com/nestjs/jwt
+Author:     Kamil Mysliwiec
+
+Package:    @nestjs/mapped-types
+Version:    2.0.5
+License:    MIT
+Repository: https://github.com/nestjs/mapped-types
+Author:     Kamil Mysliwiec
+
+Package:    @nestjs/passport
+Version:    10.0.3
+License:    MIT
+Repository: https://github.com/nestjs/passport
+Author:     Kamil Mysliwiec
+
+Package:    @nestjs/platform-express
+Version:    10.4.22
+License:    MIT
+Repository: https://github.com/nestjs/nest.git
+Author:     Kamil Mysliwiec
+
+Package:    @nestjs/platform-socket.io
+Version:    10.4.22
+License:    MIT
+Repository: https://github.com/nestjs/nest.git
+Author:     Kamil Mysliwiec
+
+Package:    @nestjs/schedule
+Version:    3.0.4
+License:    MIT
+Repository: https://github.com/nestjs/schedule
+Author:     Kamil Mysliwiec
+
+Package:    @nestjs/swagger
+Version:    7.4.2
+License:    MIT
+Repository: https://github.com/nestjs/swagger
+Author:     Kamil Mysliwiec
+
+Package:    @nestjs/testing
+Version:    10.4.22
+License:    MIT
+Repository: https://github.com/nestjs/nest.git
+Author:     Kamil Mysliwiec
+
+Package:    @nestjs/throttler
+Version:    6.5.0
+License:    MIT
+Repository: git+https://github.com/nestjs/throttler.git
+Author:     Jay McDoniel <me@jaymcdoniel.dev>
+
+Package:    @nestjs/typeorm
+Version:    10.0.2
+License:    MIT
+Repository: https://github.com/nestjs/typeorm
+Author:     Kamil Mysliwiec
+
+Package:    @nestjs/websockets
+Version:    10.4.22
+License:    MIT
+Repository: https://github.com/nestjs/nest.git
+Author:     Kamil Mysliwiec
+
+Package:    @nodelib/fs.scandir
+Version:    2.1.5
+License:    MIT
+Repository: https://github.com/nodelib/nodelib/tree/master/packages/fs/fs.scandir
+
+Package:    @nodelib/fs.stat
+Version:    2.0.5
+License:    MIT
+Repository: https://github.com/nodelib/nodelib/tree/master/packages/fs/fs.stat
+
+Package:    @nodelib/fs.walk
+Version:    1.2.8
+License:    MIT
+Repository: https://github.com/nodelib/nodelib/tree/master/packages/fs/fs.walk
+
+Package:    @npmcli/fs
+Version:    1.1.1
+License:    ISC
+Author:     GitHub Inc.
+
+Package:    @npmcli/move-file
+Version:    1.1.2
+License:    MIT
+Repository: git+https://github.com/npm/move-file
+
+Package:    @nuxtjs/opencollective
+Version:    0.3.2
+License:    MIT
+Repository: nuxt-contrib/opencollective
+
+Package:    @one-ini/wasm
+Version:    0.1.1
+License:    MIT
+Repository: https://github.com/one-ini/core
+
+Package:    @parcel/watcher
+Version:    2.5.6
+License:    MIT
+Repository: https://github.com/parcel-bundler/watcher.git
+
+Package:    @parcel/watcher-win32-x64
+Version:    2.5.6
+License:    MIT
+Repository: https://github.com/parcel-bundler/watcher.git
+
+Package:    @peculiar/asn1-cms
+Version:    2.8.0
+License:    MIT
+Repository: https://github.com/PeculiarVentures/asn1-schema
+Author:     PeculiarVentures, LLC
+
+Package:    @peculiar/asn1-csr
+Version:    2.8.0
+License:    MIT
+Repository: https://github.com/PeculiarVentures/asn1-schema
+Author:     PeculiarVentures, LLC
+
+Package:    @peculiar/asn1-ecc
+Version:    2.8.0
+License:    MIT
+Repository: https://github.com/PeculiarVentures/asn1-schema
+Author:     PeculiarVentures, LLC
+
+Package:    @peculiar/asn1-pfx
+Version:    2.8.0
+License:    MIT
+Repository: https://github.com/PeculiarVentures/asn1-schema
+Author:     PeculiarVentures, LLC
+
+Package:    @peculiar/asn1-pkcs8
+Version:    2.8.0
+License:    MIT
+Repository: https://github.com/PeculiarVentures/asn1-schema
+Author:     PeculiarVentures, LLC
+
+Package:    @peculiar/asn1-pkcs9
+Version:    2.8.0
+License:    MIT
+Repository: https://github.com/PeculiarVentures/asn1-schema
+Author:     PeculiarVentures, LLC
+
+Package:    @peculiar/asn1-rsa
+Version:    2.8.0
+License:    MIT
+Repository: https://github.com/PeculiarVentures/asn1-schema
+Author:     PeculiarVentures, LLC
+
+Package:    @peculiar/asn1-schema
+Version:    2.8.0
+License:    MIT
+Repository: https://github.com/PeculiarVentures/asn1-schema
+Author:     PeculiarVentures, LLC
+
+Package:    @peculiar/asn1-x509
+Version:    2.8.0
+License:    MIT
+Repository: https://github.com/PeculiarVentures/asn1-schema
+Author:     PeculiarVentures, LLC
+
+Package:    @peculiar/asn1-x509-attr
+Version:    2.8.0
+License:    MIT
+Repository: https://github.com/PeculiarVentures/asn1-schema
+Author:     PeculiarVentures, LLC
+
+Package:    @peculiar/json-schema
+Version:    1.1.12
+License:    MIT
+Repository: git+https://github.com/PeculiarVentures/json-schema.git
+Author:     PeculiarVentures, Inc
+
+Package:    @peculiar/utils
+Version:    2.0.3
+License:    MIT
+Repository: https://github.com/PeculiarVentures/pvtsutils
+Author:     PeculiarVentures
+
+Package:    @peculiar/webcrypto
+Version:    1.7.1
+License:    MIT
+Repository: https://github.com/PeculiarVentures/webcrypto
+Author:     PeculiarVentures
+
+Package:    @peculiar/x509
+Version:    2.0.0
+License:    MIT
+Repository: git+https://github.com/PeculiarVentures/x509.git
+Author:     Peculiar Ventures LLC
+
+Package:    @pkgjs/parseargs
+Version:    0.11.0
+License:    MIT
+Repository: git@github.com:pkgjs/parseargs.git
+
+Package:    @playwright/test
+Version:    1.60.0
+License:    Apache-2.0
+Repository: git+https://github.com/microsoft/playwright.git
+Author:     Microsoft Corporation
+
+Package:    @rollup/pluginutils
+Version:    5.3.0
+License:    MIT
+Repository: rollup/plugins
+Author:     Rich Harris <richard.a.harris@gmail.com>
+
+Package:    @rollup/rollup-win32-x64-gnu
+Version:    4.60.4
+License:    MIT
+Repository: git+https://github.com/rollup/rollup.git
+Author:     Lukas Taegert-Atkinson
+
+Package:    @rollup/rollup-win32-x64-msvc
+Version:    4.60.4
+License:    MIT
+Repository: git+https://github.com/rollup/rollup.git
+Author:     Lukas Taegert-Atkinson
+
+Package:    @rushstack/node-core-library
+Version:    4.0.2
+License:    MIT
+Repository: https://github.com/microsoft/rushstack.git
+
+Package:    @rushstack/rig-package
+Version:    0.5.2
+License:    MIT
+Repository: https://github.com/microsoft/rushstack.git
+
+Package:    @rushstack/terminal
+Version:    0.10.0
+License:    MIT
+Repository: https://github.com/microsoft/rushstack.git
+
+Package:    @rushstack/ts-command-line
+Version:    4.19.1
+License:    MIT
+Repository: https://github.com/microsoft/rushstack.git
+
+Package:    @serialport/binding-mock
+Version:    10.2.2
+License:    MIT
+Repository: git@github.com:serialport/binding-mock.git
+
+Package:    @serialport/bindings-cpp
+Version:    13.0.0
+License:    MIT
+Repository: https://github.com/serialport/bindings-cpp.git
+
+Package:    @serialport/bindings-interface
+Version:    1.2.2
+License:    MIT
+Repository: git@github.com:serialport/bindings-interface.git
+
+Package:    @serialport/parser-byte-length
+Version:    13.0.0
+License:    MIT
+Repository: git://github.com/serialport/node-serialport.git
+
+Package:    @serialport/parser-cctalk
+Version:    13.0.0
+License:    MIT
+Repository: git://github.com/serialport/node-serialport.git
+
+Package:    @serialport/parser-delimiter
+Version:    13.0.0
+License:    MIT
+Repository: git://github.com/serialport/node-serialport.git
+
+Package:    @serialport/parser-inter-byte-timeout
+Version:    13.0.0
+License:    MIT
+Repository: git://github.com/serialport/node-serialport.git
+
+Package:    @serialport/parser-packet-length
+Version:    13.0.0
+License:    MIT
+Repository: git://github.com/serialport/node-serialport.git
+
+Package:    @serialport/parser-readline
+Version:    12.0.0
+License:    MIT
+Repository: git://github.com/serialport/node-serialport.git
+
+Package:    @serialport/parser-ready
+Version:    13.0.0
+License:    MIT
+Repository: git://github.com/serialport/node-serialport.git
+
+Package:    @serialport/parser-regex
+Version:    13.0.0
+License:    MIT
+Repository: git://github.com/serialport/node-serialport.git
+
+Package:    @serialport/parser-slip-encoder
+Version:    13.0.0
+License:    MIT
+Repository: git://github.com/serialport/node-serialport.git
+
+Package:    @serialport/parser-spacepacket
+Version:    13.0.0
+License:    MIT
+Repository: git://github.com/serialport/node-serialport.git
+
+Package:    @serialport/stream
+Version:    13.0.0
+License:    MIT
+Repository: git://github.com/serialport/node-serialport.git
+
+Package:    @sinclair/typebox
+Version:    0.27.10
+License:    MIT
+Repository: https://github.com/sinclairzx81/typebox-legacy
+Author:     sinclairzx81
+
+Package:    @so-ric/colorspace
+Version:    1.1.6
+License:    MIT
+Repository: https://github.com/so-ric/colorspace
+Author:     Arnout Kazemier
+
+Package:    @socket.io/component-emitter
+Version:    3.1.2
+License:    MIT
+Repository: https://github.com/socketio/emitter.git
+
+Package:    @sqltools/formatter
+Version:    1.2.5
+License:    MIT
+Repository: https://github.com/mtxr/vscode-sqltools.git
+
+Package:    @ster5/global-mutex
+Version:    3.3.0
+License:    MIT
+Repository: https://github.com/node-opcua/global-mutex.git
+Author:     Etienne Rossignon (etienne.rossignon@gadz.org)
+
+Package:    @swc/core
+Version:    1.15.46
+License:    Apache-2.0
+Repository: git+https://github.com/swc-project/swc.git
+Author:     강동윤 <kdy1997.dev@gmail.com>
+
+Package:    @swc/core-win32-x64-msvc
+Version:    1.15.46
+License:    Apache-2.0 AND MIT
+Repository: git+https://github.com/swc-project/swc.git
+Author:     강동윤 <kdy1997.dev@gmail.com>
+
+Package:    @swc/counter
+Version:    0.1.3
+License:    Apache-2.0
+Repository: git+https://github.com/swc-project/pkgs.git
+Author:     강동윤 <kdy1997.dev@gmail.com>
+
+Package:    @swc/types
+Version:    0.1.27
+License:    Apache-2.0
+Repository: git+https://github.com/swc-project/swc.git
+Author:     강동윤 <kdy1997.dev@gmail.com>
+
+Package:    @testing-library/dom
+Version:    9.3.4
+License:    MIT
+Repository: https://github.com/testing-library/dom-testing-library
+Author:     Kent C. Dodds <me@kentcdodds.com> (https://kentcdodds.com)
+
+Package:    @testing-library/vue
+Version:    7.0.0
+License:    MIT
+Repository: https://github.com/testing-library/vue-testing-library.git
+Author:     Daniel Cook
+
+Package:    @tokenizer/inflate
+Version:    0.2.7
+License:    MIT
+Repository: https://github.com/Borewit/tokenizer-inflate.git
+Author:     Borewit
+
+Package:    @tokenizer/token
+Version:    0.3.0
+License:    MIT
+Repository: https://github.com/Borewit/tokenizer-token.git
+Author:     Borewit
+
+Package:    @tootallnate/once
+Version:    1.1.2
+License:    MIT
+Repository: git://github.com/TooTallNate/once.git
+Author:     Nathan Rajlich <nathan@tootallnate.net> (http://n8.io/)
+
+Package:    @tootallnate/once
+Version:    2.0.1
+License:    MIT
+Repository: https://github.com/TooTallNate/once.git
+Author:     Nathan Rajlich <nathan@tootallnate.net> (http://n8.io/)
+
+Package:    @tsconfig/node10
+Version:    1.0.12
+License:    MIT
+Repository: https://github.com/tsconfig/bases.git
+
+Package:    @tsconfig/node12
+Version:    1.0.11
+License:    MIT
+Repository: https://github.com/tsconfig/bases.git
+
+Package:    @tsconfig/node14
+Version:    1.0.3
+License:    MIT
+Repository: https://github.com/tsconfig/bases.git
+
+Package:    @tsconfig/node16
+Version:    1.0.4
+License:    MIT
+Repository: https://github.com/tsconfig/bases.git
+
+Package:    @types/argparse
+Version:    1.0.38
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/aria-query
+Version:    5.0.4
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/chai
+Version:    4.3.20
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/chai-subset
+Version:    1.3.6
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/cors
+Version:    2.8.19
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/dns-packet
+Version:    5.6.5
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/estree
+Version:    1.0.8
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/express
+Version:    5.0.6
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/file-saver
+Version:    2.0.7
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/geojson
+Version:    7946.0.16
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/jest
+Version:    29.5.14
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/json-schema
+Version:    7.0.15
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/jsonwebtoken
+Version:    9.0.5
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/leaflet
+Version:    1.9.22
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/lodash
+Version:    4.17.24
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/lodash-es
+Version:    4.17.12
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/luxon
+Version:    3.3.8
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/multicast-dns
+Version:    7.2.4
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/node
+Version:    20.19.39
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/node
+Version:    20.19.43
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/node
+Version:    25.6.0
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/readable-stream
+Version:    4.0.24
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/semver
+Version:    7.7.1
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/supertest
+Version:    7.2.1
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/triple-beam
+Version:    1.3.5
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/trusted-types
+Version:    2.0.7
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/uuid
+Version:    11.0.0
+License:    MIT
+
+Package:    @types/validator
+Version:    13.15.10
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @types/ws
+Version:    8.18.1
+License:    MIT
+Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+
+Package:    @typescript-eslint/eslint-plugin
+Version:    6.21.0
+License:    MIT
+Repository: https://github.com/typescript-eslint/typescript-eslint.git
+
+Package:    @typescript-eslint/eslint-plugin
+Version:    7.18.0
+License:    MIT
+Repository: https://github.com/typescript-eslint/typescript-eslint.git
+
+Package:    @typescript-eslint/parser
+Version:    6.21.0
+License:    BSD-2-Clause
+Repository: https://github.com/typescript-eslint/typescript-eslint.git
+
+Package:    @typescript-eslint/parser
+Version:    7.18.0
+License:    BSD-2-Clause
+Repository: https://github.com/typescript-eslint/typescript-eslint.git
+
+Package:    @typescript-eslint/scope-manager
+Version:    6.21.0
+License:    MIT
+Repository: https://github.com/typescript-eslint/typescript-eslint.git
+
+Package:    @typescript-eslint/type-utils
+Version:    6.21.0
+License:    MIT
+Repository: https://github.com/typescript-eslint/typescript-eslint.git
+
+Package:    @typescript-eslint/types
+Version:    6.21.0
+License:    MIT
+Repository: https://github.com/typescript-eslint/typescript-eslint.git
+
+Package:    @typescript-eslint/typescript-estree
+Version:    6.21.0
+License:    BSD-2-Clause
+Repository: https://github.com/typescript-eslint/typescript-eslint.git
+
+Package:    @typescript-eslint/utils
+Version:    6.21.0
+License:    MIT
+Repository: https://github.com/typescript-eslint/typescript-eslint.git
+
+Package:    @typescript-eslint/visitor-keys
+Version:    6.21.0
+License:    MIT
+Repository: https://github.com/typescript-eslint/typescript-eslint.git
+
+Package:    @ungap/structured-clone
+Version:    1.3.0
+License:    ISC
+Repository: git+https://github.com/ungap/structured-clone.git
+Author:     Andrea Giammarchi
+
+Package:    @vicons/ionicons5
+Version:    0.13.0
+License:    MIT
+Author:     07akioni
+
+Package:    @vitejs/plugin-vue
+Version:    4.6.2
+License:    MIT
+Repository: git+https://github.com/vitejs/vite-plugin-vue.git
+Author:     Evan You
+
+Package:    @vitejs/plugin-vue
+Version:    5.2.4
+License:    MIT
+Repository: git+https://github.com/vitejs/vite-plugin-vue.git
+Author:     Evan You
+
+Package:    @vitest/coverage-v8
+Version:    1.6.1
+License:    MIT
+Repository: git+https://github.com/vitest-dev/vitest.git
+Author:     Anthony Fu <anthonyfu117@hotmail.com>
+
+Package:    @vitest/expect
+Version:    0.34.6
+License:    MIT
+Repository: git+https://github.com/vitest-dev/vitest.git
+
+Package:    @vitest/expect
+Version:    1.6.1
+License:    MIT
+Repository: git+https://github.com/vitest-dev/vitest.git
+
+Package:    @vitest/runner
+Version:    0.34.6
+License:    MIT
+Repository: git+https://github.com/vitest-dev/vitest.git
+
+Package:    @vitest/runner
+Version:    1.6.1
+License:    MIT
+Repository: git+https://github.com/vitest-dev/vitest.git
+
+Package:    @vitest/snapshot
+Version:    0.34.6
+License:    MIT
+Repository: git+https://github.com/vitest-dev/vitest.git
+
+Package:    @vitest/snapshot
+Version:    1.6.1
+License:    MIT
+Repository: git+https://github.com/vitest-dev/vitest.git
+
+Package:    @vitest/spy
+Version:    0.34.6
+License:    MIT
+Repository: git+https://github.com/vitest-dev/vitest.git
+
+Package:    @vitest/spy
+Version:    1.6.1
+License:    MIT
+Repository: git+https://github.com/vitest-dev/vitest.git
+
+Package:    @vitest/utils
+Version:    0.34.6
+License:    MIT
+Repository: git+https://github.com/vitest-dev/vitest.git
+
+Package:    @vitest/utils
+Version:    1.6.1
+License:    MIT
+Repository: git+https://github.com/vitest-dev/vitest.git
+
+Package:    @volar/language-core
+Version:    1.11.1
+License:    MIT
+Repository: https://github.com/volarjs/volar.js.git
+
+Package:    @volar/language-core
+Version:    2.4.15
+License:    MIT
+Repository: https://github.com/volarjs/volar.js.git
+
+Package:    @volar/source-map
+Version:    1.11.1
+License:    MIT
+Repository: https://github.com/volarjs/volar.js.git
+
+Package:    @volar/source-map
+Version:    2.4.15
+License:    MIT
+Repository: https://github.com/volarjs/volar.js.git
+
+Package:    @volar/typescript
+Version:    1.11.1
+License:    MIT
+Repository: https://github.com/volarjs/volar.js.git
+
+Package:    @volar/typescript
+Version:    2.4.15
+License:    MIT
+Repository: https://github.com/volarjs/volar.js.git
+
+Package:    @vue/compiler-core
+Version:    3.5.32
+License:    MIT
+Repository: git+https://github.com/vuejs/core.git
+Author:     Evan You
+
+Package:    @vue/compiler-dom
+Version:    3.5.32
+License:    MIT
+Repository: git+https://github.com/vuejs/core.git
+Author:     Evan You
+
+Package:    @vue/compiler-sfc
+Version:    3.5.32
+License:    MIT
+Repository: git+https://github.com/vuejs/core.git
+Author:     Evan You
+
+Package:    @vue/compiler-ssr
+Version:    3.5.32
+License:    MIT
+Repository: git+https://github.com/vuejs/core.git
+Author:     Evan You
+
+Package:    @vue/compiler-vue2
+Version:    2.7.16
+License:    MIT
+Repository: git+https://github.com/vuejs/vue.git
+Author:     Evan You
+
+Package:    @vue/devtools-api
+Version:    6.6.4
+License:    MIT
+Repository: https://github.com/vuejs/vue-devtools.git
+Author:     Guillaume Chau
+
+Package:    @vue/language-core
+Version:    1.8.27
+License:    MIT
+Repository: https://github.com/vuejs/language-tools.git
+
+Package:    @vue/language-core
+Version:    2.2.12
+License:    MIT
+Repository: https://github.com/vuejs/language-tools.git
+
+Package:    @vue/reactivity
+Version:    3.5.32
+License:    MIT
+Repository: git+https://github.com/vuejs/core.git
+Author:     Evan You
+
+Package:    @vue/runtime-core
+Version:    3.5.32
+License:    MIT
+Repository: git+https://github.com/vuejs/core.git
+Author:     Evan You
+
+Package:    @vue/runtime-dom
+Version:    3.5.32
+License:    MIT
+Repository: git+https://github.com/vuejs/core.git
+Author:     Evan You
+
+Package:    @vue/server-renderer
+Version:    3.5.32
+License:    MIT
+Repository: git+https://github.com/vuejs/core.git
+Author:     Evan You
+
+Package:    @vue/shared
+Version:    3.5.32
+License:    MIT
+Repository: git+https://github.com/vuejs/core.git
+Author:     Evan You
+
+Package:    @vue/test-utils
+Version:    2.4.10
+License:    MIT
+Repository: git+https://github.com/vuejs/test-utils.git
+Author:     Lachlan Miller
+
+Package:    abab
+Version:    2.0.6
+License:    BSD-3-Clause
+Repository: git+https://github.com/jsdom/abab.git
+Author:     Jeff Carpenter <gcarpenterv@gmail.com>
+
+Package:    abbrev
+Version:    2.0.0
+License:    ISC
+Repository: https://github.com/npm/abbrev-js.git
+Author:     GitHub Inc.
+
+Package:    abbrev
+Version:    4.0.0
+License:    ISC
+Repository: git+https://github.com/npm/abbrev-js.git
+Author:     GitHub Inc.
+
+Package:    abort-controller
+Version:    3.0.0
+License:    MIT
+Repository: git+https://github.com/mysticatea/abort-controller.git
+Author:     Toru Nagashima (https://github.com/mysticatea)
+
+Package:    accepts
+Version:    1.3.8
+License:    MIT
+Repository: jshttp/accepts
+
+Package:    acorn
+Version:    8.16.0
+License:    MIT
+Repository: git+https://github.com/acornjs/acorn.git
+
+Package:    acorn
+Version:    8.17.0
+License:    MIT
+Repository: git+https://github.com/acornjs/acorn.git
+
+Package:    acorn-jsx
+Version:    5.3.2
+License:    MIT
+Repository: https://github.com/acornjs/acorn-jsx
+
+Package:    acorn-walk
+Version:    8.3.5
+License:    MIT
+Repository: https://github.com/acornjs/acorn.git
+
+Package:    adler-32
+Version:    1.3.1
+License:    Apache-2.0
+Repository: git://github.com/SheetJS/js-adler32.git
+Author:     sheetjs
+
+Package:    adm-zip
+Version:    0.5.18
+License:    MIT
+Repository: https://github.com/cthackers/adm-zip.git
+Author:     Nasca Iacob <adm-zip@pm.me> (https://github.com/cthackers)
+
+Package:    agent-base
+Version:    6.0.2
+License:    MIT
+Repository: git://github.com/TooTallNate/node-agent-base.git
+Author:     Nathan Rajlich <nathan@tootallnate.net> (http://n8.io/)
+
+Package:    agentkeepalive
+Version:    4.6.0
+License:    MIT
+Repository: git://github.com/node-modules/agentkeepalive.git
+Author:     fengmk2 <fengmk2@gmail.com> (https://github.com/fengmk2)
+
+Package:    aggregate-error
+Version:    3.1.0
+License:    MIT
+Repository: sindresorhus/aggregate-error
+Author:     Sindre Sorhus
+
+Package:    ajv
+Version:    6.12.6
+License:    MIT
+Repository: https://github.com/ajv-validator/ajv.git
+Author:     Evgeny Poberezkin
+
+Package:    ajv
+Version:    6.14.0
+License:    MIT
+Repository: https://github.com/ajv-validator/ajv.git
+Author:     Evgeny Poberezkin
+
+Package:    alien-signals
+Version:    1.0.13
+License:    MIT
+Repository: git+https://github.com/johnsoncodehk/signals.git
+
+Package:    ansi-regex
+Version:    5.0.1
+License:    MIT
+Repository: chalk/ansi-regex
+Author:     Sindre Sorhus
+
+Package:    ansi-regex
+Version:    6.2.2
+License:    MIT
+Repository: chalk/ansi-regex
+Author:     Sindre Sorhus
+
+Package:    ansi-styles
+Version:    4.3.0
+License:    MIT
+Repository: chalk/ansi-styles
+Author:     Sindre Sorhus
+
+Package:    ansi-styles
+Version:    5.2.0
+License:    MIT
+Repository: chalk/ansi-styles
+Author:     Sindre Sorhus
+
+Package:    ansi-styles
+Version:    6.2.3
+License:    MIT
+Repository: chalk/ansi-styles
+Author:     Sindre Sorhus
+
+Package:    ansis
+Version:    4.3.1
+License:    ISC
+Repository: webdiscus/ansis
+Author:     webdiscus
+
+Package:    anymatch
+Version:    3.1.3
+License:    ISC
+Repository: https://github.com/micromatch/anymatch
+Author:     Elan Shanker
+
+Package:    app-root-path
+Version:    3.1.0
+License:    MIT
+Repository: https://github.com/inxilpro/node-app-root-path.git
+Author:     Chris Morrell <http://cmorrell.com>
+
+Package:    append-field
+Version:    1.0.0
+License:    MIT
+Repository: http://github.com/LinusU/node-append-field.git
+Author:     Linus Unnebäck <linus@folkdatorn.se>
+
+Package:    aproba
+Version:    2.1.0
+License:    ISC
+Repository: https://github.com/iarna/aproba
+Author:     Rebecca Turner <me@re-becca.org>
+
+Package:    archiver
+Version:    7.0.1
+License:    MIT
+Repository: https://github.com/archiverjs/node-archiver.git
+Author:     Chris Talkington
+
+Package:    archiver-utils
+Version:    5.0.2
+License:    MIT
+Repository: https://github.com/archiverjs/archiver-utils.git
+Author:     Chris Talkington
+
+Package:    are-we-there-yet
+Version:    3.0.1
+License:    ISC
+Repository: https://github.com/npm/are-we-there-yet.git
+Author:     GitHub Inc.
+
+Package:    arg
+Version:    4.1.3
+License:    MIT
+Repository: zeit/arg
+Author:     Josh Junon <junon@zeit.co>
+
+Package:    argparse
+Version:    1.0.10
+License:    MIT
+Repository: nodeca/argparse
+
+Package:    argparse
+Version:    2.0.1
+License:    Python-2.0
+Repository: nodeca/argparse
+
+Package:    aria-query
+Version:    5.1.3
+License:    Apache-2.0
+Repository: git+https://github.com/A11yance/aria-query.git
+Author:     Jesse Beach <splendidnoise@gmail.com>
+
+Package:    array-back
+Version:    6.2.3
+License:    MIT
+Repository: git+https://github.com/75lb/array-back.git
+Author:     Lloyd Brookes <opensource@75lb.com>
+
+Package:    array-buffer-byte-length
+Version:    1.0.2
+License:    MIT
+Repository: git+https://github.com/inspect-js/array-buffer-byte-length.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    array-flatten
+Version:    1.1.1
+License:    MIT
+Repository: git://github.com/blakeembrey/array-flatten.git
+Author:     Blake Embrey
+
+Package:    array-union
+Version:    2.1.0
+License:    MIT
+Repository: sindresorhus/array-union
+Author:     Sindre Sorhus
+
+Package:    asn1
+Version:    0.2.6
+License:    MIT
+Repository: https://github.com/joyent/node-asn1.git
+Author:     Joyent (joyent.com)
+
+Package:    asn1js
+Version:    3.0.10
+License:    BSD-3-Clause
+Repository: https://github.com/PeculiarVentures/ASN1.js
+Author:     Yury Strozhevsky
+
+Package:    assert-plus
+Version:    1.0.0
+License:    MIT
+Repository: https://github.com/mcavage/node-assert-plus.git
+Author:     Mark Cavage <mcavage@gmail.com>
+
+Package:    assertion-error
+Version:    1.1.0
+License:    MIT
+Repository: git@github.com:chaijs/assertion-error.git
+Author:     Jake Luer <jake@qualiancy.com> (http://qualiancy.com)
+
+Package:    async
+Version:    3.2.6
+License:    MIT
+Repository: https://github.com/caolan/async.git
+Author:     Caolan McMahon
+
+Package:    async-validator
+Version:    4.2.5
+License:    MIT
+Repository: git@github.com:yiminghe/async-validator.git
+
+Package:    asynckit
+Version:    0.4.0
+License:    MIT
+Repository: git+https://github.com/alexindigo/asynckit.git
+Author:     Alex Indigo <iam@alexindigo.com>
+
+Package:    available-typed-arrays
+Version:    1.0.7
+License:    MIT
+Repository: git+https://github.com/inspect-js/available-typed-arrays.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    aws-ssl-profiles
+Version:    1.1.2
+License:    MIT
+Repository: https://github.com/mysqljs/aws-ssl-profiles
+Author:     https://github.com/wellwelwel
+
+Package:    axios
+Version:    1.16.1
+License:    MIT
+Repository: https://github.com/axios/axios.git
+Author:     Matt Zabriskie
+
+Package:    b4a
+Version:    1.8.1
+License:    Apache-2.0
+Repository: git+https://github.com/holepunchto/b4a.git
+Author:     Holepunch
+
+Package:    backoff
+Version:    2.5.0
+License:    MIT
+Repository: https://github.com/MathieuTurcotte/node-backoff.git
+Author:     Mathieu Turcotte <turcotte.mat@gmail.com>
+
+Package:    balanced-match
+Version:    1.0.2
+License:    MIT
+Repository: git://github.com/juliangruber/balanced-match.git
+Author:     Julian Gruber
+
+Package:    bare-events
+Version:    2.9.1
+License:    Apache-2.0
+Repository: git+https://github.com/holepunchto/bare-events.git
+Author:     Holepunch
+
+Package:    bare-fs
+Version:    4.7.4
+License:    Apache-2.0
+Repository: git+https://github.com/holepunchto/bare-fs.git
+Author:     Holepunch
+
+Package:    bare-path
+Version:    3.1.1
+License:    Apache-2.0
+Repository: git+https://github.com/holepunchto/bare-path.git
+Author:     Holepunch
+
+Package:    bare-stream
+Version:    2.13.3
+License:    Apache-2.0
+Repository: git+https://github.com/holepunchto/bare-stream.git
+Author:     Holepunch
+
+Package:    bare-url
+Version:    2.4.5
+License:    Apache-2.0
+Repository: git+https://github.com/holepunchto/bare-url.git
+Author:     Holepunch
+
+Package:    base64-arraybuffer
+Version:    1.0.2
+License:    MIT
+Repository: https://github.com/niklasvh/base64-arraybuffer
+Author:     Niklas von Hertzen
+
+Package:    base64-js
+Version:    1.5.1
+License:    MIT
+Repository: git://github.com/beatgammit/base64-js.git
+Author:     T. Jameson Little <t.jameson.little@gmail.com>
+
+Package:    base64id
+Version:    2.0.0
+License:    MIT
+Repository: https://github.com/faeldt/base64id.git
+Author:     Kristian Faeldt <faeldt_kristian@cyberagent.co.jp>
+
+Package:    bcrypt-pbkdf
+Version:    1.0.2
+License:    BSD-3-Clause
+Repository: git://github.com/joyent/node-bcrypt-pbkdf.git
+
+Package:    bcryptjs
+Version:    2.4.3
+License:    MIT
+Repository: https://github.com/dcodeIO/bcrypt.js.git
+Author:     Daniel Wirtz <dcode@dcode.io>
+
+Package:    binary-extensions
+Version:    2.3.0
+License:    MIT
+Repository: sindresorhus/binary-extensions
+Author:     Sindre Sorhus
+
+Package:    bindings
+Version:    1.5.0
+License:    MIT
+Repository: git://github.com/TooTallNate/node-bindings.git
+Author:     Nathan Rajlich <nathan@tootallnate.net> (http://tootallnate.net)
+
+Package:    bl
+Version:    6.1.6
+License:    MIT
+Repository: https://github.com/rvagg/bl.git
+
+Package:    body-parser
+Version:    1.20.6
+License:    MIT
+Repository: expressjs/body-parser
+
+Package:    boolbase
+Version:    1.0.0
+License:    ISC
+Repository: https://github.com/fb55/boolbase
+Author:     Felix Boehm <me@feedic.com>
+
+Package:    brace-expansion
+Version:    1.1.14
+License:    MIT
+Repository: git://github.com/juliangruber/brace-expansion.git
+Author:     Julian Gruber
+
+Package:    brace-expansion
+Version:    2.1.0
+License:    MIT
+Repository: git://github.com/juliangruber/brace-expansion.git
+Author:     Julian Gruber
+
+Package:    brace-expansion
+Version:    2.1.2
+License:    MIT
+Repository: git://github.com/juliangruber/brace-expansion.git
+Author:     Julian Gruber
+
+Package:    braces
+Version:    3.0.3
+License:    MIT
+Repository: micromatch/braces
+Author:     Jon Schlinkert (https://github.com/jonschlinkert)
+
+Package:    broker-factory
+Version:    3.1.15
+License:    MIT
+Repository: https://github.com/chrisguttandin/broker-factory.git
+Author:     Christoph Guttandin
+
+Package:    buffer
+Version:    6.0.3
+License:    MIT
+Repository: git://github.com/feross/buffer.git
+Author:     Feross Aboukhadijeh
+
+Package:    buffer-crc32
+Version:    1.0.0
+License:    MIT
+Repository: git://github.com/brianloveswords/buffer-crc32.git
+Author:     Brian J. Brennan <brianloveswords@gmail.com>
+
+Package:    buffer-equal-constant-time
+Version:    1.0.1
+License:    BSD-3-Clause
+Repository: git@github.com:goinstant/buffer-equal-constant-time.git
+Author:     GoInstant Inc., a salesforce.com company
+
+Package:    buffer-from
+Version:    1.1.2
+License:    MIT
+Repository: LinusU/buffer-from
+
+Package:    busboy
+Version:    1.6.0
+License:    MIT
+Repository: http://github.com/mscdex/busboy.git
+Author:     Brian White <mscdex@mscdex.net>
+
+Package:    byline
+Version:    5.0.0
+License:    MIT
+Repository: https://github.com/jahewson/node-byline
+Author:     John Hewson
+
+Package:    bytes
+Version:    3.1.2
+License:    MIT
+Repository: visionmedia/bytes.js
+Author:     TJ Holowaychuk <tj@vision-media.ca> (http://tjholowaychuk.com)
+
+Package:    cac
+Version:    6.7.14
+License:    MIT
+Repository: egoist/cac
+Author:     egoist <0x142857@gmail.com>
+
+Package:    cacache
+Version:    15.3.0
+License:    ISC
+Repository: https://github.com/npm/cacache
+
+Package:    call-bind
+Version:    1.0.9
+License:    MIT
+Repository: git+https://github.com/ljharb/call-bind.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    call-bind-apply-helpers
+Version:    1.0.2
+License:    MIT
+Repository: git+https://github.com/ljharb/call-bind-apply-helpers.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    call-bound
+Version:    1.0.4
+License:    MIT
+Repository: git+https://github.com/ljharb/call-bound.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    callsites
+Version:    3.1.0
+License:    MIT
+Repository: sindresorhus/callsites
+Author:     Sindre Sorhus
+
+Package:    cfb
+Version:    1.2.2
+License:    Apache-2.0
+Repository: git://github.com/SheetJS/js-cfb.git
+Author:     sheetjs
+
+Package:    chai
+Version:    4.5.0
+License:    MIT
+Repository: https://github.com/chaijs/chai
+Author:     Jake Luer <jake@alogicalparadox.com>
+
+Package:    chalk
+Version:    4.1.2
+License:    MIT
+Repository: chalk/chalk
+
+Package:    chalk-template
+Version:    0.4.0
+License:    MIT
+Repository: chalk/chalk-template
+
+Package:    check-error
+Version:    1.0.3
+License:    MIT
+Repository: git+ssh://git@github.com/chaijs/check-error.git
+Author:     Jake Luer <jake@alogicalparadox.com> (http://alogicalparadox.com)
+
+Package:    chokidar
+Version:    3.6.0
+License:    MIT
+Repository: git+https://github.com/paulmillr/chokidar.git
+Author:     Paul Miller (https://paulmillr.com)
+
+Package:    chokidar
+Version:    4.0.3
+License:    MIT
+Repository: git+https://github.com/paulmillr/chokidar.git
+Author:     Paul Miller (https://paulmillr.com)
+
+Package:    chownr
+Version:    2.0.0
+License:    ISC
+Repository: git://github.com/isaacs/chownr.git
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)
+
+Package:    class-transformer
+Version:    0.5.1
+License:    MIT
+Repository: https://github.com/typestack/class-transformer.git
+Author:     TypeStack contributors
+
+Package:    class-validator
+Version:    0.14.4
+License:    MIT
+Repository: https://github.com/typestack/class-validator.git
+Author:     TypeStack contributors
+
+Package:    clean-stack
+Version:    2.2.0
+License:    MIT
+Repository: sindresorhus/clean-stack
+Author:     Sindre Sorhus
+
+Package:    cliui
+Version:    8.0.1
+License:    ISC
+Repository: yargs/cliui
+Author:     Ben Coe <ben@npmjs.com>
+
+Package:    cluster-key-slot
+Version:    1.1.1
+License:    Apache-2.0
+Repository: git+https://github.com/Salakar/cluster-key-slot.git
+Author:     Mike Diarmid
+
+Package:    codepage
+Version:    1.15.0
+License:    Apache-2.0
+Repository: git://github.com/SheetJS/js-codepage.git
+Author:     SheetJS
+
+Package:    color
+Version:    5.0.3
+License:    MIT
+Repository: Qix-/color
+
+Package:    color-convert
+Version:    2.0.1
+License:    MIT
+Repository: Qix-/color-convert
+Author:     Heather Arthur <fayearthur@gmail.com>
+
+Package:    color-name
+Version:    1.1.4
+License:    MIT
+Repository: git@github.com:colorjs/color-name.git
+Author:     DY <dfcreative@gmail.com>
+
+Package:    color-name
+Version:    2.1.0
+License:    MIT
+Repository: http://github.com/colorjs/color-name.git
+Author:     Dmitry Iv <dfcreative@gmail.com>
+
+Package:    color-string
+Version:    2.1.4
+License:    MIT
+Repository: Qix-/color-string
+Author:     Josh Junon (https://github.com/qix-)
+
+Package:    color-support
+Version:    1.1.3
+License:    ISC
+Repository: git+https://github.com/isaacs/color-support.git
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)
+
+Package:    combined-stream
+Version:    1.0.8
+License:    MIT
+Repository: git://github.com/felixge/node-combined-stream.git
+Author:     Felix Geisendörfer <felix@debuggable.com> (http://debuggable.com/)
+
+Package:    command-line-args
+Version:    6.0.2
+License:    MIT
+Repository: git+https://github.com/75lb/command-line-args.git
+Author:     Lloyd Brookes <opensource@75lb.com>
+
+Package:    command-line-usage
+Version:    7.0.4
+License:    MIT
+Repository: https://github.com/75lb/command-line-usage
+Author:     Lloyd Brookes <opensource@75lb.com>
+
+Package:    commander
+Version:    10.0.1
+License:    MIT
+Repository: https://github.com/tj/commander.js.git
+Author:     TJ Holowaychuk <tj@vision-media.ca>
+
+Package:    commander
+Version:    11.1.0
+License:    MIT
+Repository: https://github.com/tj/commander.js.git
+Author:     TJ Holowaychuk <tj@vision-media.ca>
+
+Package:    commander
+Version:    9.5.0
+License:    MIT
+Repository: https://github.com/tj/commander.js.git
+Author:     TJ Holowaychuk <tj@vision-media.ca>
+
+Package:    commist
+Version:    3.2.0
+License:    MIT
+Repository: https://github.com/mcollina/commist.git
+Author:     Matteo Collina <hello@matteocollina.com>
+
+Package:    compress-commons
+Version:    6.0.2
+License:    MIT
+Repository: https://github.com/archiverjs/node-compress-commons.git
+Author:     Chris Talkington
+
+Package:    compressible
+Version:    2.0.18
+License:    MIT
+Repository: jshttp/compressible
+
+Package:    compression
+Version:    1.8.1
+License:    MIT
+Repository: expressjs/compression
+
+Package:    computeds
+Version:    0.0.1
+License:    MIT
+Repository: https://github.com/johnsoncodehk/computeds.git
+
+Package:    concat-map
+Version:    0.0.1
+License:    MIT
+Repository: git://github.com/substack/node-concat-map.git
+Author:     James Halliday
+
+Package:    concat-stream
+Version:    2.0.0
+License:    MIT
+Repository: http://github.com/maxogden/concat-stream.git
+Author:     Max Ogden <max@maxogden.com>
+
+Package:    confbox
+Version:    0.1.8
+License:    MIT
+Repository: unjs/confbox
+
+Package:    confbox
+Version:    0.2.4
+License:    MIT
+Repository: unjs/confbox
+
+Package:    config-chain
+Version:    1.1.13
+License:    MIT
+Repository: https://github.com/dominictarr/config-chain.git
+Author:     Dominic Tarr <dominic.tarr@gmail.com> (http://dominictarr.com)
+
+Package:    consola
+Version:    2.15.3
+License:    MIT
+Repository: nuxt/consola
+
+Package:    console-control-strings
+Version:    1.1.0
+License:    ISC
+Repository: https://github.com/iarna/console-control-strings
+Author:     Rebecca Turner <me@re-becca.org> (http://re-becca.org/)
+
+Package:    content-disposition
+Version:    0.5.4
+License:    MIT
+Repository: jshttp/content-disposition
+Author:     Douglas Christopher Wilson <doug@somethingdoug.com>
+
+Package:    content-type
+Version:    1.0.5
+License:    MIT
+Repository: jshttp/content-type
+Author:     Douglas Christopher Wilson <doug@somethingdoug.com>
+
+Package:    cookie
+Version:    0.7.2
+License:    MIT
+Repository: jshttp/cookie
+Author:     Roman Shtylman <shtylman@gmail.com>
+
+Package:    cookie-parser
+Version:    1.4.7
+License:    MIT
+Repository: expressjs/cookie-parser
+Author:     TJ Holowaychuk <tj@vision-media.ca> (http://tjholowaychuk.com)
+
+Package:    cookie-signature
+Version:    1.0.7
+License:    MIT
+Repository: https://github.com/visionmedia/node-cookie-signature.git
+Author:     TJ Holowaychuk <tj@learnboost.com>
+
+Package:    core-util-is
+Version:    1.0.3
+License:    MIT
+Repository: git://github.com/isaacs/core-util-is
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)
+
+Package:    cors
+Version:    2.8.6
+License:    MIT
+Repository: expressjs/cors
+Author:     Troy Goode <troygoode@gmail.com> (https://github.com/troygoode/)
+
+Package:    crc-32
+Version:    1.2.2
+License:    Apache-2.0
+Repository: git://github.com/SheetJS/js-crc32.git
+Author:     sheetjs
+
+Package:    crc32-stream
+Version:    6.0.0
+License:    MIT
+Repository: https://github.com/archiverjs/node-crc32-stream.git
+Author:     Chris Talkington
+
+Package:    create-require
+Version:    1.1.1
+License:    MIT
+Repository: nuxt-contrib/create-require
+
+Package:    cron
+Version:    2.4.3
+License:    MIT
+Repository: https://github.com/kelektiv/node-cron.git
+Author:     Nick Campbell <nicholas.j.campbell@gmail.com> (https://github.com/ncb000gt)
+
+Package:    cross-spawn
+Version:    7.0.6
+License:    MIT
+Repository: git@github.com:moxystudio/node-cross-spawn.git
+Author:     André Cruz <andre@moxy.studio>
+
+Package:    css-line-break
+Version:    2.1.0
+License:    MIT
+Repository: git+ssh://git@github.com/niklasvh/css-line-break.git
+Author:     Niklas von Hertzen
+
+Package:    css-render
+Version:    0.15.14
+License:    MIT
+Repository: https://github.com/07akioni/css-render
+Author:     07akioni
+
+Package:    cssesc
+Version:    3.0.0
+License:    MIT
+Repository: https://github.com/mathiasbynens/cssesc.git
+Author:     Mathias Bynens
+
+Package:    cssstyle
+Version:    3.0.0
+License:    MIT
+Repository: jsdom/cssstyle
+
+Package:    csstype
+Version:    3.0.11
+License:    MIT
+Repository: https://github.com/frenic/csstype
+Author:     Fredrik Nicol <fredrik.nicol@gmail.com>
+
+Package:    csstype
+Version:    3.2.3
+License:    MIT
+Repository: https://github.com/frenic/csstype
+Author:     Fredrik Nicol <fredrik.nicol@gmail.com>
+
+Package:    dashdash
+Version:    1.14.1
+License:    MIT
+Repository: git://github.com/trentm/node-dashdash.git
+Author:     Trent Mick <trentm@gmail.com> (http://trentm.com)
+
+Package:    data-urls
+Version:    4.0.0
+License:    MIT
+Repository: jsdom/data-urls
+Author:     Domenic Denicola <d@domenic.me> (https://domenic.me/)
+
+Package:    date-fns
+Version:    4.1.0
+License:    MIT
+Repository: https://github.com/date-fns/date-fns
+
+Package:    date-fns-tz
+Version:    3.2.0
+License:    MIT
+Repository: https://github.com/marnusw/date-fns-tz
+Author:     Marnus Weststrate <marnusw@gmail.com>
+
+Package:    dayjs
+Version:    1.11.21
+License:    MIT
+Repository: https://github.com/iamkun/dayjs.git
+Author:     iamkun
+
+Package:    de-indent
+Version:    1.0.2
+License:    MIT
+Repository: git+https://github.com/yyx990803/de-indent.git
+Author:     Evan You
+
+Package:    debug
+Version:    4.4.3
+License:    MIT
+Repository: git://github.com/debug-js/debug.git
+Author:     Josh Junon (https://github.com/qix-)
+
+Package:    decimal.js
+Version:    10.6.0
+License:    MIT
+Repository: https://github.com/MikeMcl/decimal.js.git
+Author:     Michael Mclaughlin
+
+Package:    decompress-response
+Version:    6.0.0
+License:    MIT
+Repository: sindresorhus/decompress-response
+Author:     Sindre Sorhus
+
+Package:    dedent
+Version:    1.7.2
+License:    MIT
+Repository: https://github.com/dmnd/dedent
+Author:     Desmond Brand
+
+Package:    deep-eql
+Version:    4.1.4
+License:    MIT
+Repository: git@github.com:chaijs/deep-eql.git
+Author:     Jake Luer <jake@alogicalparadox.com>
+
+Package:    deep-equal
+Version:    2.2.3
+License:    MIT
+Repository: http://github.com/inspect-js/node-deep-equal.git
+Author:     James Halliday
+
+Package:    deep-extend
+Version:    0.6.0
+License:    MIT
+Repository: git://github.com/unclechu/node-deep-extend.git
+Author:     Viacheslav Lotsmanov <lotsmanov89@gmail.com>
+
+Package:    deep-is
+Version:    0.1.4
+License:    MIT
+Repository: http://github.com/thlorenz/deep-is.git
+Author:     Thorsten Lorenz
+
+Package:    define-data-property
+Version:    1.1.4
+License:    MIT
+Repository: git+https://github.com/ljharb/define-data-property.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    define-properties
+Version:    1.2.1
+License:    MIT
+Repository: git://github.com/ljharb/define-properties.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    delayed-stream
+Version:    1.0.0
+License:    MIT
+Repository: git://github.com/felixge/node-delayed-stream.git
+Author:     Felix Geisendörfer <felix@debuggable.com> (http://debuggable.com/)
+
+Package:    delegates
+Version:    1.0.0
+License:    MIT
+Repository: visionmedia/node-delegates
+
+Package:    denque
+Version:    2.1.0
+License:    Apache-2.0
+Repository: git+https://github.com/invertase/denque.git
+Author:     Invertase
+
+Package:    depd
+Version:    2.0.0
+License:    MIT
+Repository: dougwilson/nodejs-depd
+Author:     Douglas Christopher Wilson <doug@somethingdoug.com>
+
+Package:    dequeue
+Version:    1.0.5
+License:    UNKNOWN
+Repository: https://github.com/lleo/node-dequeue
+Author:     LLeo
+
+Package:    destroy
+Version:    1.2.0
+License:    MIT
+Repository: stream-utils/destroy
+Author:     Jonathan Ong
+
+Package:    detect-libc
+Version:    2.1.2
+License:    Apache-2.0
+Repository: git://github.com/lovell/detect-libc.git
+Author:     Lovell Fuller <npm@lovell.info>
+
+Package:    diff
+Version:    4.0.4
+License:    BSD-3-Clause
+Repository: git://github.com/kpdecker/jsdiff.git
+
+Package:    diff-sequences
+Version:    29.6.3
+License:    MIT
+Repository: https://github.com/jestjs/jest.git
+
+Package:    dir-glob
+Version:    3.0.1
+License:    MIT
+Repository: kevva/dir-glob
+Author:     Kevin Mårtensson
+
+Package:    dns-equal
+Version:    1.0.0
+License:    MIT
+Repository: git+https://github.com/watson/dns-equal.git
+Author:     Thomas Watson Steen <w@tson.dk> (https://twitter.com/wa7son)
+
+Package:    dns-packet
+Version:    5.6.1
+License:    MIT
+Repository: mafintosh/dns-packet
+Author:     Mathias Buus
+
+Package:    doctrine
+Version:    3.0.0
+License:    Apache-2.0
+Repository: eslint/doctrine
+
+Package:    dom-accessibility-api
+Version:    0.5.16
+License:    MIT
+Repository: https://github.com/eps1lon/dom-accessibility-api.git
+
+Package:    domexception
+Version:    4.0.0
+License:    MIT
+Repository: jsdom/domexception
+Author:     Domenic Denicola <d@domenic.me> (https://domenic.me/)
+
+Package:    dompurify
+Version:    3.4.13
+License:    (MPL-2.0 OR Apache-2.0)
+Repository: git://github.com/cure53/DOMPurify.git
+Author:     Dr.-Ing. Mario Heiderich, Cure53 <mario@cure53.de> (https://cure53.de/)
+
+Package:    dotenv
+Version:    16.4.5
+License:    BSD-2-Clause
+Repository: git://github.com/motdotla/dotenv.git
+
+Package:    dotenv-expand
+Version:    10.0.0
+License:    BSD-2-Clause
+Repository: https://github.com/motdotla/dotenv-expand
+Author:     motdotla
+
+Package:    dunder-proto
+Version:    1.0.1
+License:    MIT
+Repository: git+https://github.com/es-shims/dunder-proto.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    eastasianwidth
+Version:    0.2.0
+License:    MIT
+Repository: git://github.com/komagata/eastasianwidth.git
+Author:     Masaki Komagata
+
+Package:    ecc-jsbn
+Version:    0.1.2
+License:    MIT
+Repository: https://github.com/quartzjer/ecc-jsbn.git
+Author:     Jeremie Miller
+
+Package:    ecdsa-sig-formatter
+Version:    1.0.11
+License:    Apache-2.0
+Repository: git+ssh://git@github.com/Brightspace/node-ecdsa-sig-formatter.git
+Author:     D2L Corporation
+
+Package:    echarts
+Version:    5.6.0
+License:    Apache-2.0
+Repository: git+https://github.com/apache/echarts.git
+
+Package:    echarts
+Version:    6.1.0
+License:    Apache-2.0
+Repository: git+https://github.com/apache/echarts.git
+
+Package:    editorconfig
+Version:    1.0.7
+License:    MIT
+Repository: git://github.com/editorconfig/editorconfig-core-js.git
+Author:     EditorConfig Team
+
+Package:    ee-first
+Version:    1.1.1
+License:    MIT
+Repository: jonathanong/ee-first
+Author:     Jonathan Ong
+
+Package:    emoji-regex
+Version:    8.0.0
+License:    MIT
+Repository: https://github.com/mathiasbynens/emoji-regex.git
+Author:     Mathias Bynens
+
+Package:    emoji-regex
+Version:    9.2.2
+License:    MIT
+Repository: https://github.com/mathiasbynens/emoji-regex.git
+Author:     Mathias Bynens
+
+Package:    enabled
+Version:    2.0.0
+License:    MIT
+Repository: git://github.com/3rd-Eden/enabled.git
+Author:     Arnout Kazemier
+
+Package:    encodeurl
+Version:    2.0.0
+License:    MIT
+Repository: pillarjs/encodeurl
+
+Package:    encoding
+Version:    0.1.13
+License:    MIT
+Repository: https://github.com/andris9/encoding.git
+Author:     Andris Reinman
+
+Package:    end-of-stream
+Version:    1.4.5
+License:    MIT
+Repository: git://github.com/mafintosh/end-of-stream.git
+Author:     Mathias Buus <mathiasbuus@gmail.com>
+
+Package:    engine.io
+Version:    6.6.9
+License:    MIT
+Repository: git+https://github.com/socketio/socket.io.git
+Author:     Guillermo Rauch <guillermo@learnboost.com>
+
+Package:    engine.io-client
+Version:    6.6.4
+License:    MIT
+Repository: git+https://github.com/socketio/socket.io.git
+
+Package:    engine.io-parser
+Version:    5.2.3
+License:    MIT
+Repository: https://github.com/socketio/socket.io.git
+
+Package:    entities
+Version:    6.0.1
+License:    BSD-2-Clause
+Repository: git://github.com/fb55/entities.git
+Author:     Felix Boehm <me@feedic.com>
+
+Package:    entities
+Version:    7.0.1
+License:    BSD-2-Clause
+Repository: https://github.com/fb55/entities.git
+Author:     Felix Boehm <me@feedic.com>
+
+Package:    env-paths
+Version:    2.2.1
+License:    MIT
+Repository: sindresorhus/env-paths
+Author:     Sindre Sorhus
+
+Package:    err-code
+Version:    2.0.3
+License:    MIT
+Repository: git://github.com/IndigoUnited/js-err-code.git
+Author:     IndigoUnited <hello@indigounited.com> (http://indigounited.com)
+
+Package:    es-define-property
+Version:    1.0.1
+License:    MIT
+Repository: git+https://github.com/ljharb/es-define-property.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    es-errors
+Version:    1.3.0
+License:    MIT
+Repository: git+https://github.com/ljharb/es-errors.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    es-get-iterator
+Version:    1.1.3
+License:    MIT
+Repository: git+https://github.com/ljharb/es-get-iterator.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    es-object-atoms
+Version:    1.1.1
+License:    MIT
+Repository: git+https://github.com/ljharb/es-object-atoms.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    es-object-atoms
+Version:    1.1.2
+License:    MIT
+Repository: git+https://github.com/ljharb/es-object-atoms.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    es-set-tostringtag
+Version:    2.1.0
+License:    MIT
+Repository: git+https://github.com/es-shims/es-set-tostringtag.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    esbuild
+Version:    0.21.5
+License:    MIT
+Repository: git+https://github.com/evanw/esbuild.git
+
+Package:    esbuild
+Version:    0.28.0
+License:    MIT
+Repository: git+https://github.com/evanw/esbuild.git
+
+Package:    escalade
+Version:    3.2.0
+License:    MIT
+Repository: lukeed/escalade
+Author:     Luke Edwards
+
+Package:    escape-html
+Version:    1.0.3
+License:    MIT
+Repository: component/escape-html
+
+Package:    escape-string-regexp
+Version:    4.0.0
+License:    MIT
+Repository: sindresorhus/escape-string-regexp
+Author:     Sindre Sorhus
+
+Package:    escape-string-regexp
+Version:    5.0.0
+License:    MIT
+Repository: sindresorhus/escape-string-regexp
+Author:     Sindre Sorhus
+
+Package:    eslint
+Version:    8.57.1
+License:    MIT
+Repository: eslint/eslint
+Author:     Nicholas C. Zakas <nicholas+npm@nczconsulting.com>
+
+Package:    eslint-config-prettier
+Version:    9.1.2
+License:    MIT
+Repository: prettier/eslint-config-prettier
+Author:     Simon Lydell
+
+Package:    eslint-plugin-prettier
+Version:    5.5.6
+License:    MIT
+Repository: https://github.com/prettier/eslint-plugin-prettier.git
+Author:     Teddy Katz
+
+Package:    eslint-plugin-vue
+Version:    9.33.0
+License:    MIT
+Repository: git+https://github.com/vuejs/eslint-plugin-vue.git
+Author:     Toru Nagashima (https://github.com/mysticatea)
+
+Package:    eslint-scope
+Version:    7.2.2
+License:    BSD-2-Clause
+Repository: eslint/eslint-scope
+
+Package:    eslint-visitor-keys
+Version:    3.4.3
+License:    Apache-2.0
+Repository: eslint/eslint-visitor-keys
+Author:     Toru Nagashima (https://github.com/mysticatea)
+
+Package:    espree
+Version:    9.6.1
+License:    BSD-2-Clause
+Repository: eslint/espree
+Author:     Nicholas C. Zakas <nicholas+npm@nczconsulting.com>
+
+Package:    esprima
+Version:    4.0.1
+License:    BSD-2-Clause
+Repository: https://github.com/jquery/esprima.git
+Author:     Ariya Hidayat
+
+Package:    esquery
+Version:    1.7.0
+License:    BSD-3-Clause
+Repository: https://github.com/estools/esquery.git
+Author:     Joel Feenstra <jrfeenst+esquery@gmail.com>
+
+Package:    esrecurse
+Version:    4.3.0
+License:    BSD-2-Clause
+Repository: https://github.com/estools/esrecurse.git
+
+Package:    estraverse
+Version:    5.3.0
+License:    BSD-2-Clause
+Repository: http://github.com/estools/estraverse.git
+
+Package:    estree-walker
+Version:    2.0.2
+License:    MIT
+Repository: https://github.com/Rich-Harris/estree-walker
+Author:     Rich Harris
+
+Package:    estree-walker
+Version:    3.0.3
+License:    MIT
+Repository: https://github.com/Rich-Harris/estree-walker
+Author:     Rich Harris
+
+Package:    esutils
+Version:    2.0.3
+License:    BSD-2-Clause
+Repository: http://github.com/estools/esutils.git
+
+Package:    etag
+Version:    1.8.1
+License:    MIT
+Repository: jshttp/etag
+
+Package:    event-target-shim
+Version:    5.0.1
+License:    MIT
+Repository: https://github.com/mysticatea/event-target-shim.git
+Author:     Toru Nagashima
+
+Package:    eventemitter2
+Version:    6.4.9
+License:    MIT
+Repository: git://github.com/hij1nx/EventEmitter2.git
+Author:     hij1nx <paolo@async.ly> http://twitter.com/hij1nx
+
+Package:    events
+Version:    3.3.0
+License:    MIT
+Repository: git://github.com/Gozala/events.git
+Author:     Irakli Gozalishvili <rfobic@gmail.com> (http://jeditoolkit.com)
+
+Package:    events-universal
+Version:    1.0.1
+License:    Apache-2.0
+Repository: git+https://github.com/holepunchto/events-universal.git
+Author:     Holepunch
+
+Package:    evtd
+Version:    0.2.4
+License:    MIT
+Author:     07akioni
+
+Package:    execa
+Version:    8.0.1
+License:    MIT
+Repository: sindresorhus/execa
+Author:     Sindre Sorhus
+
+Package:    expand-template
+Version:    2.0.3
+License:    (MIT OR WTFPL)
+Repository: https://github.com/ralphtheninja/expand-template.git
+Author:     LM <ralphtheninja@riseup.net>
+
+Package:    exponential-backoff
+Version:    3.1.3
+License:    Apache-2.0
+Repository: git+https://github.com/coveooss/exponential-backoff.git
+Author:     Sami Sayegh
+
+Package:    express
+Version:    4.22.2
+License:    MIT
+Repository: expressjs/express
+Author:     TJ Holowaychuk <tj@vision-media.ca>
+
+Package:    exsolve
+Version:    1.0.8
+License:    MIT
+Repository: unjs/exsolve
+
+Package:    extend-shallow
+Version:    2.0.1
+License:    MIT
+Repository: jonschlinkert/extend-shallow
+Author:     Jon Schlinkert (https://github.com/jonschlinkert)
+
+Package:    fast-deep-equal
+Version:    3.1.3
+License:    MIT
+Repository: git+https://github.com/epoberezkin/fast-deep-equal.git
+Author:     Evgeny Poberezkin
+
+Package:    fast-fifo
+Version:    1.3.2
+License:    MIT
+Repository: https://github.com/mafintosh/fast-fifo.git
+Author:     Mathias Buus (@mafintosh)
+
+Package:    fast-glob
+Version:    3.3.3
+License:    MIT
+Repository: mrmlnc/fast-glob
+Author:     Denis Malinochkin
+
+Package:    fast-json-stable-stringify
+Version:    2.1.0
+License:    MIT
+Repository: git://github.com/epoberezkin/fast-json-stable-stringify.git
+Author:     James Halliday
+
+Package:    fast-levenshtein
+Version:    2.0.6
+License:    MIT
+Repository: https://github.com/hiddentao/fast-levenshtein.git
+Author:     Ramesh Nair <ram@hiddentao.com> (http://www.hiddentao.com/)
+
+Package:    fast-safe-stringify
+Version:    2.1.1
+License:    MIT
+Repository: git+https://github.com/davidmarkclements/fast-safe-stringify.git
+Author:     David Mark Clements
+
+Package:    fast-unique-numbers
+Version:    9.0.27
+License:    MIT
+Repository: https://github.com/chrisguttandin/fast-unique-numbers.git
+Author:     Christoph Guttandin
+
+Package:    fastq
+Version:    1.20.1
+License:    ISC
+Repository: git+https://github.com/mcollina/fastq.git
+Author:     Matteo Collina <hello@matteocollina.com>
+
+Package:    fdir
+Version:    6.5.0
+License:    MIT
+Repository: git+https://github.com/thecodrr/fdir.git
+Author:     thecodrr <thecodrr@protonmail.com>
+
+Package:    fecha
+Version:    4.2.3
+License:    MIT
+Repository: https://taylorhakes@github.com/taylorhakes/fecha.git
+Author:     Taylor Hakes
+
+Package:    fflate
+Version:    0.8.3
+License:    MIT
+Repository: https://github.com/101arrowz/fflate
+Author:     Arjun Barrett <arjunbarrett@gmail.com>
+
+Package:    file-entry-cache
+Version:    6.0.1
+License:    MIT
+Repository: royriojas/file-entry-cache
+Author:     Roy Riojas
+
+Package:    file-saver
+Version:    2.0.5
+License:    MIT
+Repository: https://github.com/eligrey/FileSaver.js
+Author:     Eli Grey <me@eligrey.com>
+
+Package:    file-stream-rotator
+Version:    0.6.1
+License:    MIT
+Repository: git://github.com/rogerc/file-stream-rotator.git
+Author:     Roger Castells
+
+Package:    file-type
+Version:    20.4.1
+License:    MIT
+Repository: sindresorhus/file-type
+Author:     Sindre Sorhus
+
+Package:    file-uri-to-path
+Version:    1.0.0
+License:    MIT
+Repository: git://github.com/TooTallNate/file-uri-to-path.git
+Author:     Nathan Rajlich <nathan@tootallnate.net> (http://n8.io/)
+
+Package:    fill-range
+Version:    7.1.1
+License:    MIT
+Repository: jonschlinkert/fill-range
+Author:     Jon Schlinkert (https://github.com/jonschlinkert)
+
+Package:    finalhandler
+Version:    1.3.2
+License:    MIT
+Repository: pillarjs/finalhandler
+Author:     Douglas Christopher Wilson <doug@somethingdoug.com>
+
+Package:    find-replace
+Version:    5.0.2
+License:    MIT
+Repository: git+https://github.com/75lb/find-replace.git
+Author:     Lloyd Brookes <75pound@gmail.com>
+
+Package:    find-up
+Version:    5.0.0
+License:    MIT
+Repository: sindresorhus/find-up
+Author:     Sindre Sorhus
+
+Package:    flat-cache
+Version:    3.2.0
+License:    MIT
+Repository: jaredwray/flat-cache
+Author:     Jared Wray
+
+Package:    flatted
+Version:    3.4.2
+License:    ISC
+Repository: git+https://github.com/WebReflection/flatted.git
+Author:     Andrea Giammarchi
+
+Package:    fn.name
+Version:    1.1.0
+License:    MIT
+Repository: https://github.com/3rd-Eden/fn.name
+Author:     Arnout Kazemier
+
+Package:    follow-redirects
+Version:    1.16.0
+License:    MIT
+Repository: git+ssh://git@github.com/follow-redirects/follow-redirects.git
+Author:     Ruben Verborgh <ruben@verborgh.org> (https://ruben.verborgh.org/)
+
+Package:    for-each
+Version:    0.3.5
+License:    MIT
+Repository: https://github.com/Raynos/for-each.git
+Author:     Raynos <raynos2@gmail.com>
+
+Package:    foreground-child
+Version:    3.3.1
+License:    ISC
+Repository: git+https://github.com/tapjs/foreground-child.git
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)
+
+Package:    form-data
+Version:    4.0.5
+License:    MIT
+Repository: git://github.com/form-data/form-data.git
+Author:     Felix Geisendörfer <felix@debuggable.com> (http://debuggable.com/)
+
+Package:    form-data
+Version:    4.0.6
+License:    MIT
+Repository: git://github.com/form-data/form-data.git
+Author:     Felix Geisendörfer <felix@debuggable.com> (http://debuggable.com/)
+
+Package:    forwarded
+Version:    0.2.0
+License:    MIT
+Repository: jshttp/forwarded
+
+Package:    frac
+Version:    1.1.2
+License:    Apache-2.0
+Repository: git://github.com/SheetJS/frac.git
+Author:     SheetJS
+
+Package:    fresh
+Version:    0.5.2
+License:    MIT
+Repository: jshttp/fresh
+Author:     TJ Holowaychuk <tj@vision-media.ca> (http://tjholowaychuk.com)
+
+Package:    fs-constants
+Version:    1.0.0
+License:    MIT
+Repository: https://github.com/mafintosh/fs-constants.git
+Author:     Mathias Buus (@mafintosh)
+
+Package:    fs-extra
+Version:    7.0.1
+License:    MIT
+Repository: https://github.com/jprichardson/node-fs-extra
+Author:     JP Richardson <jprichardson@gmail.com>
+
+Package:    fs-minipass
+Version:    2.1.0
+License:    ISC
+Repository: git+https://github.com/npm/fs-minipass.git
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)
+
+Package:    fs.realpath
+Version:    1.0.0
+License:    ISC
+Repository: git+https://github.com/isaacs/fs.realpath.git
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)
+
+Package:    function-bind
+Version:    1.1.2
+License:    MIT
+Repository: https://github.com/Raynos/function-bind.git
+Author:     Raynos <raynos2@gmail.com>
+
+Package:    functions-have-names
+Version:    1.2.3
+License:    MIT
+Repository: git+https://github.com/inspect-js/functions-have-names.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    gauge
+Version:    4.0.4
+License:    ISC
+Repository: https://github.com/npm/gauge.git
+Author:     GitHub Inc.
+
+Package:    generate-function
+Version:    2.3.1
+License:    MIT
+Repository: https://github.com/mafintosh/generate-function
+Author:     Mathias Buus
+
+Package:    get-caller-file
+Version:    2.0.5
+License:    ISC
+Repository: git+https://github.com/stefanpenner/get-caller-file.git
+Author:     Stefan Penner
+
+Package:    get-func-name
+Version:    2.0.2
+License:    MIT
+Repository: git+ssh://git@github.com/chaijs/get-func-name.git
+Author:     Jake Luer <jake@alogicalparadox.com> (http://alogicalparadox.com)
+
+Package:    get-intrinsic
+Version:    1.3.0
+License:    MIT
+Repository: git+https://github.com/ljharb/get-intrinsic.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    get-proto
+Version:    1.0.1
+License:    MIT
+Repository: git+https://github.com/ljharb/get-proto.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    get-stream
+Version:    8.0.1
+License:    MIT
+Repository: sindresorhus/get-stream
+Author:     Sindre Sorhus
+
+Package:    getpass
+Version:    0.1.7
+License:    MIT
+Repository: https://github.com/arekinath/node-getpass.git
+Author:     Alex Wilson <alex.wilson@joyent.com>
+
+Package:    github-from-package
+Version:    0.0.0
+License:    MIT
+Repository: git://github.com/substack/github-from-package.git
+Author:     James Halliday
+
+Package:    glob
+Version:    10.4.5
+License:    ISC
+Repository: git://github.com/isaacs/node-glob.git
+Author:     Isaac Z. Schlueter <i@izs.me> (https://blog.izs.me/)
+
+Package:    glob
+Version:    7.2.3
+License:    ISC
+Repository: git://github.com/isaacs/node-glob.git
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)
+
+Package:    glob-parent
+Version:    5.1.2
+License:    ISC
+Repository: gulpjs/glob-parent
+Author:     Gulp Team <team@gulpjs.com> (https://gulpjs.com/)
+
+Package:    glob-parent
+Version:    6.0.2
+License:    ISC
+Repository: gulpjs/glob-parent
+Author:     Gulp Team <team@gulpjs.com> (https://gulpjs.com/)
+
+Package:    globals
+Version:    13.24.0
+License:    MIT
+Repository: sindresorhus/globals
+Author:     Sindre Sorhus
+
+Package:    globby
+Version:    11.1.0
+License:    MIT
+Repository: sindresorhus/globby
+Author:     Sindre Sorhus
+
+Package:    gopd
+Version:    1.2.0
+License:    MIT
+Repository: git+https://github.com/ljharb/gopd.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    graceful-fs
+Version:    4.2.11
+License:    ISC
+Repository: https://github.com/isaacs/node-graceful-fs
+
+Package:    graphemer
+Version:    1.4.0
+License:    MIT
+Repository: https://github.com/flmnt/graphemer.git
+Author:     Matt Davies <matt@filament.so> (https://github.com/mattpauldavies)
+
+Package:    gray-matter
+Version:    4.0.3
+License:    MIT
+Repository: jonschlinkert/gray-matter
+Author:     Jon Schlinkert (https://github.com/jonschlinkert)
+
+Package:    has-bigints
+Version:    1.1.0
+License:    MIT
+Repository: git+https://github.com/ljharb/has-bigints.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    has-flag
+Version:    4.0.0
+License:    MIT
+Repository: sindresorhus/has-flag
+Author:     Sindre Sorhus
+
+Package:    has-property-descriptors
+Version:    1.0.2
+License:    MIT
+Repository: git+https://github.com/inspect-js/has-property-descriptors.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    has-symbols
+Version:    1.1.0
+License:    MIT
+Repository: git://github.com/inspect-js/has-symbols.git
+Author:     Jordan Harband
+
+Package:    has-tostringtag
+Version:    1.0.2
+License:    MIT
+Repository: git+https://github.com/inspect-js/has-tostringtag.git
+Author:     Jordan Harband
+
+Package:    has-unicode
+Version:    2.0.1
+License:    ISC
+Repository: https://github.com/iarna/has-unicode
+Author:     Rebecca Turner <me@re-becca.org>
+
+Package:    hasown
+Version:    2.0.3
+License:    MIT
+Repository: git+https://github.com/inspect-js/hasOwn.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    hasown
+Version:    2.0.4
+License:    MIT
+Repository: git+https://github.com/inspect-js/hasOwn.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    he
+Version:    1.2.0
+License:    MIT
+Repository: https://github.com/mathiasbynens/he.git
+Author:     Mathias Bynens
+
+Package:    helmet
+Version:    8.3.0
+License:    MIT
+Repository: git://github.com/helmetjs/helmet.git
+Author:     Adam Baldwin <adam@npmjs.com> (https://evilpacket.net)
+
+Package:    help-me
+Version:    5.0.0
+License:    MIT
+Repository: https://github.com/mcollina/help-me.git
+Author:     Matteo Collina <hello@matteocollina.com>
+
+Package:    hexy
+Version:    0.4.0
+License:    MIT
+Repository: git://github.com/a2800276/hexy.js.git
+Author:     Tim Becker <tim.becker@kuriositaet.de>
+
+Package:    highlight.js
+Version:    11.11.1
+License:    BSD-3-Clause
+Repository: git://github.com/highlightjs/highlight.js.git
+Author:     Josh Goebel <hello@joshgoebel.com>
+
+Package:    html-encoding-sniffer
+Version:    3.0.0
+License:    MIT
+Repository: jsdom/html-encoding-sniffer
+Author:     Domenic Denicola <d@domenic.me> (https://domenic.me/)
+
+Package:    html-escaper
+Version:    2.0.2
+License:    MIT
+Repository: https://github.com/WebReflection/html-escaper.git
+Author:     Andrea Giammarchi
+
+Package:    html2canvas
+Version:    1.4.1
+License:    MIT
+Repository: git@github.com:niklasvh/html2canvas.git
+Author:     Niklas von Hertzen
+
+Package:    http-cache-semantics
+Version:    4.2.0
+License:    BSD-2-Clause
+Repository: git+https://github.com/kornelski/http-cache-semantics.git
+Author:     Kornel Lesiński <npms2@geekhood.net> (https://kornel.ski/)
+
+Package:    http-errors
+Version:    2.0.1
+License:    MIT
+Repository: jshttp/http-errors
+Author:     Jonathan Ong <me@jongleberry.com> (http://jongleberry.com)
+
+Package:    http-proxy-agent
+Version:    4.0.1
+License:    MIT
+Repository: git://github.com/TooTallNate/node-http-proxy-agent.git
+Author:     Nathan Rajlich <nathan@tootallnate.net> (http://n8.io/)
+
+Package:    http-proxy-agent
+Version:    5.0.0
+License:    MIT
+Repository: git://github.com/TooTallNate/node-http-proxy-agent.git
+Author:     Nathan Rajlich <nathan@tootallnate.net> (http://n8.io/)
+
+Package:    https-proxy-agent
+Version:    5.0.1
+License:    MIT
+Repository: git://github.com/TooTallNate/node-https-proxy-agent.git
+Author:     Nathan Rajlich <nathan@tootallnate.net> (http://n8.io/)
+
+Package:    human-signals
+Version:    5.0.0
+License:    Apache-2.0
+Repository: ehmicky/human-signals
+Author:     ehmicky <ehmicky@gmail.com> (https://github.com/ehmicky)
+
+Package:    humanize
+Version:    0.0.9
+License:    UNKNOWN
+Repository: git://github.com/taijinlee/humanize.git
+Author:     Tai-Jin Lee
+
+Package:    humanize-ms
+Version:    1.2.1
+License:    MIT
+Repository: https://github.com/node-modules/humanize-ms
+Author:     dead-horse
+
+Package:    iconv-lite
+Version:    0.4.24
+License:    MIT
+Repository: git://github.com/ashtuchkin/iconv-lite.git
+Author:     Alexander Shtuchkin <ashtuchkin@gmail.com>
+
+Package:    iconv-lite
+Version:    0.6.3
+License:    MIT
+Repository: git://github.com/ashtuchkin/iconv-lite.git
+Author:     Alexander Shtuchkin <ashtuchkin@gmail.com>
+
+Package:    ieee754
+Version:    1.2.1
+License:    BSD-3-Clause
+Repository: git://github.com/feross/ieee754.git
+Author:     Feross Aboukhadijeh
+
+Package:    ignore
+Version:    5.3.2
+License:    MIT
+Repository: git@github.com:kaelzhang/node-ignore.git
+Author:     kael
+
+Package:    immediate
+Version:    3.0.6
+License:    MIT
+Repository: git://github.com/calvinmetcalf/immediate.git
+
+Package:    immutable
+Version:    5.1.5
+License:    MIT
+Repository: git://github.com/immutable-js/immutable-js.git
+Author:     Lee Byron
+
+Package:    import-fresh
+Version:    3.3.1
+License:    MIT
+Repository: sindresorhus/import-fresh
+Author:     Sindre Sorhus
+
+Package:    import-lazy
+Version:    4.0.0
+License:    MIT
+Repository: sindresorhus/import-lazy
+Author:     Sindre Sorhus
+
+Package:    imurmurhash
+Version:    0.1.4
+License:    MIT
+Repository: https://github.com/jensyt/imurmurhash-js
+Author:     Jens Taylor
+
+Package:    indent-string
+Version:    4.0.0
+License:    MIT
+Repository: sindresorhus/indent-string
+Author:     Sindre Sorhus
+
+Package:    infer-owner
+Version:    1.0.4
+License:    ISC
+Repository: https://github.com/npm/infer-owner
+Author:     Isaac Z. Schlueter <i@izs.me> (https://izs.me)
+
+Package:    inflight
+Version:    1.0.6
+License:    ISC
+Repository: https://github.com/npm/inflight.git
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)
+
+Package:    inherits
+Version:    2.0.4
+License:    ISC
+Repository: git://github.com/isaacs/inherits
+
+Package:    ini
+Version:    1.3.8
+License:    ISC
+Repository: git://github.com/isaacs/ini.git
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)
+
+Package:    internal-slot
+Version:    1.1.0
+License:    MIT
+Repository: git+https://github.com/ljharb/internal-slot.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    ioredis
+Version:    5.11.1
+License:    MIT
+Repository: git://github.com/luin/ioredis.git
+Author:     Zihua Li <i@zihua.li> (http://zihua.li)
+
+Package:    ip-address
+Version:    10.2.0
+License:    MIT
+Repository: git://github.com/beaugunderson/ip-address.git
+Author:     Beau Gunderson <beau@beaugunderson.com> (https://beaugunderson.com/)
+
+Package:    ipaddr.js
+Version:    1.9.1
+License:    MIT
+Repository: git://github.com/whitequark/ipaddr.js
+Author:     whitequark <whitequark@whitequark.org>
+
+Package:    is-arguments
+Version:    1.2.0
+License:    MIT
+Repository: git://github.com/inspect-js/is-arguments.git
+Author:     Jordan Harband
+
+Package:    is-array-buffer
+Version:    3.0.5
+License:    MIT
+Repository: git+https://github.com/inspect-js/is-array-buffer.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    is-bigint
+Version:    1.1.0
+License:    MIT
+Repository: git+https://github.com/inspect-js/is-bigint.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    is-binary-path
+Version:    2.1.0
+License:    MIT
+Repository: sindresorhus/is-binary-path
+Author:     Sindre Sorhus
+
+Package:    is-boolean-object
+Version:    1.2.2
+License:    MIT
+Repository: git://github.com/inspect-js/is-boolean-object.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    is-callable
+Version:    1.2.7
+License:    MIT
+Repository: git://github.com/inspect-js/is-callable.git
+Author:     Jordan Harband
+
+Package:    is-core-module
+Version:    2.16.1
+License:    MIT
+Repository: git+https://github.com/inspect-js/is-core-module.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    is-date-object
+Version:    1.1.0
+License:    MIT
+Repository: git://github.com/inspect-js/is-date-object.git
+Author:     Jordan Harband
+
+Package:    is-extendable
+Version:    0.1.1
+License:    MIT
+Repository: jonschlinkert/is-extendable
+Author:     Jon Schlinkert (https://github.com/jonschlinkert)
+
+Package:    is-extglob
+Version:    2.1.1
+License:    MIT
+Repository: jonschlinkert/is-extglob
+Author:     Jon Schlinkert (https://github.com/jonschlinkert)
+
+Package:    is-fullwidth-code-point
+Version:    3.0.0
+License:    MIT
+Repository: sindresorhus/is-fullwidth-code-point
+Author:     Sindre Sorhus
+
+Package:    is-glob
+Version:    4.0.3
+License:    MIT
+Repository: micromatch/is-glob
+Author:     Jon Schlinkert (https://github.com/jonschlinkert)
+
+Package:    is-lambda
+Version:    1.0.1
+License:    MIT
+Repository: https://github.com/watson/is-lambda.git
+Author:     Thomas Watson Steen <w@tson.dk> (https://twitter.com/wa7son)
+
+Package:    is-map
+Version:    2.0.3
+License:    MIT
+Repository: git+https://github.com/inspect-js/is-map.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    is-number
+Version:    7.0.0
+License:    MIT
+Repository: jonschlinkert/is-number
+Author:     Jon Schlinkert (https://github.com/jonschlinkert)
+
+Package:    is-number-object
+Version:    1.1.1
+License:    MIT
+Repository: git://github.com/inspect-js/is-number-object.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    is-path-inside
+Version:    3.0.3
+License:    MIT
+Repository: sindresorhus/is-path-inside
+Author:     Sindre Sorhus
+
+Package:    is-potential-custom-element-name
+Version:    1.0.1
+License:    MIT
+Repository: https://github.com/mathiasbynens/is-potential-custom-element-name.git
+Author:     Mathias Bynens
+
+Package:    is-property
+Version:    1.0.2
+License:    MIT
+Repository: git://github.com/mikolalysenko/is-property.git
+Author:     Mikola Lysenko
+
+Package:    is-regex
+Version:    1.2.1
+License:    MIT
+Repository: git://github.com/inspect-js/is-regex.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    is-set
+Version:    2.0.3
+License:    MIT
+Repository: git+https://github.com/inspect-js/is-set.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    is-shared-array-buffer
+Version:    1.0.4
+License:    MIT
+Repository: git+https://github.com/inspect-js/is-shared-array-buffer.git
+Author:     Jordan Harband
+
+Package:    is-stream
+Version:    2.0.1
+License:    MIT
+Repository: sindresorhus/is-stream
+Author:     Sindre Sorhus
+
+Package:    is-stream
+Version:    3.0.0
+License:    MIT
+Repository: sindresorhus/is-stream
+Author:     Sindre Sorhus
+
+Package:    is-string
+Version:    1.1.1
+License:    MIT
+Repository: git://github.com/inspect-js/is-string.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    is-symbol
+Version:    1.1.1
+License:    MIT
+Repository: git://github.com/inspect-js/is-symbol.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    is-typed-array
+Version:    1.1.15
+License:    MIT
+Repository: git://github.com/inspect-js/is-typed-array.git
+Author:     Jordan Harband
+
+Package:    is-weakmap
+Version:    2.0.2
+License:    MIT
+Repository: git+https://github.com/inspect-js/is-weakmap.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    is-weakset
+Version:    2.0.4
+License:    MIT
+Repository: git+https://github.com/inspect-js/is-weakset.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    isarray
+Version:    1.0.0
+License:    MIT
+Repository: git://github.com/juliangruber/isarray.git
+Author:     Julian Gruber
+
+Package:    isarray
+Version:    2.0.5
+License:    MIT
+Repository: git://github.com/juliangruber/isarray.git
+Author:     Julian Gruber
+
+Package:    isexe
+Version:    2.0.0
+License:    ISC
+Repository: git+https://github.com/isaacs/isexe.git
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)
+
+Package:    istanbul-lib-coverage
+Version:    3.2.2
+License:    BSD-3-Clause
+Repository: git+ssh://git@github.com/istanbuljs/istanbuljs.git
+Author:     Krishnan Anantheswaran <kananthmail-github@yahoo.com>
+
+Package:    istanbul-lib-report
+Version:    3.0.1
+License:    BSD-3-Clause
+Repository: git+ssh://git@github.com/istanbuljs/istanbuljs.git
+Author:     Krishnan Anantheswaran <kananthmail-github@yahoo.com>
+
+Package:    istanbul-lib-source-maps
+Version:    5.0.6
+License:    BSD-3-Clause
+Repository: git+ssh://git@github.com/istanbuljs/istanbuljs.git
+Author:     Krishnan Anantheswaran <kananthmail-github@yahoo.com>
+
+Package:    istanbul-reports
+Version:    3.2.0
+License:    BSD-3-Clause
+Repository: git+ssh://git@github.com/istanbuljs/istanbuljs.git
+Author:     Krishnan Anantheswaran <kananthmail-github@yahoo.com>
+
+Package:    iterare
+Version:    1.2.1
+License:    ISC
+Repository: https://github.com/felixfbecker/iterare
+Author:     Felix Becker <felix.b@outlook.com>
+
+Package:    jackspeak
+Version:    3.4.3
+License:    BlueOak-1.0.0
+Repository: git+https://github.com/isaacs/jackspeak.git
+Author:     Isaac Z. Schlueter <i@izs.me>
+
+Package:    jest
+Version:    29.7.0
+License:    MIT
+Repository: https://github.com/jestjs/jest.git
+
+Package:    jju
+Version:    1.4.0
+License:    MIT
+Repository: git://github.com/rlidwka/jju
+Author:     Alex Kocharin
+
+Package:    js-beautify
+Version:    1.15.4
+License:    MIT
+Repository: git://github.com/beautifier/js-beautify.git
+Author:     Einar Lielmanis <einar@beautifier.io>
+
+Package:    js-cookie
+Version:    3.0.5
+License:    MIT
+Repository: git://github.com/js-cookie/js-cookie.git
+Author:     Klaus Hartl
+
+Package:    js-sdsl
+Version:    4.3.0
+License:    MIT
+Repository: https://github.com/js-sdsl/js-sdsl.git
+Author:     ZLY201
+
+Package:    js-tokens
+Version:    4.0.0
+License:    MIT
+Repository: lydell/js-tokens
+Author:     Simon Lydell
+
+Package:    js-tokens
+Version:    9.0.1
+License:    MIT
+Repository: lydell/js-tokens
+Author:     Simon Lydell
+
+Package:    js-yaml
+Version:    4.1.0
+License:    MIT
+Repository: nodeca/js-yaml
+Author:     Vladimir Zapparov <dervus.grim@gmail.com>
+
+Package:    js-yaml
+Version:    4.1.1
+License:    MIT
+Repository: nodeca/js-yaml
+Author:     Vladimir Zapparov <dervus.grim@gmail.com>
+
+Package:    jsbn
+Version:    0.1.1
+License:    MIT
+Repository: https://github.com/andyperlitch/jsbn.git
+Author:     Tom Wu
+
+Package:    jsdom
+Version:    22.1.0
+License:    MIT
+Repository: jsdom/jsdom
+
+Package:    json-buffer
+Version:    3.0.1
+License:    MIT
+Repository: git://github.com/dominictarr/json-buffer.git
+Author:     Dominic Tarr <dominic.tarr@gmail.com> (http://dominictarr.com)
+
+Package:    json-schema-traverse
+Version:    0.4.1
+License:    MIT
+Repository: git+https://github.com/epoberezkin/json-schema-traverse.git
+Author:     Evgeny Poberezkin
+
+Package:    json-stable-stringify-without-jsonify
+Version:    1.0.1
+License:    MIT
+Repository: git://github.com/samn/json-stable-stringify.git
+Author:     James Halliday
+
+Package:    jsonfile
+Version:    4.0.0
+License:    MIT
+Repository: git@github.com:jprichardson/node-jsonfile.git
+Author:     JP Richardson <jprichardson@gmail.com>
+
+Package:    jsonwebtoken
+Version:    9.0.2
+License:    MIT
+Repository: https://github.com/auth0/node-jsonwebtoken
+Author:     auth0
+
+Package:    jszip
+Version:    3.10.2
+License:    (MIT OR GPL-3.0-or-later)
+Repository: https://github.com/Stuk/jszip.git
+Author:     Stuart Knightley <stuart@stuartk.com>
+
+Package:    jwa
+Version:    1.4.2
+License:    MIT
+Repository: git://github.com/brianloveswords/node-jwa.git
+Author:     Brian J. Brennan <brianloveswords@gmail.com>
+
+Package:    jws
+Version:    3.2.3
+License:    MIT
+Repository: git://github.com/brianloveswords/node-jws.git
+Author:     Brian J Brennan
+
+Package:    keyv
+Version:    4.5.4
+License:    MIT
+Repository: git+https://github.com/jaredwray/keyv.git
+Author:     Jared Wray <me@jaredwray.com> (http://jaredwray.com)
+
+Package:    kind-of
+Version:    6.0.3
+License:    MIT
+Repository: jonschlinkert/kind-of
+Author:     Jon Schlinkert (https://github.com/jonschlinkert)
+
+Package:    kolorist
+Version:    1.8.0
+License:    MIT
+Repository: https://github.com/marvinhagemeister/kolorist.git
+Author:     Marvin Hagemeister <hello@marvinh.dev>
+
+Package:    konva
+Version:    9.3.22
+License:    MIT
+Repository: git://github.com/konvajs/konva.git
+Author:     Anton Lavrenov
+
+Package:    kuler
+Version:    2.0.0
+License:    MIT
+Repository: https://github.com/3rd-Eden/kuler
+Author:     Arnout Kazemier
+
+Package:    lazystream
+Version:    1.0.1
+License:    MIT
+Repository: https://github.com/jpommerening/node-lazystream.git
+Author:     Jonas Pommerening
+
+Package:    leaflet
+Version:    1.9.4
+License:    BSD-2-Clause
+Repository: git://github.com/Leaflet/Leaflet.git
+
+Package:    levn
+Version:    0.4.1
+License:    MIT
+Repository: git://github.com/gkz/levn.git
+Author:     George Zahariev <z@georgezahariev.com>
+
+Package:    libphonenumber-js
+Version:    1.13.9
+License:    MIT
+Repository: git+https://gitlab.com/catamphetamine/libphonenumber-js.git
+Author:     catamphetamine <purecatamphetamine@gmail.com>
+
+Package:    lie
+Version:    3.3.0
+License:    MIT
+Repository: https://github.com/calvinmetcalf/lie.git
+
+Package:    local-pkg
+Version:    0.4.3
+License:    MIT
+Repository: git+https://github.com/antfu/local-pkg.git
+Author:     Anthony Fu <anthonyfu117@hotmail.com>
+
+Package:    local-pkg
+Version:    0.5.1
+License:    MIT
+Repository: git+https://github.com/antfu/local-pkg.git
+Author:     Anthony Fu <anthonyfu117@hotmail.com>
+
+Package:    local-pkg
+Version:    1.1.2
+License:    MIT
+Repository: git+https://github.com/antfu-collective/local-pkg.git
+Author:     Anthony Fu <anthonyfu117@hotmail.com>
+
+Package:    locate-path
+Version:    6.0.0
+License:    MIT
+Repository: sindresorhus/locate-path
+Author:     Sindre Sorhus
+
+Package:    lodash
+Version:    4.17.21
+License:    MIT
+Repository: lodash/lodash
+Author:     John-David Dalton <john.david.dalton@gmail.com>
+
+Package:    lodash
+Version:    4.17.23
+License:    MIT
+Repository: lodash/lodash
+Author:     John-David Dalton <john.david.dalton@gmail.com>
+
+Package:    lodash
+Version:    4.18.1
+License:    MIT
+Repository: lodash/lodash
+Author:     John-David Dalton <john.david.dalton@gmail.com>
+
+Package:    lodash-es
+Version:    4.18.1
+License:    MIT
+Repository: lodash/lodash
+Author:     John-David Dalton <john.david.dalton@gmail.com>
+
+Package:    lodash.camelcase
+Version:    4.3.0
+License:    MIT
+Repository: lodash/lodash
+Author:     John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)
+
+Package:    lodash.get
+Version:    4.4.2
+License:    MIT
+Repository: lodash/lodash
+Author:     John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)
+
+Package:    lodash.includes
+Version:    4.3.0
+License:    MIT
+Repository: lodash/lodash
+Author:     John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)
+
+Package:    lodash.isboolean
+Version:    3.0.3
+License:    MIT
+Repository: lodash/lodash
+Author:     John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)
+
+Package:    lodash.isequal
+Version:    4.5.0
+License:    MIT
+Repository: lodash/lodash
+Author:     John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)
+
+Package:    lodash.isinteger
+Version:    4.0.4
+License:    MIT
+Repository: lodash/lodash
+Author:     John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)
+
+Package:    lodash.isnumber
+Version:    3.0.3
+License:    MIT
+Repository: lodash/lodash
+Author:     John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)
+
+Package:    lodash.isplainobject
+Version:    4.0.6
+License:    MIT
+Repository: lodash/lodash
+Author:     John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)
+
+Package:    lodash.isstring
+Version:    4.0.1
+License:    MIT
+Repository: lodash/lodash
+Author:     John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)
+
+Package:    lodash.merge
+Version:    4.6.2
+License:    MIT
+Repository: lodash/lodash
+Author:     John-David Dalton <john.david.dalton@gmail.com>
+
+Package:    lodash.once
+Version:    4.1.1
+License:    MIT
+Repository: lodash/lodash
+Author:     John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)
+
+Package:    lodash.partition
+Version:    4.6.0
+License:    MIT
+Repository: lodash/lodash
+Author:     John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)
+
+Package:    lodash.sortby
+Version:    4.7.0
+License:    MIT
+Repository: lodash/lodash
+Author:     John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)
+
+Package:    logform
+Version:    2.7.0
+License:    MIT
+Repository: git+https://github.com/winstonjs/logform.git
+Author:     Charlie Robbins <charlie.robbins@gmail.com>
+
+Package:    long
+Version:    5.3.2
+License:    Apache-2.0
+Repository: https://github.com/dcodeIO/long.js.git
+Author:     Daniel Wirtz <dcode@dcode.io>
+
+Package:    loupe
+Version:    2.3.7
+License:    MIT
+Repository: https://github.com/chaijs/loupe
+Author:     Veselin Todorov <hi@vesln.com>
+
+Package:    lru-cache
+Version:    10.4.3
+License:    ISC
+Repository: git://github.com/isaacs/node-lru-cache.git
+Author:     Isaac Z. Schlueter <i@izs.me>
+
+Package:    lru-cache
+Version:    6.0.0
+License:    ISC
+Repository: git://github.com/isaacs/node-lru-cache.git
+Author:     Isaac Z. Schlueter <i@izs.me>
+
+Package:    lru.min
+Version:    1.1.4
+License:    MIT
+Repository: git+https://github.com/wellwelwel/lru.min.git
+Author:     https://github.com/wellwelwel
+
+Package:    luxon
+Version:    3.3.0
+License:    MIT
+Repository: https://github.com/moment/luxon
+Author:     Isaac Cambron
+
+Package:    lz-string
+Version:    1.5.0
+License:    MIT
+Repository: https://github.com/pieroxy/lz-string.git
+Author:     pieroxy <pieroxy@pieroxy.net>
+
+Package:    magic-string
+Version:    0.30.21
+License:    MIT
+Repository: git+https://github.com/Rich-Harris/magic-string.git
+Author:     Rich Harris
+
+Package:    magicast
+Version:    0.3.5
+License:    MIT
+Repository: unjs/magicast
+
+Package:    make-dir
+Version:    4.0.0
+License:    MIT
+Repository: sindresorhus/make-dir
+Author:     Sindre Sorhus
+
+Package:    make-error
+Version:    1.3.6
+License:    ISC
+Repository: git://github.com/JsCommunity/make-error.git
+Author:     Julien Fontanet <julien.fontanet@isonoe.net>
+
+Package:    make-fetch-happen
+Version:    9.1.0
+License:    ISC
+Repository: https://github.com/npm/make-fetch-happen
+Author:     Kat Marchán
+
+Package:    make-plural
+Version:    7.5.0
+License:    Unicode-DFS-2016
+Repository: https://github.com/eemeli/make-plural.git
+Author:     Eemeli Aro <eemeli@gmail.com>
+
+Package:    marked
+Version:    18.0.9
+License:    MIT
+Repository: git+https://github.com/markedjs/marked.git
+Author:     Christopher Jeffrey
+
+Package:    math-intrinsics
+Version:    1.1.0
+License:    MIT
+Repository: git+https://github.com/es-shims/math-intrinsics.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    media-typer
+Version:    0.3.0
+License:    MIT
+Repository: jshttp/media-typer
+Author:     Douglas Christopher Wilson <doug@somethingdoug.com>
+
+Package:    merge-descriptors
+Version:    1.0.3
+License:    MIT
+Repository: sindresorhus/merge-descriptors
+Author:     Jonathan Ong
+
+Package:    merge-stream
+Version:    2.0.0
+License:    MIT
+Repository: grncdr/merge-stream
+Author:     Stephen Sugden <me@stephensugden.com>
+
+Package:    merge2
+Version:    1.4.1
+License:    MIT
+Repository: git@github.com:teambition/merge2.git
+
+Package:    methods
+Version:    1.1.2
+License:    MIT
+Repository: jshttp/methods
+
+Package:    micromatch
+Version:    4.0.8
+License:    MIT
+Repository: micromatch/micromatch
+Author:     Jon Schlinkert (https://github.com/jonschlinkert)
+
+Package:    mime
+Version:    1.6.0
+License:    MIT
+Repository: https://github.com/broofa/node-mime
+Author:     Robert Kieffer
+
+Package:    mime-db
+Version:    1.52.0
+License:    MIT
+Repository: jshttp/mime-db
+
+Package:    mime-types
+Version:    2.1.35
+License:    MIT
+Repository: jshttp/mime-types
+
+Package:    mimic-fn
+Version:    4.0.0
+License:    MIT
+Repository: sindresorhus/mimic-fn
+Author:     Sindre Sorhus
+
+Package:    mimic-response
+Version:    3.1.0
+License:    MIT
+Repository: sindresorhus/mimic-response
+Author:     Sindre Sorhus
+
+Package:    minimatch
+Version:    3.0.8
+License:    ISC
+Repository: git://github.com/isaacs/minimatch.git
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me)
+
+Package:    minimatch
+Version:    3.1.5
+License:    ISC
+Repository: git://github.com/isaacs/minimatch.git
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me)
+
+Package:    minimatch
+Version:    9.0.3
+License:    ISC
+Repository: git://github.com/isaacs/minimatch.git
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me)
+
+Package:    minimatch
+Version:    9.0.9
+License:    ISC
+Repository: git://github.com/isaacs/minimatch.git
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me)
+
+Package:    minimist
+Version:    1.2.8
+License:    MIT
+Repository: git://github.com/minimistjs/minimist.git
+Author:     James Halliday
+
+Package:    minipass
+Version:    3.3.6
+License:    ISC
+Repository: git+https://github.com/isaacs/minipass.git
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)
+
+Package:    minipass
+Version:    7.1.3
+License:    BlueOak-1.0.0
+Repository: https://github.com/isaacs/minipass
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)
+
+Package:    minipass-collect
+Version:    1.0.2
+License:    ISC
+Author:     Isaac Z. Schlueter <i@izs.me> (https://izs.me)
+
+Package:    minipass-fetch
+Version:    1.4.1
+License:    MIT
+Repository: git+https://github.com/npm/minipass-fetch.git
+
+Package:    minipass-flush
+Version:    1.0.7
+License:    BlueOak-1.0.0
+Repository: git+https://github.com/isaacs/minipass-flush.git
+Author:     Isaac Z. Schlueter <i@izs.me> (https://izs.me)
+
+Package:    minipass-pipeline
+Version:    1.2.4
+License:    ISC
+Author:     Isaac Z. Schlueter <i@izs.me> (https://izs.me)
+
+Package:    minipass-sized
+Version:    1.0.3
+License:    ISC
+Repository: git+https://github.com/isaacs/minipass-sized.git
+Author:     Isaac Z. Schlueter <i@izs.me> (https://izs.me)
+
+Package:    minizlib
+Version:    2.1.2
+License:    MIT
+Repository: git+https://github.com/isaacs/minizlib.git
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)
+
+Package:    mkdirp
+Version:    1.0.4
+License:    MIT
+Repository: https://github.com/isaacs/node-mkdirp.git
+
+Package:    mkdirp-classic
+Version:    0.5.3
+License:    MIT
+Repository: https://github.com/mafintosh/mkdirp-classic.git
+Author:     Mathias Buus (@mafintosh)
+
+Package:    mlly
+Version:    1.8.2
+License:    MIT
+Repository: unjs/mlly
+
+Package:    mockdate
+Version:    3.0.5
+License:    MIT
+Repository: https://github.com/boblauer/MockDate.git
+Author:     Bob Lauer <rlauer@gmail.com>
+
+Package:    modbus-serial
+Version:    8.0.25
+License:    ISC
+Repository: git+https://github.com/yaacov/node-modbus-serial.git
+Author:     Yaacov Zamir <kobi.zamir@gmail.com>
+
+Package:    moment
+Version:    2.30.1
+License:    MIT
+Repository: https://github.com/moment/moment.git
+Author:     Iskren Ivov Chernev <iskren.chernev@gmail.com> (https://github.com/ichernev)
+
+Package:    moo
+Version:    0.5.3
+License:    BSD-3-Clause
+Repository: https://github.com/tjvr/moo.git
+Author:     Tim Radvan <tim@tjvr.org>
+
+Package:    mqtt
+Version:    5.15.2
+License:    MIT
+Repository: git://github.com/mqttjs/MQTT.js.git
+
+Package:    mqtt-packet
+Version:    9.0.2
+License:    MIT
+Repository: https://github.com/mqttjs/mqtt-packet.git
+
+Package:    ms
+Version:    2.1.3
+License:    MIT
+Repository: vercel/ms
+
+Package:    muggle-string
+Version:    0.3.1
+License:    MIT
+Repository: https://github.com/johnsoncodehk/muggle-string.git
+
+Package:    muggle-string
+Version:    0.4.1
+License:    MIT
+Repository: https://github.com/johnsoncodehk/muggle-string.git
+
+Package:    multer
+Version:    2.0.2
+License:    MIT
+Repository: expressjs/multer
+
+Package:    multicast-dns
+Version:    7.2.5
+License:    MIT
+Repository: https://github.com/mafintosh/multicast-dns.git
+Author:     Mathias Buus (@mafintosh)
+
+Package:    mysql2
+Version:    3.23.0
+License:    MIT
+Repository: git+https://github.com/sidorares/node-mysql2.git
+Author:     Andrey Sidorov <andrey.sidorov@gmail.com>
+
+Package:    naive-ui
+Version:    2.44.1
+License:    MIT
+Repository: https://github.com/tusen-ai/naive-ui
+Author:     07akioni
+
+Package:    named-placeholders
+Version:    1.1.6
+License:    MIT
+Repository: https://github.com/mysqljs/named-placeholders
+Author:     Andrey Sidorov <sidorares@yandex.com>
+
+Package:    nanoid
+Version:    3.3.11
+License:    MIT
+Repository: ai/nanoid
+Author:     Andrey Sitnik <andrey@sitnik.ru>
+
+Package:    napi-build-utils
+Version:    2.0.0
+License:    MIT
+Repository: git+https://github.com/inspiredware/napi-build-utils.git
+Author:     Jim Schlight
+
+Package:    natural-compare
+Version:    1.4.0
+License:    MIT
+Repository: git://github.com/litejs/natural-compare-lite.git
+Author:     Lauri Rooden (https://github.com/litejs/natural-compare-lite)
+
+Package:    negotiator
+Version:    0.6.4
+License:    MIT
+Repository: jshttp/negotiator
+
+Package:    nest-winston
+Version:    1.10.2
+License:    MIT
+Repository: git+https://github.com/gremo/nest-winston.git
+Author:     Marco Polichetti <gremo1982@gmail.com>
+
+Package:    nestjs-i18n
+Version:    10.8.5
+License:    MIT
+Repository: https://github.com/ToonvanStrijp/nestjs-i18n
+Author:     Toon van Strijp
+
+Package:    node-abi
+Version:    3.94.0
+License:    MIT
+Repository: git+https://github.com/electron/node-abi.git
+Author:     Lukas Geiger
+
+Package:    node-addon-api
+Version:    7.1.1
+License:    MIT
+Repository: git://github.com/nodejs/node-addon-api.git
+
+Package:    node-addon-api
+Version:    8.3.0
+License:    MIT
+Repository: git://github.com/nodejs/node-addon-api.git
+
+Package:    node-cron
+Version:    3.0.3
+License:    ISC
+Repository: git+https://github.com/merencia/node-cron.git
+Author:     Lucas Merencia
+
+Package:    node-fetch
+Version:    2.7.0
+License:    MIT
+Repository: https://github.com/bitinn/node-fetch.git
+Author:     David Frank
+
+Package:    node-gyp
+Version:    12.4.0
+License:    MIT
+Repository: git://github.com/nodejs/node-gyp.git
+Author:     Nathan Rajlich <nathan@tootallnate.net> (http://tootallnate.net)
+
+Package:    node-gyp-build
+Version:    4.8.4
+License:    MIT
+Repository: https://github.com/prebuild/node-gyp-build.git
+Author:     Mathias Buus (@mafintosh)
+
+Package:    node-opcua
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-address-space
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-address-space-base
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-address-space-for-conformance-testing
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-aggregates
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-alarm-condition
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-assert
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-basic-types
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-binary-stream
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-buffer-utils
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-certificate-manager
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-chunkmanager
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-client
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-client-dynamic-extension-object
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-client-proxy
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-common
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-constants
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-crypto
+Version:    5.3.6
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua-crypto.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-data-access
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-data-model
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-data-value
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-date-time
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-debug
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-enum
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-extension-object
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-factory
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-guid
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-hostname
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-nodeid
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-nodeset-ua
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon <etienne.rossignon@sterfive.com>
+
+Package:    node-opcua-nodesets
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-numeric-range
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-object-registry
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-packet-analyzer
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-packet-assembler
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-pki
+Version:    6.18.0
+License:    MIT
+Repository: https://github.com/node-opcua/node-opcua-pki.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-pseudo-session
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-schemas
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-secure-channel
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-server
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-server-discovery
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-service-browse
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-service-call
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-service-discovery
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-service-endpoints
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-service-filter
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-service-history
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-service-node-management
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-service-query
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-service-read
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-service-register-node
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-service-secure-channel
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-service-session
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-service-subscription
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-service-translate-browse-path
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-service-write
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-status-code
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-transport
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-types
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-utils
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-variant
+Version:    2.175.1
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-vendor-diagnostic
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    node-opcua-xml2json
+Version:    2.175.2
+License:    MIT
+Repository: git://github.com/node-opcua/node-opcua.git
+Author:     Etienne Rossignon
+
+Package:    nopt
+Version:    7.2.1
+License:    ISC
+Repository: git+https://github.com/npm/nopt.git
+Author:     GitHub Inc.
+
+Package:    nopt
+Version:    9.0.0
+License:    ISC
+Repository: git+https://github.com/npm/nopt.git
+Author:     GitHub Inc.
+
+Package:    normalize-path
+Version:    3.0.0
+License:    MIT
+Repository: jonschlinkert/normalize-path
+Author:     Jon Schlinkert (https://github.com/jonschlinkert)
+
+Package:    npm-run-path
+Version:    5.3.0
+License:    MIT
+Repository: sindresorhus/npm-run-path
+Author:     Sindre Sorhus
+
+Package:    npmlog
+Version:    6.0.2
+License:    ISC
+Repository: https://github.com/npm/npmlog.git
+Author:     GitHub Inc.
+
+Package:    nth-check
+Version:    2.1.1
+License:    BSD-2-Clause
+Repository: https://github.com/fb55/nth-check
+Author:     Felix Boehm <me@feedic.com>
+
+Package:    number-allocator
+Version:    1.0.14
+License:    MIT
+Repository: git+https://github.com/redboltz/number-allocator.git
+Author:     Takatoshi Kondo
+
+Package:    nwsapi
+Version:    2.2.28
+License:    MIT
+Repository: git+https://github.com/dperini/nwsapi.git
+Author:     Diego Perini
+
+Package:    object-assign
+Version:    4.1.1
+License:    MIT
+Repository: sindresorhus/object-assign
+Author:     Sindre Sorhus
+
+Package:    object-hash
+Version:    3.0.0
+License:    MIT
+Repository: https://github.com/puleos/object-hash
+Author:     Scott Puleo <puleos@gmail.com>
+
+Package:    object-inspect
+Version:    1.13.4
+License:    MIT
+Repository: git://github.com/inspect-js/object-inspect.git
+Author:     James Halliday
+
+Package:    object-is
+Version:    1.1.6
+License:    MIT
+Repository: git://github.com/es-shims/object-is.git
+Author:     Jordan Harband
+
+Package:    object-keys
+Version:    1.1.1
+License:    MIT
+Repository: git://github.com/ljharb/object-keys.git
+Author:     Jordan Harband
+
+Package:    object.assign
+Version:    4.1.7
+License:    MIT
+Repository: git://github.com/ljharb/object.assign.git
+Author:     Jordan Harband
+
+Package:    on-finished
+Version:    2.4.1
+License:    MIT
+Repository: jshttp/on-finished
+
+Package:    on-headers
+Version:    1.1.0
+License:    MIT
+Repository: jshttp/on-headers
+Author:     Douglas Christopher Wilson <doug@somethingdoug.com>
+
+Package:    once
+Version:    1.4.0
+License:    ISC
+Repository: git://github.com/isaacs/once
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)
+
+Package:    one-time
+Version:    1.0.0
+License:    MIT
+Repository: https://github.com/3rd-Eden/one-time.git
+Author:     Arnout Kazemier
+
+Package:    onetime
+Version:    6.0.0
+License:    MIT
+Repository: sindresorhus/onetime
+Author:     Sindre Sorhus
+
+Package:    optionator
+Version:    0.9.4
+License:    MIT
+Repository: git://github.com/gkz/optionator.git
+Author:     George Zahariev <z@georgezahariev.com>
+
+Package:    oracledb
+Version:    6.10.0
+License:    (Apache-2.0 OR UPL-1.0)
+Repository: git://github.com/oracle/node-oracledb.git
+
+Package:    p-limit
+Version:    3.1.0
+License:    MIT
+Repository: sindresorhus/p-limit
+Author:     Sindre Sorhus
+
+Package:    p-limit
+Version:    4.0.0
+License:    MIT
+Repository: sindresorhus/p-limit
+Author:     Sindre Sorhus
+
+Package:    p-limit
+Version:    5.0.0
+License:    MIT
+Repository: sindresorhus/p-limit
+Author:     Sindre Sorhus
+
+Package:    p-locate
+Version:    5.0.0
+License:    MIT
+Repository: sindresorhus/p-locate
+Author:     Sindre Sorhus
+
+Package:    p-map
+Version:    4.0.0
+License:    MIT
+Repository: sindresorhus/p-map
+Author:     Sindre Sorhus
+
+Package:    package-json-from-dist
+Version:    1.0.1
+License:    BlueOak-1.0.0
+Repository: git+https://github.com/isaacs/package-json-from-dist.git
+Author:     Isaac Z. Schlueter <i@izs.me> (https://izs.me)
+
+Package:    pako
+Version:    1.0.11
+License:    (MIT AND Zlib)
+Repository: nodeca/pako
+
+Package:    parent-module
+Version:    1.0.1
+License:    MIT
+Repository: sindresorhus/parent-module
+Author:     Sindre Sorhus
+
+Package:    parse5
+Version:    7.3.0
+License:    MIT
+Repository: git://github.com/inikulin/parse5.git
+Author:     Ivan Nikulin <ifaaan@gmail.com> (https://github.com/inikulin)
+
+Package:    parseurl
+Version:    1.3.3
+License:    MIT
+Repository: pillarjs/parseurl
+
+Package:    passport
+Version:    0.7.0
+License:    MIT
+Repository: git://github.com/jaredhanson/passport.git
+Author:     Jared Hanson
+
+Package:    passport-jwt
+Version:    4.0.1
+License:    MIT
+Repository: https://github.com/mikenicholson/passport-jwt.git
+Author:     Mike Nicholson
+
+Package:    passport-local
+Version:    1.0.0
+License:    MIT
+Repository: git://github.com/jaredhanson/passport-local.git
+Author:     Jared Hanson
+
+Package:    passport-strategy
+Version:    1.0.0
+License:    MIT
+Repository: git://github.com/jaredhanson/passport-strategy.git
+Author:     Jared Hanson
+
+Package:    path-browserify
+Version:    1.0.1
+License:    MIT
+Repository: git://github.com/browserify/path-browserify.git
+Author:     James Halliday
+
+Package:    path-exists
+Version:    4.0.0
+License:    MIT
+Repository: sindresorhus/path-exists
+Author:     Sindre Sorhus
+
+Package:    path-is-absolute
+Version:    1.0.1
+License:    MIT
+Repository: sindresorhus/path-is-absolute
+Author:     Sindre Sorhus
+
+Package:    path-key
+Version:    3.1.1
+License:    MIT
+Repository: sindresorhus/path-key
+Author:     Sindre Sorhus
+
+Package:    path-key
+Version:    4.0.0
+License:    MIT
+Repository: sindresorhus/path-key
+Author:     Sindre Sorhus
+
+Package:    path-parse
+Version:    1.0.7
+License:    MIT
+Repository: https://github.com/jbgutierrez/path-parse.git
+Author:     Javier Blanco <http://jbgutierrez.info>
+
+Package:    path-scurry
+Version:    1.11.1
+License:    BlueOak-1.0.0
+Repository: git+https://github.com/isaacs/path-scurry
+Author:     Isaac Z. Schlueter <i@izs.me> (https://blog.izs.me)
+
+Package:    path-to-regexp
+Version:    3.3.0
+License:    MIT
+Repository: https://github.com/pillarjs/path-to-regexp.git
+
+Package:    path-type
+Version:    4.0.0
+License:    MIT
+Repository: sindresorhus/path-type
+Author:     Sindre Sorhus
+
+Package:    pathe
+Version:    1.1.2
+License:    MIT
+Repository: unjs/pathe
+
+Package:    pathe
+Version:    2.0.3
+License:    MIT
+Repository: unjs/pathe
+
+Package:    pathval
+Version:    1.1.1
+License:    MIT
+Repository: git+ssh://git@github.com/chaijs/pathval.git
+Author:     Veselin Todorov <hi@vesln.com>
+
+Package:    pause
+Version:    0.0.1
+License:    UNKNOWN
+Author:     TJ Holowaychuk <tj@vision-media.ca>
+
+Package:    pend
+Version:    1.2.0
+License:    MIT
+Repository: git://github.com/andrewrk/node-pend.git
+Author:     Andrew Kelley <superjoe30@gmail.com>
+
+Package:    picocolors
+Version:    1.1.1
+License:    ISC
+Repository: alexeyraspopov/picocolors
+Author:     Alexey Raspopov
+
+Package:    picomatch
+Version:    2.3.2
+License:    MIT
+Repository: micromatch/picomatch
+Author:     Jon Schlinkert (https://github.com/jonschlinkert)
+
+Package:    picomatch
+Version:    4.0.4
+License:    MIT
+Repository: micromatch/picomatch
+Author:     Jon Schlinkert (https://github.com/jonschlinkert)
+
+Package:    picomatch
+Version:    4.0.5
+License:    MIT
+Repository: micromatch/picomatch
+Author:     Jon Schlinkert (https://github.com/jonschlinkert)
+
+Package:    pinia
+Version:    2.3.1
+License:    MIT
+Repository: git+https://github.com/vuejs/pinia.git
+Author:     Eduardo San Martin Morote
+
+Package:    pinyin-pro
+Version:    3.28.2
+License:    MIT
+Repository: git+https://github.com/zh-lx/pinyin-pro.git
+Author:     zh-lx
+
+Package:    pkg-types
+Version:    1.3.1
+License:    MIT
+Repository: unjs/pkg-types
+
+Package:    pkg-types
+Version:    2.3.1
+License:    MIT
+Repository: unjs/pkg-types
+
+Package:    playwright
+Version:    1.60.0
+License:    Apache-2.0
+Repository: git+https://github.com/microsoft/playwright.git
+Author:     Microsoft Corporation
+
+Package:    playwright-core
+Version:    1.60.0
+License:    Apache-2.0
+Repository: git+https://github.com/microsoft/playwright.git
+Author:     Microsoft Corporation
+
+Package:    possible-typed-array-names
+Version:    1.1.0
+License:    MIT
+Repository: git+https://github.com/ljharb/possible-typed-array-names.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    postcss
+Version:    8.5.10
+License:    MIT
+Repository: postcss/postcss
+Author:     Andrey Sitnik <andrey@sitnik.es>
+
+Package:    postcss-selector-parser
+Version:    6.1.2
+License:    MIT
+Repository: postcss/postcss-selector-parser
+
+Package:    prebuild-install
+Version:    7.1.3
+License:    MIT
+Repository: https://github.com/prebuild/prebuild-install.git
+Author:     Mathias Buus (@mafintosh)
+
+Package:    precond
+Version:    0.2.3
+License:    UNKNOWN
+Repository: https://github.com/MathieuTurcotte/node-precond.git
+Author:     Mathieu Turcotte <turcotte.mat@gmail.com>
+
+Package:    prelude-ls
+Version:    1.2.1
+License:    MIT
+Repository: git://github.com/gkz/prelude-ls.git
+Author:     George Zahariev <z@georgezahariev.com>
+
+Package:    prettier
+Version:    3.9.5
+License:    MIT
+Repository: prettier/prettier
+Author:     James Long
+
+Package:    pretty-format
+Version:    27.5.1
+License:    MIT
+Repository: https://github.com/facebook/jest.git
+Author:     James Kyle <me@thejameskyle.com>
+
+Package:    pretty-format
+Version:    29.7.0
+License:    MIT
+Repository: https://github.com/jestjs/jest.git
+Author:     James Kyle <me@thejameskyle.com>
+
+Package:    proc-log
+Version:    6.1.0
+License:    ISC
+Repository: git+https://github.com/npm/proc-log.git
+Author:     GitHub Inc.
+
+Package:    process
+Version:    0.11.10
+License:    MIT
+Repository: git://github.com/shtylman/node-process.git
+Author:     Roman Shtylman <shtylman@gmail.com>
+
+Package:    process-nextick-args
+Version:    2.0.1
+License:    MIT
+Repository: https://github.com/calvinmetcalf/process-nextick-args.git
+
+Package:    promise-inflight
+Version:    1.0.1
+License:    ISC
+Repository: git+https://github.com/iarna/promise-inflight.git
+Author:     Rebecca Turner <me@re-becca.org> (http://re-becca.org/)
+
+Package:    promise-retry
+Version:    2.0.1
+License:    MIT
+Repository: git://github.com/IndigoUnited/node-promise-retry.git
+Author:     IndigoUnited <hello@indigounited.com> (http://indigounited.com)
+
+Package:    proto-list
+Version:    1.2.4
+License:    ISC
+Repository: https://github.com/isaacs/proto-list
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)
+
+Package:    proxy-addr
+Version:    2.0.7
+License:    MIT
+Repository: jshttp/proxy-addr
+Author:     Douglas Christopher Wilson <doug@somethingdoug.com>
+
+Package:    proxy-from-env
+Version:    2.1.0
+License:    MIT
+Repository: git+https://github.com/Rob--W/proxy-from-env.git
+Author:     Rob Wu <rob@robwu.nl> (https://robwu.nl/)
+
+Package:    psl
+Version:    1.15.0
+License:    MIT
+Repository: git@github.com:lupomontero/psl.git
+Author:     Lupo Montero <lupomontero@gmail.com> (https://lupomontero.com/)
+
+Package:    pump
+Version:    3.0.4
+License:    MIT
+Repository: git://github.com/mafintosh/pump.git
+Author:     Mathias Buus Madsen <mathiasbuus@gmail.com>
+
+Package:    punycode
+Version:    2.3.1
+License:    MIT
+Repository: https://github.com/mathiasbynens/punycode.js.git
+Author:     Mathias Bynens
+
+Package:    pvtsutils
+Version:    1.3.6
+License:    MIT
+Repository: git+https://github.com/PeculiarVentures/pvtsutils
+Author:     PeculiarVentures
+
+Package:    pvutils
+Version:    1.1.5
+License:    MIT
+Repository: https://github.com/PeculiarVentures/pvutils.git
+Author:     Yury Strozhevsky
+
+Package:    qs
+Version:    6.14.2
+License:    BSD-3-Clause
+Repository: https://github.com/ljharb/qs.git
+
+Package:    quansync
+Version:    0.2.11
+License:    MIT
+Repository: git+https://github.com/quansync-dev/quansync.git
+Author:     Anthony Fu <anthonyfu117@hotmail.com>
+
+Package:    querystringify
+Version:    2.2.0
+License:    MIT
+Repository: https://github.com/unshiftio/querystringify
+Author:     Arnout Kazemier
+
+Package:    queue-microtask
+Version:    1.2.3
+License:    MIT
+Repository: git://github.com/feross/queue-microtask.git
+Author:     Feross Aboukhadijeh
+
+Package:    range-parser
+Version:    1.2.1
+License:    MIT
+Repository: jshttp/range-parser
+Author:     TJ Holowaychuk <tj@vision-media.ca> (http://tjholowaychuk.com)
+
+Package:    raw-body
+Version:    2.5.3
+License:    MIT
+Repository: stream-utils/raw-body
+Author:     Jonathan Ong <me@jongleberry.com> (http://jongleberry.com)
+
+Package:    rc
+Version:    1.2.8
+License:    (BSD-2-Clause OR MIT OR Apache-2.0)
+Repository: https://github.com/dominictarr/rc.git
+Author:     Dominic Tarr <dominic.tarr@gmail.com> (dominictarr.com)
+
+Package:    react-is
+Version:    17.0.2
+License:    MIT
+Repository: https://github.com/facebook/react.git
+
+Package:    react-is
+Version:    18.3.1
+License:    MIT
+Repository: https://github.com/facebook/react.git
+
+Package:    readable-stream
+Version:    2.3.8
+License:    MIT
+Repository: git://github.com/nodejs/readable-stream
+
+Package:    readable-stream
+Version:    4.7.0
+License:    MIT
+Repository: git://github.com/nodejs/readable-stream
+
+Package:    readdir-glob
+Version:    1.1.3
+License:    Apache-2.0
+Repository: git://github.com/Yqnn/node-readdir-glob.git
+Author:     Yann Armelin
+
+Package:    readdirp
+Version:    3.6.0
+License:    MIT
+Repository: git://github.com/paulmillr/readdirp.git
+Author:     Thorsten Lorenz <thlorenz@gmx.de> (thlorenz.com)
+
+Package:    readdirp
+Version:    4.1.2
+License:    MIT
+Repository: git://github.com/paulmillr/readdirp.git
+Author:     Thorsten Lorenz <thlorenz@gmx.de> (thlorenz.com)
+
+Package:    redis-errors
+Version:    1.2.0
+License:    MIT
+Repository: git+https://github.com/NodeRedis/redis-errors.git
+Author:     Ruben Bridgewater
+
+Package:    redis-parser
+Version:    3.0.0
+License:    MIT
+Repository: git+https://github.com/NodeRedis/node-redis-parser.git
+Author:     Ruben Bridgewater
+
+Package:    reflect-metadata
+Version:    0.1.14
+License:    Apache-2.0
+Repository: https://github.com/rbuckton/reflect-metadata.git
+Author:     Ron Buckton
+
+Package:    regexp.prototype.flags
+Version:    1.5.4
+License:    MIT
+Repository: git://github.com/es-shims/RegExp.prototype.flags.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    require-directory
+Version:    2.1.1
+License:    MIT
+Repository: git://github.com/troygoode/node-require-directory.git
+Author:     Troy Goode <troygoode@gmail.com> (http://github.com/troygoode/)
+
+Package:    requires-port
+Version:    1.0.0
+License:    MIT
+Repository: https://github.com/unshiftio/requires-port
+Author:     Arnout Kazemier
+
+Package:    resolve
+Version:    1.19.0
+License:    MIT
+Repository: git://github.com/browserify/resolve.git
+Author:     James Halliday
+
+Package:    resolve
+Version:    1.22.12
+License:    MIT
+Repository: ssh://github.com/browserify/resolve.git
+Author:     James Halliday
+
+Package:    resolve-from
+Version:    4.0.0
+License:    MIT
+Repository: sindresorhus/resolve-from
+Author:     Sindre Sorhus
+
+Package:    retry
+Version:    0.12.0
+License:    MIT
+Repository: git://github.com/tim-kos/node-retry.git
+Author:     Tim Koschützki <tim@debuggable.com> (http://debuggable.com/)
+
+Package:    reusify
+Version:    1.1.0
+License:    MIT
+Repository: git+https://github.com/mcollina/reusify.git
+Author:     Matteo Collina <hello@matteocollina.com>
+
+Package:    rfdc
+Version:    1.4.1
+License:    MIT
+Repository: git+https://github.com/davidmarkclements/rfdc.git
+Author:     David Mark Clements <david.clements@nearform.com>
+
+Package:    rimraf
+Version:    3.0.2
+License:    ISC
+Repository: git://github.com/isaacs/rimraf.git
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)
+
+Package:    rollup
+Version:    4.60.4
+License:    MIT
+Repository: git+https://github.com/rollup/rollup.git
+Author:     Rich Harris
+
+Package:    rrweb-cssom
+Version:    0.6.0
+License:    MIT
+Repository: rrweb-io/CSSOM
+Author:     Nikita Vasilyev <me@elv1s.ru>
+
+Package:    run-parallel
+Version:    1.2.0
+License:    MIT
+Repository: git://github.com/feross/run-parallel.git
+Author:     Feross Aboukhadijeh
+
+Package:    rxjs
+Version:    7.8.2
+License:    Apache-2.0
+Repository: https://github.com/reactivex/rxjs.git
+Author:     Ben Lesh <ben@benlesh.com>
+
+Package:    safe-buffer
+Version:    5.1.2
+License:    MIT
+Repository: git://github.com/feross/safe-buffer.git
+Author:     Feross Aboukhadijeh
+
+Package:    safe-buffer
+Version:    5.2.1
+License:    MIT
+Repository: git://github.com/feross/safe-buffer.git
+Author:     Feross Aboukhadijeh
+
+Package:    safe-identifier
+Version:    0.4.2
+License:    ISC
+Repository: https://github.com/eemeli/safe-identifier.git
+Author:     Eemeli Aro <eemeli@gmail.com>
+
+Package:    safe-regex-test
+Version:    1.1.0
+License:    MIT
+Repository: git+https://github.com/ljharb/safe-regex-test.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    safe-stable-stringify
+Version:    2.5.0
+License:    MIT
+Repository: git+https://github.com/BridgeAR/safe-stable-stringify.git
+Author:     Ruben Bridgewater
+
+Package:    safer-buffer
+Version:    2.1.2
+License:    MIT
+Repository: git+https://github.com/ChALkeR/safer-buffer.git
+Author:     Nikita Skovoroda
+
+Package:    sass
+Version:    1.99.0
+License:    MIT
+Repository: https://github.com/sass/dart-sass
+Author:     Natalie Weizenbaum
+
+Package:    saxes
+Version:    6.0.0
+License:    ISC
+Repository: https://github.com/lddubeau/saxes.git
+Author:     Louis-Dominique Dubeau <ldd@lddubeau.com>
+
+Package:    scule
+Version:    1.3.0
+License:    MIT
+Repository: unjs/scule
+
+Package:    section-matter
+Version:    1.0.0
+License:    MIT
+Repository: jonschlinkert/section-matter
+Author:     Jon Schlinkert (https://github.com/jonschlinkert)
+
+Package:    seemly
+Version:    0.3.10
+License:    MIT
+Author:     07akioni
+
+Package:    semver
+Version:    7.5.4
+License:    ISC
+Repository: https://github.com/npm/node-semver.git
+Author:     GitHub Inc.
+
+Package:    semver
+Version:    7.7.4
+License:    ISC
+Repository: git+https://github.com/npm/node-semver.git
+Author:     GitHub Inc.
+
+Package:    semver
+Version:    7.8.5
+License:    ISC
+Repository: git+https://github.com/npm/node-semver.git
+Author:     GitHub Inc.
+
+Package:    send
+Version:    0.19.2
+License:    MIT
+Repository: pillarjs/send
+Author:     TJ Holowaychuk <tj@vision-media.ca>
+
+Package:    serialport
+Version:    13.0.0
+License:    MIT
+Repository: git://github.com/serialport/node-serialport.git
+
+Package:    serve-static
+Version:    1.16.3
+License:    MIT
+Repository: expressjs/serve-static
+Author:     Douglas Christopher Wilson <doug@somethingdoug.com>
+
+Package:    set-blocking
+Version:    2.0.0
+License:    ISC
+Repository: git+https://github.com/yargs/set-blocking.git
+Author:     Ben Coe <ben@npmjs.com>
+
+Package:    set-function-length
+Version:    1.2.2
+License:    MIT
+Repository: git+https://github.com/ljharb/set-function-length.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    set-function-name
+Version:    2.0.2
+License:    MIT
+Repository: git+https://github.com/ljharb/set-function-name.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    setimmediate
+Version:    1.0.5
+License:    MIT
+Repository: YuzuJS/setImmediate
+Author:     YuzuJS
+
+Package:    setprototypeof
+Version:    1.2.0
+License:    ISC
+Repository: https://github.com/wesleytodd/setprototypeof.git
+Author:     Wes Todd
+
+Package:    sha.js
+Version:    2.4.12
+License:    (MIT AND BSD-3-Clause)
+Repository: git://github.com/crypto-browserify/sha.js.git
+Author:     Dominic Tarr <dominic.tarr@gmail.com> (dominictarr.com)
+
+Package:    shebang-command
+Version:    2.0.0
+License:    MIT
+Repository: kevva/shebang-command
+Author:     Kevin Mårtensson
+
+Package:    shebang-regex
+Version:    3.0.0
+License:    MIT
+Repository: sindresorhus/shebang-regex
+Author:     Sindre Sorhus
+
+Package:    side-channel
+Version:    1.1.0
+License:    MIT
+Repository: git+https://github.com/ljharb/side-channel.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    side-channel
+Version:    1.1.1
+License:    MIT
+Repository: git+https://github.com/ljharb/side-channel.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    side-channel-list
+Version:    1.0.1
+License:    MIT
+Repository: git+https://github.com/ljharb/side-channel-list.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    side-channel-map
+Version:    1.0.1
+License:    MIT
+Repository: git+https://github.com/ljharb/side-channel-map.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    side-channel-weakmap
+Version:    1.0.2
+License:    MIT
+Repository: git+https://github.com/ljharb/side-channel-weakmap.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    siginfo
+Version:    2.0.0
+License:    ISC
+Repository: git+https://github.com/emilbayes/siginfo.git
+Author:     Emil Bay <github@tixz.dk>
+
+Package:    signal-exit
+Version:    4.1.0
+License:    ISC
+Repository: https://github.com/tapjs/signal-exit.git
+Author:     Ben Coe <ben@npmjs.com>
+
+Package:    simple-concat
+Version:    1.0.1
+License:    MIT
+Repository: git://github.com/feross/simple-concat.git
+Author:     Feross Aboukhadijeh
+
+Package:    simple-get
+Version:    4.0.1
+License:    MIT
+Repository: git://github.com/feross/simple-get.git
+Author:     Feross Aboukhadijeh
+
+Package:    slash
+Version:    3.0.0
+License:    MIT
+Repository: sindresorhus/slash
+Author:     Sindre Sorhus
+
+Package:    smart-buffer
+Version:    4.2.0
+License:    MIT
+Repository: https://github.com/JoshGlazebrook/smart-buffer.git
+Author:     Josh Glazebrook
+
+Package:    socket.io
+Version:    4.8.3
+License:    MIT
+Repository: git+https://github.com/socketio/socket.io.git
+
+Package:    socket.io-adapter
+Version:    2.5.8
+License:    MIT
+Repository: git+https://github.com/socketio/socket.io.git
+
+Package:    socket.io-client
+Version:    4.8.3
+License:    MIT
+Repository: git+https://github.com/socketio/socket.io.git
+
+Package:    socket.io-parser
+Version:    4.2.6
+License:    MIT
+Repository: git+https://github.com/socketio/socket.io.git
+
+Package:    socket.io-parser
+Version:    4.2.7
+License:    MIT
+Repository: git+https://github.com/socketio/socket.io.git
+
+Package:    socks
+Version:    2.8.9
+License:    MIT
+Repository: git+https://github.com/JoshGlazebrook/socks.git
+Author:     Josh Glazebrook
+
+Package:    socks-proxy-agent
+Version:    6.2.1
+License:    MIT
+Repository: git://github.com/TooTallNate/node-socks-proxy-agent.git
+Author:     Nathan Rajlich
+
+Package:    source-map
+Version:    0.6.1
+License:    BSD-3-Clause
+Repository: http://github.com/mozilla/source-map.git
+Author:     Nick Fitzgerald <nfitzgerald@mozilla.com>
+
+Package:    source-map-js
+Version:    1.2.1
+License:    BSD-3-Clause
+Repository: 7rulnik/source-map-js
+Author:     Valentin 7rulnik Semirulnik <v7rulnik@gmail.com>
+
+Package:    source-map-js
+Version:    1.2.2
+License:    BSD-3-Clause
+Repository: 7rulnik/source-map-js
+Author:     Valentin 7rulnik Semirulnik <v7rulnik@gmail.com>
+
+Package:    split2
+Version:    4.2.0
+License:    ISC
+Repository: https://github.com/mcollina/split2.git
+Author:     Matteo Collina <hello@matteocollina.com>
+
+Package:    sprintf-js
+Version:    1.0.3
+License:    BSD-3-Clause
+Repository: https://github.com/alexei/sprintf.js.git
+Author:     Alexandru Marasteanu <hello@alexei.ro> (http://alexei.ro/)
+
+Package:    sql-escaper
+Version:    1.5.1
+License:    MIT
+Repository: git+https://github.com/mysqljs/sql-escaper.git
+Author:     https://github.com/mysqljs
+
+Package:    sql-highlight
+Version:    6.1.0
+License:    MIT
+Repository: git@github.com:scriptcoded/sql-highlight.git
+Author:     Malcolm Nihlén <malcolm.nihlen@gmail.com>
+
+Package:    sqlite
+Version:    5.1.1
+License:    MIT
+Repository: git+https://github.com/kriasoft/node-sqlite.git
+Author:     Kriasoft <hello@kriasoft.com> (https://www.kriasoft.com)
+
+Package:    sqlite3
+Version:    6.0.1
+License:    BSD-3-Clause
+Repository: https://github.com/TryGhost/node-sqlite3.git
+Author:     Mapbox
+
+Package:    ssf
+Version:    0.11.2
+License:    Apache-2.0
+Repository: git://github.com/SheetJS/ssf.git
+Author:     sheetjs
+
+Package:    sshpk
+Version:    1.18.0
+License:    MIT
+Repository: git+https://github.com/joyent/node-sshpk.git
+Author:     Joyent, Inc
+
+Package:    ssri
+Version:    8.0.1
+License:    ISC
+Repository: https://github.com/npm/ssri
+Author:     Kat Marchán
+
+Package:    stack-trace
+Version:    0.0.10
+License:    MIT
+Repository: git://github.com/felixge/node-stack-trace.git
+Author:     Felix Geisendörfer <felix@debuggable.com> (http://debuggable.com/)
+
+Package:    stackback
+Version:    0.0.2
+License:    MIT
+Repository: git://github.com/shtylman/node-stackback.git
+Author:     Roman Shtylman <shtylman@gmail.com>
+
+Package:    standard-as-callback
+Version:    2.1.0
+License:    MIT
+Repository: git+https://github.com/luin/asCallback.git
+Author:     luin <i@zihua.li>
+
+Package:    state-local
+Version:    1.0.7
+License:    MIT
+Repository: git+https://github.com/suren-atoyan/state-local
+Author:     Suren Atoyan <contact@surenatoyan.com>
+
+Package:    statuses
+Version:    2.0.2
+License:    MIT
+Repository: jshttp/statuses
+
+Package:    std-env
+Version:    3.10.0
+License:    MIT
+Repository: unjs/std-env
+
+Package:    sterfive-bonjour-service
+Version:    1.1.4
+License:    MIT
+Repository: https://github.com/onlxltd/bonjour-service.git
+Author:     ON LX Lited <team@onlx.ltd> (https://labs.onlx.ltd)
+
+Package:    stop-iteration-iterator
+Version:    1.1.0
+License:    MIT
+Repository: git+https://github.com/ljharb/stop-iteration-iterator.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    streamsearch
+Version:    1.1.0
+License:    MIT
+Repository: http://github.com/mscdex/streamsearch.git
+Author:     Brian White <mscdex@mscdex.net>
+
+Package:    streamx
+Version:    2.28.0
+License:    MIT
+Repository: https://github.com/mafintosh/streamx.git
+Author:     Mathias Buus (@mafintosh)
+
+Package:    string_decoder
+Version:    1.1.1
+License:    MIT
+Repository: git://github.com/nodejs/string_decoder.git
+
+Package:    string_decoder
+Version:    1.3.0
+License:    MIT
+Repository: git://github.com/nodejs/string_decoder.git
+
+Package:    string-argv
+Version:    0.3.2
+License:    MIT
+Repository: https://github.com/mccormicka/string-argv
+Author:     Anthony McCormick
+
+Package:    string-format
+Version:    2.0.0
+License:    WTFPL OR MIT
+Repository: git://github.com/davidchambers/string-format.git
+Author:     David Chambers <dc@davidchambers.me>
+
+Package:    string-width
+Version:    4.2.3
+License:    MIT
+Repository: sindresorhus/string-width
+Author:     Sindre Sorhus
+
+Package:    string-width
+Version:    5.1.2
+License:    MIT
+Repository: sindresorhus/string-width
+Author:     Sindre Sorhus
+
+Package:    strip-ansi
+Version:    6.0.1
+License:    MIT
+Repository: chalk/strip-ansi
+Author:     Sindre Sorhus
+
+Package:    strip-ansi
+Version:    7.2.0
+License:    MIT
+Repository: chalk/strip-ansi
+Author:     Sindre Sorhus
+
+Package:    strip-bom-string
+Version:    1.0.0
+License:    MIT
+Repository: jonschlinkert/strip-bom-string
+Author:     Jon Schlinkert (https://github.com/jonschlinkert)
+
+Package:    strip-final-newline
+Version:    3.0.0
+License:    MIT
+Repository: sindresorhus/strip-final-newline
+Author:     Sindre Sorhus
+
+Package:    strip-json-comments
+Version:    2.0.1
+License:    MIT
+Repository: sindresorhus/strip-json-comments
+Author:     Sindre Sorhus
+
+Package:    strip-json-comments
+Version:    3.1.1
+License:    MIT
+Repository: sindresorhus/strip-json-comments
+Author:     Sindre Sorhus
+
+Package:    strip-literal
+Version:    1.3.0
+License:    MIT
+Repository: git+https://github.com/antfu/strip-literal.git
+Author:     Anthony Fu <anthonyfu117@hotmail.com>
+
+Package:    strip-literal
+Version:    2.1.1
+License:    MIT
+Repository: git+https://github.com/antfu/strip-literal.git
+Author:     Anthony Fu <anthonyfu117@hotmail.com>
+
+Package:    strtok3
+Version:    10.3.5
+License:    MIT
+Repository: git+https://github.com/Borewit/strtok3.git
+Author:     Borewit
+
+Package:    supertest
+Version:    7.2.2
+License:    MIT
+Repository: https://github.com/ladjs/supertest.git
+Author:     TJ Holowaychuk
+
+Package:    supports-color
+Version:    7.2.0
+License:    MIT
+Repository: chalk/supports-color
+Author:     Sindre Sorhus
+
+Package:    supports-color
+Version:    8.1.1
+License:    MIT
+Repository: chalk/supports-color
+Author:     Sindre Sorhus
+
+Package:    supports-preserve-symlinks-flag
+Version:    1.0.0
+License:    MIT
+Repository: git+https://github.com/inspect-js/node-supports-preserve-symlinks-flag.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    swagger-ui-dist
+Version:    5.17.14
+License:    Apache-2.0
+Repository: git@github.com:swagger-api/swagger-ui.git
+
+Package:    symbol-tree
+Version:    3.2.4
+License:    MIT
+Repository: https://github.com/jsdom/js-symbol-tree.git
+Author:     Joris van der Wel <joris@jorisvanderwel.com>
+
+Package:    table-layout
+Version:    4.1.1
+License:    MIT
+Repository: https://github.com/75lb/table-layout
+Author:     Lloyd Brookes <75pound@gmail.com>
+
+Package:    tar
+Version:    6.2.1
+License:    ISC
+Repository: https://github.com/isaacs/node-tar.git
+Author:     GitHub Inc.
+
+Package:    tar-fs
+Version:    2.1.5
+License:    MIT
+Repository: https://github.com/mafintosh/tar-fs.git
+Author:     Mathias Buus
+
+Package:    tar-stream
+Version:    2.2.0
+License:    MIT
+Repository: git+https://github.com/mafintosh/tar-stream.git
+Author:     Mathias Buus <mathiasbuus@gmail.com>
+
+Package:    teex
+Version:    1.0.1
+License:    MIT
+Repository: https://github.com/mafintosh/teex.git
+Author:     Mathias Buus (@mafintosh)
+
+Package:    test-exclude
+Version:    6.0.0
+License:    ISC
+Repository: git+https://github.com/istanbuljs/test-exclude.git
+Author:     Ben Coe <ben@npmjs.com>
+
+Package:    text-decoder
+Version:    1.2.7
+License:    Apache-2.0
+Repository: git+https://github.com/holepunchto/text-decoder.git
+Author:     Holepunch
+
+Package:    text-hex
+Version:    1.0.0
+License:    MIT
+Repository: https://github.com/3rd-Eden/text-hex
+Author:     Arnout Kazemier
+
+Package:    text-segmentation
+Version:    1.0.3
+License:    MIT
+Repository: git+ssh://git@github.com/niklasvh/text-segmentation.git
+Author:     Niklas von Hertzen
+
+Package:    text-table
+Version:    0.2.0
+License:    MIT
+Repository: git://github.com/substack/text-table.git
+Author:     James Halliday
+
+Package:    thenify-ex
+Version:    4.4.0
+License:    MIT
+Repository: node-opcua/thenify-ex
+
+Package:    three
+Version:    0.160.1
+License:    MIT
+Repository: https://github.com/mrdoob/three.js
+Author:     mrdoob
+
+Package:    thunky
+Version:    1.1.0
+License:    MIT
+Repository: git://github.com/mafintosh/thunky.git
+Author:     Mathias Buus Madsen <mathiasbuus@gmail.com>
+
+Package:    tinybench
+Version:    2.9.0
+License:    MIT
+Repository: tinylibs/tinybench
+
+Package:    tinyglobby
+Version:    0.2.17
+License:    MIT
+Repository: git+https://github.com/SuperchupuDev/tinyglobby.git
+Author:     Superchupu
+
+Package:    tinypool
+Version:    0.7.0
+License:    MIT
+Repository: git+https://github.com/aslemammad/tinypool.git
+
+Package:    tinypool
+Version:    0.8.4
+License:    MIT
+Repository: git+https://github.com/tinylibs/tinypool.git
+
+Package:    tinyspy
+Version:    2.2.1
+License:    MIT
+Repository: git+https://github.com/tinylibs/tinyspy.git
+
+Package:    to-buffer
+Version:    1.2.2
+License:    MIT
+Repository: https://github.com/browserify/to-buffer.git
+Author:     Mathias Buus (@mafintosh)
+
+Package:    to-regex-range
+Version:    5.0.1
+License:    MIT
+Repository: micromatch/to-regex-range
+Author:     Jon Schlinkert (https://github.com/jonschlinkert)
+
+Package:    toidentifier
+Version:    1.0.1
+License:    MIT
+Repository: component/toidentifier
+Author:     Douglas Christopher Wilson <doug@somethingdoug.com>
+
+Package:    token-types
+Version:    6.1.2
+License:    MIT
+Repository: git+https://github.com/Borewit/token-types.git
+Author:     Borewit
+
+Package:    tough-cookie
+Version:    4.1.4
+License:    BSD-3-Clause
+Repository: git://github.com/salesforce/tough-cookie.git
+Author:     Jeremy Stashewsky
+
+Package:    tr46
+Version:    0.0.3
+License:    MIT
+Repository: git+https://github.com/Sebmaster/tr46.js.git
+Author:     Sebastian Mayr <npm@smayr.name>
+
+Package:    tr46
+Version:    4.1.1
+License:    MIT
+Repository: https://github.com/jsdom/tr46
+Author:     Sebastian Mayr <npm@smayr.name>
+
+Package:    treemate
+Version:    0.3.11
+License:    MIT
+Repository: git+https://github.com/07akioni/treemate.git
+Author:     07akioni
+
+Package:    triple-beam
+Version:    1.4.1
+License:    MIT
+Repository: git+https://github.com/winstonjs/triple-beam.git
+Author:     Charlie Robbins <charlie.robbins@gmail.com>
+
+Package:    ts-api-utils
+Version:    1.4.3
+License:    MIT
+Repository: https://github.com/JoshuaKGoldberg/ts-api-utils
+Author:     JoshuaKGoldberg
+
+Package:    ts-jest
+Version:    29.4.11
+License:    MIT
+Repository: git+https://github.com/kulshekhar/ts-jest.git
+Author:     Kulshekhar Kabra <kulshekhar@users.noreply.github.com> (https://github.com/kulshekhar)
+
+Package:    ts-node
+Version:    10.9.2
+License:    MIT
+Repository: git://github.com/TypeStrong/ts-node.git
+Author:     Blake Embrey
+
+Package:    tslib
+Version:    2.3.0
+License:    0BSD
+Repository: https://github.com/Microsoft/tslib.git
+Author:     Microsoft Corp.
+
+Package:    tslib
+Version:    2.8.1
+License:    0BSD
+Repository: https://github.com/Microsoft/tslib.git
+Author:     Microsoft Corp.
+
+Package:    tsx
+Version:    4.22.3
+License:    MIT
+Repository: privatenumber/tsx
+Author:     Hiroki Osame
+
+Package:    tsyringe
+Version:    4.10.0
+License:    MIT
+Repository: git+https://github.com/Microsoft/tsyringe.git
+Author:     Steven Hobson-Campbell
+
+Package:    tunnel-agent
+Version:    0.6.0
+License:    Apache-2.0
+Repository: https://github.com/mikeal/tunnel-agent
+Author:     Mikeal Rogers <mikeal.rogers@gmail.com> (http://www.futurealoof.com)
+
+Package:    tweetnacl
+Version:    0.14.5
+License:    Unlicense
+Repository: https://github.com/dchest/tweetnacl-js.git
+Author:     TweetNaCl-js contributors
+
+Package:    type-check
+Version:    0.4.0
+License:    MIT
+Repository: git://github.com/gkz/type-check.git
+Author:     George Zahariev <z@georgezahariev.com>
+
+Package:    type-detect
+Version:    4.1.0
+License:    MIT
+Repository: git+ssh://git@github.com/chaijs/type-detect.git
+Author:     Jake Luer <jake@alogicalparadox.com> (http://alogicalparadox.com)
+
+Package:    type-fest
+Version:    0.20.2
+License:    (MIT OR CC0-1.0)
+Repository: sindresorhus/type-fest
+Author:     Sindre Sorhus
+
+Package:    type-is
+Version:    1.6.18
+License:    MIT
+Repository: jshttp/type-is
+
+Package:    typed-array-buffer
+Version:    1.0.3
+License:    MIT
+Repository: git+https://github.com/inspect-js/typed-array-buffer.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    typedarray
+Version:    0.0.6
+License:    MIT
+Repository: git://github.com/substack/typedarray.git
+Author:     James Halliday
+
+Package:    typeorm
+Version:    0.3.31
+License:    MIT
+Repository: https://github.com/typeorm/typeorm.git
+Author:     TypeORM
+
+Package:    typescript
+Version:    5.4.2
+License:    Apache-2.0
+Repository: https://github.com/Microsoft/TypeScript.git
+Author:     Microsoft Corp.
+
+Package:    typescript
+Version:    5.9.3
+License:    Apache-2.0
+Repository: https://github.com/microsoft/TypeScript.git
+Author:     Microsoft Corp.
+
+Package:    typical
+Version:    7.3.0
+License:    MIT
+Repository: git+https://github.com/75lb/typical.git
+Author:     Lloyd Brookes <opensource@75lb.com>
+
+Package:    ufo
+Version:    1.6.3
+License:    MIT
+Repository: unjs/ufo
+
+Package:    uid
+Version:    2.0.2
+License:    MIT
+Repository: lukeed/uid
+Author:     Luke Edwards
+
+Package:    uint8array-extras
+Version:    1.5.0
+License:    MIT
+Repository: sindresorhus/uint8array-extras
+Author:     Sindre Sorhus
+
+Package:    undici
+Version:    6.27.0
+License:    MIT
+Repository: git+https://github.com/nodejs/undici.git
+
+Package:    undici-types
+Version:    6.21.0
+License:    MIT
+Repository: git+https://github.com/nodejs/undici.git
+
+Package:    undici-types
+Version:    7.19.2
+License:    MIT
+Repository: git+https://github.com/nodejs/undici.git
+
+Package:    unimport
+Version:    3.14.6
+License:    MIT
+Repository: unjs/unimport
+
+Package:    unique-filename
+Version:    1.1.1
+License:    ISC
+Repository: https://github.com/iarna/unique-filename.git
+Author:     Rebecca Turner <me@re-becca.org> (http://re-becca.org/)
+
+Package:    unique-slug
+Version:    2.0.2
+License:    ISC
+Repository: git://github.com/iarna/unique-slug.git
+Author:     Rebecca Turner <me@re-becca.org> (http://re-becca.org)
+
+Package:    universalify
+Version:    0.1.2
+License:    MIT
+Repository: git+https://github.com/RyanZim/universalify.git
+Author:     Ryan Zimmerman <opensrc@ryanzim.com>
+
+Package:    universalify
+Version:    0.2.0
+License:    MIT
+Repository: git+https://github.com/RyanZim/universalify.git
+Author:     Ryan Zimmerman <opensrc@ryanzim.com>
+
+Package:    unpipe
+Version:    1.0.0
+License:    MIT
+Repository: stream-utils/unpipe
+Author:     Douglas Christopher Wilson <doug@somethingdoug.com>
+
+Package:    unplugin
+Version:    1.16.1
+License:    MIT
+Repository: git+https://github.com/unjs/unplugin.git
+
+Package:    unplugin-auto-import
+Version:    0.17.8
+License:    MIT
+Repository: git+https://github.com/unplugin/unplugin-auto-import.git
+Author:     Anthony Fu <anthonyfu117@hotmail.com>
+
+Package:    unplugin-vue-components
+Version:    0.27.5
+License:    MIT
+Repository: https://github.com/unplugin/unplugin-vue-components.git
+Author:     antfu <anthonyfu117@hotmail.com>
+
+Package:    uri-js
+Version:    4.4.1
+License:    BSD-2-Clause
+Repository: http://github.com/garycourt/uri-js
+Author:     Gary Court <gary.court@gmail.com>
+
+Package:    url-parse
+Version:    1.5.10
+License:    MIT
+Repository: https://github.com/unshiftio/url-parse.git
+Author:     Arnout Kazemier
+
+Package:    util-deprecate
+Version:    1.0.2
+License:    MIT
+Repository: git://github.com/TooTallNate/util-deprecate.git
+Author:     Nathan Rajlich <nathan@tootallnate.net> (http://n8.io/)
+
+Package:    utils-merge
+Version:    1.0.1
+License:    MIT
+Repository: git://github.com/jaredhanson/utils-merge.git
+Author:     Jared Hanson
+
+Package:    utrie
+Version:    1.0.2
+License:    MIT
+Repository: git+ssh://git@github.com/niklasvh/utrie.git
+Author:     Niklas von Hertzen
+
+Package:    uuid
+Version:    13.0.2
+License:    MIT
+Repository: https://github.com/uuidjs/uuid.git
+
+Package:    uuid
+Version:    9.0.1
+License:    MIT
+Repository: https://github.com/uuidjs/uuid.git
+
+Package:    v8-compile-cache-lib
+Version:    3.0.1
+License:    MIT
+Repository: https://github.com/cspotcode/v8-compile-cache-lib.git
+Author:     Andrew Bradley <cspotcode@gmail.com>
+
+Package:    validator
+Version:    13.15.35
+License:    MIT
+Repository: git+https://github.com/validatorjs/validator.js.git
+Author:     Chris O'Hara <cohara87@gmail.com>
+
+Package:    vary
+Version:    1.1.2
+License:    MIT
+Repository: jshttp/vary
+Author:     Douglas Christopher Wilson <doug@somethingdoug.com>
+
+Package:    vdirs
+Version:    0.1.8
+License:    MIT
+Author:     07akioni
+
+Package:    vite
+Version:    5.4.21
+License:    MIT
+Repository: git+https://github.com/vitejs/vite.git
+Author:     Evan You
+
+Package:    vite-node
+Version:    0.34.6
+License:    MIT
+Repository: git+https://github.com/vitest-dev/vitest.git
+Author:     Anthony Fu <anthonyfu117@hotmail.com>
+
+Package:    vite-node
+Version:    1.6.1
+License:    MIT
+Repository: git+https://github.com/vitest-dev/vitest.git
+Author:     Anthony Fu <anthonyfu117@hotmail.com>
+
+Package:    vite-plugin-dts
+Version:    3.9.1
+License:    MIT
+Repository: git+https://github.com/qmhc/vite-plugin-dts.git
+Author:     qmhc
+
+Package:    vitest
+Version:    0.34.6
+License:    MIT
+Repository: git+https://github.com/vitest-dev/vitest.git
+Author:     Anthony Fu <anthonyfu117@hotmail.com>
+
+Package:    vitest
+Version:    1.6.1
+License:    MIT
+Repository: git+https://github.com/vitest-dev/vitest.git
+Author:     Anthony Fu <anthonyfu117@hotmail.com>
+
+Package:    vooks
+Version:    0.2.12
+License:    MIT
+Author:     07akioni
+
+Package:    vscode-uri
+Version:    3.1.0
+License:    MIT
+Repository: git+https://github.com/microsoft/vscode-uri.git
+Author:     Microsoft
+
+Package:    vue
+Version:    3.5.32
+License:    MIT
+Repository: git+https://github.com/vuejs/core.git
+Author:     Evan You
+
+Package:    vue-component-type-helpers
+Version:    3.2.7
+License:    MIT
+Repository: https://github.com/vuejs/language-tools.git
+
+Package:    vue-demi
+Version:    0.13.11
+License:    MIT
+Repository: https://github.com/antfu/vue-demi.git
+Author:     Anthony Fu <anthonyfu117@hotmail.com>
+
+Package:    vue-demi
+Version:    0.14.10
+License:    MIT
+Repository: https://github.com/antfu/vue-demi.git
+Author:     Anthony Fu <anthonyfu117@hotmail.com>
+
+Package:    vue-echarts
+Version:    7.0.3
+License:    MIT
+Repository: https://github.com/ecomfe/vue-echarts.git
+Author:     GU Yiling <justice360@gmail.com>
+
+Package:    vue-echarts
+Version:    8.3.2
+License:    MIT
+Repository: git+https://github.com/ecomfe/vue-echarts.git
+Author:     GU Yiling <justice360@gmail.com>
+
+Package:    vue-eslint-parser
+Version:    9.4.3
+License:    MIT
+Repository: git+https://github.com/vuejs/vue-eslint-parser.git
+Author:     Toru Nagashima
+
+Package:    vue-i18n
+Version:    9.14.5
+License:    MIT
+Repository: git+https://github.com/intlify/vue-i18n.git
+Author:     kazuya kawaguchi
+
+Package:    vue-router
+Version:    4.6.4
+License:    MIT
+Repository: git+https://github.com/vuejs/router.git
+Author:     Eduardo San Martin Morote
+
+Package:    vue-template-compiler
+Version:    2.7.16
+License:    MIT
+Repository: git+https://github.com/vuejs/vue.git
+Author:     Evan You
+
+Package:    vue-tsc
+Version:    1.8.27
+License:    MIT
+Repository: https://github.com/vuejs/language-tools.git
+
+Package:    vue-tsc
+Version:    2.2.12
+License:    MIT
+Repository: https://github.com/vuejs/language-tools.git
+
+Package:    vueuc
+Version:    0.4.65
+License:    MIT
+Author:     07akioni
+
+Package:    w3c-xmlserializer
+Version:    4.0.0
+License:    MIT
+Repository: jsdom/w3c-xmlserializer
+
+Package:    webcrypto-core
+Version:    1.9.2
+License:    MIT
+Repository: https://github.com/PeculiarVentures/webcrypto-core
+Author:     PeculiarVentures
+
+Package:    webidl-conversions
+Version:    3.0.1
+License:    BSD-2-Clause
+Repository: jsdom/webidl-conversions
+Author:     Domenic Denicola <d@domenic.me> (https://domenic.me/)
+
+Package:    webidl-conversions
+Version:    7.0.0
+License:    BSD-2-Clause
+Repository: jsdom/webidl-conversions
+Author:     Domenic Denicola <d@domenic.me> (https://domenic.me/)
+
+Package:    webpack-virtual-modules
+Version:    0.6.2
+License:    MIT
+Repository: git+https://github.com/sysgears/webpack-virtual-modules.git
+Author:     SysGears INC
+
+Package:    whatwg-encoding
+Version:    2.0.0
+License:    MIT
+Repository: jsdom/whatwg-encoding
+Author:     Domenic Denicola <d@domenic.me> (https://domenic.me/)
+
+Package:    whatwg-mimetype
+Version:    3.0.0
+License:    MIT
+Repository: jsdom/whatwg-mimetype
+Author:     Domenic Denicola <d@domenic.me> (https://domenic.me/)
+
+Package:    whatwg-url
+Version:    12.0.1
+License:    MIT
+Repository: jsdom/whatwg-url
+Author:     Sebastian Mayr <github@smayr.name>
+
+Package:    whatwg-url
+Version:    5.0.0
+License:    MIT
+Repository: jsdom/whatwg-url
+Author:     Sebastian Mayr <github@smayr.name>
+
+Package:    which
+Version:    2.0.2
+License:    ISC
+Repository: git://github.com/isaacs/node-which.git
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me)
+
+Package:    which-boxed-primitive
+Version:    1.1.1
+License:    MIT
+Repository: git+https://github.com/inspect-js/which-boxed-primitive.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    which-collection
+Version:    1.0.2
+License:    MIT
+Repository: git+https://github.com/inspect-js/which-collection.git
+Author:     Jordan Harband <ljharb@gmail.com>
+
+Package:    which-typed-array
+Version:    1.1.20
+License:    MIT
+Repository: git://github.com/inspect-js/which-typed-array.git
+Author:     Jordan Harband
+
+Package:    which-typed-array
+Version:    1.1.22
+License:    MIT
+Repository: git://github.com/inspect-js/which-typed-array.git
+Author:     Jordan Harband
+
+Package:    why-is-node-running
+Version:    2.3.0
+License:    MIT
+Repository: https://github.com/mafintosh/why-is-node-running.git
+Author:     Mathias Buus (@mafintosh)
+
+Package:    wide-align
+Version:    1.1.5
+License:    ISC
+Repository: https://github.com/iarna/wide-align
+Author:     Rebecca Turner <me@re-becca.org> (http://re-becca.org/)
+
+Package:    winston
+Version:    3.19.0
+License:    MIT
+Repository: https://github.com/winstonjs/winston.git
+Author:     Charlie Robbins <charlie.robbins@gmail.com>
+
+Package:    winston-daily-rotate-file
+Version:    5.0.0
+License:    MIT
+Repository: git@github.com:winstonjs/winston-daily-rotate-file.git
+Author:     Charlie Robbins <charlie.robbins@gmail.com>
+
+Package:    winston-transport
+Version:    4.9.0
+License:    MIT
+Repository: git@github.com:winstonjs/winston-transport.git
+Author:     Charlie Robbins <charlie.robbins@gmail.com>
+
+Package:    wmf
+Version:    1.0.2
+License:    Apache-2.0
+Repository: git://github.com/SheetJS/js-wmf.git
+Author:     sheetjs
+
+Package:    word
+Version:    0.3.0
+License:    Apache-2.0
+Repository: git://github.com/SheetJS/js-word.git
+Author:     sheetjs
+
+Package:    word-wrap
+Version:    1.2.5
+License:    MIT
+Repository: jonschlinkert/word-wrap
+Author:     Jon Schlinkert (https://github.com/jonschlinkert)
+
+Package:    wordwrapjs
+Version:    5.1.1
+License:    MIT
+Repository: https://github.com/75lb/wordwrapjs
+Author:     Lloyd Brookes <opensource@75lb.com>
+
+Package:    worker-factory
+Version:    7.0.50
+License:    MIT
+Repository: https://github.com/chrisguttandin/worker-factory.git
+Author:     Christoph Guttandin
+
+Package:    worker-timers
+Version:    8.0.33
+License:    MIT
+Repository: https://github.com/chrisguttandin/worker-timers.git
+Author:     Christoph Guttandin
+
+Package:    worker-timers-broker
+Version:    8.0.18
+License:    MIT
+Repository: https://github.com/chrisguttandin/worker-timers-broker.git
+Author:     Christoph Guttandin
+
+Package:    worker-timers-worker
+Version:    9.0.15
+License:    MIT
+Repository: https://github.com/chrisguttandin/worker-timers-worker.git
+Author:     Christoph Guttandin
+
+Package:    wrap-ansi
+Version:    7.0.0
+License:    MIT
+Repository: chalk/wrap-ansi
+Author:     Sindre Sorhus
+
+Package:    wrap-ansi
+Version:    8.1.0
+License:    MIT
+Repository: chalk/wrap-ansi
+Author:     Sindre Sorhus
+
+Package:    wrappy
+Version:    1.0.2
+License:    ISC
+Repository: https://github.com/npm/wrappy
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)
+
+Package:    ws
+Version:    8.18.3
+License:    MIT
+Repository: git+https://github.com/websockets/ws.git
+Author:     Einar Otto Stangvik <einaros@gmail.com> (http://2x.io)
+
+Package:    ws
+Version:    8.20.0
+License:    MIT
+Repository: git+https://github.com/websockets/ws.git
+Author:     Einar Otto Stangvik <einaros@gmail.com> (http://2x.io)
+
+Package:    ws
+Version:    8.21.1
+License:    MIT
+Repository: git+https://github.com/websockets/ws.git
+Author:     Einar Otto Stangvik <einaros@gmail.com> (http://2x.io)
+
+Package:    xlsx
+Version:    0.18.5
+License:    Apache-2.0
+Repository: git://github.com/SheetJS/sheetjs.git
+Author:     sheetjs
+
+Package:    xml-name-validator
+Version:    4.0.0
+License:    Apache-2.0
+Repository: jsdom/xml-name-validator
+Author:     Domenic Denicola <d@domenic.me> (https://domenic.me/)
+
+Package:    xml-writer
+Version:    1.7.0
+License:    MIT
+Repository: https://github.com/touv/node-xml-writer.git
+Author:     Nicolas Thouvenin <nthouvenin@gmail.com>
+
+Package:    xmlchars
+Version:    2.2.0
+License:    MIT
+Repository: https://github.com/lddubeau/xmlchars.git
+Author:     Louis-Dominique Dubeau <ldd@lddubeau.com>
+
+Package:    xmlhttprequest-ssl
+Version:    2.1.2
+License:    MIT
+Repository: git://github.com/mjwwit/node-XMLHttpRequest.git
+Author:     Michael de Wit
+
+Package:    xtend
+Version:    4.0.2
+License:    MIT
+Repository: git://github.com/Raynos/xtend.git
+Author:     Raynos <raynos2@gmail.com>
+
+Package:    y18n
+Version:    5.0.8
+License:    ISC
+Repository: yargs/y18n
+Author:     Ben Coe <bencoe@gmail.com>
+
+Package:    yallist
+Version:    4.0.0
+License:    ISC
+Repository: git+https://github.com/isaacs/yallist.git
+Author:     Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)
+
+Package:    yaml
+Version:    2.9.0
+License:    ISC
+Repository: github:eemeli/yaml
+Author:     Eemeli Aro <eemeli@gmail.com>
+
+Package:    yargs
+Version:    17.7.3
+License:    MIT
+Repository: https://github.com/yargs/yargs.git
+
+Package:    yargs-parser
+Version:    21.1.1
+License:    ISC
+Repository: https://github.com/yargs/yargs-parser.git
+Author:     Ben Coe <ben@npmjs.com>
+
+Package:    yauzl
+Version:    3.4.0
+License:    MIT
+Repository: git+https://github.com/thejoshwolfe/yauzl.git
+Author:     Josh Wolfe <thejoshwolfe@gmail.com>
+
+Package:    yn
+Version:    3.1.1
+License:    MIT
+Repository: sindresorhus/yn
+Author:     Sindre Sorhus
+
+Package:    yocto-queue
+Version:    0.1.0
+License:    MIT
+Repository: sindresorhus/yocto-queue
+Author:     Sindre Sorhus
+
+Package:    yocto-queue
+Version:    1.2.2
+License:    MIT
+Repository: sindresorhus/yocto-queue
+Author:     Sindre Sorhus
+
+Package:    z-schema
+Version:    5.0.5
+License:    MIT
+Repository: https://github.com/zaggino/z-schema.git
+
+Package:    zip-stream
+Version:    6.0.1
+License:    MIT
+Repository: https://github.com/archiverjs/node-zip-stream.git
+Author:     Chris Talkington
+
+Package:    zrender
+Version:    5.6.1
+License:    BSD-3-Clause
+Repository: https://github.com/ecomfe/zrender.git
+
+Package:    zrender
+Version:    6.1.0
+License:    BSD-3-Clause
+Repository: https://github.com/ecomfe/zrender.git
+

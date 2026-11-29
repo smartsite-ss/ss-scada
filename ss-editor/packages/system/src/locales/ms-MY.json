@@ -1441,6 +1441,8 @@
       "cpuLoad": "Beban CPU",
       "checkHealth": "Semak Status Kesihatan",
       "systemInfo": "Maklumat Sistem",
+      "openSourceLicenses": "Lesen Sumber Terbuka",
+      "viewLicenseNotices": "Lihat Lesen",
       "app": "Aplikasi",
       "version": "Versi",
       "backendVersion": "Versi backend",

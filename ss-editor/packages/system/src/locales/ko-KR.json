@@ -1441,6 +1441,8 @@
       "cpuLoad": "CPU 부하",
       "checkHealth": "상태 점검",
       "systemInfo": "시스템 정보",
+      "openSourceLicenses": "오픈 소스 라이선스",
+      "viewLicenseNotices": "라이선스 목록 보기",
       "app": "애플리케이션",
       "version": "버전",
       "backendVersion": "백엔드 버전",

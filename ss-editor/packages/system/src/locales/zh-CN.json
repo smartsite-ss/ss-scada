@@ -1442,6 +1442,8 @@
       "cpuLoad": "CPU 负载",
       "checkHealth": "检查健康状态",
       "systemInfo": "系统信息",
+      "openSourceLicenses": "开源软件清单",
+      "viewLicenseNotices": "查看开源软件清单",
       "app": "应用",
       "version": "版本",
       "backendVersion": "后端版本",
