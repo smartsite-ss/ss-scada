@@ -29,7 +29,7 @@ if errorlevel 1 (
 )
 
 :: Read API target from frontend env
-set "API_TARGET=localhost:3000"
+set "API_TARGET=localhost:4000"
 if exist "%EDITOR_DIR%\apps\web\.env.development" (
     for /f "tokens=1,2 delims==" %%a in ('type "%EDITOR_DIR%\apps\web\.env.development" ^| findstr "VITE_API_BASE_URL"') do (
         if "%%a"=="VITE_API_BASE_URL" set "API_TARGET=%%b"

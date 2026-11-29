@@ -57,9 +57,9 @@ echo %GREEN%[OK]%NC% Package Manager: !PKG_MANAGER!
 echo.
 
 :: Check port availability
-netstat -an | findstr ":3000 " >nul 2>nul
+netstat -an | findstr ":4000 " >nul 2>nul
 if not errorlevel 1 (
-    echo %YELLOW%[WARN]%NC% Port 3000 is already in use. Backend may fail to start.
+    echo %YELLOW%[WARN]%NC% Port 4000 is already in use. Backend may fail to start.
     echo.
 )
 
@@ -70,7 +70,7 @@ if not errorlevel 1 (
 )
 
 :: Read frontend env for API target (optional display)
-set "API_TARGET=localhost:3000"
+set "API_TARGET=localhost:4000"
 if exist "%EDITOR_DIR%\apps\web\.env.development" (
     for /f "tokens=1,2 delims==" %%a in ('type "%EDITOR_DIR%\apps\web\.env.development" ^| findstr "VITE_API_BASE_URL"') do (
         if "%%a"=="VITE_API_BASE_URL" set "API_TARGET=%%b"
@@ -116,9 +116,9 @@ echo %BLUE%  ----------------  --------------------------------%NC%
 echo %BLUE%  Frontend (Vite)   http://localhost:5173            %NC%
 echo %BLUE%  Editor Page       http://localhost:5173/editor     %NC%
 echo %BLUE%  System Page       http://localhost:5173/system     %NC%
-echo %BLUE%  Backend (NestJS)  http://localhost:3000            %NC%
-echo %BLUE%  Swagger Docs      http://localhost:3000/api/docs   %NC%
-echo %BLUE%  Health Check      http://localhost:3000/system/health %NC%
+echo %BLUE%  Backend (NestJS)  http://localhost:4000            %NC%
+echo %BLUE%  Swagger Docs      http://localhost:4000/api/docs   %NC%
+echo %BLUE%  Health Check      http://localhost:4000/system/health %NC%
 echo.
 echo %YELLOW%  Tips:%NC%
 echo %YELLOW%  - Close individual windows to stop each service   %NC%

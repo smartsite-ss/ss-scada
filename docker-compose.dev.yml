@@ -1,0 +1,83 @@
+# Copyright (c) 2025 Smart Site Team
+# SPDX-License-Identifier: Apache-2.0
+# https://smartsite.top/
+#
+# ============================================================
+#  Smart Site - Linux development infrastructure
+#
+#  The Windows release ships native executables under
+#  ss-run/ss/base_services/ (redis-server.exe, influxd.exe,
+#  nanomq.exe). Those cannot run on Linux. This compose file
+#  provides equivalent services for Linux developers.
+#
+#  Usage:
+#    docker compose -f docker-compose.dev.yml up -d
+#    docker compose -f docker-compose.dev.yml ps
+#    docker compose -f docker-compose.dev.yml logs -f
+#    docker compose -f docker-compose.dev.yml down
+#
+#  Credentials and ports are aligned with ss-services/ss-node/.env.dev:
+#    Redis       : localhost:6379   (no password, dev only)
+#    InfluxDB 2  : localhost:8086   token=fresh-token-abc org=ss-org bucket=ss_node_data
+#    MQTT (NanoMQ): localhost:1883  WebSocket :8883
+#    Influx UI login: admin / admin123 (set on first setup)
+# ============================================================
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: ss-dev-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - ss-dev-redis-data:/data
+    command: ["redis-server", "--appendonly", "no", "--save", "60", "1"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  influxdb:
+    image: influxdb:2.7
+    container_name: ss-dev-influxdb
+    restart: unless-stopped
+    ports:
+      - "8086:8086"
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: admin
+      DOCKER_INFLUXDB_INIT_PASSWORD: admin123
+      DOCKER_INFLUXDB_INIT_ORG: ss-org
+      DOCKER_INFLUXDB_INIT_BUCKET: ss_node_data
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: fresh-token-abc
+    volumes:
+      - ss-dev-influx-data:/var/lib/influxdb2
+      - ss-dev-influx-config:/etc/influxdb2
+    healthcheck:
+      test: ["CMD", "influx", "ping"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  nanomq:
+    image: nanomq/nanomq:latest
+    container_name: ss-dev-nanomq
+    restart: unless-stopped
+    ports:
+      - "1883:1883"   # MQTT
+      - "8883:8883"   # MQTT over WebSocket
+    volumes:
+      - ss-dev-nanomq-data:/nanomq/data
+    healthcheck:
+      test: ["CMD", "nanomq_cli", "conn", "--host", "127.0.0.1", "--port", "1883"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  ss-dev-redis-data:
+  ss-dev-influx-data:
+  ss-dev-influx-config:
+  ss-dev-nanomq-data:
