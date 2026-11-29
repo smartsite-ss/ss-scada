@@ -152,6 +152,20 @@ export class BaseServicesController {
     return this.baseServicesService.listInfluxBuckets();
   }
 
+  @Get('influxdb/project-buckets')
+  @ReadRoles()
+  @ApiOperation({ summary: '获取启用项目的 InfluxDB bucket 初始化状态' })
+  async listProjectBuckets() {
+    return this.baseServicesService.listProjectBuckets();
+  }
+
+  @Post('influxdb/project-buckets/ensure')
+  @Roles(UserRole.ADMIN)
+  @ApiOperation({ summary: '为缺失 bucket 的启用项目创建默认 bucket' })
+  async ensureProjectBuckets() {
+    return this.baseServicesService.ensureProjectBuckets();
+  }
+
   @Get('influxdb/buckets/:bucketName/export')
   @ReadRoles()
   @ApiOperation({ summary: '导出 InfluxDB Bucket 数据为 CSV' })

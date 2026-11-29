@@ -161,6 +161,25 @@ export interface InfluxBucket {
   dataPointCount?: number;
 }
 
+/** Initialization state of a project's dedicated InfluxDB bucket */
+export interface ProjectBucketStatus {
+  projectId: string;
+  projectName: string;
+  enabled: boolean;
+  bucketName: string;
+  initialized: boolean;
+  reason?: string;
+}
+
+/** Result of batch project bucket provisioning */
+export interface ProjectBucketProvisionResult {
+  requested: number;
+  created: number;
+  alreadyPresent: number;
+  failed: number;
+  projects: ProjectBucketStatus[];
+}
+
 /** InfluxDB environment configuration */
 export interface InfluxConfig {
   url: string;
@@ -264,6 +283,16 @@ export const baseServicesApi = {
   /** Get the InfluxDB bucket list */
   listInfluxBuckets(): Promise<ApiResponse<InfluxBucket[]>> {
     return client.get('/base-services/influxdb/buckets').then((res) => res.data);
+  },
+
+  /** Get per-project bucket initialization state (enabled projects need a bucket) */
+  listProjectBuckets(): Promise<ApiResponse<ProjectBucketStatus[]>> {
+    return client.get('/base-services/influxdb/project-buckets').then((res) => res.data);
+  },
+
+  /** Create default buckets for enabled projects that are missing one */
+  ensureProjectBuckets(): Promise<ApiResponse<ProjectBucketProvisionResult>> {
+    return client.post('/base-services/influxdb/project-buckets/ensure').then((res) => res.data);
   },
 
   /** Export InfluxDB bucket data as CSV (returns a Blob, carries authentication) */

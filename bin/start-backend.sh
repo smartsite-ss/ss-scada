@@ -84,6 +84,16 @@ else
 fi
 
 echo ""
+echo "[STARTUP] Phase C.5: Ensuring InfluxDB buckets for existing projects ..."
+echo "[STARTUP] Start: $(now)"
+if [ -f "$SCRIPT_DIR/ensure-project-buckets.cjs" ]; then
+    node "$SCRIPT_DIR/ensure-project-buckets.cjs"
+else
+    echo "[WARN] bucket helper not found, skipping"
+fi
+echo "[STARTUP] Phase C.5 done: $(now)"
+
+echo ""
 echo "[STARTUP] Phase D: NestJS dev server ..."
 echo "[STARTUP] Start: $(now)"
 exec "$PKG_MANAGER" --filter ss-node-server start:dev

@@ -937,46 +937,51 @@
         </div>
       </div>
 
-      <!-- Bucket list -->
+      <!-- Unified project bucket list -->
       <div class="card">
         <div class="card-header">
           <div class="card-header-left">
-            <span>{{ $t('system.influxdb.buckets') }}</span>
-            <span class="card-header-count">{{ influxBuckets.length }}</span>
+            <span>{{ $t('system.influxdb.projectBuckets') }}</span>
+            <span class="card-header-count">{{ bucketRows.length }}</span>
           </div>
           <div class="card-header-actions">
             <button
-              class="btn btn-secondary btn-sm"
-              :disabled="influxBuckets.length === 0"
-              @click="handleExportBucketList"
+              class="btn btn-primary btn-sm"
+              :disabled="projectBucketsLoading || influxBucketsLoading || ensuringProjectBuckets || uninitializedEnabledCount === 0"
+              @click="handleEnsureProjectBuckets"
             >
-              {{ $t('system.influxdb.exportList') }}
+              <span
+                v-if="ensuringProjectBuckets"
+                class="spinner"
+              />
+              {{ $t('system.influxdb.ensureProjectBuckets') }}
             </button>
             <button
               class="btn btn-secondary btn-sm"
-              :disabled="influxBucketsLoading"
-              @click="loadInfluxBuckets"
+              :disabled="projectBucketsLoading || influxBucketsLoading"
+              @click="loadBucketData"
             >
               <span
-                v-if="influxBucketsLoading"
+                v-if="projectBucketsLoading || influxBucketsLoading"
                 class="spinner"
               />
               {{ $t('system.database.refresh') }}
+            </button>
+            <button
+              class="btn btn-secondary btn-sm"
+              :disabled="bucketRows.length === 0"
+              @click="handleExportBucketList"
+            >
+              {{ $t('system.influxdb.exportList') }}
             </button>
           </div>
         </div>
         <div class="card-body">
           <div
-            v-if="influxBucketsLoading"
+            v-if="projectBucketsLoading || influxBucketsLoading"
             class="check-result check-pending"
           >
             {{ $t('system.database.loading') }}
-          </div>
-          <div
-            v-else-if="influxBuckets.length === 0"
-            class="check-result check-pending"
-          >
-            {{ $t('system.influxdb.noBuckets') }}
           </div>
           <table
             v-else
@@ -984,34 +989,62 @@
           >
             <thead>
               <tr>
+                <th>{{ $t('system.database.projectName') }}</th>
                 <th>{{ $t('system.influxdb.bucketName') }}</th>
+                <th>{{ $t('system.influxdb.projectEnabled') }}</th>
+                <th>{{ $t('system.influxdb.initialized') }}</th>
                 <th>{{ $t('system.influxdb.id') }}</th>
                 <th>{{ $t('system.influxdb.size') }}</th>
                 <th>{{ $t('system.influxdb.proportion') }}</th>
                 <th>{{ $t('system.influxdb.measurements') }}</th>
                 <th>{{ $t('system.influxdb.lastWrite') }}</th>
                 <th>{{ $t('system.influxdb.retention') }}</th>
+                <th>{{ $t('system.database.status') }}</th>
                 <th>{{ $t('system.database.actions') }}</th>
               </tr>
             </thead>
             <tbody>
+              <tr v-if="bucketRows.length === 0">
+                <td
+                  colspan="12"
+                  class="muted"
+                >{{ $t('system.influxdb.noProjects') }}</td>
+              </tr>
               <tr
-                v-for="b in influxBuckets"
-                :key="b.id"
-                :class="{ 'row-highlight': b.name === influxConfig.bucket }"
+                v-for="row in bucketRows"
+                :key="row.key"
+                :class="{ 'row-highlight': row.bucket && row.bucket.name === influxConfig.bucket }"
               >
+                <td>{{ row.projectName }}</td>
                 <td class="mono">
-                  {{ b.name }}
+                  {{ row.bucketName }}
                   <span
-                    v-if="b.name === influxConfig.bucket"
+                    v-if="row.bucket && row.bucket.name === influxConfig.bucket"
                     class="tag tag-info tag-sm"
                   >{{ $t('system.influxdb.defaultBucket') }}</span>
                 </td>
-                <td class="mono muted">
-                  {{ b.id }}
+                <td>
+                  <span
+                    v-if="row.isProjectRow"
+                    class="tag"
+                    :class="row.enabled ? 'tag-success' : 'tag-default'"
+                  >{{ row.enabled ? $t('system.influxdb.yes') : $t('system.influxdb.no') }}</span>
+                  <span
+                    v-else
+                    class="muted"
+                  >-</span>
                 </td>
                 <td>
-                  <span v-if="b.storageBytes != null">{{ formatBytes(b.storageBytes) }}</span>
+                  <span
+                    class="tag"
+                    :class="row.initialized ? 'tag-success' : 'tag-warning'"
+                  >{{ row.initialized ? $t('system.influxdb.yes') : $t('system.influxdb.notInitialized') }}</span>
+                </td>
+                <td class="mono muted">
+                  {{ row.bucket?.id || '-' }}
+                </td>
+                <td>
+                  <span v-if="row.bucket?.storageBytes != null">{{ formatBytes(row.bucket.storageBytes!) }}</span>
                   <span
                     v-else
                     class="muted"
@@ -1019,14 +1052,14 @@
                 </td>
                 <td class="col-proportion">
                   <div
-                    v-if="b.storageBytes != null && totalStorageBytes > 0"
+                    v-if="row.bucket?.storageBytes != null && totalStorageBytes > 0"
                     class="size-bar-container"
                   >
                     <div
                       class="size-bar-fill"
-                      :style="{ width: getStorageProportion(b.storageBytes) + '%' }"
+                      :style="{ width: getStorageProportion(row.bucket.storageBytes!) + '%' }"
                     />
-                    <span class="size-bar-label">{{ getStorageProportion(b.storageBytes) }}%</span>
+                    <span class="size-bar-label">{{ getStorageProportion(row.bucket.storageBytes!) }}%</span>
                   </div>
                   <span
                     v-else
@@ -1034,22 +1067,22 @@
                   >-</span>
                 </td>
                 <td>
-                  <span v-if="b.measurementCount != null">{{ b.measurementCount }}</span>
+                  <span v-if="row.bucket?.measurementCount != null">{{ row.bucket.measurementCount }}</span>
                   <span
                     v-else
                     class="muted"
                   >-</span>
                 </td>
                 <td>
-                  <span v-if="b.lastWriteAt">{{ formatTime(b.lastWriteAt) }}</span>
+                  <span v-if="row.bucket?.lastWriteAt">{{ formatTime(row.bucket.lastWriteAt) }}</span>
                   <span
                     v-else
                     class="muted"
                   >{{ $t('system.influxdb.noData') }}</span>
                 </td>
                 <td>
-                  <span v-if="b.retentionPeriodHrs && b.retentionPeriodHrs > 0">
-                    {{ formatRetention(b.retentionPeriodHrs) }}
+                  <span v-if="row.bucket?.retentionPeriodHrs && row.bucket.retentionPeriodHrs > 0">
+                    {{ formatRetention(row.bucket.retentionPeriodHrs) }}
                   </span>
                   <span
                     v-else
@@ -1057,14 +1090,24 @@
                   >{{ $t('system.database.unlimited') }}</span>
                 </td>
                 <td>
+                  <span
+                    v-if="!row.initialized && row.reason"
+                    class="error-hint"
+                  >{{ row.reason }}</span>
+                  <span
+                    v-else
+                    class="muted"
+                  >-</span>
+                </td>
+                <td>
                   <button
                     class="btn-icon"
-                    :disabled="exportingBucket !== ''"
+                    :disabled="!row.initialized || exportingBucket !== ''"
                     :title="$t('system.influxdb.exportBucket')"
-                    @click="handleExportBucketData(b.name)"
+                    @click="handleExportBucketData(row.bucketName)"
                   >
                     <span
-                      v-if="exportingBucket === b.name"
+                      v-if="exportingBucket === row.bucketName"
                       class="spinner"
                     />
                     <svg
@@ -1243,6 +1286,7 @@ import {
   type InfluxHealthStatus,
   type InfluxBucket,
   type InfluxConfig,
+  type ProjectBucketStatus,
 } from '../../api/modules/base-services.api';
 import { showConfirm, showSuccess, showError } from '../../utils/messageBox';
 
@@ -1304,6 +1348,57 @@ const influxConfig = ref<InfluxConfig>({
 });
 const influxBuckets = ref<InfluxBucket[]>([]);
 const influxBucketsLoading = ref(false);
+const projectBuckets = ref<ProjectBucketStatus[]>([]);
+const projectBucketsLoading = ref(false);
+const ensuringProjectBuckets = ref(false);
+
+interface BucketTableRow {
+  key: string;
+  projectId: string;
+  projectName: string;
+  bucketName: string;
+  enabled?: boolean;
+  initialized: boolean;
+  reason?: string;
+  bucket?: InfluxBucket;
+  isProjectRow: boolean;
+}
+
+const uninitializedEnabledCount = computed(() =>
+  projectBuckets.value.filter((p) => p.enabled && !p.initialized).length,
+);
+
+const bucketRows = computed<BucketTableRow[]>(() => {
+  const matchedBucketIds = new Set<string>();
+  const rows: BucketTableRow[] = projectBuckets.value.map((p) => {
+    const bucket = influxBuckets.value.find((b) => b.name === p.bucketName);
+    if (bucket) matchedBucketIds.add(bucket.id);
+    return {
+      key: `project-${p.projectId}`,
+      projectId: p.projectId,
+      projectName: p.projectName,
+      bucketName: p.bucketName,
+      enabled: p.enabled,
+      initialized: p.initialized,
+      reason: p.reason,
+      bucket,
+      isProjectRow: true,
+    };
+  });
+  for (const bucket of influxBuckets.value) {
+    if (matchedBucketIds.has(bucket.id)) continue;
+    rows.push({
+      key: `bucket-${bucket.id}`,
+      projectId: '',
+      projectName: '-',
+      bucketName: bucket.name,
+      initialized: true,
+      bucket,
+      isProjectRow: false,
+    });
+  }
+  return rows;
+});
 
 const totalInfluxStorage = computed(() => {
   const total = influxBuckets.value.reduce((sum, b) => sum + (b.storageBytes ?? 0), 0);
@@ -1749,6 +1844,7 @@ async function loadInfluxDbData() {
     loadInfluxConfig(),
     handleInfluxHealthCheck(),
     loadInfluxBuckets(),
+    loadProjectBuckets(),
   ]);
 }
 
@@ -1824,6 +1920,45 @@ async function loadInfluxBuckets() {
   }
 }
 
+async function loadProjectBuckets() {
+  projectBucketsLoading.value = true;
+  try {
+    const res = await baseServicesApi.listProjectBuckets();
+    projectBuckets.value = (res as any).data ?? [];
+  } catch {
+    // Fail silently; keep previous state
+  } finally {
+    projectBucketsLoading.value = false;
+  }
+}
+
+async function loadBucketData() {
+  await Promise.all([loadProjectBuckets(), loadInfluxBuckets()]);
+}
+
+async function handleEnsureProjectBuckets() {
+  ensuringProjectBuckets.value = true;
+  try {
+    const res = await baseServicesApi.ensureProjectBuckets();
+    const result = (res as any).data;
+    if (result) {
+      showSuccess(
+        t('system.influxdb.ensureProjectBucketsSuccess', {
+          created: result.created ?? 0,
+          existing: result.alreadyPresent ?? 0,
+        }),
+      );
+    }
+    await loadBucketData();
+  } catch (e: any) {
+    if (!e._errorHandled) {
+      showError(t('system.influxdb.ensureProjectBucketsFailed'));
+    }
+  } finally {
+    ensuringProjectBuckets.value = false;
+  }
+}
+
 /** Name of the bucket being exported (empty string means idle, used for the disabled button state) */
 const exportingBucket = ref<string>('');
 
@@ -1849,30 +1984,38 @@ async function handleExportBucketData(bucketName: string) {
   }
 }
 
-/** Export Bucket list monitoring data to CSV */
+/** Export the unified project bucket table to CSV */
 function handleExportBucketList() {
   const headers = [
+    t('system.database.projectName'),
     t('system.influxdb.bucketName'),
+    t('system.influxdb.projectEnabled'),
+    t('system.influxdb.initialized'),
     t('system.influxdb.id'),
     t('system.influxdb.size'),
     t('system.influxdb.proportion'),
     t('system.influxdb.measurements'),
     t('system.influxdb.lastWrite'),
     t('system.influxdb.retention'),
+    t('system.database.status'),
   ];
-  const rows = influxBuckets.value.map((b) => {
-    const proportion = getStorageProportion(b.storageBytes ?? 0);
-    const retention = b.retentionPeriodHrs && b.retentionPeriodHrs > 0
-      ? formatRetention(b.retentionPeriodHrs)
+  const rows = bucketRows.value.map((row) => {
+    const storageBytes = row.bucket?.storageBytes;
+    const retention = row.bucket?.retentionPeriodHrs && row.bucket.retentionPeriodHrs > 0
+      ? formatRetention(row.bucket.retentionPeriodHrs)
       : t('system.database.unlimited');
     return [
-      b.name,
-      b.id,
-      b.storageBytes != null ? formatBytes(b.storageBytes) : '-',
-      `${proportion}%`,
-      b.measurementCount != null ? String(b.measurementCount) : '-',
-      b.lastWriteAt ? formatTime(b.lastWriteAt) : '-',
+      row.projectName,
+      row.bucketName,
+      row.isProjectRow ? (row.enabled ? t('system.influxdb.yes') : t('system.influxdb.no')) : '-',
+      row.initialized ? t('system.influxdb.yes') : t('system.influxdb.notInitialized'),
+      row.bucket?.id || '-',
+      storageBytes != null ? formatBytes(storageBytes) : '-',
+      storageBytes != null ? `${getStorageProportion(storageBytes)}%` : '-',
+      row.bucket?.measurementCount != null ? String(row.bucket.measurementCount) : '-',
+      row.bucket?.lastWriteAt ? formatTime(row.bucket.lastWriteAt) : '-',
       retention,
+      row.initialized ? '-' : (row.reason || t('system.influxdb.notInitialized')),
     ];
   });
   const csvContent = '\uFEFF' + [headers, ...rows]

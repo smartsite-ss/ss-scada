@@ -73,6 +73,15 @@ xcopy /Y /Q "%NODE_DIR%\data\init\*.sql" "%SS_ROOT%\ss-run\ss\data\init\" >nul 2
 echo [STARTUP] Phase C done: Init scripts synced
 
 echo.
+echo [STARTUP] Phase C.5: Ensuring InfluxDB buckets for existing projects ...
+if exist "%SS_ROOT%\bin\ensure-project-buckets.cjs" (
+    node "%SS_ROOT%\bin\ensure-project-buckets.cjs"
+) else (
+    echo [WARN] bucket helper not found, skipping
+)
+echo [STARTUP] Phase C.5 done
+
+echo.
 echo [STARTUP] Phase D: NestJS dev server ...
 for /f "delims=" %%t in ('powershell -NoProfile -Command "Get-Date -Format 'yyyy-MM-dd HH:mm:ss.fff'"') do set "T5=%%t"
 echo [STARTUP] Start: !T5!

@@ -111,6 +111,32 @@ export interface InfluxBucket {
   dataPointCount?: number;
 }
 
+/** A project and the initialization state of its dedicated InfluxDB bucket */
+export interface ProjectBucketStatus {
+  /** Project id (directory name) */
+  projectId: string;
+  /** Project display name from projectinfo.json */
+  projectName: string;
+  /** Whether the project is enabled (disabled projects have no active collection) */
+  enabled: boolean;
+  /** Expected bucket name: ${INFLUXDB_BUCKET}_${projectId} */
+  bucketName: string;
+  /** Whether the bucket exists in InfluxDB */
+  initialized: boolean;
+  /** Failure reason when initialized=false (unreachable / token / org) */
+  reason?: string;
+}
+
+/** Result of a batch bucket provisioning pass */
+export interface ProjectBucketProvisionResult {
+  requested: number;
+  created: number;
+  alreadyPresent: number;
+  failed: number;
+  /** Final per-project state after provisioning */
+  projects: ProjectBucketStatus[];
+}
+
 /** InfluxDB environment configuration */
 export interface InfluxConfig {
   url: string;
@@ -1534,6 +1560,183 @@ export class BaseServicesService implements OnModuleInit, OnModuleDestroy {
       );
       return [];
     }
+  }
+
+  /**
+   * List enabled projects and report whether each one has its dedicated InfluxDB bucket.
+   *
+   * Project sources: PROJECTS_DIR directories containing projectinfo.json (same rule as
+   * InfluxBucketService.listProjectIds). Disabled projects are included with enabled=false
+   * so the UI can show them separately; only enabled ones need a bucket.
+   */
+  async listProjectBuckets(): Promise<ProjectBucketStatus[]> {
+    const url = (process.env.INFLUXDB_URL || 'http://localhost:8086').replace(/\/$/, '');
+    const token = process.env.INFLUXDB_TOKEN || '';
+    const org = process.env.INFLUXDB_ORG || 'ss-org';
+    const baseBucket = process.env.INFLUXDB_BUCKET || 'ss_node_data';
+
+    const projects = this.readProjectInfoList();
+    if (projects.length === 0) return [];
+
+    if (!token) {
+      return projects.map((p) => ({
+        ...p,
+        bucketName: this.buildProjectBucketName(baseBucket, p.projectId),
+        initialized: false,
+        reason: 'INFLUXDB_TOKEN not configured',
+      }));
+    }
+
+    let orgId: string | null = null;
+    let reachError = '';
+    try {
+      const params = new URLSearchParams({ org });
+      const res = await fetch(`${url}/api/v2/orgs?${params}`, {
+        headers: { Authorization: `Token ${token}` },
+        signal: AbortSignal.timeout(5000),
+      });
+      if (!res.ok) {
+        reachError = `InfluxDB org lookup failed (HTTP ${res.status}) — check token`;
+      } else {
+        const body: any = await res.json();
+        orgId = body.orgs?.[0]?.id || null;
+        if (!orgId) reachError = `Organization "${org}" not found`;
+      }
+    } catch (err) {
+      reachError = `InfluxDB unreachable: ${err instanceof Error ? err.message : 'unknown error'}`;
+    }
+
+    const existingNames = new Set<string>();
+    if (orgId) {
+      try {
+        const params = new URLSearchParams({ orgID: orgId, limit: '1000' });
+        const res = await fetch(`${url}/api/v2/buckets?${params}`, {
+          headers: { Authorization: `Token ${token}` },
+          signal: AbortSignal.timeout(5000),
+        });
+        if (res.ok) {
+          const body: any = await res.json();
+          for (const b of body.buckets || []) {
+            if (b?.name) existingNames.add(b.name);
+          }
+        } else {
+          reachError = `InfluxDB bucket lookup failed (HTTP ${res.status})`;
+        }
+      } catch (err) {
+        reachError = `InfluxDB unreachable: ${err instanceof Error ? err.message : 'unknown error'}`;
+      }
+    }
+
+    return projects.map((p) => {
+      const bucketName = this.buildProjectBucketName(baseBucket, p.projectId);
+      return {
+        ...p,
+        bucketName,
+        initialized: existingNames.has(bucketName),
+        reason: existingNames.has(bucketName) || !reachError ? undefined : reachError,
+      };
+    });
+  }
+
+  /**
+   * Create the dedicated InfluxDB bucket for every enabled project that is missing one.
+   * Idempotent: existing buckets are detected and reused (HTTP 409 also treated as success).
+   */
+  async ensureProjectBuckets(): Promise<ProjectBucketProvisionResult> {
+    const statuses = await this.listProjectBuckets();
+    const result: ProjectBucketProvisionResult = {
+      requested: 0,
+      created: 0,
+      alreadyPresent: 0,
+      failed: 0,
+      projects: statuses,
+    };
+    const url = (process.env.INFLUXDB_URL || 'http://localhost:8086').replace(/\/$/, '');
+    const token = process.env.INFLUXDB_TOKEN || '';
+    const org = process.env.INFLUXDB_ORG || 'ss-org';
+
+    for (const item of statuses) {
+      if (!item.enabled) continue;
+      result.requested++;
+      if (item.initialized) {
+        result.alreadyPresent++;
+        continue;
+      }
+      try {
+        const params = new URLSearchParams({ org });
+        const orgRes = await fetch(`${url}/api/v2/orgs?${params}`, {
+          headers: { Authorization: `Token ${token}` },
+          signal: AbortSignal.timeout(5000),
+        });
+        if (!orgRes.ok) throw new Error(`org lookup HTTP ${orgRes.status}`);
+        const orgBody: any = await orgRes.json();
+        const orgId = orgBody.orgs?.[0]?.id;
+        if (!orgId) throw new Error(`organization "${org}" not found`);
+
+        const res = await fetch(`${url}/api/v2/buckets`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Token ${token}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ orgID: orgId, name: item.bucketName, retentionRules: [] }),
+          signal: AbortSignal.timeout(5000),
+        });
+        if (res.ok || res.status === 201 || res.status === 409) {
+          item.initialized = true;
+          item.reason = undefined;
+          result.created++;
+        } else {
+          item.reason = `bucket creation HTTP ${res.status}`;
+          result.failed++;
+        }
+      } catch (err) {
+        item.reason = err instanceof Error ? err.message : 'unknown error';
+        result.failed++;
+      }
+    }
+    return result;
+  }
+
+  /** Read project directories (with projectinfo.json) and their enabled state */
+  private readProjectInfoList(): Array<{ projectId: string; projectName: string; enabled: boolean }> {
+    const configuredRaw = process.env.PROJECTS_DIR || './data/projects';
+    const configured = configuredRaw.replace(
+      /\$\{(\w+)\}/g,
+      (_m, name: string) => process.env[name] || '',
+    );
+    const projectsDir = this.pathResolver
+      ? this.pathResolver.resolve(configured)
+      : path.resolve(configured);
+    if (!fs.existsSync(projectsDir)) return [];
+
+    const list: Array<{ projectId: string; projectName: string; enabled: boolean }> = [];
+    try {
+      for (const entry of fs.readdirSync(projectsDir, { withFileTypes: true })) {
+        if (!entry.isDirectory() || entry.name.startsWith('.')) continue;
+        const infoFile = path.join(projectsDir, entry.name, 'projectinfo.json');
+        if (!fs.existsSync(infoFile)) continue;
+        let info: any = {};
+        try {
+          info = JSON.parse(fs.readFileSync(infoFile, 'utf8'));
+        } catch {
+          /* keep defaults */
+        }
+        list.push({
+          projectId: entry.name,
+          projectName: info.projectName || entry.name,
+          enabled: info.enabled === true,
+        });
+      }
+    } catch (err) {
+      this.logger.warn(`Failed to read projects directory: ${err instanceof Error ? err.message : err}`);
+    }
+    return list.sort((a, b) => a.projectId.localeCompare(b.projectId));
+  }
+
+  /** Bucket naming rule, aligned with InfluxBucketService.getBucketName() */
+  private buildProjectBucketName(base: string, projectId: string): string {
+    return `${base}_${projectId.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
   }
 
   /**
