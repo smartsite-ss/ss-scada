@@ -214,7 +214,7 @@
       </div>
     </div>
 
-    <div class="panels-row">
+    <div class="dashboard-grid">
       <div class="panel panel--status">
         <div class="panel-header">
           <h2 class="panel-title">
@@ -341,9 +341,7 @@
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="panels-row">
       <div class="panel panel--quick">
         <div class="panel-header">
           <h2 class="panel-title">
@@ -719,12 +717,13 @@ onActivated(() => {
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
   margin-bottom: 24px;
 }
 
 .stat-card {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -732,7 +731,31 @@ onActivated(() => {
   border-radius: 12px;
   background: var(--surface);
   border: 1px solid var(--border);
+  overflow: hidden;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--stat-accent, var(--primary)), transparent 72%);
+  opacity: 0.85;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--stat-accent, var(--primary)) 42%, var(--border));
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+}
+
+.stat-card--devices { --stat-accent: var(--status-info); }
+.stat-card--online { --stat-accent: var(--status-success); }
+.stat-card--offline { --stat-accent: var(--text-secondary); }
+.stat-card--tags { --stat-accent: var(--chart-5); }
+.stat-card--projects { --stat-accent: var(--status-success); }
+.stat-card--volume { --stat-accent: var(--status-warning); }
 
 .stat-icon {
   width: 52px;
@@ -784,34 +807,64 @@ onActivated(() => {
   font-weight: 700;
   color: var(--text);
   line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 .stat-label {
   font-size: 12px;
   color: var(--text-secondary);
   margin-top: 2px;
+  white-space: nowrap;
 }
 
-.panels-row {
+.dashboard-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    'status recent'
+    'quick recent';
+  grid-template-rows: auto 1fr;
   gap: 16px;
+  align-items: start;
   margin-bottom: 24px;
 }
 
 .panel {
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.panel--status {
+  grid-area: status;
+  --panel-accent: var(--status-success);
+}
+
+.panel--recent {
+  grid-area: recent;
+  --panel-accent: var(--status-warning);
+}
+
+.panel--quick {
+  grid-area: quick;
+  --panel-accent: var(--primary);
 }
 
 .panel-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 20px 12px;
+  padding: 15px 20px;
   border-bottom: 1px solid var(--border);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--panel-accent) 6%, transparent),
+    transparent 65%
+  );
 }
 
 .panel-more {
@@ -826,20 +879,35 @@ onActivated(() => {
 }
 
 .panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 14px;
   font-weight: 600;
   color: var(--text);
   margin: 0;
 }
 
+.panel-title::before {
+  content: '';
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--panel-accent, var(--primary));
+}
+
 .panel-body {
   padding: 16px 20px 20px;
+}
+
+.panel--recent .panel-body {
+  padding: 10px 12px 14px;
 }
 
 .status-bars {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .status-bar-header {
@@ -859,15 +927,15 @@ onActivated(() => {
 }
 
 .status-bar-track {
-  height: 6px;
-  background: var(--border);
-  border-radius: 3px;
+  height: 7px;
+  background: color-mix(in srgb, var(--border) 82%, transparent);
+  border-radius: 999px;
   overflow: hidden;
 }
 
 .status-bar-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: 999px;
   transition: width 0.4s ease;
 }
 
@@ -886,29 +954,31 @@ onActivated(() => {
 .alarm-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .alarm-row {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 8px 10px;
-  border-radius: 6px;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
   cursor: pointer;
-  transition: background 0.15s;
+  transition: background 0.15s, border-color 0.15s;
 }
 
 .alarm-row:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 22%, transparent);
 }
 
 .alarm-level-badge {
   flex-shrink: 0;
-  padding: 1px 7px;
-  border-radius: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
   font-size: 11px;
-  line-height: 18px;
+  line-height: 17px;
   white-space: nowrap;
 }
 
@@ -943,6 +1013,7 @@ onActivated(() => {
 
 .alarm-message {
   font-size: 13px;
+  line-height: 1.35;
   color: var(--text);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -952,7 +1023,7 @@ onActivated(() => {
 .alarm-meta {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-size: 11px;
   color: var(--text-secondary);
 }
@@ -972,6 +1043,7 @@ onActivated(() => {
 .alarm-time {
   margin-left: auto;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .empty-state {
@@ -993,8 +1065,8 @@ onActivated(() => {
 
 .quick-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
 }
 
 .quick-card {
@@ -1002,19 +1074,20 @@ onActivated(() => {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  padding: 20px 12px;
-  background: var(--surface);
+  min-width: 0;
+  padding: 14px 10px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
   border: 1px solid var(--border);
   border-radius: 10px;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
   text-align: center;
 }
 
 .quick-card:hover {
-  background: var(--border);
-  border-color: var(--border-light);
-  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--primary) 7%, var(--surface));
+  border-color: color-mix(in srgb, var(--primary) 32%, var(--border));
+  transform: translateY(-2px);
 }
 
 .quick-icon {
@@ -1036,26 +1109,36 @@ onActivated(() => {
   font-size: 13px;
   font-weight: 600;
   color: var(--text);
+  white-space: nowrap;
 }
 
 .quick-desc {
   font-size: 11px;
+  line-height: 1.4;
   color: var(--text-secondary);
 }
 
 /* Responsive: reduce columns on small screens */
 @media (max-width: 1400px) {
   .stats-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'status'
+      'quick'
+      'recent';
+    grid-template-rows: auto auto auto;
   }
 }
 
 @media (max-width: 900px) {
   .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .panels-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 </style>
