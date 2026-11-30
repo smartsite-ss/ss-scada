@@ -479,9 +479,9 @@ onMounted(() => {
 
 <style scoped>
 .plugin-monitor {
+  width: 100%;
   padding: 20px 24px 32px;
-  max-width: 1100px;
-  margin: 0 auto;
+  box-sizing: border-box;
 }
 
 .page-header {
