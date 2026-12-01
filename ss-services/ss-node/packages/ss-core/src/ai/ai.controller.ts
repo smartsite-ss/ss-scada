@@ -68,11 +68,7 @@ import {
   CommandParseRequest,
 } from './phase2-features.service';
 import { ConversationService } from './conversation.service';
-import {
-  PromptVersionService,
-  CreatePromptDto,
-  CreateVersionDto,
-} from './prompt-version.service';
+import { PromptVersionService, CreatePromptDto, CreateVersionDto } from './prompt-version.service';
 import { CostMonitorService } from './cost-monitor.service';
 
 class ChatDto {
@@ -192,10 +188,7 @@ export class AiController {
     // 1. budget circuit-breaker check
     const budgetCheck = await this.costMonitorService.canProceed(userId);
     if (!budgetCheck.allowed) {
-      throw new HttpException(
-        budgetCheck.reason || 'AI 预算已耗尽',
-        HttpStatus.TOO_MANY_REQUESTS,
-      );
+      throw new HttpException(budgetCheck.reason || 'AI 预算已耗尽', HttpStatus.TOO_MANY_REQUESTS);
     }
 
     // 2. session management: reuse or create
@@ -405,8 +398,7 @@ export class AiController {
     const startedAt = Date.now();
     let accumulatedContent = '';
     let finalUsage:
-      | { promptTokens: number; completionTokens: number; totalTokens: number }
-      | undefined;
+      { promptTokens: number; completionTokens: number; totalTokens: number } | undefined;
     const providerIdUsed = dto.providerId || 'unknown';
     const modelNameUsed = dto.model || 'unknown';
     let success = true;
@@ -422,9 +414,7 @@ export class AiController {
         }
         // inject conversationId into the final chunk where done=true
         if (chunk.done) {
-          res.write(
-            `data: ${JSON.stringify({ ...chunk, conversationId })}\n\n`,
-          );
+          res.write(`data: ${JSON.stringify({ ...chunk, conversationId })}\n\n`);
         } else {
           res.write(`data: ${JSON.stringify(chunk)}\n\n`);
         }
@@ -433,9 +423,7 @@ export class AiController {
     } catch (err) {
       success = false;
       errorMessage = (err as Error).message;
-      res.write(
-        `event: error\ndata: ${JSON.stringify({ message: errorMessage })}\n\n`,
-      );
+      res.write(`event: error\ndata: ${JSON.stringify({ message: errorMessage })}\n\n`);
       res.write('data: [DONE]\n\n');
     } finally {
       res.end();
@@ -679,15 +667,11 @@ export class AiController {
         // capture answer content for persistence and inject conversationId
         if (step.type === 'answer') {
           assistantContent = step.content;
-          res.write(
-            `data: ${JSON.stringify({ ...step, conversationId })}\n\n`,
-          );
+          res.write(`data: ${JSON.stringify({ ...step, conversationId })}\n\n`);
         } else if (step.type === 'error') {
           success = false;
           errorMessage = step.content;
-          res.write(
-            `data: ${JSON.stringify({ ...step, conversationId })}\n\n`,
-          );
+          res.write(`data: ${JSON.stringify({ ...step, conversationId })}\n\n`);
         } else {
           res.write(`data: ${JSON.stringify(step)}\n\n`);
         }
@@ -713,7 +697,9 @@ export class AiController {
           role: 'assistant',
           content: assistantContent,
         })
-        .catch((e) => this.logger.warn(`Failed to persist assistant message in Agent mode: ${e.message}`));
+        .catch((e) =>
+          this.logger.warn(`Failed to persist assistant message in Agent mode: ${e.message}`),
+        );
     }
 
     // 5. async-record usage log (Agent mode calls the LLM multiple times internally; token usage cannot be aggregated precisely, temporarily recorded as 0)
@@ -848,10 +834,7 @@ export class AiController {
   @Get('conversations')
   @ApiOperation({ summary: '获取当前用户的会话列表' })
   @UseGuards(JwtAuthGuard)
-  async listConversations(
-    @Request() req: any,
-    @Query('projectId') projectId?: string,
-  ) {
+  async listConversations(@Request() req: any, @Query('projectId') projectId?: string) {
     const userId = req.user?.id || 'anonymous';
     return this.conversationService.listConversations(userId, projectId);
   }
@@ -957,9 +940,7 @@ export class AiController {
   ) {
     const userId = req.user?.id || 'anonymous';
     const now = new Date();
-    const start = startDate
-      ? new Date(startDate)
-      : new Date(now.getFullYear(), now.getMonth(), 1);
+    const start = startDate ? new Date(startDate) : new Date(now.getFullYear(), now.getMonth(), 1);
     const end = endDate
       ? new Date(endDate)
       : new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);

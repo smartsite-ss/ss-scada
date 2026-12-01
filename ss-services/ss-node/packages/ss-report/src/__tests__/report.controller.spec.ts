@@ -265,9 +265,9 @@ describe('ReportController', () => {
     it('TC-RTC-033: should throw BadRequestException when fileName missing', () => {
       const response = { sendFile: jest.fn() } as unknown as Response;
 
-      expect(() =>
-        controller.downloadExportFile('project-001', 'rpt-001', '', response),
-      ).toThrow(BadRequestException);
+      expect(() => controller.downloadExportFile('project-001', 'rpt-001', '', response)).toThrow(
+        BadRequestException,
+      );
       expect(mockReportService.getExportFileAbsolute).not.toHaveBeenCalled();
     });
   });

@@ -259,7 +259,9 @@ export class AlarmService {
       this.pruneExpiredIdempotencyEntries();
       const cached = this.batchAcknowledgeIdempotencyCache.get(idempotencyKey);
       if (cached && cached.expireAt > Date.now()) {
-        this.logger.debug(`[BATCH-ACK] Idempotent hit: requestId=${requestId}, returning the first result`);
+        this.logger.debug(
+          `[BATCH-ACK] Idempotent hit: requestId=${requestId}, returning the first result`,
+        );
         return cached.result;
       }
     }

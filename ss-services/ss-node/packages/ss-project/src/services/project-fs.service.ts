@@ -37,10 +37,7 @@ export class ProjectFsService {
   atomicWriteFileSync(filePath: string, content: string | Buffer): void {
     const dir = path.dirname(filePath);
     this.ensureDir(dir);
-    const tmpPath = path.join(
-      dir,
-      `.${path.basename(filePath)}.${process.pid}.${Date.now()}.tmp`,
-    );
+    const tmpPath = path.join(dir, `.${path.basename(filePath)}.${process.pid}.${Date.now()}.tmp`);
     try {
       fs.writeFileSync(tmpPath, content);
       fs.renameSync(tmpPath, filePath);
@@ -73,9 +70,7 @@ export class ProjectFsService {
     const resolvedCandidate = path.resolve(candidate);
     const relative = path.relative(resolvedBase, resolvedCandidate);
     if (!relative || relative.startsWith('..') || path.isAbsolute(relative)) {
-      throw new BadRequestException(
-        `非法路径（越出基准目录）: ${candidate}`,
-      );
+      throw new BadRequestException(`非法路径（越出基准目录）: ${candidate}`);
     }
   }
 

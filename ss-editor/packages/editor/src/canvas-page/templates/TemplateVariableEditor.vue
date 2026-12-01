@@ -2,34 +2,62 @@
   <div class="tve">
     <div class="tve-head">
       <span class="tve-title">{{ $t('templateVariable.title') }}</span>
-      <button class="tve-add" @click="addVar">＋</button>
+      <button
+        class="tve-add"
+        @click="addVar"
+      >
+        ＋
+      </button>
     </div>
-    <div v-if="!vars.length" class="tve-empty">
+    <div
+      v-if="!vars.length"
+      class="tve-empty"
+    >
       {{ $t('templateVariable.resolveHint') }}
     </div>
-    <div v-for="(v, idx) in vars" :key="idx" class="tve-row">
+    <div
+      v-for="(v, idx) in vars"
+      :key="idx"
+      class="tve-row"
+    >
       <input
-        class="tve-input tve-key"
         v-model="v.key"
+        class="tve-input tve-key"
         :placeholder="$t('templateVariable.key')"
-      />
+      >
       <input
-        class="tve-input"
         v-model="v.label"
+        class="tve-input"
         :placeholder="$t('templateVariable.label')"
-      />
-      <select class="tve-input" v-model="v.type">
-        <option value="text">{{ $t('templateVariable.type.string') }}</option>
-        <option value="number">{{ $t('templateVariable.type.number') }}</option>
-        <option value="color">{{ $t('templateVariable.type.string') }} (color)</option>
-        <option value="bind-tag">{{ $t('templateVariable.type.datatag') }}</option>
+      >
+      <select
+        v-model="v.type"
+        class="tve-input"
+      >
+        <option value="text">
+          {{ $t('templateVariable.type.string') }}
+        </option>
+        <option value="number">
+          {{ $t('templateVariable.type.number') }}
+        </option>
+        <option value="color">
+          {{ $t('templateVariable.type.string') }} (color)
+        </option>
+        <option value="bind-tag">
+          {{ $t('templateVariable.type.datatag') }}
+        </option>
       </select>
       <input
-        class="tve-input"
         v-model="v.defaultValue"
+        class="tve-input"
         :placeholder="$t('templateVariable.default')"
-      />
-      <button class="tve-del" @click="removeVar(idx)">✕</button>
+      >
+      <button
+        class="tve-del"
+        @click="removeVar(idx)"
+      >
+        ✕
+      </button>
     </div>
   </div>
 </template>

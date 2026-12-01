@@ -150,7 +150,10 @@ describe('SubscribeMessageService', () => {
       service.reportAuthorization('user-1', { templateId: '', result: 'accept' }),
     ).rejects.toThrow(BadRequestException);
     await expect(
-      service.reportAuthorization('user-1', { templateId: 'tpl-alarm', result: 'unknown' as never }),
+      service.reportAuthorization('user-1', {
+        templateId: 'tpl-alarm',
+        result: 'unknown' as never,
+      }),
     ).rejects.toThrow(BadRequestException);
   });
 

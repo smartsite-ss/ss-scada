@@ -377,7 +377,10 @@ export class AuthorizationService {
     try {
       // Query all group-authorization records (raw SQL avoids referencing the DeviceGroupAuthorization entity after its removal)
       const groupAuths: {
-        id: string; role_id: string; project_id: string; group_id: string;
+        id: string;
+        role_id: string;
+        project_id: string;
+        group_id: string;
         permission: string;
       }[] = await this.deviceAuthRepo.manager.query(
         `SELECT id, role_id, project_id, group_id, permission FROM sys_device_group_authorizations`,
@@ -424,7 +427,9 @@ export class AuthorizationService {
     } catch (error: any) {
       // Silently skip when the table does not exist (not yet created on first startup)
       if (error.message?.includes('no such table')) {
-        this.logger.log('Group authorization migration: sys_device_group_authorizations table missing, skipping');
+        this.logger.log(
+          'Group authorization migration: sys_device_group_authorizations table missing, skipping',
+        );
         return;
       }
       this.logger.warn(`Group authorization migration failed: ${error.message}`);

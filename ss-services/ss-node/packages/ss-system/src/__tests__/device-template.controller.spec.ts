@@ -281,7 +281,14 @@ describe('DeviceTemplateController', () => {
 
     it('TC-DTC-044: should update template with locale and variables', async () => {
       const variables = [
-        { order: 1, name: 'valve', address: '00001', dataType: 'boolean', direction: 'write', enabled: true },
+        {
+          order: 1,
+          name: 'valve',
+          address: '00001',
+          dataType: 'boolean',
+          direction: 'write',
+          enabled: true,
+        },
       ];
       const dto = { variables };
       const updated = { id: 'tpl-001', name: 'Test', variables };

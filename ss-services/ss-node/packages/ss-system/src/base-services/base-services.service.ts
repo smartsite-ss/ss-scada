@@ -176,8 +176,6 @@ interface RuntimeRecord {
 const START_TIMEOUT_MS = 15000;
 /** Timeout for waiting for the process to exit on stop (ms) */
 const STOP_TIMEOUT_MS = 5000;
-/** Max lines read per log fetch */
-const LOG_MAX_LINES = 500;
 /** Config file max size (1MB) */
 const CONFIG_MAX_SIZE = 1024 * 1024;
 /** Number of log rotations to keep */
@@ -263,9 +261,7 @@ export class BaseServicesService implements OnModuleInit, OnModuleDestroy {
       ? path.join('..', '..', 'base_services')
       : path.join('..', '..', 'ss-run', 'ss', 'base_services');
 
-    const rawBaseDir =
-      this.configService.get<string>('BASE_SERVICES_DIR') ||
-      defaultBaseDir;
+    const rawBaseDir = this.configService.get<string>('BASE_SERVICES_DIR') || defaultBaseDir;
     // BASE_SERVICES_DIR may be a relative path (.env's ../../ss-run/ss/base_services),
     // it must be resolved to an absolute path before joining sub-paths, otherwise the DB-stored path changes with process.cwd()
     const baseDir = this.resolveAbsolutePath(rawBaseDir)!;
@@ -1699,7 +1695,11 @@ export class BaseServicesService implements OnModuleInit, OnModuleDestroy {
   }
 
   /** Read project directories (with projectinfo.json) and their enabled state */
-  private readProjectInfoList(): Array<{ projectId: string; projectName: string; enabled: boolean }> {
+  private readProjectInfoList(): Array<{
+    projectId: string;
+    projectName: string;
+    enabled: boolean;
+  }> {
     const configuredRaw = process.env.PROJECTS_DIR || './data/projects';
     const configured = configuredRaw.replace(
       /\$\{(\w+)\}/g,
@@ -1729,7 +1729,9 @@ export class BaseServicesService implements OnModuleInit, OnModuleDestroy {
         });
       }
     } catch (err) {
-      this.logger.warn(`Failed to read projects directory: ${err instanceof Error ? err.message : err}`);
+      this.logger.warn(
+        `Failed to read projects directory: ${err instanceof Error ? err.message : err}`,
+      );
     }
     return list.sort((a, b) => a.projectId.localeCompare(b.projectId));
   }
@@ -1854,8 +1856,13 @@ export class BaseServicesService implements OnModuleInit, OnModuleDestroy {
    */
   private async queryBucketDetails(
     bucketNames: string[],
-  ): Promise<Map<string, { measurementCount?: number; lastWriteAt?: string; dataPointCount?: number }>> {
-    const map = new Map<string, { measurementCount?: number; lastWriteAt?: string; dataPointCount?: number }>();
+  ): Promise<
+    Map<string, { measurementCount?: number; lastWriteAt?: string; dataPointCount?: number }>
+  > {
+    const map = new Map<
+      string,
+      { measurementCount?: number; lastWriteAt?: string; dataPointCount?: number }
+    >();
     if (bucketNames.length === 0) return map;
 
     const url = process.env.INFLUXDB_URL || 'http://localhost:8086';
@@ -1915,7 +1922,10 @@ schema.measurements(bucket: "${bucketName}")
 
       if (!response.ok) return undefined;
       const csv = await response.text();
-      const lines = csv.trim().split(/\r?\n/).filter((l) => l.trim() && !l.startsWith('#'));
+      const lines = csv
+        .trim()
+        .split(/\r?\n/)
+        .filter((l) => l.trim() && !l.startsWith('#'));
       if (lines.length < 2) return 0;
 
       // CSV header format: ,result,table,_start,_stop,_value
@@ -1971,7 +1981,10 @@ schema.measurements(bucket: "${bucketName}")
 
       if (!response.ok) return undefined;
       const csv = await response.text();
-      const lines = csv.trim().split(/\r?\n/).filter((l) => l.trim() && !l.startsWith('#'));
+      const lines = csv
+        .trim()
+        .split(/\r?\n/)
+        .filter((l) => l.trim() && !l.startsWith('#'));
       if (lines.length < 2) return undefined;
 
       // Find the _time column index
@@ -2006,11 +2019,7 @@ schema.measurements(bucket: "${bucketName}")
    * @param stop end time (Flux format, e.g. now()), default now()
    * @returns a CSV string (with BOM header)
    */
-  async exportBucketData(
-    bucketName: string,
-    start?: string,
-    stop?: string,
-  ): Promise<string> {
+  async exportBucketData(bucketName: string, start?: string, stop?: string): Promise<string> {
     const url = process.env.INFLUXDB_URL || 'http://localhost:8086';
     const token = process.env.INFLUXDB_TOKEN || '';
     const org = process.env.INFLUXDB_ORG || 'ss-org';

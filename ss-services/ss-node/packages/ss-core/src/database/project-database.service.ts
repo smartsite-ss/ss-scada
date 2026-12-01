@@ -138,10 +138,15 @@ export class ProjectDatabaseService implements OnModuleInit, OnModuleDestroy {
     ): ((...args: T) => Promise<void>) => {
       const traced = this.eventLogService
         ? this.eventLogService.wrapSubscriber(eventType, 'ProjectDatabaseService', handler)
-        : async (...args: T) => { await handler(...args); };
+        : async (...args: T) => {
+            await handler(...args);
+          };
       return async (...args: T) => {
-        try { await traced(...args); }
-        catch (err) { this.logger.error(`Handler for ${eventType} failed: ${(err as Error).message}`); }
+        try {
+          await traced(...args);
+        } catch (err) {
+          this.logger.error(`Handler for ${eventType} failed: ${(err as Error).message}`);
+        }
       };
     };
 

@@ -140,7 +140,15 @@ describe('BaseServicesService', () => {
         BaseServicesService,
         { provide: ConfigService, useValue: mockConfigService },
         { provide: getRepositoryToken(BaseServiceEntity), useValue: mockRepo },
-        { provide: PathResolverService, useValue: { resolve: jest.fn((p: string) => path.isAbsolute(p) ? p : path.resolve('/fake/ss-services/ss-node', p)), getProjectRoot: jest.fn().mockReturnValue('/fake/ss-services/ss-node') } },
+        {
+          provide: PathResolverService,
+          useValue: {
+            resolve: jest.fn((p: string) =>
+              path.isAbsolute(p) ? p : path.resolve('/fake/ss-services/ss-node', p),
+            ),
+            getProjectRoot: jest.fn().mockReturnValue('/fake/ss-services/ss-node'),
+          },
+        },
       ],
     }).compile();
 
@@ -736,7 +744,15 @@ describe('BaseServicesService', () => {
           BaseServicesService,
           { provide: ConfigService, useValue: mockConfigService },
           { provide: getRepositoryToken(BaseServiceEntity), useValue: mockRepo },
-          { provide: PathResolverService, useValue: { resolve: jest.fn((p: string) => path.isAbsolute(p) ? p : path.resolve('/fake/ss-services/ss-node', p)), getProjectRoot: jest.fn().mockReturnValue('/fake/ss-services/ss-node') } },
+          {
+            provide: PathResolverService,
+            useValue: {
+              resolve: jest.fn((p: string) =>
+                path.isAbsolute(p) ? p : path.resolve('/fake/ss-services/ss-node', p),
+              ),
+              getProjectRoot: jest.fn().mockReturnValue('/fake/ss-services/ss-node'),
+            },
+          },
         ],
       }).compile();
       const svc = module.get<BaseServicesService>(BaseServicesService);
@@ -764,7 +780,15 @@ describe('BaseServicesService', () => {
           BaseServicesService,
           { provide: ConfigService, useValue: mockConfigService },
           { provide: getRepositoryToken(BaseServiceEntity), useValue: mockRepo },
-          { provide: PathResolverService, useValue: { resolve: jest.fn((p: string) => path.isAbsolute(p) ? p : path.resolve('/fake/ss-services/ss-node', p)), getProjectRoot: jest.fn().mockReturnValue('/fake/ss-services/ss-node') } },
+          {
+            provide: PathResolverService,
+            useValue: {
+              resolve: jest.fn((p: string) =>
+                path.isAbsolute(p) ? p : path.resolve('/fake/ss-services/ss-node', p),
+              ),
+              getProjectRoot: jest.fn().mockReturnValue('/fake/ss-services/ss-node'),
+            },
+          },
         ],
       }).compile();
       const svc = module.get<BaseServicesService>(BaseServicesService);
@@ -804,7 +828,15 @@ describe('BaseServicesService', () => {
           BaseServicesService,
           { provide: ConfigService, useValue: mockConfigService },
           { provide: getRepositoryToken(BaseServiceEntity), useValue: mockRepo },
-          { provide: PathResolverService, useValue: { resolve: jest.fn((p: string) => path.isAbsolute(p) ? p : path.resolve('/fake/ss-services/ss-node', p)), getProjectRoot: jest.fn().mockReturnValue('/fake/ss-services/ss-node') } },
+          {
+            provide: PathResolverService,
+            useValue: {
+              resolve: jest.fn((p: string) =>
+                path.isAbsolute(p) ? p : path.resolve('/fake/ss-services/ss-node', p),
+              ),
+              getProjectRoot: jest.fn().mockReturnValue('/fake/ss-services/ss-node'),
+            },
+          },
         ],
       }).compile();
       const svc = module.get<BaseServicesService>(BaseServicesService);
@@ -836,7 +868,15 @@ describe('BaseServicesService', () => {
           BaseServicesService,
           { provide: ConfigService, useValue: mockConfigService },
           { provide: getRepositoryToken(BaseServiceEntity), useValue: mockRepo },
-          { provide: PathResolverService, useValue: { resolve: jest.fn((p: string) => path.isAbsolute(p) ? p : path.resolve('/fake/ss-services/ss-node', p)), getProjectRoot: jest.fn().mockReturnValue('/fake/ss-services/ss-node') } },
+          {
+            provide: PathResolverService,
+            useValue: {
+              resolve: jest.fn((p: string) =>
+                path.isAbsolute(p) ? p : path.resolve('/fake/ss-services/ss-node', p),
+              ),
+              getProjectRoot: jest.fn().mockReturnValue('/fake/ss-services/ss-node'),
+            },
+          },
         ],
       }).compile();
       const svc = module.get<BaseServicesService>(BaseServicesService);
@@ -884,7 +924,15 @@ describe('BaseServicesService', () => {
           BaseServicesService,
           { provide: ConfigService, useValue: mockConfigService },
           { provide: getRepositoryToken(BaseServiceEntity), useValue: mockRepo },
-          { provide: PathResolverService, useValue: { resolve: jest.fn((p: string) => path.isAbsolute(p) ? p : path.resolve('/fake/ss-services/ss-node', p)), getProjectRoot: jest.fn().mockReturnValue('/fake/ss-services/ss-node') } },
+          {
+            provide: PathResolverService,
+            useValue: {
+              resolve: jest.fn((p: string) =>
+                path.isAbsolute(p) ? p : path.resolve('/fake/ss-services/ss-node', p),
+              ),
+              getProjectRoot: jest.fn().mockReturnValue('/fake/ss-services/ss-node'),
+            },
+          },
         ],
       }).compile();
       const svc = module.get<BaseServicesService>(BaseServicesService);

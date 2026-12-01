@@ -93,7 +93,10 @@ export class DataTagService {
   async findAll(
     projectId: string,
     query: TagQueryDto,
-  ): Promise<{ data: DataTag[]; pagination: { page: number; pageSize: number; total: number; totalPages: number } }> {
+  ): Promise<{
+    data: DataTag[];
+    pagination: { page: number; pageSize: number; total: number; totalPages: number };
+  }> {
     const page = query.page ?? 1;
     const pageSize = query.pageSize ?? 20;
 

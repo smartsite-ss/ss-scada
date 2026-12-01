@@ -245,7 +245,7 @@ function subscribeSelectedTags() {
 }
 
 // When the selected tag changes, subscribe to the new tag
-watch(selectedTagIds, (newIds, oldIds) => {
+watch(selectedTagIds, (newIds, _oldIds) => {
   if (newIds.length > 0) {
     subscribeSelectedTags();
   }

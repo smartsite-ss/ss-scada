@@ -192,7 +192,11 @@ describe('AiController — agentExecute SSE', () => {
       controller = await createController();
       const res = mockResponse();
 
-      await controller.agentExecute({ userInput: 'hello' }, { user: { id: 'user-1' } } as any, res as any);
+      await controller.agentExecute(
+        { userInput: 'hello' },
+        { user: { id: 'user-1' } } as any,
+        res as any,
+      );
 
       expect(res.getHeader('content-type')).toBe('text/event-stream');
     });
@@ -201,7 +205,11 @@ describe('AiController — agentExecute SSE', () => {
       controller = await createController();
       const res = mockResponse();
 
-      await controller.agentExecute({ userInput: 'hello' }, { user: { id: 'user-1' } } as any, res as any);
+      await controller.agentExecute(
+        { userInput: 'hello' },
+        { user: { id: 'user-1' } } as any,
+        res as any,
+      );
 
       expect(res.getHeader('cache-control')).toBe('no-cache');
     });
@@ -210,7 +218,11 @@ describe('AiController — agentExecute SSE', () => {
       controller = await createController();
       const res = mockResponse();
 
-      await controller.agentExecute({ userInput: 'hello' }, { user: { id: 'user-1' } } as any, res as any);
+      await controller.agentExecute(
+        { userInput: 'hello' },
+        { user: { id: 'user-1' } } as any,
+        res as any,
+      );
 
       expect(res.getHeader('connection')).toBe('keep-alive');
     });
@@ -219,7 +231,11 @@ describe('AiController — agentExecute SSE', () => {
       controller = await createController();
       const res = mockResponse();
 
-      await controller.agentExecute({ userInput: 'hello' }, { user: { id: 'user-1' } } as any, res as any);
+      await controller.agentExecute(
+        { userInput: 'hello' },
+        { user: { id: 'user-1' } } as any,
+        res as any,
+      );
 
       expect(res.getHeader('x-accel-buffering')).toBe('no');
     });
@@ -228,7 +244,11 @@ describe('AiController — agentExecute SSE', () => {
       controller = await createController();
       const res = mockResponse();
 
-      await controller.agentExecute({ userInput: 'hello' }, { user: { id: 'user-1' } } as any, res as any);
+      await controller.agentExecute(
+        { userInput: 'hello' },
+        { user: { id: 'user-1' } } as any,
+        res as any,
+      );
 
       expect(res.flushHeaders).toHaveBeenCalled();
     });
@@ -241,7 +261,11 @@ describe('AiController — agentExecute SSE', () => {
       controller = await createController();
       const res = mockResponse();
 
-      await controller.agentExecute({ userInput: 'hello' }, { user: { id: 'user-1' } } as any, res as any);
+      await controller.agentExecute(
+        { userInput: 'hello' },
+        { user: { id: 'user-1' } } as any,
+        res as any,
+      );
 
       // the first data chunk should be the heartbeat
       expect(res.chunks.length).toBeGreaterThanOrEqual(1);
@@ -267,7 +291,11 @@ describe('AiController — agentExecute SSE', () => {
       controller = await createController(mockOrchestrator(steps));
       const res = mockResponse();
 
-      await controller.agentExecute({ userInput: 'hello' }, { user: { id: 'user-1' } } as any, res as any);
+      await controller.agentExecute(
+        { userInput: 'hello' },
+        { user: { id: 'user-1' } } as any,
+        res as any,
+      );
 
       // skip the heartbeat, check the data: lines
       const dataLines = res.chunks.filter((c) => c.startsWith('data:'));
@@ -285,7 +313,11 @@ describe('AiController — agentExecute SSE', () => {
       controller = await createController();
       const res = mockResponse();
 
-      await controller.agentExecute({ userInput: 'hello' }, { user: { id: 'user-1' } } as any, res as any);
+      await controller.agentExecute(
+        { userInput: 'hello' },
+        { user: { id: 'user-1' } } as any,
+        res as any,
+      );
 
       const lastChunk = res.chunks[res.chunks.length - 1];
       expect(lastChunk).toContain('[DONE]');
@@ -295,7 +327,11 @@ describe('AiController — agentExecute SSE', () => {
       controller = await createController();
       const res = mockResponse();
 
-      await controller.agentExecute({ userInput: 'hello' }, { user: { id: 'user-1' } } as any, res as any);
+      await controller.agentExecute(
+        { userInput: 'hello' },
+        { user: { id: 'user-1' } } as any,
+        res as any,
+      );
 
       expect(res.end).toHaveBeenCalled();
     });
@@ -308,7 +344,11 @@ describe('AiController — agentExecute SSE', () => {
       controller = await createController(mockOrchestratorThrows(new Error('LLM 调用超时')));
       const res = mockResponse();
 
-      await controller.agentExecute({ userInput: 'hello' }, { user: { id: 'user-1' } } as any, res as any);
+      await controller.agentExecute(
+        { userInput: 'hello' },
+        { user: { id: 'user-1' } } as any,
+        res as any,
+      );
 
       // there should be an event: error line
       const allText = res.chunks.join('');
@@ -320,7 +360,11 @@ describe('AiController — agentExecute SSE', () => {
       controller = await createController(mockOrchestratorThrows(new Error('test error')));
       const res = mockResponse();
 
-      await controller.agentExecute({ userInput: 'hello' }, { user: { id: 'user-1' } } as any, res as any);
+      await controller.agentExecute(
+        { userInput: 'hello' },
+        { user: { id: 'user-1' } } as any,
+        res as any,
+      );
 
       expect(res.end).toHaveBeenCalled();
     });
@@ -333,7 +377,11 @@ describe('AiController — agentExecute SSE', () => {
       controller = await createController(mockOrchestrator([]));
       const res = mockResponse();
 
-      await controller.agentExecute({ userInput: 'hi' }, { user: { id: 'user-1' } } as any, res as any);
+      await controller.agentExecute(
+        { userInput: 'hi' },
+        { user: { id: 'user-1' } } as any,
+        res as any,
+      );
 
       expect(res.chunks.length).toBe(2); // heartbeat + [DONE]
       expect(res.chunks[0]).toContain(': heartbeat');

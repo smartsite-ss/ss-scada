@@ -16,10 +16,16 @@
     </header>
 
     <!--Template Edit Mode Prompt Bar-->
-    <div v-if="isTemplateEditMode" class="template-edit-banner">
+    <div
+      v-if="isTemplateEditMode"
+      class="template-edit-banner"
+    >
       <span class="template-edit-banner-icon">📐</span>
       <span class="template-edit-banner-text">{{ t('system.canvasTemplate.editing') }}</span>
-      <button class="template-edit-banner-btn" @click="router.push('/system/canvas-templates')">
+      <button
+        class="template-edit-banner-btn"
+        @click="router.push('/system/canvas-templates')"
+      >
         {{ t('system.canvasTemplate.backToList') }}
       </button>
     </div>
@@ -294,9 +300,9 @@ const t = (key: string, params?: Record<string, unknown>): string =>
 import { showAlert, showConfirm, useGraphic, useProjectSave, useProjectData } from '@scada-editor/editor';
 import { SsLoading } from '@scada-editor/shared';
 import { createProjectSaveService, loadPageData } from '../services/projectSaveService';
-import { pageApi, projectApi, useProjectStore, usePageDataSourceStore } from '@scada-editor/system';
+import { pageApi, projectApi, useProjectStore } from '@scada-editor/system';
 import OpenProjectDialog from '../components/OpenProjectDialog.vue';
-import { ScadaDataManager, BindingManager } from '@scada-editor/core';
+import { BindingManager } from '@scada-editor/core';
 import { useDataSourceLifecycle, buildGraphicBindingsFromPage } from '../composables/useDataSourceLifecycle';
 
 const route = useRoute();

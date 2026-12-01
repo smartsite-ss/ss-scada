@@ -6,7 +6,14 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { SystemService } from './system.service';
 import { SystemController } from './system.controller';
-import { ErrorLog, SystemConfig, OperationLog, Menu, MenuButton, BackupLog } from './entities/system.entity';
+import {
+  ErrorLog,
+  SystemConfig,
+  OperationLog,
+  Menu,
+  MenuButton,
+  BackupLog,
+} from './entities/system.entity';
 import { TrendQueryScheme } from './entities/trend-query-scheme.entity';
 import { DeviceTemplateService } from './template/device-template.service';
 import { DeviceTemplateController } from './template/device-template.controller';

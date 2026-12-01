@@ -41,7 +41,7 @@ jest.mock('@ss-node/ss-storage-influx', () => ({
 // Mock node-cron
 jest.mock('node-cron', () => ({
   validate: jest.fn((expr: string) => expr === '*/5 * * * *' || expr === '0 0 * * *'),
-  schedule: jest.fn((_expr: string, callback: () => void, _options: any) => ({
+  schedule: jest.fn((_expr: string, _callback: () => void, _options: any) => ({
     stop: jest.fn(),
     start: jest.fn(),
   })),
@@ -116,11 +116,9 @@ describe('ScriptSchedulerService', () => {
       const script = makeScript();
       await service.scheduleScript(script);
 
-      expect(cron.schedule).toHaveBeenCalledWith(
-        '*/5 * * * *',
-        expect.any(Function),
-        { timezone: 'Asia/Shanghai' },
-      );
+      expect(cron.schedule).toHaveBeenCalledWith('*/5 * * * *', expect.any(Function), {
+        timezone: 'Asia/Shanghai',
+      });
     });
 
     it('should validate cron expression before scheduling', async () => {
@@ -142,11 +140,9 @@ describe('ScriptSchedulerService', () => {
       const script = makeScript({ triggerConfig: null });
       await service.scheduleScript(script);
 
-      expect(cron.schedule).toHaveBeenCalledWith(
-        '*/5 * * * *',
-        expect.any(Function),
-        { timezone: 'Asia/Shanghai' },
-      );
+      expect(cron.schedule).toHaveBeenCalledWith('*/5 * * * *', expect.any(Function), {
+        timezone: 'Asia/Shanghai',
+      });
     });
 
     it('should not schedule non-SCHEDULED scripts', async () => {

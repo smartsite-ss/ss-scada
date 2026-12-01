@@ -128,7 +128,9 @@ export class WechatApiService {
     } catch (err) {
       if (err instanceof BadRequestException) throw err;
       if (err instanceof HttpError) {
-        this.logger.error(`WeChat getAccessToken HTTP error: ${err.statusCode} ${err.body.slice(0, 200)}`);
+        this.logger.error(
+          `WeChat getAccessToken HTTP error: ${err.statusCode} ${err.body.slice(0, 200)}`,
+        );
         throw new BadRequestException(`微信 API 调用失败：HTTP ${err.statusCode}`);
       }
       throw new BadRequestException(`微信 API 调用异常：${(err as Error).message}`);
@@ -147,7 +149,9 @@ export class WechatApiService {
    */
   async getCode2Session(loginCode: string): Promise<WechatMpCode2SessionResponse> {
     if (this.isMock) {
-      this.logger.log(`[Mock] getCode2Session | code=${loginCode.slice(0, 8)}... → openid=${this.mockDefaultOpenId}`);
+      this.logger.log(
+        `[Mock] getCode2Session | code=${loginCode.slice(0, 8)}... → openid=${this.mockDefaultOpenId}`,
+      );
       return {
         openid: this.mockDefaultOpenId,
         session_key: `mock_session_key_${Date.now()}`,
@@ -180,14 +184,18 @@ export class WechatApiService {
               message: `高风险用户，小程序登录被拦截：[${data.errcode}] ${data.errmsg}`,
             });
           default:
-            throw new BadRequestException(`微信 code2session 失败：[${data.errcode}] ${data.errmsg}`);
+            throw new BadRequestException(
+              `微信 code2session 失败：[${data.errcode}] ${data.errmsg}`,
+            );
         }
       }
       return data;
     } catch (err) {
       if (err instanceof BadRequestException) throw err;
       if (err instanceof HttpError) {
-        this.logger.error(`WeChat code2session HTTP error: ${err.statusCode} ${err.body.slice(0, 200)}`);
+        this.logger.error(
+          `WeChat code2session HTTP error: ${err.statusCode} ${err.body.slice(0, 200)}`,
+        );
         throw new BadRequestException(`微信 API 调用失败：HTTP ${err.statusCode}`);
       }
       throw new BadRequestException(`微信 API 调用异常：${(err as Error).message}`);
@@ -225,7 +233,9 @@ export class WechatApiService {
     } catch (err) {
       if (err instanceof BadRequestException) throw err;
       if (err instanceof HttpError) {
-        this.logger.error(`WeChat getUserInfo HTTP error: ${err.statusCode} ${err.body.slice(0, 200)}`);
+        this.logger.error(
+          `WeChat getUserInfo HTTP error: ${err.statusCode} ${err.body.slice(0, 200)}`,
+        );
         throw new BadRequestException(`微信 API 调用失败：HTTP ${err.statusCode}`);
       }
       throw new BadRequestException(`微信 API 调用异常：${(err as Error).message}`);

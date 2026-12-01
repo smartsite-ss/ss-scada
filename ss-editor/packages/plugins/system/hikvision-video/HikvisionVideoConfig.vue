@@ -4,16 +4,27 @@
     <div class="channels-section">
       <div class="section-title">
         <span>{{ $t('hikvisionVideo.config.channels') }}</span>
-        <button type="button" class="bind-btn" @click="addChannel">
+        <button
+          type="button"
+          class="bind-btn"
+          @click="addChannel"
+        >
           {{ $t('hikvisionVideo.config.addChannel') }}
         </button>
       </div>
 
-      <div v-if="channels.length === 0" class="channels-empty">
+      <div
+        v-if="channels.length === 0"
+        class="channels-empty"
+      >
         {{ $t('hikvisionVideo.config.channelsEmpty') }}
       </div>
 
-      <div v-for="(channel, index) in channels" :key="channel.id" class="channel-item">
+      <div
+        v-for="(channel, index) in channels"
+        :key="channel.id"
+        class="channel-item"
+      >
         <div class="channel-row">
           <input
             :value="channel.name"
@@ -27,9 +38,15 @@
             class="channel-input channel-protocol"
             @change="updateChannel(index, { protocol: ($event.target as HTMLSelectElement).value as VideoProtocol })"
           >
-            <option value="webrtc">WebRTC</option>
-            <option value="http-flv">HTTP-FLV</option>
-            <option value="hls">HLS</option>
+            <option value="webrtc">
+              WebRTC
+            </option>
+            <option value="http-flv">
+              HTTP-FLV
+            </option>
+            <option value="hls">
+              HLS
+            </option>
           </select>
         </div>
 
@@ -79,9 +96,32 @@
             >
             {{ $t('hikvisionVideo.config.enabled') }}
           </label>
-          <button type="button" class="move-btn" :disabled="index === 0" title="上移" @click="moveChannel(index, -1)">↑</button>
-          <button type="button" class="move-btn" :disabled="index === channels.length - 1" title="下移" @click="moveChannel(index, 1)">↓</button>
-          <button type="button" class="delete-btn" :title="$t('hikvisionVideo.config.deleteChannel')" @click="removeChannel(index)">×</button>
+          <button
+            type="button"
+            class="move-btn"
+            :disabled="index === 0"
+            title="上移"
+            @click="moveChannel(index, -1)"
+          >
+            ↑
+          </button>
+          <button
+            type="button"
+            class="move-btn"
+            :disabled="index === channels.length - 1"
+            title="下移"
+            @click="moveChannel(index, 1)"
+          >
+            ↓
+          </button>
+          <button
+            type="button"
+            class="delete-btn"
+            :title="$t('hikvisionVideo.config.deleteChannel')"
+            @click="removeChannel(index)"
+          >
+            ×
+          </button>
         </div>
       </div>
     </div>

@@ -2,7 +2,6 @@
 // https://smartsite.top/
 // Contact: zkxxa@qq.com, zcwebms@gmail.com
 
-import { PathResolverService } from '@ss-node/ss-core';
 import { TemplateIndexService } from '../template/template-index.service';
 import * as fs from 'fs';
 import * as path from 'path';
@@ -80,7 +79,10 @@ describe('TemplateIndexService', () => {
       resolve: jest.fn((p: string) => p),
       getProjectRoot: jest.fn().mockReturnValue('/fake/project-root'),
     };
-    indexService = new TemplateIndexService(mockConfigService as any, mockPathResolverService as any);
+    indexService = new TemplateIndexService(
+      mockConfigService as any,
+      mockPathResolverService as any,
+    );
     (indexService as any).templatesBasePath = TEST_BASE;
   });
 
@@ -406,11 +408,21 @@ describe('TemplateIndexService', () => {
 
       expect(result.success).toBe(true);
       expect(result.oldPath).toBe('en-US/Industrial Automation/Old Category');
-      expect(fs.existsSync(path.join(TEST_BASE, 'en-US', 'Industrial Automation', 'Old Category'))).toBe(false);
-      expect(fs.existsSync(path.join(TEST_BASE, 'en-US', 'Industrial Automation', 'New Category'))).toBe(true);
+      expect(
+        fs.existsSync(path.join(TEST_BASE, 'en-US', 'Industrial Automation', 'Old Category')),
+      ).toBe(false);
+      expect(
+        fs.existsSync(path.join(TEST_BASE, 'en-US', 'Industrial Automation', 'New Category')),
+      ).toBe(true);
 
       // Template metadata updated in place
-      const tplPath = path.join(TEST_BASE, 'en-US', 'Industrial Automation', 'New Category', 'tpl.json');
+      const tplPath = path.join(
+        TEST_BASE,
+        'en-US',
+        'Industrial Automation',
+        'New Category',
+        'tpl.json',
+      );
       const tplContent = JSON.parse(fs.readFileSync(tplPath, 'utf-8'));
       expect(tplContent.category).toBe('New Category');
     });

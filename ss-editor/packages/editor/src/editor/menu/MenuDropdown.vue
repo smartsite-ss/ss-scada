@@ -8,7 +8,10 @@
         @click="handleItemClick(item)"
       >
         <span class="dropdown-icon">
-          <component v-if="typeof item.icon === 'function'" :is="item.icon" />
+          <component
+            :is="item.icon"
+            v-if="typeof item.icon === 'function'"
+          />
           <template v-else>{{ item.icon }}</template>
         </span>
         <span class="dropdown-text">{{ $t('menu.' + item.id) }}</span>

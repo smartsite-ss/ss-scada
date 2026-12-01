@@ -1,7 +1,9 @@
 <template>
   <div class="chart-pie-config">
     <div class="ds-section">
-      <div class="section-title">{{ $t('chartPie.config.dataSource') }}</div>
+      <div class="section-title">
+        {{ $t('chartPie.config.dataSource') }}
+      </div>
       <ChartDataSourceEditor
         :model-value="dataSource"
         @update:model-value="setDataSource"

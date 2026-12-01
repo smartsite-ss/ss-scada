@@ -119,53 +119,64 @@ export class DeviceStateManager implements OnModuleInit, OnModuleDestroy {
     ): ((...args: T) => Promise<void>) => {
       const traced = this.eventLogService
         ? this.eventLogService.wrapSubscriber(eventType, 'DeviceStateManager', handler)
-        : async (...args: T) => { await handler(...args); };
+        : async (...args: T) => {
+            await handler(...args);
+          };
       return async (...args: T) => {
-        try { await traced(...args); }
-        catch (err) { this.logger.error(`Handler for ${eventType} failed: ${(err as Error).message}`); }
+        try {
+          await traced(...args);
+        } catch (err) {
+          this.logger.error(`Handler for ${eventType} failed: ${(err as Error).message}`);
+        }
       };
     };
 
     // Subscribe to timer-config change events, supporting runtime hot updates
-    this.eventBus.on('timer:configChanged', wrap('timer:configChanged', async (payload: { id: string; interval: number }) => {
-      if (payload.id === 'DEVICE_HEARTBEAT_CHECK_INTERVAL_MS') {
-        this.restartHeartbeatTimer(payload.interval);
-        return { heartbeatIntervalUpdated: true, newInterval: payload.interval };
-      }
-    }));
+    this.eventBus.on(
+      'timer:configChanged',
+      wrap('timer:configChanged', async (payload: { id: string; interval: number }) => {
+        if (payload.id === 'DEVICE_HEARTBEAT_CHECK_INTERVAL_MS') {
+          this.restartHeartbeatTimer(payload.interval);
+          return { heartbeatIntervalUpdated: true, newInterval: payload.interval };
+        }
+      }),
+    );
 
     // Subscribe to device-update events, supporting scanRate / offlinePeriod hot updates
     this.eventBus.on(
       'device.updated',
-      wrap('device.updated', async (payload: {
-        deviceId: string;
-        changedFields: string[];
-        scanRate?: number;
-        offlinePeriod?: number;
-      }) => {
-        const record = this.stateMap.get(payload.deviceId);
-        if (!record) return;
+      wrap(
+        'device.updated',
+        async (payload: {
+          deviceId: string;
+          changedFields: string[];
+          scanRate?: number;
+          offlinePeriod?: number;
+        }) => {
+          const record = this.stateMap.get(payload.deviceId);
+          if (!record) return;
 
-        const result: Record<string, any> = { deviceId: payload.deviceId };
-        if (payload.changedFields.includes('scanRate') && payload.scanRate) {
-          record.scanRate = payload.scanRate;
-          this.logger.log(
-            `Device ${payload.deviceId} scanRate hot-reloaded to ${payload.scanRate}ms`,
-          );
-          result.scanRateUpdated = true;
-          result.newScanRate = payload.scanRate;
-        }
+          const result: Record<string, any> = { deviceId: payload.deviceId };
+          if (payload.changedFields.includes('scanRate') && payload.scanRate) {
+            record.scanRate = payload.scanRate;
+            this.logger.log(
+              `Device ${payload.deviceId} scanRate hot-reloaded to ${payload.scanRate}ms`,
+            );
+            result.scanRateUpdated = true;
+            result.newScanRate = payload.scanRate;
+          }
 
-        if (payload.changedFields.includes('offlinePeriod') && payload.offlinePeriod) {
-          record.offlinePeriod = payload.offlinePeriod;
-          this.logger.log(
-            `Device ${payload.deviceId} offlinePeriod hot-reloaded to ${payload.offlinePeriod}ms`,
-          );
-          result.offlinePeriodUpdated = true;
-          result.newOfflinePeriod = payload.offlinePeriod;
-        }
-        return result;
-      }),
+          if (payload.changedFields.includes('offlinePeriod') && payload.offlinePeriod) {
+            record.offlinePeriod = payload.offlinePeriod;
+            this.logger.log(
+              `Device ${payload.deviceId} offlinePeriod hot-reloaded to ${payload.offlinePeriod}ms`,
+            );
+            result.offlinePeriodUpdated = true;
+            result.newOfflinePeriod = payload.offlinePeriod;
+          }
+          return result;
+        },
+      ),
     );
 
     this.logger.log(`DeviceStateManager initialized (heartbeat interval: ${interval}ms)`);

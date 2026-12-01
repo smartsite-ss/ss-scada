@@ -9,11 +9,7 @@ import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { UserRole } from './entities/user.entity';
 import { RoleService, CreateRoleDto, UpdateRoleDto } from './role.service';
-import {
-  AuthorizationService,
-  ProjectAuthDto,
-  DeviceAuthDto,
-} from './authorization.service';
+import { AuthorizationService, ProjectAuthDto, DeviceAuthDto } from './authorization.service';
 import { PermissionAuditService, AuditLogQueryDto } from './permission-audit.service';
 
 @ApiTags('角色管理')

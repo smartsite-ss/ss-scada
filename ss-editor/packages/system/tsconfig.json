@@ -23,7 +23,7 @@
       "@scada-editor/core/src/scada-data/engine/ScriptEngine": ["../core/src/scada-data/engine/ScriptEngine.ts"],
       "@scada-editor/plugin-sdk": ["../plugin-sdk/src/index.ts"]
     },
-    "types": ["vite/client"]
+    "types": ["vite/client", "vue-i18n"]
   },
   "include": ["src/**/*.ts", "src/**/*.vue", "src/**/*.tsx", "src/**/*.d.ts", "../plugin-sdk/src/**/*.d.ts"],
   "exclude": ["**/node_modules", "**/dist", "**/__tests__"]

@@ -105,10 +105,7 @@ export class WechatAuthController {
   @Get('status')
   @Throttle({ default: { ttl: 60000, limit: 120 } }) // high-frequency polling (1.5s per call); relaxed rate limit
   @ApiOperation({ summary: '查询扫码状态（前端轮询，confirmed 时下发 Cookie）' })
-  async getScanStatus(
-    @Query('state') state: string,
-    @Res({ passthrough: true }) res: Response,
-  ) {
+  async getScanStatus(@Query('state') state: string, @Res({ passthrough: true }) res: Response) {
     if (!state) {
       throw new BadRequestException('state is required');
     }

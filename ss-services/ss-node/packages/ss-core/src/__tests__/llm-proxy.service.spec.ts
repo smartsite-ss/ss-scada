@@ -442,7 +442,7 @@ describe('LLMProxyService', () => {
   // 6. initialization
   // ============================================================
   describe('Provider initialization', () => {
-    it('onModuleInit calls each Provider\'s initialize', async () => {
+    it("onModuleInit calls each Provider's initialize", async () => {
       // after the refactor onModuleInit asynchronously loads config from the DB and calls provider.initialize()
       // must inject the mock AiProviderConfigService and await async initialization
       const mockProviderConfigService = createMockProviderConfigService();

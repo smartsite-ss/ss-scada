@@ -18,7 +18,8 @@ import { PaginationDto } from '@ss-node/ss-sdk';
  */
 export class FindAllProjectsQueryDto extends PaginationDto {
   @ApiPropertyOptional({
-    description: '是否包含停用项目（项目管理页传 true 查看全部；设备管理/首页/编辑器默认 false 仅看启用）',
+    description:
+      '是否包含停用项目（项目管理页传 true 查看全部；设备管理/首页/编辑器默认 false 仅看启用）',
     example: true,
   })
   @Transform(({ value }) => value === 'true' || value === true)

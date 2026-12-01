@@ -9,8 +9,14 @@
           class="filter-select"
           @change="writeCustomProps({ projectId: ($event.target as HTMLSelectElement).value })"
         >
-          <option value="">{{ $t('eventPanel.config.allProjects') }}</option>
-          <option v-for="p in projectStore.projects" :key="p.projectId" :value="p.projectId">
+          <option value="">
+            {{ $t('eventPanel.config.allProjects') }}
+          </option>
+          <option
+            v-for="p in projectStore.projects"
+            :key="p.projectId"
+            :value="p.projectId"
+          >
             {{ p.projectName }}
           </option>
         </select>
@@ -23,9 +29,21 @@
           class="filter-select"
           @change="writeCustomProps({ eventType: ($event.target as HTMLSelectElement).value })"
         >
-          <option value="">{{ $t('eventPanel.config.allEventTypes') }}</option>
-          <optgroup v-for="group in EVENT_TYPE_GROUPS" :key="group.id" :label="$t(group.labelKey)">
-            <option v-for="type in group.items" :key="type" :value="type">{{ type }}</option>
+          <option value="">
+            {{ $t('eventPanel.config.allEventTypes') }}
+          </option>
+          <optgroup
+            v-for="group in EVENT_TYPE_GROUPS"
+            :key="group.id"
+            :label="$t(group.labelKey)"
+          >
+            <option
+              v-for="type in group.items"
+              :key="type"
+              :value="type"
+            >
+              {{ type }}
+            </option>
           </optgroup>
         </select>
       </div>
@@ -37,8 +55,14 @@
           class="filter-select"
           @change="writeCustomProps({ status: ($event.target as HTMLSelectElement).value })"
         >
-          <option value="">{{ $t('eventPanel.config.allStatus') }}</option>
-          <option v-for="s in EVENT_STATUS_LIST" :key="s" :value="s">
+          <option value="">
+            {{ $t('eventPanel.config.allStatus') }}
+          </option>
+          <option
+            v-for="s in EVENT_STATUS_LIST"
+            :key="s"
+            :value="s"
+          >
             {{ $t(`eventPanel.status.${s}`) }}
           </option>
         </select>

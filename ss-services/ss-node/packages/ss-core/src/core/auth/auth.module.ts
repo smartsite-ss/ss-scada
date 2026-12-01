@@ -46,7 +46,14 @@ import { PreviewTicketController } from './preview-ticket/preview-ticket.control
     }),
   ],
   controllers: [AuthController, SessionController, MfaController, PreviewTicketController],
-  providers: [AuthService, JwtStrategy, LocalStrategy, SessionService, MfaService, PreviewTicketService],
+  providers: [
+    AuthService,
+    JwtStrategy,
+    LocalStrategy,
+    SessionService,
+    MfaService,
+    PreviewTicketService,
+  ],
   exports: [AuthService, SessionService, MfaService],
 })
 export class AuthModule {}

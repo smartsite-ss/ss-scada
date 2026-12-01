@@ -21,8 +21,10 @@ jest.mock('@ss-node/ss-core', () => ({
 }));
 
 jest.mock('typeorm', () => {
-  const Entity = function (name?: string, options?: any) {
-    return function (target: any) { return target; };
+  const Entity = function (_name?: string, _options?: any) {
+    return function (target: any) {
+      return target;
+    };
   };
   return {
     DataSource: class MockDataSource {},
@@ -79,7 +81,13 @@ describe('HealthService', () => {
         HealthService,
         { provide: DataSource, useValue: mockDataSource },
         { provide: ConfigService, useValue: mockConfigService },
-        { provide: PathResolverService, useValue: { resolve: jest.fn((p: string) => p), getProjectRoot: jest.fn().mockReturnValue('/fake/project-root') } },
+        {
+          provide: PathResolverService,
+          useValue: {
+            resolve: jest.fn((p: string) => p),
+            getProjectRoot: jest.fn().mockReturnValue('/fake/project-root'),
+          },
+        },
       ],
     }).compile();
 

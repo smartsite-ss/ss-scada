@@ -21,9 +21,7 @@ export type {
   AuthorizationReportDto,
   NotificationPreferenceDto,
 } from './core/subscribe-message/subscribe-message.service';
-export {
-  WechatSubscribeAuthorization,
-} from './core/subscribe-message/entities/wechat-subscribe-authorization.entity';
+export { WechatSubscribeAuthorization } from './core/subscribe-message/entities/wechat-subscribe-authorization.entity';
 export type { SubscribeAuthorizationStatus } from './core/subscribe-message/entities/wechat-subscribe-authorization.entity';
 export {
   WechatNotificationPreference,
@@ -91,7 +89,11 @@ export { Roles } from './core/auth/decorators/roles.decorator';
 export { ReadRoles, WriteRoles } from './core/auth/decorators/role-combiners';
 export { PermissionsGuard } from './core/auth/guards/permissions.guard';
 export { Permissions } from './core/auth/decorators/permissions.decorator';
-export { PermissionCodes, DEFAULT_ROLE_PERMISSIONS, PERMISSION_CATEGORIES } from './core/auth/permission-codes';
+export {
+  PermissionCodes,
+  DEFAULT_ROLE_PERMISSIONS,
+  PERMISSION_CATEGORIES,
+} from './core/auth/permission-codes';
 export { Public } from './core/auth/decorators/public.decorator';
 
 export { EventBusModule } from './event-bus/event-bus.module';

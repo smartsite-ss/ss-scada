@@ -12,7 +12,9 @@
             class="dialog-close"
             type="button"
             @click="close"
-          >×</button>
+          >
+            ×
+          </button>
         </div>
 
         <input

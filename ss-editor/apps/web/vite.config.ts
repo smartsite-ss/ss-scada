@@ -270,6 +270,9 @@ export default defineConfig(({ command, mode }) => {
       },
     },
     build: {
+      // The subsystem chunks above are deliberately merged to avoid shared <-> system circular chunks
+      // (TDZ runtime failure). Keep the warning threshold above the resulting largest chunk.
+      chunkSizeWarningLimit: 3000,
       rollupOptions: {
         external: isProd ? SHARED_DEPS : [],
         // CODE-14: also enable manualChunks in production builds to avoid packing all app code into a single index.js (3.3MB).

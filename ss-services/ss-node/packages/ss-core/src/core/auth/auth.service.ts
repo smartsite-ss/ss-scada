@@ -69,9 +69,7 @@ export class AuthService {
 
   async login(loginDto: LoginDto, auditCtx?: AuditContext) {
     const startTime = Date.now();
-    this.logger.log(
-      `[Login] Login request | username="${loginDto.username}"`,
-    );
+    this.logger.log(`[Login] Login request | username="${loginDto.username}"`);
 
     const user = await this.userService.findByUsername(loginDto.username);
     if (!user) {
@@ -301,7 +299,11 @@ export class AuthService {
     });
   }
 
-  async changePassword(userId: string, changePasswordDto: ChangePasswordDto, auditCtx?: AuditContext) {
+  async changePassword(
+    userId: string,
+    changePasswordDto: ChangePasswordDto,
+    auditCtx?: AuditContext,
+  ) {
     const { oldPassword, newPassword, confirmPassword } = changePasswordDto;
     this.logger.log(`[ChangePassword] Change password request | userId="${userId}"`);
 
@@ -322,7 +324,9 @@ export class AuthService {
     // Verify password strength
     const strengthCheck = validatePasswordStrength(newPassword);
     if (!strengthCheck.valid) {
-      this.logger.warn(`[ChangePassword] Password too weak | userId="${userId}" reason="${strengthCheck.message}"`);
+      this.logger.warn(
+        `[ChangePassword] Password too weak | userId="${userId}" reason="${strengthCheck.message}"`,
+      );
       this.auditLogger.logSecurityEvent({
         type: 'auth.password.failed',
         severity: 'warning',

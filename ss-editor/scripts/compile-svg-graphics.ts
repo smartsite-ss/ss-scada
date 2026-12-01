@@ -48,7 +48,6 @@ function resolveCompilerSfc(): typeof import('@vue/compiler-sfc') {
 }
 
 /** @vue/compiler-core NodeTypes (stable enum; local constant avoids type dependency) */
-const NODE_ROOT = 0;
 const NODE_ELEMENT = 1;
 const NODE_TEXT = 2;
 const NODE_INTERPOLATION = 5;
@@ -441,7 +440,7 @@ function parseDynamicTransform(expression: string, staticVars: Record<string, un
     } else if (group.length > 0) {
       const expr = group.map(t => t.value).join(' ');
       exprSlots.push(expr);
-      skeleton += `\u0000${exprSlots.length - 1}\u0000`;
+      skeleton += `\uE000${exprSlots.length - 1}\uE000`;
     } else {
       return null; // Empty segment (e.g. "a" + + "b") is invalid
     }
@@ -449,7 +448,7 @@ function parseDynamicTransform(expression: string, staticVars: Record<string, un
 
   // After backfilling the skeleton placeholder with slot/const values, parse the SVG transform syntax
   const parseValue = (raw: string): SlotValue | number | null => {
-    if (/^\u0000(\d+)\u0000$/.test(raw)) {
+    if (/^\uE000(\d+)\uE000$/.test(raw)) {
       const idx = Number(RegExp.$1);
       return classifyExpression(exprSlots[idx], staticVars);
     }

@@ -57,7 +57,10 @@ export class GenerateCustomReportDto {
 }
 
 export class ExportReportDto {
-  @ApiProperty({ description: '导出格式（pdf 与 html 均输出 HTML 文件，生产环境待接入真 PDF 生成）', enum: ['pdf', 'excel', 'html'] })
+  @ApiProperty({
+    description: '导出格式（pdf 与 html 均输出 HTML 文件，生产环境待接入真 PDF 生成）',
+    enum: ['pdf', 'excel', 'html'],
+  })
   @IsEnum(['pdf', 'excel', 'html'])
   format: 'pdf' | 'excel' | 'html';
 }

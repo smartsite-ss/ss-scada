@@ -18,8 +18,17 @@ import { QueryBuilder, QueryOptions } from '@ss-node/ss-storage';
  */
 export class FluxQueryBuilder implements QueryBuilder {
   buildQuery(options: QueryOptions, isolation: { name: string }): string {
-    const { tagIds, deviceIds, startTime, endTime, limit, offset, order, aggregation, interpolation } =
-      options;
+    const {
+      tagIds,
+      deviceIds,
+      startTime,
+      endTime,
+      limit,
+      offset,
+      order,
+      aggregation,
+      interpolation,
+    } = options;
 
     let query = `from(bucket: "${isolation.name}")`;
 

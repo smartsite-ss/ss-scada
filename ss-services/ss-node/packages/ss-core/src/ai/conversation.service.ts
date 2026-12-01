@@ -78,9 +78,7 @@ export class ConversationService {
   /** Get the user's session list (projectId optional; when omitted, returns sessions across all the user's projects) */
   async listConversations(userId: string, projectId?: string): Promise<AiConversation[]> {
     return this.convRepo.find({
-      where: projectId
-        ? { userId, projectId, archived: 0 }
-        : { userId, archived: 0 },
+      where: projectId ? { userId, projectId, archived: 0 } : { userId, archived: 0 },
       order: { updatedAt: 'DESC' },
     });
   }

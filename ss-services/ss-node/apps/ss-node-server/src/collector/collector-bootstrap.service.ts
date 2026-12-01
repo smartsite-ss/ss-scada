@@ -101,9 +101,7 @@ export class DeviceCollectorBootstrap
       try {
         await traced(...args);
       } catch (err) {
-        this.logger.error(
-          `Handler for ${eventType} failed: ${(err as Error).message}`,
-        );
+        this.logger.error(`Handler for ${eventType} failed: ${(err as Error).message}`);
       }
     };
   }
@@ -187,7 +185,9 @@ export class DeviceCollectorBootstrap
       const { deviceIds, projectId, protocol, summary } = event;
       this.logger.log(
         `Template sync completed: ${deviceIds.length} device(s) need point-table reload` +
-          (summary ? ` (added ${summary.added} / updated ${summary.updated} / removed ${summary.removed})` : ''),
+          (summary
+            ? ` (added ${summary.added} / updated ${summary.updated} / removed ${summary.removed})`
+            : ''),
       );
 
       const ds = await this.projectDbService.getSystemDb(projectId);
@@ -210,7 +210,9 @@ export class DeviceCollectorBootstrap
                 tagRepo,
               );
             } catch (err: any) {
-              this.logger.error(`Failed to reload point table for device ${deviceId}: ${err.message}`);
+              this.logger.error(
+                `Failed to reload point table for device ${deviceId}: ${err.message}`,
+              );
             }
           }),
         );
@@ -327,9 +329,7 @@ export class DeviceCollectorBootstrap
    * dirty so the status row is persisted. Projects that are not enabled for collection are
    * skipped, exactly like the startup scan does.
    */
-  private async scheduleRuntimeDevice(
-    event: DeviceLifecycleEvent,
-  ): Promise<Record<string, any>> {
+  private async scheduleRuntimeDevice(event: DeviceLifecycleEvent): Promise<Record<string, any>> {
     const { deviceId, projectId } = event;
     this.logger.log(`Event "device.created" received: ${deviceId} (project "${projectId}")`);
 
@@ -398,9 +398,7 @@ export class DeviceCollectorBootstrap
   /**
    * Stop the collection tasks of a device deleted while the server is running
    */
-  private async unscheduleRuntimeDevice(
-    event: DeviceLifecycleEvent,
-  ): Promise<Record<string, any>> {
+  private async unscheduleRuntimeDevice(event: DeviceLifecycleEvent): Promise<Record<string, any>> {
     const { deviceId } = event;
     const stopped = this.taskRegistrationService.stopDeviceTasks(deviceId);
     this.deviceStateManager.unregisterDevice(deviceId);
@@ -457,8 +455,7 @@ export class DeviceCollectorBootstrap
           }
 
           // Load devices and register state (DeviceLoadingService already registers them with DeviceStateManager internally)
-          const loadedByProtocol =
-            await this.deviceLoadingService.loadProjectDevices(projectId);
+          const loadedByProtocol = await this.deviceLoadingService.loadProjectDevices(projectId);
 
           // Register collection tasks for the loaded devices
           await this.registerTasksForLoadedDevices(loadedByProtocol);

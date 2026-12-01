@@ -1,11 +1,20 @@
 <template>
   <Teleport to="body">
-    <div v-if="visible" class="dialog-overlay" @click.self="$emit('close')">
+    <div
+      v-if="visible"
+      class="dialog-overlay"
+      @click.self="$emit('close')"
+    >
       <div class="dialog-panel">
         <!-- Title bar -->
         <div class="dialog-header">
           <span class="dialog-title">{{ t('template.saveDialog.title') }}</span>
-          <button class="dialog-close" @click="$emit('close')">✕</button>
+          <button
+            class="dialog-close"
+            @click="$emit('close')"
+          >
+            ✕
+          </button>
         </div>
 
         <!-- Form -->
@@ -21,22 +30,32 @@
               class="form-input"
               :placeholder="t('template.saveDialog.namePlaceholder')"
               maxlength="50"
-            />
+            >
           </div>
 
           <!-- Save to -->
           <div class="form-group">
             <label class="form-label">{{ t('template.saveDialog.scopeLabel') }}</label>
-            <select v-model="form.saveToSystem" class="form-select">
-              <option :value="false">{{ t('template.saveDialog.scopeProject') }}</option>
-              <option :value="true">{{ t('template.saveDialog.scopeSystem') }}</option>
+            <select
+              v-model="form.saveToSystem"
+              class="form-select"
+            >
+              <option :value="false">
+                {{ t('template.saveDialog.scopeProject') }}
+              </option>
+              <option :value="true">
+                {{ t('template.saveDialog.scopeSystem') }}
+              </option>
             </select>
           </div>
 
           <!-- Category -->
           <div class="form-group">
             <label class="form-label">{{ t('template.saveDialog.category') }}</label>
-            <select v-model="form.category" class="form-select">
+            <select
+              v-model="form.category"
+              class="form-select"
+            >
               <option
                 v-for="cat in templateStore.categories"
                 :key="cat.key"
@@ -66,14 +85,17 @@
               v-model="form.tagsInput"
               class="form-input"
               :placeholder="t('template.saveDialog.tagsPlaceholder')"
-            />
+            >
             <span class="form-hint">{{ t('template.saveDialog.tagsHint') }}</span>
           </div>
         </div>
 
         <!-- Bottom -->
         <div class="dialog-footer">
-          <button class="btn btn-secondary" @click="$emit('close')">
+          <button
+            class="btn btn-secondary"
+            @click="$emit('close')"
+          >
             {{ t('template.saveDialog.cancel') }}
           </button>
           <button
@@ -90,7 +112,7 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref, watch, onMounted, type PropType } from 'vue';
+import { reactive, ref, watch, type PropType } from 'vue';
 import { i18n, useTemplateStore, type PageTemplate, type TemplateCategory, type TemplateLayoutType } from '@scada-editor/core';
 
 const { t } = i18n.global;

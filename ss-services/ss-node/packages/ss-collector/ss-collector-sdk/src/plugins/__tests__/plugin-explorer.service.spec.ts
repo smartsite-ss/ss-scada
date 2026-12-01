@@ -232,12 +232,10 @@ describe('PluginExplorerService', () => {
     it('providers without plugin metadata should be ignored', async () => {
       class PlainProvider {}
       const providerScanner: IProviderScanner = {
-        getProviders: jest
-          .fn()
-          .mockReturnValue([
-            { instance: new PlainProvider(), metatype: PlainProvider },
-            { instance: null, metatype: null },
-          ]),
+        getProviders: jest.fn().mockReturnValue([
+          { instance: new PlainProvider(), metatype: PlainProvider },
+          { instance: null, metatype: null },
+        ]),
       };
       const registry = {
         register: jest.fn(),

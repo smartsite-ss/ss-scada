@@ -189,7 +189,6 @@ export function buildRadarChartOption(
   const catField = categoryField(result);
   const valField = valueFields(result)[0];
 
-  const row = result.source[0] ?? {};
   const names = result.source.map((r, i) => categoryValue(r, catField, i));
   const values = result.source.map((r) => Number(r[valField] ?? 0));
 

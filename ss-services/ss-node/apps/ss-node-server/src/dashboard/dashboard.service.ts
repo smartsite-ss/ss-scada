@@ -118,10 +118,7 @@ export class DashboardService {
 
     const raw = await repo
       .createQueryBuilder('r')
-      .select(
-        `SUM(CASE WHEN r.createdAt >= :startOfToday THEN 1 ELSE 0 END)`,
-        'todayTotal',
-      )
+      .select(`SUM(CASE WHEN r.createdAt >= :startOfToday THEN 1 ELSE 0 END)`, 'todayTotal')
       .addSelect(
         `SUM(CASE WHEN r.createdAt >= :startOfToday AND r.level = :info THEN 1 ELSE 0 END)`,
         'todayInfo',
@@ -138,10 +135,7 @@ export class DashboardService {
         `SUM(CASE WHEN r.createdAt >= :startOfToday AND r.level = :critical THEN 1 ELSE 0 END)`,
         'todayCritical',
       )
-      .addSelect(
-        `SUM(CASE WHEN r.status = :active THEN 1 ELSE 0 END)`,
-        'activeUnacknowledged',
-      )
+      .addSelect(`SUM(CASE WHEN r.status = :active THEN 1 ELSE 0 END)`, 'activeUnacknowledged')
       .where('r.projectId = :projectId', { projectId })
       .setParameters({
         startOfToday: startOfToday.toISOString(),

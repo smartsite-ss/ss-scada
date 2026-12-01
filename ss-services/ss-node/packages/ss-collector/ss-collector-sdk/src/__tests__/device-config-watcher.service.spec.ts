@@ -82,18 +82,9 @@ function makeMockEventLogService() {
         const startedAt = Date.now();
         try {
           const result = await handler(...args);
-          await self.recordSubscriberSuccess(
-            logId,
-            subscriberName,
-            Date.now() - startedAt,
-            result,
-          );
+          await self.recordSubscriberSuccess(logId, subscriberName, Date.now() - startedAt, result);
         } catch (err) {
-          await self.recordSubscriberFailure(
-            logId,
-            subscriberName,
-            (err as Error).message,
-          );
+          await self.recordSubscriberFailure(logId, subscriberName, (err as Error).message);
           throw err;
         }
       };

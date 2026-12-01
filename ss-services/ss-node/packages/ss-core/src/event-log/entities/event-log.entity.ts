@@ -29,11 +29,11 @@ export interface SubscriberRecord {
  * Event-log status enum
  */
 export type EventLogStatus =
-  | 'emitted'        // emitted, waiting for subscribers to process
-  | 'processing'     // subscribers processing
-  | 'processed'     // all subscribers processed
-  | 'partial'       // some subscribers succeeded, some failed
-  | 'failed'        // all subscribers failed
+  | 'emitted' // emitted, waiting for subscribers to process
+  | 'processing' // subscribers processing
+  | 'processed' // all subscribers processed
+  | 'partial' // some subscribers succeeded, some failed
+  | 'failed' // all subscribers failed
   | 'no_subscribers'; // no subscribers
 
 /**
@@ -49,11 +49,11 @@ export type EventLogStatus =
  * 4. The status field marks the event's overall lifecycle
  */
 @Entity('evt_event_log')
-@Index(['projectId', 'createdAt'])   // query by project + time descending (most common)
-@Index(['eventType', 'createdAt'])   // filter by type + time
-@Index(['emittedBy', 'createdAt'])    // filter by operator (user audit)
-@Index(['status', 'createdAt'])      // filter by status (find failures)
-@Index(['traceId'])                   // query the event chain by traceId (reserved for #7)
+@Index(['projectId', 'createdAt']) // query by project + time descending (most common)
+@Index(['eventType', 'createdAt']) // filter by type + time
+@Index(['emittedBy', 'createdAt']) // filter by operator (user audit)
+@Index(['status', 'createdAt']) // filter by status (find failures)
+@Index(['traceId']) // query the event chain by traceId (reserved for #7)
 export class EventLog extends BaseEntity {
   /** Event type (e.g. 'device.created', 'project:enabled') */
   @Column({ type: 'varchar', length: 64 })

@@ -91,9 +91,9 @@
       @tree-expand="(p: any) => $emit('tree-expand', p)"
       @tree-collapse="(p: any) => $emit('tree-collapse', p)"
     >
-      <!-- Forward all slots -->
+      <!-- Forward cell slots to the core table -->
       <template
-        v-for="(_, slotName) in $slots"
+        v-for="slotName in cellSlotNames"
         :key="slotName"
         #[slotName]="scope"
       >
@@ -122,7 +122,7 @@
 </template>
 
 <script setup lang="ts" generic="T extends Record<string, any>">
-import { ref, computed, toRef } from 'vue';
+import { ref, computed, toRef, useSlots } from 'vue';
 import type { SmartTableColumn, PaginationConfig, PageChangeEvent, SortConfig, ExportFormat, CellSpan, RowEditEvent, TreeExpandEvent } from './types';
 import SmartTableCore from './SmartTableCore.vue';
 import SmartTableLoading from './SmartTableLoading.vue';
@@ -134,6 +134,11 @@ import { useColumnConfig } from './composables/useColumnConfig';
 import { exportToXlsx } from './utils/export-xlsx';
 import { exportToCsv } from './utils/export-csv';
 import { exportToImage } from './utils/export-image';
+
+const slots = useSlots();
+const cellSlotNames = computed(() =>
+  Object.keys(slots).filter((name): name is `cell-${string}` => name.startsWith('cell-')),
+);
 
 const props = withDefaults(defineProps<{
   data: T[];

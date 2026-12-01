@@ -50,7 +50,9 @@ afterEach(() => {
   }
 });
 
-function createAuthorization(overrides: Partial<WechatSubscribeAuthorization> = {}): WechatSubscribeAuthorization {
+function createAuthorization(
+  overrides: Partial<WechatSubscribeAuthorization> = {},
+): WechatSubscribeAuthorization {
   return {
     id: 'auth-1',
     userId: 'user-1',

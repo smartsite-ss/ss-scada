@@ -99,8 +99,7 @@ export class WidgetTemplateController {
       return this.widgetTemplateService.updateTemplate(templateId, body);
     } catch (error) {
       const message = (error as Error).message || '更新组件模板失败';
-      const status =
-        message.includes('内置') ? HttpStatus.FORBIDDEN : HttpStatus.BAD_REQUEST;
+      const status = message.includes('内置') ? HttpStatus.FORBIDDEN : HttpStatus.BAD_REQUEST;
       throw new HttpException(message, status);
     }
   }
@@ -108,9 +107,7 @@ export class WidgetTemplateController {
   /** DELETE /api/v1/widget-templates/:templateId - delete a widget template */
   @Delete(':templateId')
   @ApiOperation({ summary: '删除用户组件模板（禁止删除内置）' })
-  deleteTemplate(
-    @Param('templateId') templateId: string,
-  ): WidgetTemplateDeleteResult {
+  deleteTemplate(@Param('templateId') templateId: string): WidgetTemplateDeleteResult {
     try {
       return this.widgetTemplateService.deleteTemplate(templateId);
     } catch (error) {
@@ -135,10 +132,7 @@ export class WidgetTemplateController {
       return this.widgetTemplateService.importTemplate(body.json);
     } catch (error) {
       if (error instanceof HttpException) throw error;
-      throw new HttpException(
-        (error as Error).message || '导入失败',
-        HttpStatus.BAD_REQUEST,
-      );
+      throw new HttpException((error as Error).message || '导入失败', HttpStatus.BAD_REQUEST);
     }
   }
 
@@ -146,10 +140,7 @@ export class WidgetTemplateController {
   @Get(':templateId/export')
   @Public()
   @ApiOperation({ summary: '导出组件模板为 JSON 文件' })
-  exportTemplate(
-    @Param('templateId') templateId: string,
-    @Res() res: Response,
-  ): void {
+  exportTemplate(@Param('templateId') templateId: string, @Res() res: Response): void {
     try {
       const json = this.widgetTemplateService.exportTemplate(templateId);
       const template = JSON.parse(json);
@@ -162,10 +153,7 @@ export class WidgetTemplateController {
       res.status(HttpStatus.OK).send(json);
     } catch (error) {
       if (error instanceof HttpException) throw error;
-      throw new HttpException(
-        (error as Error).message || '导出失败',
-        HttpStatus.NOT_FOUND,
-      );
+      throw new HttpException((error as Error).message || '导出失败', HttpStatus.NOT_FOUND);
     }
   }
 }
@@ -225,9 +213,7 @@ export class ProjectWidgetTemplateController {
       return this.widgetTemplateService.updateTemplate(templateId, body, projectId);
     } catch (error) {
       const message = (error as Error).message || '更新组件模板失败';
-      const status = message.includes('不存在')
-        ? HttpStatus.NOT_FOUND
-        : HttpStatus.BAD_REQUEST;
+      const status = message.includes('不存在') ? HttpStatus.NOT_FOUND : HttpStatus.BAD_REQUEST;
       throw new HttpException(message, status);
     }
   }
@@ -242,9 +228,7 @@ export class ProjectWidgetTemplateController {
       return this.widgetTemplateService.deleteTemplate(templateId, projectId);
     } catch (error) {
       const message = (error as Error).message || '删除组件模板失败';
-      const status = message.includes('不存在')
-        ? HttpStatus.NOT_FOUND
-        : HttpStatus.BAD_REQUEST;
+      const status = message.includes('不存在') ? HttpStatus.NOT_FOUND : HttpStatus.BAD_REQUEST;
       throw new HttpException(message, status);
     }
   }

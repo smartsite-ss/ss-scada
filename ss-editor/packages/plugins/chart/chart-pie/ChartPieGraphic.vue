@@ -6,11 +6,15 @@
     <div
       v-if="result.state === 'empty'"
       class="chart-hint"
-    >{{ $t('chartPie.config.noData') }}</div>
+    >
+      {{ $t('chartPie.config.noData') }}
+    </div>
     <div
       v-else-if="result.state === 'error'"
       class="chart-hint chart-hint--error"
-    >{{ result.error || $t('chartPie.config.loadError') }}</div>
+    >
+      {{ result.error || $t('chartPie.config.loadError') }}
+    </div>
     <VChart
       v-else
       class="chart-canvas"

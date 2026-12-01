@@ -6,10 +6,24 @@
     style="display:block; overflow:visible;"
   >
     <defs>
-      <radialGradient :id="bodyGradientId" cx="40%" cy="35%" r="70%">
-        <stop offset="0" :stop-color="bodyLight" />
-        <stop offset="0.5" :stop-color="bodyColor" />
-        <stop offset="1" :stop-color="bodyDark" />
+      <radialGradient
+        :id="bodyGradientId"
+        cx="40%"
+        cy="35%"
+        r="70%"
+      >
+        <stop
+          offset="0"
+          :stop-color="bodyLight"
+        />
+        <stop
+          offset="0.5"
+          :stop-color="bodyColor"
+        />
+        <stop
+          offset="1"
+          :stop-color="bodyDark"
+        />
       </radialGradient>
     </defs>
 
@@ -71,7 +85,12 @@
         :fill="impellerLight"
         :transform="`rotate(${(index - 1) * 60} ${cx} ${cy})`"
       />
-      <circle :cx="cx" :cy="cy" :r="hubRadius" :fill="hubColor" />
+      <circle
+        :cx="cx"
+        :cy="cy"
+        :r="hubRadius"
+        :fill="hubColor"
+      />
     </g>
 
     <!-- Flange -->

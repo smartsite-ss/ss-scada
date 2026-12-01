@@ -82,22 +82,30 @@ export class InfluxBucketService implements OnModuleInit, OnApplicationBootstrap
     ): ((...args: T) => Promise<void>) => {
       const traced = this.eventLogService
         ? this.eventLogService.wrapSubscriber(eventType, 'InfluxBucketService', handler)
-        : async (...args: T) => { await handler(...args); };
+        : async (...args: T) => {
+            await handler(...args);
+          };
       return async (...args: T) => {
-        try { await traced(...args); }
-        catch (err) { this.logger.error(`Handler for ${eventType} failed: ${(err as Error).message}`); }
+        try {
+          await traced(...args);
+        } catch (err) {
+          this.logger.error(`Handler for ${eventType} failed: ${(err as Error).message}`);
+        }
       };
     };
 
     // Listen for project-created events and automatically create the corresponding InfluxDB bucket
-    this.eventBus.on('project.created', wrap('project.created', async (payload: { projectId: string; tenantId?: string }) => {
-      const projectId = payload.projectId;
-      if (projectId) {
-        this.logger.log(`project.created event received, ensuring bucket for: ${projectId}`);
-        const created = await this.ensureBucket(projectId);
-        return { bucketCreated: created, bucketName: this.getBucketName(projectId) };
-      }
-    }));
+    this.eventBus.on(
+      'project.created',
+      wrap('project.created', async (payload: { projectId: string; tenantId?: string }) => {
+        const projectId = payload.projectId;
+        if (projectId) {
+          this.logger.log(`project.created event received, ensuring bucket for: ${projectId}`);
+          const created = await this.ensureBucket(projectId);
+          return { bucketCreated: created, bucketName: this.getBucketName(projectId) };
+        }
+      }),
+    );
     this.logger.log('InfluxBucketService initialized — listening for project.created');
 
     // InfluxDB started/restarted (or finished one-click setup) from the base-services page:
@@ -179,9 +187,7 @@ export class InfluxBucketService implements OnModuleInit, OnApplicationBootstrap
     const summary: ProjectBucketProvisionSummary = { total: 0, ready: 0, failed: 0 };
 
     if (!(process.env.INFLUXDB_TOKEN || '')) {
-      this.logger.warn(
-        'INFLUXDB_TOKEN not configured — skipping project bucket provisioning',
-      );
+      this.logger.warn('INFLUXDB_TOKEN not configured — skipping project bucket provisioning');
       return summary;
     }
 
@@ -232,7 +238,9 @@ export class InfluxBucketService implements OnModuleInit, OnApplicationBootstrap
     );
     let projectsDir: string;
     try {
-      projectsDir = this.pathResolver ? this.pathResolver.resolve(configured) : path.resolve(configured);
+      projectsDir = this.pathResolver
+        ? this.pathResolver.resolve(configured)
+        : path.resolve(configured);
     } catch {
       projectsDir = path.resolve(configured);
     }

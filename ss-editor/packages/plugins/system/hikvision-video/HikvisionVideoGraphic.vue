@@ -1,5 +1,8 @@
 <template>
-  <div class="hikvision-video-graphic" :style="containerStyle">
+  <div
+    class="hikvision-video-graphic"
+    :style="containerStyle"
+  >
     <div
       v-for="slotIndex in grid.total"
       :key="slotIndex"
@@ -13,7 +16,10 @@
         :auto-play="autoPlay"
         :object-fit="objectFit"
       />
-      <div v-else class="video-slot-placeholder">
+      <div
+        v-else
+        class="video-slot-placeholder"
+      >
         {{ channelAt(slotIndex - 1)?.name || `CH${slotIndex}` }}
       </div>
       <div

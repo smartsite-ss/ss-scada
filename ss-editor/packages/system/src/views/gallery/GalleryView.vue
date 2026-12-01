@@ -14,8 +14,19 @@
           stroke-linejoin="round"
           class="header-icon"
         >
-          <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-          <circle cx="8.5" cy="8.5" r="1.5" />
+          <rect
+            x="3"
+            y="3"
+            width="18"
+            height="18"
+            rx="2"
+            ry="2"
+          />
+          <circle
+            cx="8.5"
+            cy="8.5"
+            r="1.5"
+          />
           <path d="M21 15l-5-5L5 21" />
         </svg>
         {{ $t('system.nav.gallery') }}
@@ -168,11 +179,15 @@
           class="file-input"
           @change="onImageSelected"
         >
-        <p class="import-hint">{{ $t('system.gallery.multiSelectHint') }}</p>
+        <p class="import-hint">
+          {{ $t('system.gallery.multiSelectHint') }}
+        </p>
         <div
           v-if="importing"
           class="import-progress"
-        >{{ $t('system.gallery.importing') }} {{ importDone }}/{{ importTotal }}</div>
+        >
+          {{ $t('system.gallery.importing') }} {{ importDone }}/{{ importTotal }}
+        </div>
         <div class="dialog-actions">
           <button
             class="btn btn-sm btn-secondary"

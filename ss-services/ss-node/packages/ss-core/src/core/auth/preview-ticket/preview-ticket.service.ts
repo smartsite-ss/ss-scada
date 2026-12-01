@@ -106,7 +106,9 @@ export class PreviewTicketService {
     }
     const user = await this.userService.findById(ticketEntry.userId);
     if (!user) {
-      this.logger.warn(`[PreviewTicket] Exchange failed: user not found | userId="${ticketEntry.userId}"`);
+      this.logger.warn(
+        `[PreviewTicket] Exchange failed: user not found | userId="${ticketEntry.userId}"`,
+      );
       throw new UnauthorizedException('预览票据无效或已过期');
     }
     this.logger.log(

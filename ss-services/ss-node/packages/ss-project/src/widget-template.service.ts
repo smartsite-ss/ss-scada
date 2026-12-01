@@ -98,7 +98,6 @@ export interface WidgetTemplateDeleteResult {
 }
 
 const SCHEMA_VERSION = 2;
-const WIDGET_TYPE = 'both'; // widget templates support built-in/user/project levels simultaneously
 
 /** Preset built-in widget templates */
 const BUILTIN_WIDGET_TEMPLATES: WidgetTemplateData[] = [
@@ -273,11 +272,7 @@ export class WidgetTemplateService {
           fs.writeFileSync(dataPath, JSON.stringify(tpl, null, 2), 'utf-8');
         }
         if (!metaExists) {
-          fs.writeFileSync(
-            metaPath,
-            JSON.stringify(this.toMeta(tpl), null, 2),
-            'utf-8',
-          );
+          fs.writeFileSync(metaPath, JSON.stringify(this.toMeta(tpl), null, 2), 'utf-8');
         }
       }
       this.logger.log(`Ensured ${BUILTIN_WIDGET_TEMPLATES.length} built-in widget templates exist`);
@@ -308,19 +303,13 @@ export class WidgetTemplateService {
 
   // ─── List ───
 
-  listTemplates(
-    category?: string,
-    source?: string,
-    projectId?: string,
-  ): WidgetTemplateListResult {
+  listTemplates(category?: string, source?: string, projectId?: string): WidgetTemplateListResult {
     const { base } = this.getDirs(projectId);
     if (!fs.existsSync(base)) {
       fs.mkdirSync(base, { recursive: true });
     }
     try {
-      const files = fs
-        .readdirSync(base)
-        .filter((f) => f.endsWith('_meta.json'));
+      const files = fs.readdirSync(base).filter((f) => f.endsWith('_meta.json'));
       let metas: WidgetTemplateMeta[] = files
         .map((f) => this.readJSON<WidgetTemplateMeta>(path.join(base, f)))
         .filter((m): m is WidgetTemplateMeta => m !== null);
@@ -342,13 +331,8 @@ export class WidgetTemplateService {
 
   // ─── Read full data ───
 
-  readTemplate(
-    templateId: string,
-    projectId?: string,
-  ): WidgetTemplateReadResult {
-    const data = this.readJSON<WidgetTemplateData>(
-      this.getDataPath(templateId, projectId),
-    );
+  readTemplate(templateId: string, projectId?: string): WidgetTemplateReadResult {
+    const data = this.readJSON<WidgetTemplateData>(this.getDataPath(templateId, projectId));
     if (!data) {
       throw new NotFoundException('组件模板不存在');
     }
@@ -357,10 +341,7 @@ export class WidgetTemplateService {
 
   // ─── Create ───
 
-  createTemplate(
-    body: Partial<WidgetTemplateData>,
-    projectId?: string,
-  ): WidgetTemplateWriteResult {
+  createTemplate(body: Partial<WidgetTemplateData>, projectId?: string): WidgetTemplateWriteResult {
     if (!body.name) {
       throw new InternalServerErrorException('缺少 name 字段');
     }
@@ -397,9 +378,7 @@ export class WidgetTemplateService {
     body: Partial<WidgetTemplateData>,
     projectId?: string,
   ): WidgetTemplateWriteResult {
-    const existing = this.readJSON<WidgetTemplateData>(
-      this.getDataPath(templateId, projectId),
-    );
+    const existing = this.readJSON<WidgetTemplateData>(this.getDataPath(templateId, projectId));
     if (!existing) {
       throw new NotFoundException('组件模板不存在');
     }
@@ -426,11 +405,7 @@ export class WidgetTemplateService {
   private writeTemplate(data: WidgetTemplateData, projectId?: string): void {
     const { base } = this.getDirs(projectId);
     fs.mkdirSync(base, { recursive: true });
-    fs.writeFileSync(
-      this.getDataPath(data.id, projectId),
-      JSON.stringify(data, null, 2),
-      'utf-8',
-    );
+    fs.writeFileSync(this.getDataPath(data.id, projectId), JSON.stringify(data, null, 2), 'utf-8');
     fs.writeFileSync(
       this.getMetaPath(data.id, projectId),
       JSON.stringify(this.toMeta(data), null, 2),
@@ -440,13 +415,8 @@ export class WidgetTemplateService {
 
   // ─── Delete ───
 
-  deleteTemplate(
-    templateId: string,
-    projectId?: string,
-  ): WidgetTemplateDeleteResult {
-    const existing = this.readJSON<WidgetTemplateData>(
-      this.getDataPath(templateId, projectId),
-    );
+  deleteTemplate(templateId: string, projectId?: string): WidgetTemplateDeleteResult {
+    const existing = this.readJSON<WidgetTemplateData>(this.getDataPath(templateId, projectId));
     if (!existing) {
       throw new NotFoundException('组件模板不存在');
     }
@@ -458,9 +428,7 @@ export class WidgetTemplateService {
       fs.rmSync(this.getMetaPath(templateId, projectId), { force: true });
       return { success: true, message: '组件模板删除成功' };
     } catch (err) {
-      throw new InternalServerErrorException(
-        `删除失败: ${(err as Error).message}`,
-      );
+      throw new InternalServerErrorException(`删除失败: ${(err as Error).message}`);
     }
   }
 
@@ -485,22 +453,15 @@ export class WidgetTemplateService {
   }
 
   exportTemplate(templateId: string, projectId?: string): string {
-    const data = this.readJSON<WidgetTemplateData>(
-      this.getDataPath(templateId, projectId),
-    );
+    const data = this.readJSON<WidgetTemplateData>(this.getDataPath(templateId, projectId));
     if (!data) throw new NotFoundException('组件模板不存在');
     return JSON.stringify(data, null, 2);
   }
 
   // ─── Promote project-level to built-in (system-level) ───
 
-  promoteToSystem(
-    projectId: string,
-    templateId: string,
-  ): WidgetTemplateWriteResult {
-    const data = this.readJSON<WidgetTemplateData>(
-      this.getDataPath(templateId, projectId),
-    );
+  promoteToSystem(projectId: string, templateId: string): WidgetTemplateWriteResult {
+    const data = this.readJSON<WidgetTemplateData>(this.getDataPath(templateId, projectId));
     if (!data) {
       throw new NotFoundException('项目级组件模板不存在');
     }

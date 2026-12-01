@@ -196,9 +196,7 @@ export class PluginManagerService {
       try {
         await this.isolationFactory.destroyExecutor(protocol);
       } catch (err) {
-        this.logger.warn(
-          `Failed to destroy executor for "${protocol}": ${(err as Error).message}`,
-        );
+        this.logger.warn(`Failed to destroy executor for "${protocol}": ${(err as Error).message}`);
       }
     }
     return this.getPlugin(protocol)!;

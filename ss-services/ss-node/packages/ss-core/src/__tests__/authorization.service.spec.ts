@@ -253,7 +253,10 @@ describe('AuthorizationService', () => {
     it('should remove a project auth', async () => {
       await service.removeProjectAuth('role-1', 'proj-1');
 
-      expect(projectAuthRepo.delete).toHaveBeenCalledWith({ roleId: 'role-1', projectId: 'proj-1' });
+      expect(projectAuthRepo.delete).toHaveBeenCalledWith({
+        roleId: 'role-1',
+        projectId: 'proj-1',
+      });
     });
   });
 
@@ -349,9 +352,7 @@ describe('AuthorizationService', () => {
     });
 
     it('should default permission to read when not provided in setDeviceAuths', async () => {
-      const auths: DeviceAuthDto[] = [
-        { roleId: 'role-1', projectId: 'proj-1', deviceId: 'dev-1' },
-      ];
+      const auths: DeviceAuthDto[] = [{ roleId: 'role-1', projectId: 'proj-1', deviceId: 'dev-1' }];
 
       await service.setDeviceAuths('role-1', 'proj-1', auths);
 
@@ -369,7 +370,12 @@ describe('AuthorizationService', () => {
       roleRepo.findOne.mockResolvedValue(mockAdminRole);
 
       const canRead = await service.checkDevicePermission('role-admin', 'proj-1', 'dev-1', 'read');
-      const canWrite = await service.checkDevicePermission('role-admin', 'proj-1', 'dev-1', 'write');
+      const canWrite = await service.checkDevicePermission(
+        'role-admin',
+        'proj-1',
+        'dev-1',
+        'write',
+      );
 
       expect(canRead).toBe(true);
       expect(canWrite).toBe(true);
@@ -549,10 +555,7 @@ describe('AuthorizationService', () => {
       ]);
       // Mock raw SQL to return group_id for each device (SQL DISTINCT applied)
       (deviceAuthRepo as any).manager = {
-        query: jest.fn().mockResolvedValue([
-          { group_id: 'grp-1' },
-          { group_id: 'grp-2' },
-        ]),
+        query: jest.fn().mockResolvedValue([{ group_id: 'grp-1' }, { group_id: 'grp-2' }]),
       };
 
       const result = await service.getAccessibleDeviceGroupIds('role-1', 'proj-1');
@@ -604,9 +607,9 @@ describe('AuthorizationService', () => {
       (deviceAuthRepo as any).manager = {
         query: jest.fn().mockResolvedValue([
           { group_id: 'grp-1' },
-          { group_id: null },      // should be filtered out
+          { group_id: null }, // should be filtered out
           { group_id: 'grp-2' },
-          { group_id: null },      // should be filtered out
+          { group_id: null }, // should be filtered out
         ]),
       };
 
@@ -712,7 +715,9 @@ describe('AuthorizationService', () => {
       const result = await service.getTagAuths('role-1', 'proj-1');
       expect(result).toHaveLength(1);
       expect(result[0].tagId).toBe('tag-1');
-      expect(tagAuthRepo.find).toHaveBeenCalledWith({ where: { roleId: 'role-1', projectId: 'proj-1' } });
+      expect(tagAuthRepo.find).toHaveBeenCalledWith({
+        where: { roleId: 'role-1', projectId: 'proj-1' },
+      });
     });
 
     it('TC-TAG-AUTH-012: should return accessible tag IDs', async () => {
@@ -858,9 +863,7 @@ describe('AuthorizationService', () => {
     });
 
     it('TC-TAG-AUTH-032: should default permission to read when not provided in setTagAuths', async () => {
-      const auths: TagAuthDto[] = [
-        { roleId: 'role-1', projectId: 'proj-1', tagId: 'tag-1' },
-      ];
+      const auths: TagAuthDto[] = [{ roleId: 'role-1', projectId: 'proj-1', tagId: 'tag-1' }];
 
       await service.setTagAuths('role-1', 'proj-1', auths);
 

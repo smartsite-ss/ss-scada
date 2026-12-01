@@ -6,13 +6,17 @@
     <div
       v-if="tags.length === 0"
       class="waterpolo-hint"
-    >{{ $t('tagWaterpolo.config.unbound') }}</div>
+    >
+      {{ $t('tagWaterpolo.config.unbound') }}
+    </div>
     <template v-else>
       <div
         v-if="title"
         class="waterpolo-title"
         :style="titleStyle"
-      >{{ title }}</div>
+      >
+        {{ title }}
+      </div>
       <div
         class="waterpolo-ball"
         :style="ballStyle"
@@ -25,7 +29,9 @@
           v-if="showValue"
           class="waterpolo-value"
           :style="valueStyle"
-        >{{ displayValue }}</div>
+        >
+          {{ displayValue }}
+        </div>
       </div>
     </template>
   </div>

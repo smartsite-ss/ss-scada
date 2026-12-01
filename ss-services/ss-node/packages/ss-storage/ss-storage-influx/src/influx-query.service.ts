@@ -313,9 +313,10 @@ export class InfluxQueryService {
     // If the pivoted value column is not found, try the _value column
     const actualValueIdx = valueIdx >= 0 ? valueIdx : headers.indexOf('value');
 
-    const parsed = dataLines.map((line, lineIdx) => {
+    const parsed = dataLines.map((line, _lineIdx) => {
       const cols = line.split(',');
-      const getVal = (index: number): string => (index >= 0 && index < cols.length ? cols[index] : '');
+      const getVal = (index: number): string =>
+        index >= 0 && index < cols.length ? cols[index] : '';
 
       const rawValue = getVal(actualValueIdx);
       let numericValue: number;

@@ -5,7 +5,7 @@
     :value="innerValue"
     :placeholder="placeholder"
     @input="onInput"
-  />
+  >
 </template>
 
 <script lang="ts">

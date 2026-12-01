@@ -12,9 +12,19 @@
       controls
       @error="onError"
       @playing="onPlaying"
-    ></video>
-    <div v-else class="video-player-hint">{{ hintText }}</div>
-    <div v-if="!playing && kind === 'native'" class="video-player-status">{{ statusText }}</div>
+    />
+    <div
+      v-else
+      class="video-player-hint"
+    >
+      {{ hintText }}
+    </div>
+    <div
+      v-if="!playing && kind === 'native'"
+      class="video-player-status"
+    >
+      {{ statusText }}
+    </div>
   </div>
 </template>
 

@@ -470,7 +470,7 @@ export class ReportService implements OnModuleInit, OnModuleDestroy {
       pageSize?: number;
     },
   ): Promise<{ data: Record<string, unknown>[]; pagination: Record<string, number> }> {
-    let filtered: CachedReport[] = [];
+    const filtered: CachedReport[] = [];
 
     for (const report of this.reportCache.values()) {
       if (report.projectId !== projectId) continue;

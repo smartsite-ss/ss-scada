@@ -669,7 +669,7 @@ const wsVersion = ref(0);
 let tagValueUnsubscribeFn: (() => void) | null = null;
 watch(
   () => wsStore.tagFlushVersion,
-  (newVersion) => {
+  (_newVersion) => {
     wsVersion.value++;
     syncGraphics();
     drawCanvas();
@@ -870,7 +870,7 @@ watch(wsVersion, () => {
   }
 });
 
-function refreshDataPanel(silent = false) {
+function refreshDataPanel(_silent = false) {
   const currentPage = pageStore.currentPage as any;
   if (!currentPage) {
     dataPanelSources.value = [];

@@ -207,9 +207,9 @@ describe('GalleryService', () => {
     });
 
     it('Should reject an empty file name', async () => {
-      await expect(
-        service.uploadImage(Buffer.from('x'), '///', '图元PNG', '交通'),
-      ).rejects.toThrow(BadRequestException);
+      await expect(service.uploadImage(Buffer.from('x'), '///', '图元PNG', '交通')).rejects.toThrow(
+        BadRequestException,
+      );
     });
 
     it('Should reject invalid format names', async () => {
@@ -229,7 +229,9 @@ describe('GalleryService', () => {
 
     it('Should delete the specified image', async () => {
       await service.deleteImage('图元PNG', 'Transportation', '1.png');
-      expect(fs.existsSync(path.join(imagesRoot, '图元PNG', 'Transportation', '1.png'))).toBe(false);
+      expect(fs.existsSync(path.join(imagesRoot, '图元PNG', 'Transportation', '1.png'))).toBe(
+        false,
+      );
     });
 
     it('Should reject file names with path separators', async () => {
@@ -260,9 +262,7 @@ describe('GalleryService', () => {
     });
 
     it('Should reject traversal with category name ..', () => {
-      expect(() => service.resolveImagePath('图元PNG', '..', '1.png')).toThrow(
-        BadRequestException,
-      );
+      expect(() => service.resolveImagePath('图元PNG', '..', '1.png')).toThrow(BadRequestException);
     });
 
     it('Should reject absolute-path file names', () => {

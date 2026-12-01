@@ -11,7 +11,6 @@ import * as crypto from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
 import {
-  CONFIG_METADATA_REGISTRY,
   CONFIG_CATEGORY_INFO,
   PENDING_RESTART_KEY,
   ConfigMetadata,

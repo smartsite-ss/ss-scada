@@ -6,14 +6,41 @@
     style="display:block; overflow:visible;"
   >
     <!-- Outer rim -->
-    <circle :cx="cx" :cy="cy" :r="radius * 1.15" :fill="rimColor" />
+    <circle
+      :cx="cx"
+      :cy="cy"
+      :r="radius * 1.15"
+      :fill="rimColor"
+    />
     <!-- Gauge face -->
-    <circle :cx="cx" :cy="cy" :r="radius" :fill="faceColor" />
+    <circle
+      :cx="cx"
+      :cy="cy"
+      :r="radius"
+      :fill="faceColor"
+    />
 
     <!-- Range colored arc (normal/warning/danger) -->
-    <path :d="normalArc" fill="none" :stroke="normalColor" :stroke-width="arcWidth" />
-    <path v-if="warningArcVisible" :d="warningArc" fill="none" :stroke="warningColor" :stroke-width="arcWidth" />
-    <path v-if="dangerArcVisible" :d="dangerArc" fill="none" :stroke="dangerColor" :stroke-width="arcWidth" />
+    <path
+      :d="normalArc"
+      fill="none"
+      :stroke="normalColor"
+      :stroke-width="arcWidth"
+    />
+    <path
+      v-if="warningArcVisible"
+      :d="warningArc"
+      fill="none"
+      :stroke="warningColor"
+      :stroke-width="arcWidth"
+    />
+    <path
+      v-if="dangerArcVisible"
+      :d="dangerArc"
+      fill="none"
+      :stroke="dangerColor"
+      :stroke-width="arcWidth"
+    />
 
     <!-- Tick marks -->
     <g v-if="showTicks">
@@ -51,7 +78,12 @@
     />
 
     <!-- Center cap -->
-    <circle :cx="cx" :cy="cy" :r="radius * 0.1" :fill="centerCapColor" />
+    <circle
+      :cx="cx"
+      :cy="cy"
+      :r="radius * 0.1"
+      :fill="centerCapColor"
+    />
 
     <!-- Numeric text -->
     <text

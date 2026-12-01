@@ -111,7 +111,13 @@ describe('DatabaseService', () => {
       providers: [
         DatabaseService,
         { provide: ConfigService, useValue: mockConfigService },
-        { provide: PathResolverService, useValue: { resolve: jest.fn((p: string) => path.resolve(fakeProjectRoot, p)), getProjectRoot: jest.fn().mockReturnValue(fakeProjectRoot) } },
+        {
+          provide: PathResolverService,
+          useValue: {
+            resolve: jest.fn((p: string) => path.resolve(fakeProjectRoot, p)),
+            getProjectRoot: jest.fn().mockReturnValue(fakeProjectRoot),
+          },
+        },
       ],
     }).compile();
 

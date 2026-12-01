@@ -73,7 +73,7 @@ export class RenderFieldMapper {
     const used = reports.filter(r => r.used).length;
     const unused = reports.filter(r => !r.used);
     return [
-      `${this.schema.name}: ${total fields, used used, unused.length unused,
+      `${this.schema.name}: ${total} fields, ${used} used, ${unused.length} unused`,
       ...unused.map(f => `  ⚠ ${f.field}`),
     ].join('\n');
   }

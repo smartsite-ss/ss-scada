@@ -889,9 +889,7 @@ describe('ProjectService', () => {
             isDirectory: false,
             entryName: `${projectName}/projectinfo.json`,
             // Safe extraction (extractZipSafely) reads content entry by entry
-            getData: jest
-              .fn()
-              .mockReturnValue(Buffer.from(JSON.stringify(projectInfo), 'utf-8')),
+            getData: jest.fn().mockReturnValue(Buffer.from(JSON.stringify(projectInfo), 'utf-8')),
           },
         ]),
       };

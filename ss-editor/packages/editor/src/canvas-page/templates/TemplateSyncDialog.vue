@@ -1,14 +1,28 @@
 <template>
   <Teleport to="body">
-    <div v-if="visible" class="sync-dialog-overlay" @click.self="handleCancel">
-      <div class="sync-dialog" :style="themeStyles">
+    <div
+      v-if="visible"
+      class="sync-dialog-overlay"
+      @click.self="handleCancel"
+    >
+      <div
+        class="sync-dialog"
+        :style="themeStyles"
+      >
         <div class="sync-dialog-header">
           <span class="sync-dialog-title">{{ t('templateSync.title', { name: templateName }) }}</span>
-          <button class="sync-dialog-close" @click="handleCancel">×</button>
+          <button
+            class="sync-dialog-close"
+            @click="handleCancel"
+          >
+            ×
+          </button>
         </div>
 
         <div class="sync-dialog-body">
-          <p class="sync-dialog-desc">{{ t('templateSync.description', { count: linkedPages.length }) }}</p>
+          <p class="sync-dialog-desc">
+            {{ t('templateSync.description', { count: linkedPages.length }) }}
+          </p>
 
           <div class="sync-dialog-pages">
             <label
@@ -20,19 +34,24 @@
                 v-model="selectedIds"
                 type="checkbox"
                 :value="page.id"
-              />
+              >
               <span class="sync-dialog-page-name">{{ page.name }}</span>
             </label>
           </div>
 
           <div class="sync-dialog-warning">
             <p>{{ t('templateSync.syncContent') }}</p>
-            <p class="sync-dialog-warning-text">⚠ {{ t('templateSync.overrideWarning') }}</p>
+            <p class="sync-dialog-warning-text">
+              ⚠ {{ t('templateSync.overrideWarning') }}
+            </p>
           </div>
         </div>
 
         <div class="sync-dialog-footer">
-          <button class="sync-dialog-btn sync-dialog-btn-cancel" @click="handleCancel">
+          <button
+            class="sync-dialog-btn sync-dialog-btn-cancel"
+            @click="handleCancel"
+          >
             {{ t('templateSync.skip') }}
           </button>
           <button
@@ -49,7 +68,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, computed } from 'vue';
+import { ref, watch } from 'vue';
 import { useTheme, i18n } from '@scada-editor/core';
 
 const { t } = i18n.global;

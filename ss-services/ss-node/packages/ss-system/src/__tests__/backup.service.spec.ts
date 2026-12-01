@@ -103,7 +103,13 @@ describe('BackupService', () => {
         { provide: DataSource, useValue: mockDataSource },
         { provide: ConfigService, useValue: mockConfigService },
         { provide: getRepositoryToken(BackupLog), useValue: mockBackupLogRepo },
-        { provide: PathResolverService, useValue: { resolve: jest.fn((p: string) => path.resolve(p)), getProjectRoot: jest.fn().mockReturnValue(tempDir) } },
+        {
+          provide: PathResolverService,
+          useValue: {
+            resolve: jest.fn((p: string) => path.resolve(p)),
+            getProjectRoot: jest.fn().mockReturnValue(tempDir),
+          },
+        },
       ],
     }).compile();
 

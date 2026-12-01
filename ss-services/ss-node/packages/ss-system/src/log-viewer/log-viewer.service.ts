@@ -174,9 +174,7 @@ export class LogViewerService {
       const primaryRel = primaryLog
         ? path.relative(this.logDir, primaryLog).split(path.sep).join('/')
         : '';
-      const logFiles = this.getLogFiles().filter(
-        (f) => f !== 'combined.log' && f !== primaryRel,
-      );
+      const logFiles = this.getLogFiles().filter((f) => f !== 'combined.log' && f !== primaryRel);
       for (const file of logFiles.slice(-3)) {
         const filePath = path.join(this.logDir, file);
         if (!fs.existsSync(filePath)) continue;

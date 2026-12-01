@@ -1008,7 +1008,9 @@
                 <td
                   colspan="12"
                   class="muted"
-                >{{ $t('system.influxdb.noProjects') }}</td>
+                >
+                  {{ $t('system.influxdb.noProjects') }}
+                </td>
               </tr>
               <tr
                 v-for="row in bucketRows"

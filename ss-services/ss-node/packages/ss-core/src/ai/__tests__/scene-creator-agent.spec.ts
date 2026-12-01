@@ -24,26 +24,26 @@ describe('GRAPHIC_TYPE_MAP', () => {
     expect(GRAPHIC_TYPE_MAP.length).toBeGreaterThanOrEqual(50);
   });
 
-  it('All entries\' type should not be empty', () => {
+  it("All entries' type should not be empty", () => {
     for (const entry of GRAPHIC_TYPE_MAP) {
       expect(entry.type).toBeTruthy();
       expect(typeof entry.type).toBe('string');
     }
   });
 
-  it('All entries\' label should not be empty', () => {
+  it("All entries' label should not be empty", () => {
     for (const entry of GRAPHIC_TYPE_MAP) {
       expect(entry.label).toBeTruthy();
     }
   });
 
-  it('All entries\' keywords should contain at least 2', () => {
+  it("All entries' keywords should contain at least 2", () => {
     for (const entry of GRAPHIC_TYPE_MAP) {
       expect(entry.keywords.length).toBeGreaterThanOrEqual(2);
     }
   });
 
-  it('All entries\' defaultSize should be [number, number]', () => {
+  it("All entries' defaultSize should be [number, number]", () => {
     for (const entry of GRAPHIC_TYPE_MAP) {
       expect(entry.defaultSize).toHaveLength(2);
       expect(typeof entry.defaultSize[0]).toBe('number');

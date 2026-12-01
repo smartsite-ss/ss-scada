@@ -230,7 +230,10 @@ describe('DeviceService - device grouping and multi-project device management', 
         deviceGroupRepo.create = jest.fn().mockReturnValue(l3);
         deviceGroupRepo.save = jest.fn().mockResolvedValue(l3);
 
-        const result = await service.createGroup({ name: 'Production line A', parentId: 'grp-l2' }, projectId);
+        const result = await service.createGroup(
+          { name: 'Production line A', parentId: 'grp-l2' },
+          projectId,
+        );
 
         expect(result.parentId).toBe('grp-l2');
         expect(result.name).toBe('Production line A');
@@ -760,7 +763,7 @@ describe('DeviceService - device grouping and multi-project device management', 
     });
 
     describe('TC-PROJ-004: project-level device list query', () => {
-      it('findAll should return only the specified project\'s devices', async () => {
+      it("findAll should return only the specified project's devices", async () => {
         const projADevices = [
           makeMockDevice({
             id: 'a-1',

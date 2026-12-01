@@ -69,7 +69,7 @@ jest.mock('https', () => ({
 }));
 
 // ---------- Helpers to flush captured requests ----------
-function buildResponse(statusCode: number, body: string): MockResponse {
+function buildResponse(statusCode: number, _body: string): MockResponse {
   const handlers: Record<string, (chunk?: unknown) => void> = {};
   const res: MockResponse = {
     statusCode,
@@ -113,7 +113,7 @@ function flushTimeout(entry: CapturedRequest): void {
 }
 
 // ---------- Import after mocks are in place ----------
-import { ApiClient, ApiError, ApiClientConfig } from '../ApiClient';
+import { ApiClient, ApiError } from '../ApiClient';
 
 describe('ss-cli — ApiClient (core/ApiClient.ts)', () => {
   beforeEach(() => {

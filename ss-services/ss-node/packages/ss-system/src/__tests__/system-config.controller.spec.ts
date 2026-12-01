@@ -4,7 +4,7 @@
 
 import 'reflect-metadata';
 import { Test, TestingModule } from '@nestjs/testing';
-import { INestApplication, CanActivate, ValidationPipe } from '@nestjs/common';
+import { CanActivate } from '@nestjs/common';
 const request = require('supertest');
 import { SystemConfigController } from '../config/system-config.controller';
 import {

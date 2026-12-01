@@ -17,9 +17,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { MoreThan, Repository } from 'typeorm';
 import { httpRequest } from '../../ai/http-client.util';
-import {
-  WechatSubscribeAuthorization,
-} from './entities/wechat-subscribe-authorization.entity';
+import { WechatSubscribeAuthorization } from './entities/wechat-subscribe-authorization.entity';
 import {
   ALARM_LEVEL_SEVERITY,
   MinimumAlarmLevel,
@@ -159,7 +157,9 @@ export class WechatSubscribeMessageChannel {
       },
     });
     if (authorizations.length === 0) {
-      this.logger.debug('[SUBSCRIBE] No available subscription authorization (quota 0 or not authorized), skipping send');
+      this.logger.debug(
+        '[SUBSCRIBE] No available subscription authorization (quota 0 or not authorized), skipping send',
+      );
       return false;
     }
 
@@ -181,7 +181,9 @@ export class WechatSubscribeMessageChannel {
         }
       }
       if (this.isRateLimited(authorization.mpOpenId)) {
-        this.logger.warn(`[SUBSCRIBE] User rate-limited, skipped: openid=${authorization.mpOpenId.slice(0, 6)}...`);
+        this.logger.warn(
+          `[SUBSCRIBE] User rate-limited, skipped: openid=${authorization.mpOpenId.slice(0, 6)}...`,
+        );
         continue;
       }
       const sent = await this.sendToOpenId(
@@ -195,7 +197,9 @@ export class WechatSubscribeMessageChannel {
       }
     }
 
-    this.logger.log(`[SUBSCRIBE] Alarm subscription messages delivered: ${sentCount}/${authorizations.length} succeeded`);
+    this.logger.log(
+      `[SUBSCRIBE] Alarm subscription messages delivered: ${sentCount}/${authorizations.length} succeeded`,
+    );
     return sentCount > 0;
   }
 
@@ -206,7 +210,9 @@ export class WechatSubscribeMessageChannel {
    */
   async notifyDeviceStatus(payload: DeviceStatusSubscribePayload): Promise<boolean> {
     if (!this.isDeviceStatusConfigured()) {
-      this.logger.warn('[SUBSCRIBE] Device status template not configured, skipping device status subscription message');
+      this.logger.warn(
+        '[SUBSCRIBE] Device status template not configured, skipping device status subscription message',
+      );
       return false;
     }
 
@@ -219,14 +225,18 @@ export class WechatSubscribeMessageChannel {
       },
     });
     if (authorizations.length === 0) {
-      this.logger.debug('[SUBSCRIBE] No available subscription authorization for the device status template, skipping send');
+      this.logger.debug(
+        '[SUBSCRIBE] No available subscription authorization for the device status template, skipping send',
+      );
       return false;
     }
 
     let sentCount = 0;
     for (const authorization of authorizations) {
       if (this.isRateLimited(authorization.mpOpenId)) {
-        this.logger.warn(`[SUBSCRIBE] User rate-limited, skipped: openid=${authorization.mpOpenId.slice(0, 6)}...`);
+        this.logger.warn(
+          `[SUBSCRIBE] User rate-limited, skipped: openid=${authorization.mpOpenId.slice(0, 6)}...`,
+        );
         continue;
       }
       const sent = await this.sendToOpenId(
@@ -379,7 +389,10 @@ export class WechatSubscribeMessageChannel {
         value: this.truncate(payload.deviceName, THING_FIELD_MAX_LENGTH),
       },
       [this.deviceStatusFieldMapping.status]: {
-        value: this.truncate(statusLabels[payload.status] || payload.status, PHRASE_FIELD_MAX_LENGTH),
+        value: this.truncate(
+          statusLabels[payload.status] || payload.status,
+          PHRASE_FIELD_MAX_LENGTH,
+        ),
       },
       [this.deviceStatusFieldMapping.time]: { value: timeText },
     };
@@ -419,7 +432,9 @@ export class WechatSubscribeMessageChannel {
       const parsed = JSON.parse(rawMapping) as Partial<TemplateFieldMapping>;
       return { ...DEFAULT_FIELD_MAPPING, ...parsed };
     } catch {
-      this.logger.warn('Failed to parse WECHAT_SUBSCRIBE_TEMPLATE_FIELDS JSON, using default field mapping');
+      this.logger.warn(
+        'Failed to parse WECHAT_SUBSCRIBE_TEMPLATE_FIELDS JSON, using default field mapping',
+      );
       return DEFAULT_FIELD_MAPPING;
     }
   }
@@ -434,7 +449,9 @@ export class WechatSubscribeMessageChannel {
       const parsed = JSON.parse(rawMapping) as Partial<DeviceStatusTemplateFieldMapping>;
       return { ...DEFAULT_DEVICE_STATUS_FIELD_MAPPING, ...parsed };
     } catch {
-      this.logger.warn('Failed to parse WECHAT_SUBSCRIBE_TEMPLATE_DEVICE_FIELDS JSON, using default field mapping');
+      this.logger.warn(
+        'Failed to parse WECHAT_SUBSCRIBE_TEMPLATE_DEVICE_FIELDS JSON, using default field mapping',
+      );
       return DEFAULT_DEVICE_STATUS_FIELD_MAPPING;
     }
   }

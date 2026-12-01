@@ -207,10 +207,7 @@ describe('AuditLoggerService', () => {
    * winston DailyRotateFile transport writes asynchronously and close() does not
    * guarantee data is flushed. Polling the file content ensures complete data is read.
    */
-  async function waitForEntries(
-    expectedCount: number,
-    timeoutMs = 5000,
-  ): Promise<AuditLogEntry[]> {
+  async function waitForEntries(expectedCount: number, timeoutMs = 5000): Promise<AuditLogEntry[]> {
     const start = Date.now();
     while (Date.now() - start < timeoutMs) {
       const entries = readTodayAuditEntries();
@@ -219,9 +216,7 @@ describe('AuditLoggerService', () => {
     }
     const final = readTodayAuditEntries();
     if (final.length >= expectedCount) return final;
-    throw new Error(
-      `waitForEntries 超时：期望 ${expectedCount} 条，实际 ${final.length} 条`,
-    );
+    throw new Error(`waitForEntries 超时：期望 ${expectedCount} 条，实际 ${final.length} 条`);
   }
 
   /** Genesis hash constant */
@@ -256,7 +251,7 @@ describe('AuditLoggerService', () => {
       expect(entry.details).toEqual({ role: 'admin', durationMs: 150 });
     });
 
-    it('The first record\'s prevHash should be the genesis hash', async () => {
+    it("The first record's prevHash should be the genesis hash", async () => {
       const service = createService();
       service.logSecurityEvent({ type: 'auth.login.success', severity: 'info', userId: 'u1' });
 

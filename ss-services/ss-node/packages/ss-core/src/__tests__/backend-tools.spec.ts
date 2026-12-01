@@ -105,7 +105,7 @@ describe('BackendTools — dictionary management', () => {
       expect(tool).toBeNull();
     });
 
-    it('TC-DICT-TOOL-005: query an existing dictionary table\'s details', async () => {
+    it("TC-DICT-TOOL-005: query an existing dictionary table's details", async () => {
       const tool = createDictDetailTool(services)!;
       const result = await tool.execute({ dictId: 'protocolType' });
       const parsed = JSON.parse(result);

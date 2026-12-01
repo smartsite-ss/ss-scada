@@ -219,10 +219,7 @@ export class ScriptService {
    * Priority mapping: explicit specification takes precedence over trigger-type defaults
    * - manual → NORMAL, scheduled → LOW, event → HIGH, pipeline → NORMAL
    */
-  private mapPriority(
-    triggerType: ScriptTriggerType,
-    explicit?: string,
-  ): ExecutionPriority {
+  private mapPriority(triggerType: ScriptTriggerType, explicit?: string): ExecutionPriority {
     if (explicit) {
       const map: Record<string, ExecutionPriority> = {
         critical: ExecutionPriority.CRITICAL,

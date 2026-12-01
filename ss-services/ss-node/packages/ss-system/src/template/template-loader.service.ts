@@ -107,7 +107,9 @@ export class TemplateLoaderService implements OnModuleInit {
                 loadedCount++;
               }
             } catch (err: any) {
-              this.logger.warn(`[${locale}] Failed to load template: ${relativePath} - ${err.message}`);
+              this.logger.warn(
+                `[${locale}] Failed to load template: ${relativePath} - ${err.message}`,
+              );
             }
           }
         }

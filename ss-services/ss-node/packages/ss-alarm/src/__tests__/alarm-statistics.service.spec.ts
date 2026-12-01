@@ -4,7 +4,6 @@
 
 import { AlarmStatisticsService } from '../statistics/alarm-statistics.service';
 import { AlarmRecord } from '../entities/alarm.entity';
-import { Repository } from 'typeorm';
 import { ProjectDatabaseService } from '@ss-node/ss-core';
 import { ConfigService } from '@nestjs/config';
 import { AlarmLevel } from '@ss-node/ss-sdk';

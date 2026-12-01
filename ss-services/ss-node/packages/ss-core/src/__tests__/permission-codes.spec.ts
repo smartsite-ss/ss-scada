@@ -193,14 +193,27 @@ describe('PermissionCodes', () => {
 
     it('viewer should not have any write/create/edit/delete/execute permissions', () => {
       const perms = DEFAULT_ROLE_PERMISSIONS.viewer;
-      const writeOps = ['create', 'edit', 'delete', 'import', 'export', 'write', 'execute', 'config', 'ack', 'configure'];
+      const writeOps = [
+        'create',
+        'edit',
+        'delete',
+        'import',
+        'export',
+        'write',
+        'execute',
+        'config',
+        'ack',
+        'configure',
+      ];
       for (const code of perms) {
         const parts = (code as string).split(':');
         const action = parts[parts.length - 1];
         expect(writeOps).not.toContain(action);
       }
       // but 'view' is explicitly allowed
-      const viewPerms = perms.filter((p) => (p as string).includes(':view') || (p as string).includes('info'));
+      const viewPerms = perms.filter(
+        (p) => (p as string).includes(':view') || (p as string).includes('info'),
+      );
       expect(viewPerms.length).toBeGreaterThanOrEqual(5);
     });
   });

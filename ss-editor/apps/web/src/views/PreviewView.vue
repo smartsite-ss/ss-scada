@@ -61,10 +61,8 @@ import {
   i18n,
   DEFAULT_CAROUSEL_CONFIG,
   type CarouselConfig,
-  ScadaDataManager,
-  BindingManager,
 } from '@scada-editor/core';
-import { pageApi, projectApi, usePageDataSourceStore } from '@scada-editor/system';
+import { pageApi, projectApi } from '@scada-editor/system';
 import { SsLoading } from '@scada-editor/shared';
 import { pluginReady } from '../plugins';
 import { useDataSourceLifecycle } from '../composables/useDataSourceLifecycle';

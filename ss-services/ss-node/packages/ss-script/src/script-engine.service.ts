@@ -177,7 +177,13 @@ export class ScriptEngineService {
 
       // Recursively walk child nodes
       for (const key in node) {
-        if (key === 'type' || key === 'start' || key === 'end' || key === 'range' || key === 'loc') {
+        if (
+          key === 'type' ||
+          key === 'start' ||
+          key === 'end' ||
+          key === 'range' ||
+          key === 'loc'
+        ) {
           continue;
         }
         const child = (node as any)[key];

@@ -54,8 +54,22 @@
         :fill="stemColor"
       />
       <!-- Handwheel -->
-      <circle :cx="cx" :cy="hwY" :r="hwRadius" fill="none" :stroke="stemColor" stroke-width="2" />
-      <line :x1="cx - hwRadius" :y1="hwY" :x2="cx + hwRadius" :y2="hwY" :stroke="stemColor" stroke-width="2" />
+      <circle
+        :cx="cx"
+        :cy="hwY"
+        :r="hwRadius"
+        fill="none"
+        :stroke="stemColor"
+        stroke-width="2"
+      />
+      <line
+        :x1="cx - hwRadius"
+        :y1="hwY"
+        :x2="cx + hwRadius"
+        :y2="hwY"
+        :stroke="stemColor"
+        stroke-width="2"
+      />
     </g>
 
     <!-- Gate valve -->
@@ -84,7 +98,14 @@
         :rx="stemW * 0.5"
         :fill="stemColor"
       />
-      <circle :cx="cx" :cy="gateHwY" :r="hwRadius" fill="none" :stroke="stemColor" stroke-width="2" />
+      <circle
+        :cx="cx"
+        :cy="gateHwY"
+        :r="hwRadius"
+        fill="none"
+        :stroke="stemColor"
+        stroke-width="2"
+      />
     </g>
 
     <!-- Tag -->

@@ -298,7 +298,11 @@ export class DeviceTemplateService {
 
   // ===== Template CRUD =====
 
-  async create(dto: CreateDeviceTemplateDto, authorId: string, locale?: string): Promise<TemplateResponse> {
+  async create(
+    dto: CreateDeviceTemplateDto,
+    authorId: string,
+    locale?: string,
+  ): Promise<TemplateResponse> {
     if (this.checkNameExists(dto.name)) {
       throw new BadRequestException('模板名称已存在');
     }
@@ -384,7 +388,11 @@ export class DeviceTemplateService {
     return this.findDevicesByTemplateId(id);
   }
 
-  async update(id: string, dto: UpdateDeviceTemplateDto, locale?: string): Promise<TemplateResponse> {
+  async update(
+    id: string,
+    dto: UpdateDeviceTemplateDto,
+    locale?: string,
+  ): Promise<TemplateResponse> {
     const template = await this.findById(id, locale);
 
     if (dto.name !== undefined && dto.name !== template.name) {
@@ -617,10 +625,7 @@ export class DeviceTemplateService {
    * @param options.dryRun count only, no writes (default false)
    * @param options.templateId migrate only devices associated with the given template (all when omitted)
    */
-  async migrateTemplateGuids(options?: {
-    templateId?: string;
-    dryRun?: boolean;
-  }): Promise<{
+  async migrateTemplateGuids(options?: { templateId?: string; dryRun?: boolean }): Promise<{
     totalDevices: number;
     totalTags: number;
     matched: number;
@@ -641,7 +646,9 @@ export class DeviceTemplateService {
           const repo = await this.getDeviceRepo(projectId);
           const page = await repo.find({ where: { templateId: Not(IsNull()) as any } });
           devices.push(...page);
-        } catch { /* skip inaccessible projects */ }
+        } catch {
+          /* skip inaccessible projects */
+        }
       }
     }
     if (devices.length === 0) {
@@ -767,12 +774,7 @@ export class DeviceTemplateService {
         const existingTags = await tagRepo.find({
           where: { deviceId: device.id, templateVariableGuid: Not(IsNull()) },
         });
-        const existingByGuid = new Map(
-          existingTags.map((t) => [t.templateVariableGuid, t]),
-        );
-
-        let added = 0;
-        let updated = 0;
+        const existingByGuid = new Map(existingTags.map((t) => [t.templateVariableGuid, t]));
 
         for (const v of variables) {
           const existing = existingByGuid.get(v.guid);
@@ -801,7 +803,6 @@ export class DeviceTemplateService {
                 enabled: v.enabled ?? true,
               });
               await tagRepo.save(existing);
-              updated++;
             }
           } else {
             const tag = tagRepo.create({
@@ -817,13 +818,10 @@ export class DeviceTemplateService {
               templateVariableGuid: v.guid,
             });
             await tagRepo.save(tag);
-            added++;
           }
         }
 
-        const orphans = existingTags.filter(
-          (t) => !templateGuids.has(t.templateVariableGuid!),
-        );
+        const orphans = existingTags.filter((t) => !templateGuids.has(t.templateVariableGuid!));
         if (orphans.length > 0) {
           await tagRepo.remove(orphans);
         }

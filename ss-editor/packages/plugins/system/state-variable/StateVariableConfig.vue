@@ -87,20 +87,26 @@
             :disabled="index === 0"
             title="上移"
             @click="moveRule(index, -1)"
-          >↑</button>
+          >
+            ↑
+          </button>
           <button
             type="button"
             class="move-btn"
             :disabled="index === states.length - 1"
             title="下移"
             @click="moveRule(index, 1)"
-          >↓</button>
+          >
+            ↓
+          </button>
           <button
             type="button"
             class="delete-btn"
             :title="$t('stateVariable.config.deleteRule')"
             @click="removeRule(rule.id)"
-          >×</button>
+          >
+            ×
+          </button>
         </div>
       </div>
     </div>
@@ -130,7 +136,9 @@
           class="delete-btn"
           :title="$t('stateVariable.config.deleteRule')"
           @click="setDefaultImage('')"
-        >×</button>
+        >
+          ×
+        </button>
       </div>
     </div>
 

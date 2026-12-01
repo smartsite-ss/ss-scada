@@ -2,7 +2,7 @@
 // https://smartsite.top/
 // Contact: zkxxa@qq.com, zcwebms@gmail.com
 
-﻿﻿﻿﻿﻿﻿﻿import {
+import {
   Controller,
   Get,
   Post,

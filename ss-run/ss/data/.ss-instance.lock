@@ -1,6 +1,6 @@
 {
-  "processId": 18380,
-  "startedAt": "2026-11-30T03:33:49.425Z",
+  "processId": 30464,
+  "startedAt": "2026-12-01T00:44:52.099Z",
   "workingDirectory": "F:\\work\\smartdata\\202603_trace\\trunk\\code\\ss-scada\\ss-services\\ss-node\\apps\\ss-node-server",
   "entry": "F:\\work\\smartdata\\202603_trace\\trunk\\code\\ss-scada\\ss-services\\ss-node\\apps\\ss-node-server\\dist\\main"
 }

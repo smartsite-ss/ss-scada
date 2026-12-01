@@ -25,9 +25,15 @@
           :title="$t('historyTrend.config.queryMethod')"
           @change="onQuery"
         >
-          <option value="raw">{{ $t('historyTrend.options.interpolation.raw') }}</option>
-          <option value="linear">{{ $t('historyTrend.options.interpolation.linear') }}</option>
-          <option value="step">{{ $t('historyTrend.options.interpolation.step') }}</option>
+          <option value="raw">
+            {{ $t('historyTrend.options.interpolation.raw') }}
+          </option>
+          <option value="linear">
+            {{ $t('historyTrend.options.interpolation.linear') }}
+          </option>
+          <option value="step">
+            {{ $t('historyTrend.options.interpolation.step') }}
+          </option>
         </select>
         <select
           v-if="runtime.interpolation !== 'raw'"
@@ -36,12 +42,24 @@
           title="interval"
           @change="onQuery"
         >
-          <option :value="500">500ms</option>
-          <option :value="1000">1s</option>
-          <option :value="5000">5s</option>
-          <option :value="10000">10s</option>
-          <option :value="30000">30s</option>
-          <option :value="60000">1min</option>
+          <option :value="500">
+            500ms
+          </option>
+          <option :value="1000">
+            1s
+          </option>
+          <option :value="5000">
+            5s
+          </option>
+          <option :value="10000">
+            10s
+          </option>
+          <option :value="30000">
+            30s
+          </option>
+          <option :value="60000">
+            1min
+          </option>
         </select>
       </div>
 

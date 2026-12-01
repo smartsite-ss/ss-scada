@@ -100,7 +100,9 @@ export class RoleService {
   async migrateSystemRoleMenuIds(): Promise<void> {
     const allMenuIds = await this.queryAllMenuIds();
     if (allMenuIds.length === 0) {
-      this.logger.warn('sys_menus table is empty, skipping role menuIds migration (will retry on next start)');
+      this.logger.warn(
+        'sys_menus table is empty, skipping role menuIds migration (will retry on next start)',
+      );
       return;
     }
 
@@ -115,7 +117,9 @@ export class RoleService {
       if (!role.menuIds || role.menuIds.length === 0) {
         role.menuIds = [...allMenuIds];
         await this.roleRepository.save(role);
-        this.logger.log(`Filled default menuIds for role ${role.code} (${allMenuIds.length} items)`);
+        this.logger.log(
+          `Filled default menuIds for role ${role.code} (${allMenuIds.length} items)`,
+        );
       }
     }
   }

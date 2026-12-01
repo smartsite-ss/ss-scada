@@ -7,12 +7,25 @@
   >
     <defs>
       <clipPath :id="clipId">
-        <rect :x="tankX" :y="liquidTop" :width="tankW" :height="liquidH" :rx="6" />
+        <rect
+          :x="tankX"
+          :y="liquidTop"
+          :width="tankW"
+          :height="liquidH"
+          :rx="6"
+        />
       </clipPath>
     </defs>
 
     <!-- Tank body -->
-    <rect :x="tankX" :y="tankY" :width="tankW" :height="tankH" :rx="6" :fill="bodyColor" />
+    <rect
+      :x="tankX"
+      :y="tankY"
+      :width="tankW"
+      :height="tankH"
+      :rx="6"
+      :fill="bodyColor"
+    />
     <rect
       :x="tankX + 1"
       :y="tankY + 1"
@@ -25,8 +38,17 @@
     />
 
     <!-- Liquid -->
-    <g v-if="liquidH > 0" :clip-path="`url(#${clipId})`">
-      <rect :x="tankX" :y="liquidTop" :width="tankW" :height="liquidH" :fill="liquidColor" />
+    <g
+      v-if="liquidH > 0"
+      :clip-path="`url(#${clipId})`"
+    >
+      <rect
+        :x="tankX"
+        :y="liquidTop"
+        :width="tankW"
+        :height="liquidH"
+        :fill="liquidColor"
+      />
       <path
         :d="wavePath"
         fill="none"

@@ -208,7 +208,9 @@ export class SmsNotificationChannel implements INotificationChannel {
       return true;
     }
 
-    this.logger.error(`[SMS-Aliyun] Send failed: ${data.Code || 'Unknown'} - ${data.Message || ''}`);
+    this.logger.error(
+      `[SMS-Aliyun] Send failed: ${data.Code || 'Unknown'} - ${data.Message || ''}`,
+    );
     return false;
   }
 

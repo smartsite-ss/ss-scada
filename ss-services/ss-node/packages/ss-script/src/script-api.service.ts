@@ -3,18 +3,10 @@
 // Contact: zkxxa@qq.com, zcwebms@gmail.com
 
 import { Injectable, Logger, Optional } from '@nestjs/common';
-import {
-  DataPointCacheService,
-  EventBusService,
-  CachedDataPoint,
-} from '@ss-node/ss-core';
+import { DataPointCacheService, EventBusService, CachedDataPoint } from '@ss-node/ss-core';
 import { DataTagService, DataTag } from '@ss-node/ss-datatag';
 import { AlarmService } from '@ss-node/ss-alarm';
-import {
-  DataQueryService,
-  TrendQueryOptions,
-  InterpolationType,
-} from '@ss-node/ss-storage-influx';
+import { DataQueryService, TrendQueryOptions, InterpolationType } from '@ss-node/ss-storage-influx';
 import { randomUUID } from 'crypto';
 import * as http from 'http';
 import * as https from 'https';
@@ -33,7 +25,7 @@ export interface ScriptApiFunction {
    * The factory closure puts projectId directly into the function scope, decoupled from the caller's
    * argument positions, eliminating the misalignment risk entirely.
    */
-  factory: (projectId: string) => ((...args: any[]) => any | Promise<any>);
+  factory: (projectId: string) => (...args: any[]) => any | Promise<any>;
 }
 
 /**
@@ -132,7 +124,9 @@ export class ScriptApiService {
             deviceId = tag.deviceId;
             actualProjectId = tag.projectId || projectId;
           } catch {
-            this.logger.warn(`[ScriptAPI] writeTag: DataTag not found ${tagId}, proceeding without deviceId`);
+            this.logger.warn(
+              `[ScriptAPI] writeTag: DataTag not found ${tagId}, proceeding without deviceId`,
+            );
           }
         }
         // 2. Update the cache
@@ -224,7 +218,8 @@ export class ScriptApiService {
       name: 'triggerAlarm',
       description: '触发报警',
       parameters: ['ruleName', 'message', 'level', 'options'],
-      factory: (projectId: string) =>
+      factory:
+        (projectId: string) =>
         (
           ruleName: string,
           message: string,
@@ -259,17 +254,19 @@ export class ScriptApiService {
       name: 'acknowledgeAlarm',
       description: '确认报警',
       parameters: ['alarmId', 'userId'],
-      factory: (projectId: string) => async (alarmId: string, userId: string = 'system') => {
-        if (!this.alarmService) {
-          return { alarmId, acknowledged: false, error: 'AlarmService not available' };
-        }
-        try {
-          const record = await this.alarmService.acknowledgeAlarm(alarmId, userId, projectId);
-          return { alarmId, acknowledged: true, status: record.status };
-        } catch (err) {
-          return { alarmId, acknowledged: false, error: (err as Error).message };
-        }
-      },
+      factory:
+        (projectId: string) =>
+        async (alarmId: string, userId: string = 'system') => {
+          if (!this.alarmService) {
+            return { alarmId, acknowledged: false, error: 'AlarmService not available' };
+          }
+          try {
+            const record = await this.alarmService.acknowledgeAlarm(alarmId, userId, projectId);
+            return { alarmId, acknowledged: true, status: record.status };
+          } catch (err) {
+            return { alarmId, acknowledged: false, error: (err as Error).message };
+          }
+        },
     });
 
     // ── queryTagHistory: query a tag's historical data (InfluxDB) ──
@@ -277,12 +274,17 @@ export class ScriptApiService {
       name: 'queryTagHistory',
       description: '查询标签历史数据',
       parameters: ['tagIds', 'startTime', 'endTime', 'options'],
-      factory: (projectId: string) =>
+      factory:
+        (projectId: string) =>
         async (
           tagIds: string[],
           startTime: string | Date,
           endTime: string | Date,
-          options: { maxPoints?: number; interpolation?: 'raw' | 'linear' | 'step'; interval?: number } = {},
+          options: {
+            maxPoints?: number;
+            interpolation?: 'raw' | 'linear' | 'step';
+            interval?: number;
+          } = {},
         ) => {
           if (!this.dataQueryService) {
             return { data: [], pagination: { total: 0 } };
@@ -310,8 +312,12 @@ export class ScriptApiService {
       name: 'httpGet',
       description: 'HTTP GET 请求',
       parameters: ['url', 'options'],
-      factory: (projectId: string) =>
-        async (url: string, options: { headers?: Record<string, string>; timeout?: number } = {}) => {
+      factory:
+        (projectId: string) =>
+        async (
+          url: string,
+          options: { headers?: Record<string, string>; timeout?: number } = {},
+        ) => {
           void projectId;
           return this.httpRequest('GET', url, undefined, options);
         },
@@ -322,7 +328,8 @@ export class ScriptApiService {
       name: 'httpPost',
       description: 'HTTP POST 请求',
       parameters: ['url', 'body', 'options'],
-      factory: (projectId: string) =>
+      factory:
+        (projectId: string) =>
         async (
           url: string,
           body: any,
@@ -360,7 +367,12 @@ export class ScriptApiService {
       try {
         parsedUrl = new URL(url);
       } catch (err) {
-        resolve({ status: 0, data: '', headers: {}, error: `Invalid URL: ${(err as Error).message}` });
+        resolve({
+          status: 0,
+          data: '',
+          headers: {},
+          error: `Invalid URL: ${(err as Error).message}`,
+        });
         return;
       }
       const req = lib.request(
@@ -378,7 +390,9 @@ export class ScriptApiService {
           res.on('end', () => resolve({ status: res.statusCode, data, headers: res.headers }));
         },
       );
-      req.on('error', (err: Error) => resolve({ status: 0, data: '', headers: {}, error: err.message }));
+      req.on('error', (err: Error) =>
+        resolve({ status: 0, data: '', headers: {}, error: err.message }),
+      );
       req.on('timeout', () => {
         req.destroy();
         resolve({ status: 0, data: '', headers: {}, error: 'timeout' });

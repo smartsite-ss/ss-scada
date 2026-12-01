@@ -1044,7 +1044,7 @@ describe('device_getStatus', () => {
     expect(tool).toBeNull();
   });
 
-  it('Should query a single device\'s details', async () => {
+  it("Should query a single device's details", async () => {
     const tool = createDeviceStatusTool(makeServices())!;
     const result = await tool.execute({ projectId: 'p1', deviceId: 'd1' });
     const parsed = JSON.parse(result);

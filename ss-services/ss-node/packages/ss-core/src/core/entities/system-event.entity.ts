@@ -101,7 +101,6 @@ export class SystemEvent {
 
   // -- Acknowledgement --
 
-
   /** Whether acknowledged */
   @Column({ default: false })
   acknowledged: boolean;
@@ -115,7 +114,6 @@ export class SystemEvent {
   acknowledgedBy: string;
 
   // -- Clear --
-
 
   /** Clear reason: auto=auto-recovery / manual=manual clear / system_restart=system-restart recovery */
   @Column({ name: 'clear_reason', type: 'varchar', length: 20, nullable: true })
@@ -131,7 +129,6 @@ export class SystemEvent {
 
   // -- Recovery --
 
-
   /** Auto-recovery time (when condition returned to normal) */
   @Column({ name: 'recovered_at', nullable: true })
   recoveredAt: Date;
@@ -141,7 +138,6 @@ export class SystemEvent {
   recoveredValue: string;
 
   // -- Disposition --
-
 
   /** Disposition type (lifecycle action): event.triggered -> event.acknowledged -> event.cleared */
   @Column({

@@ -64,26 +64,34 @@ describe('PreviewTicketService', () => {
     const previewTicket = service.issuePreviewTicket('user-1');
     await service.consumePreviewTicket(previewTicket);
 
-    await expect(service.consumePreviewTicket(previewTicket)).rejects.toBeInstanceOf(UnauthorizedException);
+    await expect(service.consumePreviewTicket(previewTicket)).rejects.toBeInstanceOf(
+      UnauthorizedException,
+    );
   });
 
   it('Tickets older than 60 seconds cannot be redeemed', async () => {
     const previewTicket = service.issuePreviewTicket('user-1');
     jest.advanceTimersByTime(61 * 1000);
 
-    await expect(service.consumePreviewTicket(previewTicket)).rejects.toBeInstanceOf(UnauthorizedException);
+    await expect(service.consumePreviewTicket(previewTicket)).rejects.toBeInstanceOf(
+      UnauthorizedException,
+    );
     expect(mockAuthService.generateTokensForUser).not.toHaveBeenCalled();
   });
 
   it('Redeeming an unknown ticket throws 401', async () => {
-    await expect(service.consumePreviewTicket('nonexistent-ticket')).rejects.toBeInstanceOf(UnauthorizedException);
+    await expect(service.consumePreviewTicket('nonexistent-ticket')).rejects.toBeInstanceOf(
+      UnauthorizedException,
+    );
   });
 
   it('Ticket bound user does not exist throws 401', async () => {
     mockUserService.findById.mockResolvedValue(null);
     const previewTicket = service.issuePreviewTicket('user-deleted');
 
-    await expect(service.consumePreviewTicket(previewTicket)).rejects.toBeInstanceOf(UnauthorizedException);
+    await expect(service.consumePreviewTicket(previewTicket)).rejects.toBeInstanceOf(
+      UnauthorizedException,
+    );
     expect(mockAuthService.generateTokensForUser).not.toHaveBeenCalled();
   });
 
@@ -123,7 +131,9 @@ describe('PreviewTicketService', () => {
     it('When optional parameters are missing, the corresponding query items are not appended and the trailing slash of the base address is removed', () => {
       process.env.SCADA_SHELL_BASE_URL = '/scada-preview/';
 
-      expect(service.buildPreviewUrl('ticket-abc', {})).toBe('/scada-preview/preview?ticket=ticket-abc');
+      expect(service.buildPreviewUrl('ticket-abc', {})).toBe(
+        '/scada-preview/preview?ticket=ticket-abc',
+      );
     });
   });
 });

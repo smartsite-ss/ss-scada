@@ -45,11 +45,7 @@ export class DeviceConfigWatcher implements OnModuleInit {
       handler: (...args: T) => Promise<Record<string, any> | void>,
     ): ((...args: T) => Promise<void>) => {
       const traced = this.eventLogService
-        ? this.eventLogService.wrapSubscriber(
-            eventType,
-            'DeviceConfigWatcher',
-            handler,
-          )
+        ? this.eventLogService.wrapSubscriber(eventType, 'DeviceConfigWatcher', handler)
         : async (...args: T) => {
             await handler(...args);
           };
@@ -59,18 +55,31 @@ export class DeviceConfigWatcher implements OnModuleInit {
         try {
           await traced(...args);
         } catch (err) {
-          this.logger.error(
-            `Handler for ${eventType} failed: ${(err as Error).message}`,
-          );
+          this.logger.error(`Handler for ${eventType} failed: ${(err as Error).message}`);
         }
       };
     };
 
-    this.eventBus.on('device.created', wrap('device.created', this.onDeviceCreated.bind(this) as any));
-    this.eventBus.on('device.updated', wrap('device.updated', this.onDeviceUpdated.bind(this) as any));
-    this.eventBus.on('device.deleted', wrap('device.deleted', this.onDeviceDeleted.bind(this) as any));
-    this.eventBus.on('device.enabled', wrap('device.enabled', this.onDeviceEnabled.bind(this) as any));
-    this.eventBus.on('device.disabled', wrap('device.disabled', this.onDeviceDisabled.bind(this) as any));
+    this.eventBus.on(
+      'device.created',
+      wrap('device.created', this.onDeviceCreated.bind(this) as any),
+    );
+    this.eventBus.on(
+      'device.updated',
+      wrap('device.updated', this.onDeviceUpdated.bind(this) as any),
+    );
+    this.eventBus.on(
+      'device.deleted',
+      wrap('device.deleted', this.onDeviceDeleted.bind(this) as any),
+    );
+    this.eventBus.on(
+      'device.enabled',
+      wrap('device.enabled', this.onDeviceEnabled.bind(this) as any),
+    );
+    this.eventBus.on(
+      'device.disabled',
+      wrap('device.disabled', this.onDeviceDisabled.bind(this) as any),
+    );
     this.logger.log('DeviceConfigWatcher initialized, listening for device events');
   }
 
@@ -146,11 +155,7 @@ export class DeviceConfigWatcher implements OnModuleInit {
     // Channel config changed: disconnect old connection -> establish new connection
     if (changedFields.includes('connection') && event.connection) {
       await this.disconnectDevice(deviceId);
-      const newConnectionId = await this.ensureConnection(
-        deviceId,
-        protocol,
-        event.connection,
-      );
+      const newConnectionId = await this.ensureConnection(deviceId, protocol, event.connection);
       result.fieldsProcessed.push('connection');
       result.connectionRebuilt = true;
       result.connectionId = newConnectionId;
@@ -179,9 +184,7 @@ export class DeviceConfigWatcher implements OnModuleInit {
       result.connectionId = newConnectionId;
       result.tagsChangedEmitted = true;
       result.deviceOnline = true;
-      this.logger.log(
-        `Device ${deviceId} driver changed to ${event.driver}, connection rebuilt`,
-      );
+      this.logger.log(`Device ${deviceId} driver changed to ${event.driver}, connection rebuilt`);
     }
 
     // Collection frequency changed: update the scheduler
@@ -218,8 +221,7 @@ export class DeviceConfigWatcher implements OnModuleInit {
     // If no field was handled but it was still called, mark the device online (if a connection already exists)
     if (result.fieldsProcessed.length === 0) {
       result.deviceOnline = this.activeDevices.has(deviceId);
-      result.connectionId =
-        this.activeDevices.get(deviceId)?.shard.connectionId ?? null;
+      result.connectionId = this.activeDevices.get(deviceId)?.shard.connectionId ?? null;
     }
 
     return result;
@@ -230,9 +232,7 @@ export class DeviceConfigWatcher implements OnModuleInit {
    *
    * Business effect: returns whether the connection was closed and whether the device was removed from the collector layer
    */
-  private async onDeviceDeleted(event: {
-    deviceId: string;
-  }): Promise<Record<string, any>> {
+  private async onDeviceDeleted(event: { deviceId: string }): Promise<Record<string, any>> {
     this.logger.log(`Device deleted: ${event.deviceId}`);
 
     const hadConnection = this.activeDevices.has(event.deviceId);
@@ -263,9 +263,7 @@ export class DeviceConfigWatcher implements OnModuleInit {
   /**
    * Device disabled -> reuse the onDeviceDeleted flow
    */
-  private async onDeviceDisabled(event: {
-    deviceId: string;
-  }): Promise<Record<string, any>> {
+  private async onDeviceDisabled(event: { deviceId: string }): Promise<Record<string, any>> {
     const result = await this.onDeviceDeleted(event);
     return { ...result, action: 'disabled' };
   }

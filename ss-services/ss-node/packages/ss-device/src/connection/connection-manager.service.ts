@@ -10,7 +10,12 @@ import { Repository } from 'typeorm';
 import { Device } from '../entities/device.entity';
 import { DeviceStateMachine } from '../state/device-state-machine';
 import { DeviceStatus } from '@ss-node/ss-sdk';
-import { EventBusService, CircuitBreakerService, ConnectionPoolService, EventLogService } from '@ss-node/ss-core';
+import {
+  EventBusService,
+  CircuitBreakerService,
+  ConnectionPoolService,
+  EventLogService,
+} from '@ss-node/ss-core';
 
 export interface ActiveConnection {
   deviceId: string;
@@ -46,20 +51,28 @@ export class ConnectionManagerService implements OnModuleInit {
     ): ((...args: T) => Promise<void>) => {
       const traced = this.eventLogService
         ? this.eventLogService.wrapSubscriber(eventType, 'ConnectionManagerService', handler)
-        : async (...args: T) => { await handler(...args); };
+        : async (...args: T) => {
+            await handler(...args);
+          };
       return async (...args: T) => {
-        try { await traced(...args); }
-        catch (err) { this.logger.error(`Handler for ${eventType} failed: ${(err as Error).message}`); }
+        try {
+          await traced(...args);
+        } catch (err) {
+          this.logger.error(`Handler for ${eventType} failed: ${(err as Error).message}`);
+        }
       };
     };
 
     // Subscribe to timer-config change events, supporting runtime hot updates
-    this.eventBus.on('timer:configChanged', wrap('timer:configChanged', async (payload: { id: string; interval: number }) => {
-      if (payload.id === 'DEVICE_CONNECTION_HEARTBEAT_INTERVAL_MS') {
-        this.restartHeartbeat(payload.interval);
-        return { heartbeatIntervalUpdated: true, newInterval: payload.interval };
-      }
-    }));
+    this.eventBus.on(
+      'timer:configChanged',
+      wrap('timer:configChanged', async (payload: { id: string; interval: number }) => {
+        if (payload.id === 'DEVICE_CONNECTION_HEARTBEAT_INTERVAL_MS') {
+          this.restartHeartbeat(payload.interval);
+          return { heartbeatIntervalUpdated: true, newInterval: payload.interval };
+        }
+      }),
+    );
   }
 
   async connect(deviceId: string): Promise<void> {

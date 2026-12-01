@@ -548,7 +548,7 @@ describe('PageSaveController', () => {
         on: jest.fn(),
         once: jest.fn().mockReturnThis(),
         emit: jest.fn(),
-      } as unknown as Response);
+      }) as unknown as Response;
 
     it('TC-PAGE-CTL-033: should stream preview_small.png when file exists', () => {
       mockPageSaveService.getPreviewImagePath.mockReturnValue('/tmp/p_page1/preview_small.png');
@@ -566,7 +566,9 @@ describe('PageSaveController', () => {
     });
 
     it('TC-PAGE-CTL-034: should URL-decode pageName and pass group', () => {
-      mockPageSaveService.getPreviewImagePath.mockReturnValue('/tmp/g_g1/p_page1/preview_small.png');
+      mockPageSaveService.getPreviewImagePath.mockReturnValue(
+        '/tmp/g_g1/p_page1/preview_small.png',
+      );
       const res = mockRes();
 
       controller.getPreviewSmallImage('p1', encodeURIComponent('联动'), 'g1', res);
@@ -582,9 +584,9 @@ describe('PageSaveController', () => {
     it('TC-PAGE-CTL-035: should throw NotFound when preview_small.png missing', () => {
       mockPageSaveService.getPreviewImagePath.mockReturnValue(null);
 
-      expect(() =>
-        controller.getPreviewSmallImage('p1', 'page1', undefined, mockRes()),
-      ).toThrow(NotFoundException);
+      expect(() => controller.getPreviewSmallImage('p1', 'page1', undefined, mockRes())).toThrow(
+        NotFoundException,
+      );
     });
   });
 

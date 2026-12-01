@@ -2,7 +2,14 @@
 // https://smartsite.top/
 // Contact: zkxxa@qq.com, zcwebms@gmail.com
 
-import { Injectable, CanActivate, ExecutionContext, Inject, Optional, Logger } from '@nestjs/common';
+import {
+  Injectable,
+  CanActivate,
+  ExecutionContext,
+  Inject,
+  Optional,
+  Logger,
+} from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -64,7 +71,9 @@ export class PermissionsGuard implements CanActivate {
           return role.permissions;
         }
       } catch (error: any) {
-        this.logger.warn(`Failed to load permissions for user ${user.username || user.id}: ${error.message}`);
+        this.logger.warn(
+          `Failed to load permissions for user ${user.username || user.id}: ${error.message}`,
+        );
       }
     }
     // v8.0: no longer fall back to hard-coded; when DB is unavailable, reject all requests

@@ -8,12 +8,10 @@ import { io, Socket } from 'socket.io-client';
 import { getToken } from '../api/client';
 import { getWsServerUrl } from '../utils/ws-url';
 import { i18n, ScadaDataManager } from '@scada-editor/core';
-import type { TagValue } from '@scada-editor/core';
 
 // WebSocketDriver has been split into a standalone file; re-exported here for backward compatibility
 export { WebSocketDriver } from './WebSocketDriver';
 export type { DataSourceStatus } from './WebSocketDriver';
-import type { DataSourceStatus } from './WebSocketDriver';
 
 export interface TagValueEntry {
   tagId: string;
@@ -134,7 +132,6 @@ export const useWsStore = defineStore('ws', () => {
     });
     // Save a copy for callbacks / EventBus emission (cannot iterate after clear)
     const flushedEntries = new Map(pendingTagUpdates);
-    const flushTagIds = [...flushedEntries.keys()];
     pendingTagUpdates.clear();
     tagValues.value = next;
     tagFlushVersion.value++;

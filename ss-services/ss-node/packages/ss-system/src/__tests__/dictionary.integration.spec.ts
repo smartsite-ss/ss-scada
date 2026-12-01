@@ -82,7 +82,13 @@ describe('DictionaryController - HTTP Integration (supertest)', () => {
       controllers: [DictionaryController],
       providers: [
         { provide: DictionaryLoaderService, useValue: mockLoader },
-        { provide: PathResolverService, useValue: { resolve: jest.fn((p: string) => p), getProjectRoot: jest.fn().mockReturnValue('/fake/project-root') } },
+        {
+          provide: PathResolverService,
+          useValue: {
+            resolve: jest.fn((p: string) => p),
+            getProjectRoot: jest.fn().mockReturnValue('/fake/project-root'),
+          },
+        },
       ],
     }).compile();
 

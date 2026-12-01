@@ -215,7 +215,13 @@ const DEFAULT_SYSTEM_MENU: SystemMenuItem[] = [
       },
       { id: 'dict', labelKey: 'system.nav.dict', path: '/dict', icon: 'dict', roles: ['admin'] },
       { id: 'knowledge', labelKey: 'system.nav.knowledge', path: '/knowledge', icon: 'knowledge' },
-      { id: 'gallery', labelKey: 'system.nav.gallery', path: '/gallery', icon: 'gallery', roles: ['admin'] },
+      {
+        id: 'gallery',
+        labelKey: 'system.nav.gallery',
+        path: '/gallery',
+        icon: 'gallery',
+        roles: ['admin'],
+      },
     ],
   },
   {
@@ -1008,7 +1014,10 @@ export class SystemMenuConfigService implements OnModuleInit {
     }
 
     // Group by category
-    const categoryMap = new Map<string, { module: string; label: string; codes: { code: string; label: string }[] }>();
+    const categoryMap = new Map<
+      string,
+      { module: string; label: string; codes: { code: string; label: string }[] }
+    >();
     const unmatched: { code: string; label: string }[] = [];
 
     for (const item of allCodes) {

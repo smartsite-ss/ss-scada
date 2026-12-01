@@ -2,12 +2,7 @@
 // https://smartsite.top/
 // Contact: zkxxa@qq.com, zcwebms@gmail.com
 
-import {
-  Injectable,
-  Logger,
-  UnauthorizedException,
-  ConflictException,
-} from '@nestjs/common';
+import { Injectable, Logger, UnauthorizedException, ConflictException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import * as bcrypt from 'bcryptjs';
@@ -74,7 +69,9 @@ export class WechatMpAuthService {
 
     const boundUser = await this.userService.findByWechatMpOpenId(session.openid);
     if (!boundUser) {
-      this.logger.log(`[MiniProgramLogin] openid not bound to a system account, password binding required | openid=${openidMasked}`);
+      this.logger.log(
+        `[MiniProgramLogin] openid not bound to a system account, password binding required | openid=${openidMasked}`,
+      );
       this.auditLogger.logSecurityEvent({
         type: 'auth.wechat_mp.login.binding_required',
         severity: 'info',
@@ -91,7 +88,9 @@ export class WechatMpAuthService {
     }
 
     if (!boundUser.isActive) {
-      this.logger.warn(`[MiniProgramLogin] Account disabled, login denied | userId="${boundUser.id}" username="${boundUser.username}"`);
+      this.logger.warn(
+        `[MiniProgramLogin] Account disabled, login denied | userId="${boundUser.id}" username="${boundUser.username}"`,
+      );
       this.auditLogger.logSecurityEvent({
         type: 'auth.wechat_mp.login.failed',
         severity: 'warning',
@@ -186,7 +185,9 @@ export class WechatMpAuthService {
       throw new UnauthorizedException('账号已被禁用，请联系管理员');
     }
     if (account.wechatMpOpenId && account.wechatMpOpenId !== session.openid) {
-      this.logger.warn(`[MiniProgramBind] Target account already bound to another WeChat, rebinding denied | userId="${account.id}"`);
+      this.logger.warn(
+        `[MiniProgramBind] Target account already bound to another WeChat, rebinding denied | userId="${account.id}"`,
+      );
       this.auditLogger.logSecurityEvent({
         type: 'auth.wechat_mp.bind.failed',
         severity: 'warning',
@@ -246,7 +247,9 @@ export class WechatMpAuthService {
     const account = await this.userService.findByUsername(username);
     const passwordValid = account ? await bcrypt.compare(password, account.password) : false;
     if (!account || !passwordValid) {
-      this.logger.warn(`[MiniProgramPasswordLogin] Invalid username or password | username="${username}"`);
+      this.logger.warn(
+        `[MiniProgramPasswordLogin] Invalid username or password | username="${username}"`,
+      );
       this.auditLogger.logSecurityEvent({
         type: 'auth.wechat_mp.password_login.failed',
         severity: 'warning',
@@ -331,7 +334,10 @@ export class WechatMpAuthService {
     for (const authorization of authorizations) {
       const permissionLevel = this.normalizePermissionLevel(authorization.permission);
       const existing = mergedByProjectId.get(authorization.projectId);
-      if (!existing || PERMISSION_RANK[permissionLevel] > PERMISSION_RANK[existing.permissionLevel]) {
+      if (
+        !existing ||
+        PERMISSION_RANK[permissionLevel] > PERMISSION_RANK[existing.permissionLevel]
+      ) {
         mergedByProjectId.set(authorization.projectId, {
           projectId: authorization.projectId,
           projectName: this.readProjectName(authorization.projectId),
@@ -343,7 +349,9 @@ export class WechatMpAuthService {
   }
 
   /** Normalize permission level (illegal value downgraded to read) */
-  private normalizePermissionLevel(permission: string): WechatMpAuthorizedProject['permissionLevel'] {
+  private normalizePermissionLevel(
+    permission: string,
+  ): WechatMpAuthorizedProject['permissionLevel'] {
     if (permission === 'admin' || permission === 'write' || permission === 'read') {
       return permission;
     }
@@ -362,7 +370,9 @@ export class WechatMpAuthService {
       };
       return raw.projectName || raw.name || projectId;
     } catch (error) {
-      this.logger.warn(`[MiniProgramLogin] Failed to read projectinfo.json, falling back to projectId | projectId="${projectId}" error="${(error as Error).message}"`);
+      this.logger.warn(
+        `[MiniProgramLogin] Failed to read projectinfo.json, falling back to projectId | projectId="${projectId}" error="${(error as Error).message}"`,
+      );
       return projectId;
     }
   }

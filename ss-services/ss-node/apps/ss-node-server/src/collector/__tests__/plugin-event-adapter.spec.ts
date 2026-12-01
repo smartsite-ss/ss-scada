@@ -92,8 +92,13 @@ describe('PluginEventAdapter', () => {
 
   describe('plugin.deactivated', () => {
     it('Should stop scheduled tasks and mark all protocol devices offline', () => {
-      const { adapter, eventBus, taskRegistrationService, deviceStateManager, devicePersistenceService } =
-        makeAdapterMocks();
+      const {
+        adapter,
+        eventBus,
+        taskRegistrationService,
+        deviceStateManager,
+        devicePersistenceService,
+      } = makeAdapterMocks();
       deviceStateManager.getDeviceIdsByProtocol.mockReturnValue(['dev-1', 'dev-2']);
 
       adapter.subscribeToPluginEvents();
@@ -107,8 +112,7 @@ describe('PluginEventAdapter', () => {
     });
 
     it('Should not call stopProjectTasks when the protocol has no devices', () => {
-      const { adapter, eventBus, taskRegistrationService, deviceStateManager } =
-        makeAdapterMocks();
+      const { adapter, eventBus, taskRegistrationService, deviceStateManager } = makeAdapterMocks();
       deviceStateManager.getDeviceIdsByProtocol.mockReturnValue([]);
 
       adapter.subscribeToPluginEvents();
@@ -189,7 +193,10 @@ describe('PluginEventAdapter', () => {
       deviceStateManager.getDeviceIdsByProtocol.mockReturnValue(['dev-1']);
 
       adapter.subscribeToPluginEvents();
-      getHandler(eventBus, 'plugin.isolation.crash')({
+      getHandler(
+        eventBus,
+        'plugin.isolation.crash',
+      )({
         protocol: 'mqtt',
         error: 'child process exited',
         mode: 'child_process',
@@ -212,7 +219,10 @@ describe('PluginEventAdapter', () => {
       const { adapter, eventBus, devicePersistenceService } = makeAdapterMocks();
 
       adapter.subscribeToPluginEvents();
-      getHandler(eventBus, 'device:statusChanged')({
+      getHandler(
+        eventBus,
+        'device:statusChanged',
+      )({
         deviceId: 'dev-1',
         previousStatus: 'online',
       });

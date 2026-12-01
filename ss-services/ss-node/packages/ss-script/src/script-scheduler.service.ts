@@ -68,9 +68,7 @@ export class ScriptSchedulerService implements OnModuleDestroy {
 
       // Validate the expression with node-cron (standard 5-field format: minute hour day month weekday)
       if (!cron.validate(cronExpression)) {
-        this.logger.error(
-          `Invalid cron expression for script ${script.name}: ${cronExpression}`,
-        );
+        this.logger.error(`Invalid cron expression for script ${script.name}: ${cronExpression}`);
         return;
       }
 

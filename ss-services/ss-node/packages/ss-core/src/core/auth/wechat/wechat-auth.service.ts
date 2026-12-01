@@ -52,16 +52,12 @@ export class WechatAuthService {
     private readonly auditLogger: AuditLoggerService,
   ) {
     this.redirectUri =
-      process.env.WECHAT_REDIRECT_URI ||
-      'http://localhost:5173/api/v1/auth/wechat/callback';
+      process.env.WECHAT_REDIRECT_URI || 'http://localhost:5173/api/v1/auth/wechat/callback';
     this.stateTtlMs = 5 * 60 * 1000; // 5 minutes
   }
 
   /** Generate QR code (state + wechatUrl) */
-  async generateQrcode(clientMeta: {
-    ip?: string;
-    userAgent?: string;
-  }): Promise<QrcodeResponse> {
+  async generateQrcode(clientMeta: { ip?: string; userAgent?: string }): Promise<QrcodeResponse> {
     const state = crypto.randomBytes(16).toString('hex');
     const now = Date.now();
     const scanState: ScanState = {
@@ -134,9 +130,7 @@ export class WechatAuthService {
       throw new BadRequestException(this.i18n.tSync('auth.wechat.invalid_state'));
     }
     if (scanState.status !== 'pending') {
-      throw new BadRequestException(
-        this.i18n.tSync('auth.wechat.invalid_state_status'),
-      );
+      throw new BadRequestException(this.i18n.tSync('auth.wechat.invalid_state_status'));
     }
 
     // Mark as scanned (intermediate state before user confirmation)
@@ -168,9 +162,7 @@ export class WechatAuthService {
       throw new BadRequestException(this.i18n.tSync('auth.wechat.invalid_state'));
     }
     if (scanState.status !== 'pending') {
-      throw new BadRequestException(
-        this.i18n.tSync('auth.wechat.invalid_state_status'),
-      );
+      throw new BadRequestException(this.i18n.tSync('auth.wechat.invalid_state_status'));
     }
 
     if (action === 'cancel') {
@@ -183,8 +175,7 @@ export class WechatAuthService {
     await this.stateService.update(state, { status: 'scanned' });
 
     // Mock mode uses the default openid configured via env var
-    const mockOpenId =
-      process.env.WECHAT_MOCK_DEFAULT_OPENID || 'mock_wechat_user_001';
+    const mockOpenId = process.env.WECHAT_MOCK_DEFAULT_OPENID || 'mock_wechat_user_001';
     await this.loginOrCreateUser(state, {
       wechatOpenId: mockOpenId,
       wechatUnionId: `mock_unionid_${mockOpenId}`,
@@ -205,10 +196,7 @@ export class WechatAuthService {
    * instead it is stored in the state (confirmed + userId), and the controller calls
    * issueTokenForConfirmedScan when /status detects confirmed to issue it
    */
-  private async loginOrCreateUser(
-    state: string,
-    profile: WechatUserProfile,
-  ): Promise<void> {
+  private async loginOrCreateUser(state: string, profile: WechatUserProfile): Promise<void> {
     const scanState = await this.stateService.get(state);
     if (!scanState) return;
 

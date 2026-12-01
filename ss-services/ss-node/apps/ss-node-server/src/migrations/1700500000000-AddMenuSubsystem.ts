@@ -24,7 +24,10 @@ export class AddMenuSubsystem1700500000000 implements MigrationInterface {
       );
     }
 
-    if (menusTable && !menusTable.indices.some((index) => index.name === 'idx_sys_menus_subsystem')) {
+    if (
+      menusTable &&
+      !menusTable.indices.some((index) => index.name === 'idx_sys_menus_subsystem')
+    ) {
       await queryRunner.createIndex(
         'sys_menus',
         new TableIndex({

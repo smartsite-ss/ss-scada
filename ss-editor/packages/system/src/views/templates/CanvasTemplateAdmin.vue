@@ -2,49 +2,86 @@
   <div class="canvas-template-admin">
     <!-- Title bar -->
     <div class="admin-header">
-      <h2 class="admin-title">{{ t('system.canvasTemplate.title') }}</h2>
+      <h2 class="admin-title">
+        {{ t('system.canvasTemplate.title') }}
+      </h2>
       <div class="admin-actions">
         <span class="template-count">{{ t('system.canvasTemplate.count', { count: templates.length }) }}</span>
       </div>
     </div>
 
     <!-- Loading state -->
-    <div v-if="isLoading" class="admin-loading">
+    <div
+      v-if="isLoading"
+      class="admin-loading"
+    >
       {{ t('system.canvasTemplate.loading') }}
     </div>
 
     <!-- Template table -->
-    <table v-else-if="templates.length > 0" class="admin-table">
+    <table
+      v-else-if="templates.length > 0"
+      class="admin-table"
+    >
       <thead>
         <tr>
-          <th class="col-icon"></th>
-          <th class="col-name">{{ t('system.canvasTemplate.name') }}</th>
-          <th class="col-category">{{ t('system.canvasTemplate.category') }}</th>
-          <th class="col-size">{{ t('system.canvasTemplate.size') }}</th>
-          <th class="col-source">{{ t('system.canvasTemplate.source') }}</th>
-          <th class="col-graphics">{{ t('system.canvasTemplate.graphics') }}</th>
-          <th class="col-actions">{{ t('system.canvasTemplate.actions') }}</th>
+          <th class="col-icon" />
+          <th class="col-name">
+            {{ t('system.canvasTemplate.name') }}
+          </th>
+          <th class="col-category">
+            {{ t('system.canvasTemplate.category') }}
+          </th>
+          <th class="col-size">
+            {{ t('system.canvasTemplate.size') }}
+          </th>
+          <th class="col-source">
+            {{ t('system.canvasTemplate.source') }}
+          </th>
+          <th class="col-graphics">
+            {{ t('system.canvasTemplate.graphics') }}
+          </th>
+          <th class="col-actions">
+            {{ t('system.canvasTemplate.actions') }}
+          </th>
         </tr>
       </thead>
       <tbody>
-        <tr v-for="tpl in templates" :key="tpl.id">
+        <tr
+          v-for="tpl in templates"
+          :key="tpl.id"
+        >
           <td class="col-icon">
             <span class="tpl-icon">{{ tpl.icon || '📄' }}</span>
           </td>
           <td class="col-name">
-            <div class="tpl-name">{{ tpl.name }}</div>
-            <div v-if="tpl.description" class="tpl-desc">{{ tpl.description }}</div>
+            <div class="tpl-name">
+              {{ tpl.name }}
+            </div>
+            <div
+              v-if="tpl.description"
+              class="tpl-desc"
+            >
+              {{ tpl.description }}
+            </div>
           </td>
           <td class="col-category">
             <span class="tpl-tag">{{ categoryLabel(tpl.category) }}</span>
           </td>
-          <td class="col-size">{{ tpl.pageConfig.width }} x {{ tpl.pageConfig.height }}</td>
+          <td class="col-size">
+            {{ tpl.pageConfig.width }} x {{ tpl.pageConfig.height }}
+          </td>
           <td class="col-source">
-            <span class="source-badge" :class="`source-${tpl.source}`">
+            <span
+              class="source-badge"
+              :class="`source-${tpl.source}`"
+            >
               {{ sourceLabel(tpl.source) }}
             </span>
           </td>
-          <td class="col-graphics">{{ (tpl.graphics || []).length }}</td>
+          <td class="col-graphics">
+            {{ (tpl.graphics || []).length }}
+          </td>
           <td class="col-actions">
             <div class="actions-group">
               <button
@@ -69,7 +106,10 @@
     </table>
 
     <!-- Empty state -->
-    <div v-else class="admin-empty">
+    <div
+      v-else
+      class="admin-empty"
+    >
       {{ t('system.canvasTemplate.empty') }}
     </div>
   </div>

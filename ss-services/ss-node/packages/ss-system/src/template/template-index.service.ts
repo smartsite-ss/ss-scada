@@ -147,7 +147,7 @@ export class TemplateIndexService {
   /**
    * Scan the directory structure under the given path and build the index object (without writing files)
    */
-  private rebuildIndexAtPath(basePath: string, label: string): TemplateTreeIndex {
+  private rebuildIndexAtPath(basePath: string, _label: string): TemplateTreeIndex {
     const industries = this.scanDirectory(basePath);
 
     const totalTemplates = industries.reduce(
@@ -339,7 +339,9 @@ export class TemplateIndexService {
     if (!locale) return this.templatesBasePath;
     const localePath = path.join(this.templatesBasePath, locale);
     if (fs.existsSync(localePath)) return localePath;
-    this.logger.warn(`Locale directory does not exist: ${localePath}, falling back to root directory`);
+    this.logger.warn(
+      `Locale directory does not exist: ${localePath}, falling back to root directory`,
+    );
     return this.templatesBasePath;
   }
 
@@ -367,9 +369,7 @@ export class TemplateIndexService {
 
     return {
       success: true,
-      path: path
-        .join(dto.locale || '', dto.industryName, dto.categoryName)
-        .replace(/\\/g, '/'),
+      path: path.join(dto.locale || '', dto.industryName, dto.categoryName).replace(/\\/g, '/'),
     };
   }
 

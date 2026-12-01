@@ -2,7 +2,7 @@
 // https://smartsite.top/
 // Contact: zkxxa@qq.com, zcwebms@gmail.com
 
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿import {
+import {
   Controller,
   Get,
   Post,
@@ -73,15 +73,11 @@ export class DataTagController {
     const parsedPage = page ? parseInt(page, 10) : 1;
     const parsedLimit = limit ? parseInt(limit, 10) : 20;
     if (parsedLimit < 1 || parsedLimit > 100) {
-      return Promise.reject(new BadRequestException([{ field: 'limit', message: 'must not be greater than 100' }]));
+      return Promise.reject(
+        new BadRequestException([{ field: 'limit', message: 'must not be greater than 100' }]),
+      );
     }
-    return this.tagService.searchTags(
-      projectId,
-      q,
-      type,
-      parsedPage,
-      parsedLimit,
-    );
+    return this.tagService.searchTags(projectId, q, type, parsedPage, parsedLimit);
   }
 
   @Get('export/:deviceId')

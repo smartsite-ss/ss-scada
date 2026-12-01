@@ -9,7 +9,10 @@
       @click="handleClick"
     >
       <span class="menu-icon">
-        <component v-if="isVNodeIcon" :is="iconComponent" />
+        <component
+          :is="iconComponent"
+          v-if="isVNodeIcon"
+        />
         <template v-else>{{ iconComponent }}</template>
       </span>
       <span class="menu-text">{{ $t('menu.' + item.id) }}</span>
@@ -24,7 +27,10 @@
         @click="toggleDropdown"
       >
         <span class="menu-icon">
-          <component v-if="isVNodeIcon" :is="iconComponent" />
+          <component
+            :is="iconComponent"
+            v-if="isVNodeIcon"
+          />
           <template v-else>{{ iconComponent }}</template>
         </span>
         <span class="menu-text">{{ $t('menu.' + item.id) }}</span>
@@ -45,7 +51,10 @@
         @click="toggleSubmenu"
       >
         <span class="menu-icon">
-          <component v-if="isVNodeIcon" :is="iconComponent" />
+          <component
+            :is="iconComponent"
+            v-if="isVNodeIcon"
+          />
           <template v-else>{{ iconComponent }}</template>
         </span>
         <span class="menu-text">{{ $t('menu.' + item.id) }}</span>

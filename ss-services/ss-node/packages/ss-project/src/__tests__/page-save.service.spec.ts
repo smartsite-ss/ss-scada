@@ -244,9 +244,7 @@ describe('PageSaveService', () => {
         ...pageData,
         widgets: [{ type: 'label' }],
       });
-      const savedAgain = JSON.parse(
-        fs.readFileSync(pagePath(p('MainPage'), 'page.json'), 'utf-8'),
-      );
+      const savedAgain = JSON.parse(fs.readFileSync(pagePath(p('MainPage'), 'page.json'), 'utf-8'));
       expect(savedAgain.widgets).toEqual([{ type: 'label' }]);
     });
 
@@ -1301,13 +1299,7 @@ describe('PageSaveService', () => {
 
     it('Should return the preview.png path under the group directory', () => {
       service.createGroup(testProjectName, 'group1');
-      service.savePage(
-        testProjectName,
-        'page2',
-        { id: '2', name: 'page2' },
-        'group1',
-        mockPreview,
-      );
+      service.savePage(testProjectName, 'page2', { id: '2', name: 'page2' }, 'group1', mockPreview);
 
       const filePath = service.getPreviewImagePath(testProjectName, 'page2', 'group1', 'preview');
 

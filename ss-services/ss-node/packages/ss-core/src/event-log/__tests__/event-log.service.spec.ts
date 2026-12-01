@@ -6,7 +6,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { EventLogService } from '../event-log.service';
-import { EventLog, EventLogStatus } from '../entities/event-log.entity';
+import { EventLog } from '../entities/event-log.entity';
 import { EventBusService } from '../../event-bus/event-bus.service';
 
 /**
@@ -250,12 +250,9 @@ describe('EventLogService', () => {
       };
       repo.findOne.mockResolvedValue(logWithSubscriber as EventLog);
 
-      await service.recordSubscriberFailure(
-        logId,
-        subscriberName,
-        'Connection timeout',
-        { oldConnectionClosed: true },
-      );
+      await service.recordSubscriberFailure(logId, subscriberName, 'Connection timeout', {
+        oldConnectionClosed: true,
+      });
 
       const savedLog = repo.save.mock.calls[0][0] as EventLog;
       expect(savedLog.subscribers[0]).toEqual(
@@ -272,11 +269,11 @@ describe('EventLogService', () => {
     const logId = 'log-123';
 
     /**
-      * Helper: create a stateful mock so findOne returns the object from the most recent save
-      *
-      * This way the chain updateSubscriberRecord -> save -> recalculateStatus -> findOne
-      * gets the latest state including the new subscriber 'C', so the recalculation logic is verified.
-      */
+     * Helper: create a stateful mock so findOne returns the object from the most recent save
+     *
+     * This way the chain updateSubscriberRecord -> save -> recalculateStatus -> findOne
+     * gets the latest state including the new subscriber 'C', so the recalculation logic is verified.
+     */
     const setupStatefulMock = (initial: Partial<EventLog>): void => {
       let current: EventLog = initial as EventLog;
       repo.findOne.mockImplementation(async () => current);
@@ -347,15 +344,15 @@ describe('EventLogService', () => {
     const logId = 'log-concurrent-1';
 
     /**
-      * Helper: create a stateful mock simulating the DB's read-modify-write behavior
-      * - findOne returns the current in-memory log object (by reference)
-      * - save updates the current in-memory log object
-      *
-      * This genuinely exposes the concurrency race:
-      * if two updateSubscriberRecord calls run concurrently without a lock,
-      * both read subscribers=[], each adds one subscriber and saves,
-      * and the later save overwrites the earlier one.
-      */
+     * Helper: create a stateful mock simulating the DB's read-modify-write behavior
+     * - findOne returns the current in-memory log object (by reference)
+     * - save updates the current in-memory log object
+     *
+     * This genuinely exposes the concurrency race:
+     * if two updateSubscriberRecord calls run concurrently without a lock,
+     * both read subscribers=[], each adds one subscriber and saves,
+     * and the later save overwrites the earlier one.
+     */
     const setupStatefulMock = (initial: Partial<EventLog>): void => {
       let current: EventLog = initial as EventLog;
       repo.findOne.mockImplementation(async () => current);
@@ -446,11 +443,7 @@ describe('EventLogService', () => {
       await service.recordEmission('device.created', { projectId: 'p1', deviceId: 'd1' });
 
       const handler = jest.fn().mockResolvedValue({ connectionId: 'conn-1' });
-      const wrapped = service.wrapSubscriber(
-        'device.created',
-        'DeviceConfigWatcher',
-        handler,
-      );
+      const wrapped = service.wrapSubscriber('device.created', 'DeviceConfigWatcher', handler);
 
       await wrapped({ projectId: 'p1', deviceId: 'd1' });
 
@@ -479,11 +472,7 @@ describe('EventLogService', () => {
 
       const error = new Error('Connection refused');
       const handler = jest.fn().mockRejectedValue(error);
-      const wrapped = service.wrapSubscriber(
-        'device.updated',
-        'DeviceConfigWatcher',
-        handler,
-      );
+      const wrapped = service.wrapSubscriber('device.updated', 'DeviceConfigWatcher', handler);
 
       await expect(wrapped({ projectId: 'p1', deviceId: 'd1' })).rejects.toThrow(
         'Connection refused',
@@ -502,11 +491,7 @@ describe('EventLogService', () => {
       repo.findOne.mockResolvedValue(null);
 
       const handler = jest.fn().mockResolvedValue({ ok: true });
-      const wrapped = service.wrapSubscriber(
-        'device.created',
-        'DeviceConfigWatcher',
-        handler,
-      );
+      const wrapped = service.wrapSubscriber('device.created', 'DeviceConfigWatcher', handler);
 
       await wrapped({ projectId: 'unknown', deviceId: 'unknown' });
 

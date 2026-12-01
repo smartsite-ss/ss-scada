@@ -103,7 +103,10 @@ describe('DeviceCollectorBootstrap - runtime device lifecycle', () => {
     const device = { id: DEVICE_ID, deviceName: 'Probe Collect', projectId: PROJECT };
     mocks.deviceLoadingService.trackSingleDevice.mockResolvedValue({ device, protocol: 'virtual' });
 
-    await getHandler(mocks.eventBus, 'device.created')({
+    await getHandler(
+      mocks.eventBus,
+      'device.created',
+    )({
       deviceId: DEVICE_ID,
       projectId: PROJECT,
       protocol: 'virtual',
@@ -125,7 +128,10 @@ describe('DeviceCollectorBootstrap - runtime device lifecycle', () => {
     mocks.deviceLoadingService.trackSingleDevice.mockResolvedValue({ device, protocol: 'virtual' });
     mocks.taskRegistrationService.hasDeviceTasks.mockReturnValue(true);
 
-    await getHandler(mocks.eventBus, 'device.created')({
+    await getHandler(
+      mocks.eventBus,
+      'device.created',
+    )({
       deviceId: DEVICE_ID,
       projectId: PROJECT,
       protocol: 'virtual',
@@ -144,7 +150,10 @@ describe('DeviceCollectorBootstrap - runtime device lifecycle', () => {
   it('skips task registration when the project is not enabled for collection', async () => {
     (mocks.bootstrap as any).isProjectEnabled = jest.fn().mockReturnValue(false);
 
-    await getHandler(mocks.eventBus, 'device.created')({
+    await getHandler(
+      mocks.eventBus,
+      'device.created',
+    )({
       deviceId: DEVICE_ID,
       projectId: PROJECT,
       protocol: 'virtual',
@@ -159,7 +168,10 @@ describe('DeviceCollectorBootstrap - runtime device lifecycle', () => {
       skippedReason: 'plugin "virtual" status is "inactive" (expected "active")',
     });
 
-    await getHandler(mocks.eventBus, 'device.created')({
+    await getHandler(
+      mocks.eventBus,
+      'device.created',
+    )({
       deviceId: DEVICE_ID,
       projectId: PROJECT,
       protocol: 'virtual',
@@ -174,7 +186,10 @@ describe('DeviceCollectorBootstrap - runtime device lifecycle', () => {
     const device = { id: DEVICE_ID, deviceName: 'Probe Collect', projectId: PROJECT };
     mocks.deviceLoadingService.trackSingleDevice.mockResolvedValue({ device, protocol: 'virtual' });
 
-    await getHandler(mocks.eventBus, 'device.created')({
+    await getHandler(
+      mocks.eventBus,
+      'device.created',
+    )({
       deviceId: DEVICE_ID,
       projectId: PROJECT,
       protocol: 'virtual',
@@ -185,7 +200,10 @@ describe('DeviceCollectorBootstrap - runtime device lifecycle', () => {
   });
 
   it('stops tasks and unregisters state when a device is deleted', async () => {
-    await getHandler(mocks.eventBus, 'device.deleted')({
+    await getHandler(
+      mocks.eventBus,
+      'device.deleted',
+    )({
       deviceId: DEVICE_ID,
       projectId: PROJECT,
       protocol: 'virtual',
@@ -202,7 +220,10 @@ describe('DeviceCollectorBootstrap - runtime device lifecycle', () => {
     fs.mkdirSync(enabledDir);
     fs.mkdirSync(disabledDir);
     fs.writeFileSync(path.join(enabledDir, 'projectinfo.json'), JSON.stringify({ enabled: true }));
-    fs.writeFileSync(path.join(disabledDir, 'projectinfo.json'), JSON.stringify({ enabled: false }));
+    fs.writeFileSync(
+      path.join(disabledDir, 'projectinfo.json'),
+      JSON.stringify({ enabled: false }),
+    );
 
     mocks.configService.get.mockReturnValue(root);
     // Drop the instance-level stub installed by beforeEach so the real implementation runs

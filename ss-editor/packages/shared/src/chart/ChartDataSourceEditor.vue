@@ -32,7 +32,9 @@
       <p
         v-if="staticError"
         class="cds-error"
-      >{{ staticError }}</p>
+      >
+        {{ staticError }}
+      </p>
     </template>
 
     <template v-else-if="modelValue.type === 'api'">
@@ -83,7 +85,9 @@
     <p
       v-else
       class="cds-hint"
-    >数据库（变量）数据源请在「变量绑定」区域选择标签变量。</p>
+    >
+      数据库（变量）数据源请在「变量绑定」区域选择标签变量。
+    </p>
   </div>
 </template>
 

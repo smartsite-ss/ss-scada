@@ -179,13 +179,7 @@ export class GalleryService implements OnModuleInit {
 
   /** Validate that format/category names contain no path separators or traversal characters */
   private assertSafeName(name: string): void {
-    if (
-      !name ||
-      name.includes('/') ||
-      name.includes('\\') ||
-      name === '.' ||
-      name === '..'
-    ) {
+    if (!name || name.includes('/') || name.includes('\\') || name === '.' || name === '..') {
       throw new BadRequestException(`Invalid name: ${name}`);
     }
   }

@@ -35,7 +35,10 @@ jest.mock('../../core/auth/guards/roles.guard', () => ({
   },
 }));
 jest.mock('../../core/auth/decorators/roles.decorator', () => ({
-  Roles: (..._roles: any[]) => (target: any, key?: string, descriptor?: any) => descriptor ?? target,
+  Roles:
+    (..._roles: any[]) =>
+    (target: any, key?: string, descriptor?: any) =>
+      descriptor ?? target,
 }));
 jest.mock('../../core/user/entities/user.entity', () => ({
   UserRole: { ADMIN: 'admin', USER: 'user', VIEWER: 'viewer' },

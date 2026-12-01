@@ -189,10 +189,7 @@ describe('Plugin lifecycle cycles (start/stop repeatedly)', () => {
 
     // Simulate the child dying from our SIGTERM: must NOT be treated as a crash
     fakeChild.emit('exit', 1, 'SIGTERM');
-    expect(eventBus.emit).not.toHaveBeenCalledWith(
-      'plugin.isolation.crash',
-      expect.anything(),
-    );
+    expect(eventBus.emit).not.toHaveBeenCalledWith('plugin.isolation.crash', expect.anything());
 
     // No auto-restart timer may be scheduled after destroy (orphan process leak)
     const startChildSpy = jest.spyOn(executor as any, 'startChild');
@@ -267,10 +264,7 @@ describe('Plugin lifecycle cycles (start/stop repeatedly)', () => {
 
     // Simulate the worker exiting from terminate(): must NOT be treated as a crash
     fakeWorker.emit('exit', 1);
-    expect(eventBus.emit).not.toHaveBeenCalledWith(
-      'plugin.isolation.crash',
-      expect.anything(),
-    );
+    expect(eventBus.emit).not.toHaveBeenCalledWith('plugin.isolation.crash', expect.anything());
 
     const startWorkerSpy = jest.spyOn(executor as any, 'startWorker');
     jest.advanceTimersByTime(15000);

@@ -33,7 +33,9 @@
           type="button"
           class="delete-btn"
           @click="setDecorationImage('')"
-        >×</button>
+        >
+          ×
+        </button>
       </div>
     </div>
 
@@ -61,7 +63,9 @@
           type="button"
           class="delete-btn"
           @click="setBackgroundImage('')"
-        >×</button>
+        >
+          ×
+        </button>
       </div>
     </div>
 

@@ -148,7 +148,7 @@ const props = defineProps<{
   dataType: string;
 }>();
 
-const { currentValue, bindTitle } = useTagValue(props);
+const { currentValue, bindTitle: _bindTitle } = useTagValue(props);
 
 /** Animation direction: bind live value → cls mapping; unbound keeps static cls */
 const effectiveCls = computed(() => {

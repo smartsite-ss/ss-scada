@@ -75,8 +75,8 @@
         />
         <label class="filter-checkbox">
           <input
-            type="checkbox"
             v-model="filters.hasSubscribers"
+            type="checkbox"
             @change="loadData(1)"
           >
           {{ $t('system.eventLogs.hasSubscribers') }}

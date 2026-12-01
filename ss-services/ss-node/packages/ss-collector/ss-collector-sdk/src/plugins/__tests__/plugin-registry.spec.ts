@@ -6,13 +6,7 @@ import { Logger } from '@nestjs/common';
 import { PluginRegistry } from '../plugin-registry';
 import { PluginConfigService } from '../plugin-config.service';
 import { EventBusService } from '@ss-node/ss-core';
-import {
-  CollectorPluginMeta,
-  PluginCategory,
-  PluginMetrics,
-  RegisteredPlugin,
-  IsolationMode,
-} from '../plugin.types';
+import { CollectorPluginMeta, PluginCategory, IsolationMode } from '../plugin.types';
 
 // ============================================================
 // Mock factories
@@ -31,19 +25,6 @@ function makeMeta(overrides: Partial<CollectorPluginMeta> = {}): CollectorPlugin
     supportedDataTypes: ['int16', 'uint16', 'float32'],
     enabledByDefault: true,
     isolationMode: IsolationMode.IN_PROCESS,
-    ...overrides,
-  };
-}
-
-function makeMetrics(overrides: Partial<PluginMetrics> = {}): PluginMetrics {
-  return {
-    totalConnections: 0,
-    activeConnections: 0,
-    totalReads: 0,
-    totalErrors: 0,
-    avgResponseTime: 0,
-    uptime: 0,
-    lastActivity: null,
     ...overrides,
   };
 }

@@ -540,7 +540,11 @@ describe('TemplateLoaderService', () => {
         }
         const suffix = filePath.includes('ja-JP') ? 'ja' : filePath.includes('en-US') ? 'en' : 'zh';
         const fileName = filePath.split(/[\\/]/).pop()!.replace('.json', '');
-        return JSON.stringify({ name: fileName + '-' + suffix, description: 'desc', variables: [{ name: 'v1', address: '1' }] });
+        return JSON.stringify({
+          name: fileName + '-' + suffix,
+          description: 'desc',
+          variables: [{ name: 'v1', address: '1' }],
+        });
       });
       (fs.existsSync as jest.Mock).mockReturnValue(true);
       service = new TemplateLoaderService(mockIndexService);
@@ -587,7 +591,10 @@ describe('TemplateLoaderService', () => {
 
       const index = service.getIndex('zh-CN')!;
       expect(index.totalTemplates).toBe(2);
-      expect(index.industries[0].categories[0].templates.map((t) => t.id)).toEqual(['tpl-shared', 'tpl-zh-only']);
+      expect(index.industries[0].categories[0].templates.map((t) => t.id)).toEqual([
+        'tpl-shared',
+        'tpl-zh-only',
+      ]);
     });
   });
 });

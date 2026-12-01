@@ -3,7 +3,6 @@
 // Contact: zkxxa@qq.com, zcwebms@gmail.com
 
 import * as fs from 'fs';
-import { PathResolverService } from '@ss-node/ss-core';
 import { DictionaryLoaderService, DictTable } from '../dict/dictionary-loader.service';
 
 // Mock fs module

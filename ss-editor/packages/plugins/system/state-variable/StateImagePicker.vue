@@ -12,7 +12,9 @@
             class="dialog-close"
             type="button"
             @click="close"
-          >×</button>
+          >
+            ×
+          </button>
         </div>
 
         <div class="source-tabs">
@@ -106,7 +108,9 @@
                     class="image-thumb"
                     loading="lazy"
                   >
-                  <figcaption class="image-name">{{ img.fileName }}</figcaption>
+                  <figcaption class="image-name">
+                    {{ img.fileName }}
+                  </figcaption>
                 </figure>
               </div>
             </main>

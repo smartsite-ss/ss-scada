@@ -180,7 +180,11 @@ export class DeviceService {
     };
   }
 
-  async create(createDeviceDto: CreateDeviceDto, projectId: string, creatorRoleId?: string): Promise<Device> {
+  async create(
+    createDeviceDto: CreateDeviceDto,
+    projectId: string,
+    creatorRoleId?: string,
+  ): Promise<Device> {
     const { deviceRepo, dataTagRepo } = await this.getRepos(projectId);
 
     // Check deviceCode uniqueness
@@ -306,7 +310,11 @@ export class DeviceService {
     return saved;
   }
 
-  async findAll(projectId: string, query?: QueryDeviceDto, roleId?: string): Promise<PaginatedResult<Device>> {
+  async findAll(
+    projectId: string,
+    query?: QueryDeviceDto,
+    roleId?: string,
+  ): Promise<PaginatedResult<Device>> {
     const { deviceRepo } = await this.getRepos(projectId);
     const page = query?.page ?? 1;
     const pageSize = query?.pageSize ?? 20;
@@ -316,7 +324,10 @@ export class DeviceService {
 
     // ───── Device-authorization filtering ─────
     if (roleId && this.authorizationService) {
-      const accessibleIds = await this.authorizationService.getAccessibleDeviceIds(roleId, projectId);
+      const accessibleIds = await this.authorizationService.getAccessibleDeviceIds(
+        roleId,
+        projectId,
+      );
       if (accessibleIds.length === 0) {
         // Role has no authorized devices in this project -> return an empty list
         return { data: [], pagination: { page, pageSize, total: 0, totalPages: 0 } };
@@ -393,9 +404,20 @@ export class DeviceService {
     // ───── Device-authorization filtering ─────
     const deviceWhere: any = { projectId };
     if (roleId && this.authorizationService) {
-      const accessibleIds = await this.authorizationService.getAccessibleDeviceIds(roleId, projectId);
+      const accessibleIds = await this.authorizationService.getAccessibleDeviceIds(
+        roleId,
+        projectId,
+      );
       if (accessibleIds.length === 0) {
-        return { total: 0, online: 0, offline: 0, connecting: 0, degraded: 0, error: 0, totalTags: 0 };
+        return {
+          total: 0,
+          online: 0,
+          offline: 0,
+          connecting: 0,
+          degraded: 0,
+          error: 0,
+          totalTags: 0,
+        };
       }
       if (accessibleIds[0] !== '*') {
         deviceWhere.id = In(accessibleIds);
@@ -859,7 +881,11 @@ export class DeviceService {
    * Get the device-group tree (three levels: project -> group -> device)
    * Per the prompt doc requirement #4: the device tree displays project -> group -> device, three levels
    */
-  async getGroupTree(projectId: string, projectName?: string, roleId?: string): Promise<ProjectDeviceTree> {
+  async getGroupTree(
+    projectId: string,
+    projectName?: string,
+    roleId?: string,
+  ): Promise<ProjectDeviceTree> {
     const { deviceGroupRepo, deviceRepo } = await this.getRepos(projectId);
 
     const groups = await deviceGroupRepo.find({
@@ -871,7 +897,10 @@ export class DeviceService {
     // ───── Device-authorization filtering ─────
     let authorizedDeviceIds: string[] | null = null;
     if (roleId && this.authorizationService) {
-      const accessibleIds = await this.authorizationService.getAccessibleDeviceIds(roleId, projectId);
+      const accessibleIds = await this.authorizationService.getAccessibleDeviceIds(
+        roleId,
+        projectId,
+      );
       if (accessibleIds.length > 0 && accessibleIds[0] !== '*') {
         authorizedDeviceIds = accessibleIds;
       }
@@ -1054,7 +1083,13 @@ export class DeviceService {
   async findTagsByDevice(
     projectId: string,
     deviceId: string,
-    query: { page?: number; pageSize?: number; keyword?: string; dataType?: string; enabled?: boolean } = {},
+    query: {
+      page?: number;
+      pageSize?: number;
+      keyword?: string;
+      dataType?: string;
+      enabled?: boolean;
+    } = {},
   ): Promise<PaginatedResult<DataTag>> {
     const { deviceRepo, dataTagRepo } = await this.getRepos(projectId);
     // Validate device existence (reusing findOne's existence check, but without the auto-apply side effect)

@@ -1,15 +1,28 @@
 <template>
   <Teleport to="body">
-    <div v-if="visible" class="gallery-overlay" @click.self="$emit('close')">
+    <div
+      v-if="visible"
+      class="gallery-overlay"
+      @click.self="$emit('close')"
+    >
       <div class="gallery-panel">
         <!-- Title bar -->
         <div class="gallery-header">
           <span class="gallery-title">{{ t('template.gallery.title') }}</span>
           <div class="gallery-header-right">
-            <button class="header-action-btn" :title="t('template.import')" @click="handleImportClick">
+            <button
+              class="header-action-btn"
+              :title="t('template.import')"
+              @click="handleImportClick"
+            >
               {{ t('template.import') }}
             </button>
-            <button class="gallery-close" @click="$emit('close')">✕</button>
+            <button
+              class="gallery-close"
+              @click="$emit('close')"
+            >
+              ✕
+            </button>
           </div>
           <!-- Hidden file input -->
           <input
@@ -18,7 +31,7 @@
             accept=".json"
             style="display:none"
             @change="handleFileSelected"
-          />
+          >
         </div>
 
         <!-- Category tab -->
@@ -49,19 +62,34 @@
             class="search-input"
             :placeholder="t('template.gallery.searchPlaceholder')"
             @input="templateStore.setSearchKeyword(searchText)"
-          />
+          >
         </div>
 
         <!-- Template list -->
-        <div v-if="templateStore.isLoading" class="gallery-loading">
+        <div
+          v-if="templateStore.isLoading"
+          class="gallery-loading"
+        >
           {{ t('template.gallery.loading') }}
         </div>
-        <div v-else-if="filteredTemplates.length === 0" class="gallery-empty">
-          <div class="empty-icon">📭</div>
-          <div class="empty-text">{{ t('template.gallery.noTemplates') }}</div>
-          <div class="empty-hint">{{ t('template.gallery.noTemplatesHint') }}</div>
+        <div
+          v-else-if="filteredTemplates.length === 0"
+          class="gallery-empty"
+        >
+          <div class="empty-icon">
+            📭
+          </div>
+          <div class="empty-text">
+            {{ t('template.gallery.noTemplates') }}
+          </div>
+          <div class="empty-hint">
+            {{ t('template.gallery.noTemplatesHint') }}
+          </div>
         </div>
-        <div v-else class="gallery-grid">
+        <div
+          v-else
+          class="gallery-grid"
+        >
           <TemplateCard
             v-for="template in filteredTemplates"
             :key="template.id"
@@ -85,7 +113,10 @@
             </span>
           </div>
           <div class="footer-actions">
-            <button class="btn btn-secondary" @click="$emit('close')">
+            <button
+              class="btn btn-secondary"
+              @click="$emit('close')"
+            >
               {{ t('template.gallery.cancel') }}
             </button>
             <button
@@ -103,9 +134,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onMounted } from 'vue';
+import { ref, computed, watch } from 'vue';
 import { useRouter } from 'vue-router';
-import { i18n, useTemplateStore, type PageTemplate, type TemplateCategory } from '@scada-editor/core';
+import { i18n, useTemplateStore, type PageTemplate } from '@scada-editor/core';
 import TemplateCard from './TemplateCard.vue';
 
 const { t } = i18n.global;

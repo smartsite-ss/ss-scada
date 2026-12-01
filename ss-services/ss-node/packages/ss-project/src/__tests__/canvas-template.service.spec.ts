@@ -117,7 +117,13 @@ describe('CanvasTemplateService', () => {
       expect(result.success).toBe(true);
 
       // Verify the file exists at the correct location
-      const expectedPath = path.join(tempDir, 'demo-project', 'canvas-templates', 'pages', 'tpl-proj-test.json');
+      const expectedPath = path.join(
+        tempDir,
+        'demo-project',
+        'canvas-templates',
+        'pages',
+        'tpl-proj-test.json',
+      );
       expect(fs.existsSync(expectedPath)).toBe(true);
 
       // Verify the file content is readable
@@ -136,7 +142,12 @@ describe('CanvasTemplateService', () => {
       expect(result.success).toBe(true);
 
       // Verify the file exists at the correct location
-      const expectedPath = path.join(path.dirname(tempDir), 'canvas-templates', 'pages', 'tpl-sys-test.json');
+      const expectedPath = path.join(
+        path.dirname(tempDir),
+        'canvas-templates',
+        'pages',
+        'tpl-sys-test.json',
+      );
       expect(fs.existsSync(expectedPath)).toBe(true);
 
       const raw = fs.readFileSync(expectedPath, 'utf-8');
@@ -261,7 +272,13 @@ describe('CanvasTemplateService', () => {
       const template = createMockTemplate({ id: 'tpl-del-proj' });
       service.createTemplate(template, 'demo-project');
 
-      const filePath = path.join(tempDir, 'demo-project', 'canvas-templates', 'pages', 'tpl-del-proj.json');
+      const filePath = path.join(
+        tempDir,
+        'demo-project',
+        'canvas-templates',
+        'pages',
+        'tpl-del-proj.json',
+      );
       expect(fs.existsSync(filePath)).toBe(true);
 
       const result = service.deleteTemplate('tpl-del-proj', 'demo-project');
@@ -312,7 +329,13 @@ describe('CanvasTemplateService', () => {
       expect(createResult.success).toBe(true);
 
       // 2. Verify the file exists on disk
-      const filePath = path.join(tempDir, projectId, 'canvas-templates', 'pages', `${templateId}.json`);
+      const filePath = path.join(
+        tempDir,
+        projectId,
+        'canvas-templates',
+        'pages',
+        `${templateId}.json`,
+      );
       expect(fs.existsSync(filePath)).toBe(true);
 
       // 3. Verify the file content is complete

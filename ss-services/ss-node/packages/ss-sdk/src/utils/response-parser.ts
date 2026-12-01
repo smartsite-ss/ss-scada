@@ -33,7 +33,12 @@ export function parseBusinessResponse<T>(body: unknown): T {
 
   // Legacy ss-data ApiResponse (with a success field) — kept for compatibility; new code should not use it
   if (bodyRecord !== null && typeof bodyRecord === 'object' && 'success' in bodyRecord) {
-    const wrapped = bodyRecord as unknown as { success: boolean; data: T; code: string; message: string };
+    const wrapped = bodyRecord as unknown as {
+      success: boolean;
+      data: T;
+      code: string;
+      message: string;
+    };
     if (wrapped.success) {
       return wrapped.data;
     }
@@ -65,12 +70,7 @@ export function parseBusinessResponse<T>(body: unknown): T {
  */
 export function isTransformWrapped(body: unknown): boolean {
   const rec = body as Record<string, unknown> | null;
-  return (
-    rec !== null &&
-    typeof rec === 'object' &&
-    'timestamp' in rec &&
-    'data' in rec
-  );
+  return rec !== null && typeof rec === 'object' && 'timestamp' in rec && 'data' in rec;
 }
 
 /**

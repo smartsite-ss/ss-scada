@@ -61,7 +61,10 @@ describe('SystemConfigService (enhanced)', () => {
         { provide: EventBusService, useValue: mockEventBus },
         {
           provide: PathResolverService,
-          useValue: { resolve: jest.fn((p: string) => p), getProjectRoot: jest.fn().mockReturnValue('/fake/project-root') },
+          useValue: {
+            resolve: jest.fn((p: string) => p),
+            getProjectRoot: jest.fn().mockReturnValue('/fake/project-root'),
+          },
         },
       ],
     }).compile();

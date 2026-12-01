@@ -3,7 +3,12 @@
 // Contact: zkxxa@qq.com, zcwebms@gmail.com
 
 import { Injectable, Logger } from '@nestjs/common';
-import { PipelineStep, PipelineContext, isBooleanDataType, isStringDataType } from '@ss-node/ss-collector-sdk';
+import {
+  PipelineStep,
+  PipelineContext,
+  isBooleanDataType,
+  isStringDataType,
+} from '@ss-node/ss-collector-sdk';
 import { SimulatorFactory } from './simulator-factory';
 
 /**

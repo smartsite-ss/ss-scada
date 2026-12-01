@@ -6,16 +6,41 @@
     style="display:block; overflow:visible;"
   >
     <defs>
-      <radialGradient :id="glowGradientId" cx="50%" cy="50%" r="50%">
-        <stop offset="0" :stop-color="lightColor" :stop-opacity="0.35" />
-        <stop offset="0.5" :stop-color="lightColor" :stop-opacity="0.1" />
-        <stop offset="1" :stop-color="lightColor" stop-opacity="0" />
+      <radialGradient
+        :id="glowGradientId"
+        cx="50%"
+        cy="50%"
+        r="50%"
+      >
+        <stop
+          offset="0"
+          :stop-color="lightColor"
+          :stop-opacity="0.35"
+        />
+        <stop
+          offset="0.5"
+          :stop-color="lightColor"
+          :stop-opacity="0.1"
+        />
+        <stop
+          offset="1"
+          :stop-color="lightColor"
+          stop-opacity="0"
+        />
       </radialGradient>
     </defs>
 
     <!-- Glow -->
-    <g v-if="effectiveStatus !== 'off'" :style="blinkStyle">
-      <circle :cx="cx" :cy="cy" :r="glowRadius" :fill="`url(#${glowGradientId})`" />
+    <g
+      v-if="effectiveStatus !== 'off'"
+      :style="blinkStyle"
+    >
+      <circle
+        :cx="cx"
+        :cy="cy"
+        :r="glowRadius"
+        :fill="`url(#${glowGradientId})`"
+      />
     </g>
 
     <!-- Shell -->
@@ -30,7 +55,12 @@
 
     <!-- Lamp bead -->
     <g :style="blinkStyle">
-      <circle :cx="cx" :cy="cy" :r="radius" :fill="lightColor" />
+      <circle
+        :cx="cx"
+        :cy="cy"
+        :r="radius"
+        :fill="lightColor"
+      />
       <!-- Highlight -->
       <circle
         :cx="cx - radius * 0.25"

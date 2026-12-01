@@ -872,7 +872,12 @@ export class DataQueryService {
     projectId?: string,
   ): Promise<{ csv: string; filename: string }> {
     const effectiveProjectId = projectId || 'default';
-    const rows = await this.influxQueryService!.queryRange(effectiveProjectId, tagId, startTime, endTime);
+    const rows = await this.influxQueryService!.queryRange(
+      effectiveProjectId,
+      tagId,
+      startTime,
+      endTime,
+    );
 
     const header = 'timestamp,value,quality\n';
     const csvRows = rows
@@ -922,7 +927,12 @@ export class DataQueryService {
     projectId?: string,
   ): Promise<{ json: string; filename: string }> {
     const effectiveProjectId = projectId || 'default';
-    const rows = await this.influxQueryService!.queryRange(effectiveProjectId, tagId, startTime, endTime);
+    const rows = await this.influxQueryService!.queryRange(
+      effectiveProjectId,
+      tagId,
+      startTime,
+      endTime,
+    );
 
     const data = rows.map((r) => ({
       timestamp: r.timestamp.toISOString(),
@@ -985,7 +995,12 @@ export class DataQueryService {
       };
     }
     const effectiveProjectId = projectId || 'default';
-    const rows = await this.influxQueryService!.queryRangeBatch(effectiveProjectId, tagIds, startTime, endTime);
+    const rows = await this.influxQueryService!.queryRangeBatch(
+      effectiveProjectId,
+      tagIds,
+      startTime,
+      endTime,
+    );
 
     const groups = new Map<
       string,

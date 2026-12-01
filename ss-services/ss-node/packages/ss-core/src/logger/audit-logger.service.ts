@@ -70,7 +70,9 @@ export class AuditLoggerService {
           // winston wraps the passed object inside the message field, losing top-level fields.
           // Instead, printf outputs the message directly (the result of JSON.stringify(entry)),
           // ensuring each file line is a complete audit-entry JSON.
-          format: winston.format.printf((info: winston.Logform.TransformableInfo) => info.message as string),
+          format: winston.format.printf(
+            (info: winston.Logform.TransformableInfo) => info.message as string,
+          ),
         }),
       ],
     });

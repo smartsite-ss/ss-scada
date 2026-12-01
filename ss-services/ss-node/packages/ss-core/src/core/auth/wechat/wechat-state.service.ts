@@ -28,13 +28,13 @@ export class WechatStateService {
   /** In-memory fallback storage (used when Redis unavailable) */
   private readonly memoryStore = new Map<string, ScanState>();
 
-  constructor(
-    @Optional() @Inject(REDIS_CLIENT_DEFAULT) private readonly redis: Redis | null,
-  ) {
+  constructor(@Optional() @Inject(REDIS_CLIENT_DEFAULT) private readonly redis: Redis | null) {
     if (this.redis) {
       this.logger.log('QR login state stored in Redis (persistent + auto-expiry)');
     } else {
-      this.logger.warn('QR login state stored in an in-memory Map (Redis unavailable, state lost on restart)');
+      this.logger.warn(
+        'QR login state stored in an in-memory Map (Redis unavailable, state lost on restart)',
+      );
     }
   }
 
@@ -90,12 +90,7 @@ export class WechatStateService {
       // Preserve remaining TTL (re-SET with the remaining time)
       const remainingTtl = await this.redis.ttl(STATE_KEY_PREFIX + state);
       const ttl = remainingTtl > 0 ? remainingTtl : STATE_TTL_SECONDS;
-      await this.redis.set(
-        STATE_KEY_PREFIX + state,
-        JSON.stringify(updated),
-        'EX',
-        ttl,
-      );
+      await this.redis.set(STATE_KEY_PREFIX + state, JSON.stringify(updated), 'EX', ttl);
     } else {
       this.memoryStore.set(state, updated);
     }

@@ -239,10 +239,10 @@ const props = defineProps<{
   dataType: string;
 }>();
 
-const { currentValue, bindTitle } = useTagValue(props);
+const { currentValue, bindTitle: _bindTitle } = useTagValue(props);
 
 /** Data value: bind live value; unbound uses static dataset */
-const effectiveValue = computed(() => {
+const _effectiveValue = computed(() => {
   if (!props.tagId) return props.dataset;
   const v = currentValue.value;
   return v === null || v === undefined ? props.dataset : Number(v);

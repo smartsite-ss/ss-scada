@@ -1,40 +1,116 @@
 <template>
-  <div class="event-panel-graphic" :style="containerStyle">
-    <div v-if="loading && items.length === 0" class="event-panel-status">{{ t('eventPanel.loading') }}</div>
-    <div v-else-if="error" class="event-panel-status event-panel-error">{{ error }}</div>
-    <div v-else-if="items.length === 0" class="event-panel-status">{{ t('eventPanel.empty') }}</div>
-    <div v-else class="event-panel-scroll">
-      <table class="event-panel-table" :style="tableStyle">
-        <thead v-if="showHeader" :style="{ background: headerBackgroundColor }">
+  <div
+    class="event-panel-graphic"
+    :style="containerStyle"
+  >
+    <div
+      v-if="loading && items.length === 0"
+      class="event-panel-status"
+    >
+      {{ t('eventPanel.loading') }}
+    </div>
+    <div
+      v-else-if="error"
+      class="event-panel-status event-panel-error"
+    >
+      {{ error }}
+    </div>
+    <div
+      v-else-if="items.length === 0"
+      class="event-panel-status"
+    >
+      {{ t('eventPanel.empty') }}
+    </div>
+    <div
+      v-else
+      class="event-panel-scroll"
+    >
+      <table
+        class="event-panel-table"
+        :style="tableStyle"
+      >
+        <thead
+          v-if="showHeader"
+          :style="{ background: headerBackgroundColor }"
+        >
           <tr>
-            <th v-if="showTime">{{ t('eventPanel.columns.time') }}</th>
-            <th v-if="showEventType">{{ t('eventPanel.columns.eventType') }}</th>
-            <th v-if="showProject">{{ t('eventPanel.columns.project') }}</th>
-            <th v-if="showOperator">{{ t('eventPanel.columns.operator') }}</th>
-            <th v-if="showStatus">{{ t('eventPanel.columns.status') }}</th>
-            <th v-if="showSuccessRatio">{{ t('eventPanel.columns.successRatio') }}</th>
-            <th v-if="showDuration">{{ t('eventPanel.columns.duration') }}</th>
+            <th v-if="showTime">
+              {{ t('eventPanel.columns.time') }}
+            </th>
+            <th v-if="showEventType">
+              {{ t('eventPanel.columns.eventType') }}
+            </th>
+            <th v-if="showProject">
+              {{ t('eventPanel.columns.project') }}
+            </th>
+            <th v-if="showOperator">
+              {{ t('eventPanel.columns.operator') }}
+            </th>
+            <th v-if="showStatus">
+              {{ t('eventPanel.columns.status') }}
+            </th>
+            <th v-if="showSuccessRatio">
+              {{ t('eventPanel.columns.successRatio') }}
+            </th>
+            <th v-if="showDuration">
+              {{ t('eventPanel.columns.duration') }}
+            </th>
           </tr>
         </thead>
         <tbody>
-          <tr v-for="(item, index) in items" :key="item.id" :style="rowStyle(index)">
-            <td v-if="showTime" class="mono">{{ formatTime(item.eventTimestamp) }}</td>
+          <tr
+            v-for="(item, index) in items"
+            :key="item.id"
+            :style="rowStyle(index)"
+          >
+            <td
+              v-if="showTime"
+              class="mono"
+            >
+              {{ formatTime(item.eventTimestamp) }}
+            </td>
             <td v-if="showEventType">
-              <span class="badge-event-type" :class="getEventTypeClass(item.eventType)">{{ item.eventType }}</span>
+              <span
+                class="badge-event-type"
+                :class="getEventTypeClass(item.eventType)"
+              >{{ item.eventType }}</span>
             </td>
             <td v-if="showProject">
-              <span v-if="item.projectId" class="mono">{{ truncateProject(item.projectId) }}</span>
-              <span v-else class="text-secondary">{{ t('eventPanel.systemLevel') }}</span>
+              <span
+                v-if="item.projectId"
+                class="mono"
+              >{{ truncateProject(item.projectId) }}</span>
+              <span
+                v-else
+                class="text-secondary"
+              >{{ t('eventPanel.systemLevel') }}</span>
             </td>
-            <td v-if="showOperator">{{ item.emittedBy || '-' }}</td>
+            <td v-if="showOperator">
+              {{ item.emittedBy || '-' }}
+            </td>
             <td v-if="showStatus">
-              <span class="badge-status" :class="getStatusClass(item.status)">{{ statusLabel(item.status) }}</span>
+              <span
+                class="badge-status"
+                :class="getStatusClass(item.status)"
+              >{{ statusLabel(item.status) }}</span>
             </td>
             <td v-if="showSuccessRatio">
-              <span v-if="item.successRatio" class="mono" :class="getRatioClass(item.successRatio)">{{ item.successRatio }}</span>
-              <span v-else class="text-secondary">-</span>
+              <span
+                v-if="item.successRatio"
+                class="mono"
+                :class="getRatioClass(item.successRatio)"
+              >{{ item.successRatio }}</span>
+              <span
+                v-else
+                class="text-secondary"
+              >-</span>
             </td>
-            <td v-if="showDuration" class="mono">{{ getMaxDuration(item.subscribers) }}</td>
+            <td
+              v-if="showDuration"
+              class="mono"
+            >
+              {{ getMaxDuration(item.subscribers) }}
+            </td>
           </tr>
         </tbody>
       </table>

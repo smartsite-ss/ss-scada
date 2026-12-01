@@ -21,7 +21,6 @@ import { Response } from 'express';
 import { ConfigService } from '@nestjs/config';
 import { ApiTags, ApiBearerAuth, ApiOperation, ApiQuery } from '@nestjs/swagger';
 import { JwtAuthGuard } from '@ss-node/ss-core';
-import { Public } from '@ss-node/ss-core';
 import {
   CanvasTemplateService,
   CanvasTemplateData,
@@ -81,10 +80,7 @@ export class CanvasTemplateController {
     try {
       return this.canvasTemplateService.createTemplate(body);
     } catch (error) {
-      throw new HttpException(
-        (error as Error).message || '创建模板失败',
-        HttpStatus.BAD_REQUEST,
-      );
+      throw new HttpException((error as Error).message || '创建模板失败', HttpStatus.BAD_REQUEST);
     }
   }
 
@@ -136,20 +132,14 @@ export class CanvasTemplateController {
       return this.canvasTemplateService.importTemplate(body.json);
     } catch (error) {
       if (error instanceof HttpException) throw error;
-      throw new HttpException(
-        (error as Error).message || '导入模板失败',
-        HttpStatus.BAD_REQUEST,
-      );
+      throw new HttpException((error as Error).message || '导入模板失败', HttpStatus.BAD_REQUEST);
     }
   }
 
   /** GET /api/v1/canvas-templates/:templateId/export - export the template JSON */
   @Get(':templateId/export')
   @ApiOperation({ summary: '导出模板 JSON 文件下载' })
-  exportTemplate(
-    @Param('templateId') templateId: string,
-    @Res() res: Response,
-  ): void {
+  exportTemplate(@Param('templateId') templateId: string, @Res() res: Response): void {
     try {
       const json = this.canvasTemplateService.exportTemplate(templateId);
       const template = JSON.parse(json);
@@ -162,9 +152,7 @@ export class CanvasTemplateController {
       res.send(json);
     } catch (error) {
       const message = (error as Error).message || '导出模板失败';
-      const status = message.includes('不存在')
-        ? HttpStatus.NOT_FOUND
-        : HttpStatus.BAD_REQUEST;
+      const status = message.includes('不存在') ? HttpStatus.NOT_FOUND : HttpStatus.BAD_REQUEST;
       throw new HttpException(message, status);
     }
   }
@@ -183,9 +171,7 @@ export class ProjectCanvasTemplateController {
 
   @Get()
   @ApiOperation({ summary: '获取项目模板列表' })
-  listTemplates(
-    @Param('projectId') projectId: string,
-  ): TemplateListResult {
+  listTemplates(@Param('projectId') projectId: string): TemplateListResult {
     return this.canvasTemplateService.listTemplates(undefined, undefined, projectId);
   }
 

@@ -6,10 +6,25 @@
     style="display:block; overflow:visible;"
   >
     <defs>
-      <linearGradient :id="bodyGradientId" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" :stop-color="bodyLight" />
-        <stop offset="0.5" :stop-color="bodyColor" />
-        <stop offset="1" :stop-color="bodyDark" />
+      <linearGradient
+        :id="bodyGradientId"
+        x1="0"
+        y1="0"
+        x2="0"
+        y2="1"
+      >
+        <stop
+          offset="0"
+          :stop-color="bodyLight"
+        />
+        <stop
+          offset="0.5"
+          :stop-color="bodyColor"
+        />
+        <stop
+          offset="1"
+          :stop-color="bodyDark"
+        />
       </linearGradient>
     </defs>
 
@@ -76,7 +91,12 @@
 
     <!-- Impeller (rotating when running) -->
     <g :style="spinStyle">
-      <circle :cx="cx" :cy="cy" :r="impellerRadius * 0.85" :fill="impellerColor" />
+      <circle
+        :cx="cx"
+        :cy="cy"
+        :r="impellerRadius * 0.85"
+        :fill="impellerColor"
+      />
       <rect
         v-for="index in 8"
         :key="index"
@@ -88,7 +108,12 @@
         :fill="impellerLight"
         :transform="`rotate(${(index - 1) * 45} ${cx} ${cy})`"
       />
-      <circle :cx="cx" :cy="cy" :r="impellerRadius * 0.28" :fill="hubColor" />
+      <circle
+        :cx="cx"
+        :cy="cy"
+        :r="impellerRadius * 0.28"
+        :fill="hubColor"
+      />
     </g>
 
     <!-- Flange -->

@@ -338,7 +338,9 @@ export class DatabaseService {
       try {
         const db = new sqlite3.Database(dbPath, (openErr: Error | null) => {
           if (openErr) {
-            this.logger.error(`clearTables: open failed [${path.basename(dbPath)}]: ${openErr.message}`);
+            this.logger.error(
+              `clearTables: open failed [${path.basename(dbPath)}]: ${openErr.message}`,
+            );
             reject(new Error(`Clear tables failed: ${openErr.message}`));
             return;
           }
@@ -354,7 +356,9 @@ export class DatabaseService {
             if (idx >= tables.length) {
               db.close((closeErr: Error | null) => {
                 if (closeErr) {
-                  this.logger.warn(`clearTables: close warning [${path.basename(dbPath)}]: ${closeErr.message}`);
+                  this.logger.warn(
+                    `clearTables: close warning [${path.basename(dbPath)}]: ${closeErr.message}`,
+                  );
                 }
                 this.logger.log(
                   `clearTables [${path.basename(dbPath)}]: deleted ${totalDeleted} rows from ${clearedTables.join(', ') || '(no tables)'}`,
@@ -377,10 +381,14 @@ export class DatabaseService {
                 const msg = runErr.message || String(runErr);
                 if (msg.includes('no such table')) {
                   // Table does not exist (the project may not use this feature); skip silently
-                  this.logger.debug(`clearTables: table "${tableName}" not found [${path.basename(dbPath)}], skipped`);
+                  this.logger.debug(
+                    `clearTables: table "${tableName}" not found [${path.basename(dbPath)}], skipped`,
+                  );
                   processNext();
                 } else {
-                  this.logger.error(`clearTables: DELETE FROM ${tableName} failed [${path.basename(dbPath)}]: ${msg}`);
+                  this.logger.error(
+                    `clearTables: DELETE FROM ${tableName} failed [${path.basename(dbPath)}]: ${msg}`,
+                  );
                   db.close();
                   reject(new Error(`Clear table "${tableName}" failed: ${msg}`));
                 }

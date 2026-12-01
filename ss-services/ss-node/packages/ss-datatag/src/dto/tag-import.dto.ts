@@ -26,7 +26,9 @@ export class TagImportDto {
   @ApiProperty({ description: '导入数据 (JSON格式)' })
   tags: any[];
 
-  @ApiProperty({ description: '目标设备ID（必填，必须为真实设备 UUID，禁止使用 default-device 占位）' })
+  @ApiProperty({
+    description: '目标设备ID（必填，必须为真实设备 UUID，禁止使用 default-device 占位）',
+  })
   @IsString()
   deviceId?: string;
 

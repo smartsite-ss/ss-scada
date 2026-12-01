@@ -162,7 +162,11 @@ export class DeviceController {
     @Req() req?: any,
   ) {
     const creatorRoleId = req?.user?.role === UserRole.ADMIN ? undefined : req?.user?.roleId;
-    const result = await this.importExportService.importFromCsv(projectId, body.content, creatorRoleId);
+    const result = await this.importExportService.importFromCsv(
+      projectId,
+      body.content,
+      creatorRoleId,
+    );
     return { code: 0, data: result, message: result.success ? 'ok' : 'partial' };
   }
 
@@ -175,7 +179,11 @@ export class DeviceController {
     @Req() req?: any,
   ) {
     const creatorRoleId = req?.user?.role === UserRole.ADMIN ? undefined : req?.user?.roleId;
-    const result = await this.importExportService.importFromJson(projectId, body.data, creatorRoleId);
+    const result = await this.importExportService.importFromJson(
+      projectId,
+      body.data,
+      creatorRoleId,
+    );
     return { code: 0, data: result, message: result.success ? 'ok' : 'partial' };
   }
 

@@ -18,13 +18,26 @@ import { DataMigrationService } from './services/data-migration.service';
 import { EventCleanupService } from './services/event-cleanup.service';
 import { InfluxdbProjectIsolationService } from './services/influxdb-project-isolation.service';
 import { CanvasTemplateService } from './canvas-template.service';
-import { CanvasTemplateController, ProjectCanvasTemplateController } from './canvas-template.controller';
+import {
+  CanvasTemplateController,
+  ProjectCanvasTemplateController,
+} from './canvas-template.controller';
 import { WidgetTemplateService } from './widget-template.service';
-import { WidgetTemplateController, ProjectWidgetTemplateController } from './widget-template.controller';
+import {
+  WidgetTemplateController,
+  ProjectWidgetTemplateController,
+} from './widget-template.controller';
 
 @Module({
   imports: [ConfigModule, EventBusModule, DeviceModule, forwardRef(() => AlarmModule)],
-  controllers: [ProjectController, PageSaveController, CanvasTemplateController, ProjectCanvasTemplateController, WidgetTemplateController, ProjectWidgetTemplateController],
+  controllers: [
+    ProjectController,
+    PageSaveController,
+    CanvasTemplateController,
+    ProjectCanvasTemplateController,
+    WidgetTemplateController,
+    ProjectWidgetTemplateController,
+  ],
   providers: [
     ProjectService,
     PageSaveService,

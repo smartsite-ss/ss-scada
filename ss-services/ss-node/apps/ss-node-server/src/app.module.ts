@@ -432,449 +432,472 @@ const dataModules: any[] = [
               alarmSuppressionService: AlarmSuppressionService,
               dataQueryService: DataQueryService,
               knowledgeService: KnowledgeService,
-        healthService: HealthService,
-        deviceTemplateService: DeviceTemplateService,
-        dictLoaderService: DictionaryLoaderService,
-        dbConnectionService: DbConnectionService,
-        projectService: ProjectService,
-        reportService: ReportService,
-        scriptService: ScriptService,
-        datatagService: DataTagService,
-        // Batches E-I: newly added services
-        userAdminService: UserAdminService,
-        userService: UserService,
-        roleService: RoleService,
-        sessionService: SessionService,
-        operationLogService: OperationLogService,
-        menuConfigService: SystemMenuConfigService,
-        deviceDiagnosticService: DeviceDiagnosticService,
-        deviceDataService: DeviceDataService,
-        pluginManagerService: PluginManagerService,
-        pipelineMetricsService: PipelineMetricsService,
-        offlineCacheService: OfflineCacheService,
-        collectorDiagnosticsService: CollectorDiagnosticsService,
-        baseServicesService: BaseServicesService,
-        systemConfigService: SystemConfigService,
-        systemRestartService: SystemRestartService,
-        dataExportService: DataExportService,
-        databaseService: DatabaseService,
-        backupService: BackupService,
-      ) => {
-        const tools = createAllBackendTools({
-          // Original services
-          deviceService,
-          alarmService: {
-            getRecords: (projectId, limit) => alarmService.getRecords(projectId, limit),
-            getRules: (projectId) => alarmService.findAllRules(projectId),
-            createRule: (projectId, dto) => alarmService.createRule(projectId, dto as any),
-            addSuppressionRule: (_projectId, dto) => {
-              const id = (alarmSuppressionService as any).addRule({
-                id: '',
-                name: dto.type || 'suppression',
-                type: dto.type as any,
-                targetIds: [...(dto.childRuleIds || []), ...(dto.devices || [])],
-                suppressAlarms: true,
-                suppressNotifications: true,
-                startTime: dto.duration ? new Date() : undefined,
-                endTime: dto.duration
-                  ? new Date(Date.now() + (dto.duration as number) * 1000)
-                  : undefined,
-              });
-              return Promise.resolve({ id });
-            },
-          } as any,
-          alarmStatisticsService: alarmStatsService,
-          dataQueryService: {
-            queryTimeRange: (query) => dataQueryService.queryTimeRange(query),
-            aggregate: (tagId, startTime, endTime, type) =>
-              dataQueryService.aggregate(tagId, startTime, endTime, type as any),
-            getTagStats: (tagId, startTime, endTime) =>
-              dataQueryService.getTagStats(tagId, startTime, endTime),
-            queryTrend: (params) =>
-              dataQueryService.queryTrendData({
-                tagIds: params.tagIds,
-                startTime: new Date(params.startTime),
-                endTime: new Date(params.endTime),
-                maxPoints: params.maxPoints,
-                projectId: params.projectId,
-                interpolation: params.interpolation as any,
-                interval: params.interval,
-              }),
-            exportTrend: async (tagIds, startTime, endTime, projectId, format) => {
-              const fmt = (format || 'csv').toLowerCase();
-              if (fmt === 'json' && tagIds.length > 1) {
-                const result = await (dataQueryService as any).exportBatchJson(
-                  tagIds,
-                  new Date(startTime),
-                  new Date(endTime),
-                  projectId,
-                );
-                const filePath = path.join(os.tmpdir(), result.filename);
-                fs.writeFileSync(filePath, result.json, 'utf-8');
-                return { filePath, fileName: result.filename };
-              }
-              if (fmt === 'json') {
-                const result = await dataQueryService.exportJson(
-                  tagIds[0],
-                  new Date(startTime),
-                  new Date(endTime),
-                  projectId,
-                );
-                const filePath = path.join(os.tmpdir(), result.filename);
-                fs.writeFileSync(filePath, result.json, 'utf-8');
-                return { filePath, fileName: result.filename };
-              }
-              // csv (default) - single tag
-              const result = await dataQueryService.exportCsv(
-                tagIds[0],
-                new Date(startTime),
-                new Date(endTime),
-                projectId,
+              healthService: HealthService,
+              deviceTemplateService: DeviceTemplateService,
+              dictLoaderService: DictionaryLoaderService,
+              dbConnectionService: DbConnectionService,
+              projectService: ProjectService,
+              reportService: ReportService,
+              scriptService: ScriptService,
+              datatagService: DataTagService,
+              // Batches E-I: newly added services
+              userAdminService: UserAdminService,
+              userService: UserService,
+              roleService: RoleService,
+              sessionService: SessionService,
+              operationLogService: OperationLogService,
+              menuConfigService: SystemMenuConfigService,
+              deviceDiagnosticService: DeviceDiagnosticService,
+              deviceDataService: DeviceDataService,
+              pluginManagerService: PluginManagerService,
+              pipelineMetricsService: PipelineMetricsService,
+              offlineCacheService: OfflineCacheService,
+              collectorDiagnosticsService: CollectorDiagnosticsService,
+              baseServicesService: BaseServicesService,
+              systemConfigService: SystemConfigService,
+              systemRestartService: SystemRestartService,
+              dataExportService: DataExportService,
+              databaseService: DatabaseService,
+              backupService: BackupService,
+            ) => {
+              const tools = createAllBackendTools({
+                // Original services
+                deviceService,
+                alarmService: {
+                  getRecords: (projectId, limit) => alarmService.getRecords(projectId, limit),
+                  getRules: (projectId) => alarmService.findAllRules(projectId),
+                  createRule: (projectId, dto) => alarmService.createRule(projectId, dto as any),
+                  addSuppressionRule: (_projectId, dto) => {
+                    const id = (alarmSuppressionService as any).addRule({
+                      id: '',
+                      name: dto.type || 'suppression',
+                      type: dto.type as any,
+                      targetIds: [...(dto.childRuleIds || []), ...(dto.devices || [])],
+                      suppressAlarms: true,
+                      suppressNotifications: true,
+                      startTime: dto.duration ? new Date() : undefined,
+                      endTime: dto.duration
+                        ? new Date(Date.now() + (dto.duration as number) * 1000)
+                        : undefined,
+                    });
+                    return Promise.resolve({ id });
+                  },
+                } as any,
+                alarmStatisticsService: alarmStatsService,
+                dataQueryService: {
+                  queryTimeRange: (query) => dataQueryService.queryTimeRange(query),
+                  aggregate: (tagId, startTime, endTime, type) =>
+                    dataQueryService.aggregate(tagId, startTime, endTime, type as any),
+                  getTagStats: (tagId, startTime, endTime) =>
+                    dataQueryService.getTagStats(tagId, startTime, endTime),
+                  queryTrend: (params) =>
+                    dataQueryService.queryTrendData({
+                      tagIds: params.tagIds,
+                      startTime: new Date(params.startTime),
+                      endTime: new Date(params.endTime),
+                      maxPoints: params.maxPoints,
+                      projectId: params.projectId,
+                      interpolation: params.interpolation as any,
+                      interval: params.interval,
+                    }),
+                  exportTrend: async (tagIds, startTime, endTime, projectId, format) => {
+                    const fmt = (format || 'csv').toLowerCase();
+                    if (fmt === 'json' && tagIds.length > 1) {
+                      const result = await (dataQueryService as any).exportBatchJson(
+                        tagIds,
+                        new Date(startTime),
+                        new Date(endTime),
+                        projectId,
+                      );
+                      const filePath = path.join(os.tmpdir(), result.filename);
+                      fs.writeFileSync(filePath, result.json, 'utf-8');
+                      return { filePath, fileName: result.filename };
+                    }
+                    if (fmt === 'json') {
+                      const result = await dataQueryService.exportJson(
+                        tagIds[0],
+                        new Date(startTime),
+                        new Date(endTime),
+                        projectId,
+                      );
+                      const filePath = path.join(os.tmpdir(), result.filename);
+                      fs.writeFileSync(filePath, result.json, 'utf-8');
+                      return { filePath, fileName: result.filename };
+                    }
+                    // csv (default) - single tag
+                    const result = await dataQueryService.exportCsv(
+                      tagIds[0],
+                      new Date(startTime),
+                      new Date(endTime),
+                      projectId,
+                    );
+                    const filePath = path.join(os.tmpdir(), result.filename);
+                    fs.writeFileSync(filePath, result.csv, 'utf-8');
+                    return { filePath, fileName: result.filename };
+                  },
+                } as any,
+                knowledgeService,
+                healthService,
+                templateService: deviceTemplateService as any,
+                deviceCreateService: {
+                  createDevice: (dto, projectId) => deviceService.create(dto as any, projectId),
+                },
+                dictService: dictLoaderService as any,
+                // Newly added services
+                dbConnectionService: {
+                  findAll: (projectId) => dbConnectionService.findAll(projectId),
+                  create: (projectId, dto) => dbConnectionService.create(projectId, dto as any),
+                  test: (projectId, id) => dbConnectionService.test(projectId, id),
+                  getTables: (projectId, id) => dbConnectionService.getTables(projectId, id),
+                  getColumns: (projectId, id, tableName) =>
+                    dbConnectionService.getColumns(projectId, id, tableName),
+                  executeQuery: (projectId, id, sql) =>
+                    dbConnectionService.executeQuery(projectId, id, sql),
+                },
+                projectService: {
+                  findAll: (userId, query) => projectService.findAll(userId, query as any),
+                  findOne: (id, userId) => projectService.findOne(id, userId),
+                  exportProjectZip: (projectId, userId, opts) =>
+                    projectService.exportProjectZip(projectId, userId, opts),
+                  importProjectZip: (filePath, userId, overwrite) =>
+                    projectService
+                      .importProjectZip(fs.readFileSync(filePath), userId, { overwrite })
+                      .then((r) => ({
+                        data: {
+                          projectId: r.project.projectId,
+                          projectName: r.project.projectName,
+                        },
+                        warnings: r.warnings,
+                      })),
+                  getManageInfo: (projectId) => projectService.getManageInfo(projectId),
+                  diagnose: (projectId) =>
+                    projectService.diagnoseProject(projectId).then((r) => ({
+                      health: r.health,
+                      resources: r.resources as Record<string, string>,
+                      issues: r.issues,
+                    })),
+                  initResources: (projectId, resources) =>
+                    projectService.initProjectResources(projectId, resources).then((r) => ({
+                      health: r.initialized.length > 0 ? 'healthy' : 'degraded',
+                      resources: {} as Record<string, string>,
+                      issues: r.warnings,
+                      initialized: r.initialized,
+                      skipped: r.skipped,
+                    })),
+                },
+                reportService: {
+                  generateDailyReport: (projectId, date) =>
+                    reportService.generateDailyReport(projectId, date),
+                  generateMonthlyReport: (projectId, month) =>
+                    reportService.generateMonthlyReport(projectId, month),
+                  generateCustomReport: (projectId, config) =>
+                    reportService.generateCustomReport(projectId, config as any),
+                  generateAlarmReport: (projectId, config) =>
+                    reportService.generateAlarmReport(projectId, config as any),
+                  generateTrendReport: (projectId, config) =>
+                    reportService.generateTrendReport(projectId, config as any),
+                  exportReport: (reportId, format) =>
+                    reportService.exportReport(reportId, format as any),
+                  queryReports: (projectId, query) =>
+                    reportService.queryReports(projectId, query as any),
+                  saveReportConfig: (projectId, config) =>
+                    reportService.saveReportConfig(projectId, config as any),
+                  getSchedules: (projectId) => reportService.getScheduledExports(projectId),
+                  createSchedule: (projectId, schedule) =>
+                    reportService.scheduleReportExport(projectId, {
+                      templateId: schedule.templateId,
+                      cronExpression: schedule.cronExpression,
+                      exportFormat: schedule.exportFormat as any,
+                      enabled: schedule.enabled,
+                    }),
+                },
+                datatagService: {
+                  findAll: (projectId, query) => datatagService.findAll(projectId, query as any),
+                  update: (id, dto) => datatagService.update(id, dto as any),
+                  batchUpdate: (ids, dto) => datatagService.batchUpdate(ids, dto),
+                },
+                scriptService: {
+                  getApiFunctions: () => scriptService.getApiFunctions(),
+                  create: (dto) => scriptService.create(dto as any),
+                  executeScript: (id, projectId) =>
+                    scriptService.executeScript(id, projectId) as any,
+                },
+                // ──────────── Batch E: alarm handling & operations (7 tools) ────────────
+                alarmOpsService: {
+                  acknowledge: (recordId, userId, projectId) =>
+                    alarmService.acknowledgeAlarm(recordId, userId, projectId),
+                  batchAcknowledge: (ids, userId, projectId) =>
+                    alarmService.batchAcknowledge(ids, userId, projectId),
+                  clear: (recordId, userId, projectId) =>
+                    alarmService.clearAlarm(recordId, userId, projectId),
+                  shelve: (recordId, duration, userId, projectId) =>
+                    (alarmService as any).shelveAlarm(
+                      recordId,
+                      userId,
+                      String(duration),
+                      projectId,
+                    ),
+                  getStatistics: (projectId) => alarmStatsService.getStatistics(projectId),
+                  toggleRule: (ruleId, enabled, projectId) =>
+                    enabled
+                      ? alarmService.enableRule(ruleId, projectId)
+                      : alarmService.disableRule(ruleId, projectId),
+                  getSuppressionRules: (_projectId) =>
+                    Promise.resolve((alarmSuppressionService as any).getRules?.() ?? []),
+                },
+                // ──────────── Batch F: device ops management (6 tools) ────────────
+                deviceOpsService: {
+                  update: (id, dto, projectId) => deviceService.update(id, dto as any, projectId),
+                  remove: (id, projectId) => deviceService.remove(id, projectId),
+                  moveDevice: (id, targetGroupId, projectId) =>
+                    deviceService.moveDevice(id, targetGroupId, projectId),
+                  writeTagValue: (deviceId, tagId, value, projectId) =>
+                    deviceDataService.updateLatestValue(tagId, deviceId, value, 'good', projectId),
+                },
+                deviceGroupService: {
+                  getGroups: (projectId) => deviceService.findAllGroups(projectId),
+                  getGroupTree: (projectId) => deviceService.getGroupTree(projectId),
+                  createGroup: (projectId, dto) => deviceService.createGroup(projectId, dto as any),
+                  updateGroup: (projectId, groupId, dto) =>
+                    deviceService.updateGroup(projectId, groupId, dto as any),
+                  deleteGroup: (projectId, groupId) =>
+                    deviceService.removeGroup(projectId, groupId),
+                },
+                deviceDiagnosticService: {
+                  ping: (deviceId, host, port) =>
+                    (deviceDiagnosticService as any).ping(deviceId, host, port),
+                  readTag: (deviceId, params) =>
+                    (deviceDiagnosticService as any).readTag({ deviceId, ...params }),
+                  writeTag: (deviceId, params) =>
+                    (deviceDiagnosticService as any).writeTag({ deviceId, ...params }),
+                  scanAddresses: (deviceId, params) =>
+                    (deviceDiagnosticService as any).scanAddresses({ deviceId, ...params }),
+                  runDiagnostic: (deviceId, action, params) =>
+                    (deviceDiagnosticService as any).runDiagnostic(
+                      { id: deviceId, ...params },
+                      action,
+                    ),
+                },
+                // ──────────── Batch G: user permission management (5 tools) ────────────
+                userService: {
+                  findAll: (query) => userAdminService.listUsers(query as any),
+                  adminCreateUser: (dto) => userService.createUser(dto as any),
+                  adminUpdateUser: (id, dto) =>
+                    userAdminService.updateUserRole(id, (dto as any).role),
+                  toggleUserStatus: (id, isActive) =>
+                    userAdminService.toggleUserStatus(id, isActive),
+                  resetPassword: (id) => userAdminService.resetPassword(id),
+                  deleteUser: (id) => userAdminService.deleteUser(id),
+                  assignRole: (id, roleId) => userAdminService.updateUserRole(id, roleId as any),
+                },
+                roleService: {
+                  findAll: () => roleService.findAll(),
+                  findById: (id) => roleService.findById(id),
+                  create: (dto) => roleService.create(dto as any),
+                  update: (id, dto) => roleService.update(id, dto as any),
+                  delete: (id) => roleService.delete(id),
+                  getProjectAuths: (roleId) => (roleService as any).getPermissions(roleId),
+                  setProjectAuths: (roleId, auths) =>
+                    (roleService as any).setPermissions
+                      ? (roleService as any).setPermissions(roleId, auths)
+                      : Promise.reject(new Error('当前版本暂不支持设置项目权限')),
+                  getDeviceAuths: (roleId, projectId) =>
+                    (roleService as any).getDevicePermissions
+                      ? (roleService as any).getDevicePermissions(roleId, projectId)
+                      : Promise.resolve([]),
+                  setDeviceAuths: (roleId, projectId, auths) =>
+                    (roleService as any).setDevicePermissions
+                      ? (roleService as any).setDevicePermissions(roleId, projectId, auths)
+                      : Promise.reject(new Error('当前版本暂不支持设置设备权限')),
+                },
+                sessionService: {
+                  getUserSessions: (userId) => sessionService.getUserSessions(userId),
+                  forceLogout: (sessionId) => sessionService.forceLogout(sessionId),
+                  logoutAllExcept: (userId, currentSessionId) =>
+                    sessionService.logoutAllExcept(userId, currentSessionId),
+                  getLoginHistory: (userId) => sessionService.getLoginHistory(userId),
+                },
+                operationLogService: {
+                  query: (query) => operationLogService.query(query as any),
+                  getStats: () => operationLogService.getStats(),
+                  cleanupExpired: () => operationLogService.cleanupExpired(),
+                },
+                menuService: {
+                  getMenu: (subsystem) => menuConfigService.getMenu(subsystem),
+                  createMenuItem: (item, parentId) =>
+                    menuConfigService.createMenuItem(item, parentId ?? null),
+                  updateMenuItem: (id, item, parentId) =>
+                    menuConfigService.updateMenuItem(id, item, parentId),
+                  deleteMenuItem: (id) => menuConfigService.deleteMenuItem(id),
+                  getMenuButtons: () => menuConfigService.getMenuButtons(),
+                  updateMenuButtons: (buttons) => menuConfigService.updateMenuButtons(buttons),
+                },
+                // ──────────── Batch H: collector & service ops (7 tools) ────────────
+                pluginManagerService: {
+                  listPlugins: (query) =>
+                    (pluginManagerService as any).listPluginsWithRuntime(query as any),
+                  activate: (protocol) => pluginManagerService.activate(protocol),
+                  deactivate: (protocol) => pluginManagerService.deactivate(protocol),
+                  getPluginStatus: (protocol) =>
+                    (pluginManagerService as any).getPluginStatus
+                      ? (pluginManagerService as any).getPluginStatus(protocol)
+                      : (pluginManagerService as any).listPluginsWithRuntime({ protocol }),
+                  healthCheck: () => pluginManagerService.healthCheck(),
+                  hotReload: (protocol) => pluginManagerService.hotReload(protocol),
+                  rollback: (protocol) => pluginManagerService.rollback(protocol),
+                  getMonitorData: (protocol) => pluginManagerService.getMonitorData(protocol),
+                  validateChannelConfig: (protocol, config) =>
+                    pluginManagerService.validateChannelConfig(protocol, config),
+                  getPluginConfig: (protocol) =>
+                    (pluginManagerService as any).getPluginConfig
+                      ? (pluginManagerService as any).getPluginConfig(protocol)
+                      : Promise.resolve(null),
+                  updatePluginConfig: (protocol, config) =>
+                    pluginManagerService.updatePluginConfig(protocol, config as any),
+                },
+                pipelineDiagService: {
+                  getMetricsSnapshot: () => pipelineMetricsService.getMetricsSnapshot(),
+                  getStepTimingStats: () =>
+                    (pipelineMetricsService as any).getStepTimingStats
+                      ? (pipelineMetricsService as any).getStepTimingStats()
+                      : (pipelineMetricsService as any).getTimingStats
+                        ? (pipelineMetricsService as any).getTimingStats()
+                        : {},
+                  getTimingBreakdowns: (limit) =>
+                    (pipelineMetricsService as any).getTimingBreakdowns
+                      ? (pipelineMetricsService as any).getTimingBreakdowns(limit)
+                      : (pipelineMetricsService as any).getBreakdowns
+                        ? (pipelineMetricsService as any).getBreakdowns(limit)
+                        : [],
+                  getDiagnosticInfo: () =>
+                    (pipelineMetricsService as any).getDiagnosticInfo
+                      ? (pipelineMetricsService as any).getDiagnosticInfo()
+                      : (pipelineMetricsService as any).getDiagnosticInfo
+                        ? (pipelineMetricsService as any).getDiagnosticInfo()
+                        : {},
+                },
+                offlineCacheService: {
+                  getBufferStats: () => offlineCacheService.getBufferStats(),
+                  flush: (maxBatch) => offlineCacheService.flush(maxBatch),
+                  clear: () => offlineCacheService.clear(),
+                },
+                collectorDiagService: {
+                  runFullDiagnosis: (deviceId) =>
+                    collectorDiagnosticsService.runFullDiagnosis(deviceId),
+                  checkTagReadability: (tagId) =>
+                    collectorDiagnosticsService.checkTagReadability(tagId),
+                  checkPluginHealth: (protocol) =>
+                    collectorDiagnosticsService.checkPluginHealth(protocol),
+                },
+                baseServicesService: {
+                  getAllStatus: () => baseServicesService.getAllStatus(),
+                  getStatus: (name) => baseServicesService.getStatus(name),
+                  start: (name) => baseServicesService.start(name),
+                  stop: (name) => baseServicesService.stop(name),
+                  restart: (name) => baseServicesService.restart(name),
+                  getLogs: (name, limit) => baseServicesService.getLogs(name, limit),
+                },
+                influxAdminService: {
+                  checkSetupStatus: () => (baseServicesService as any).checkInfluxSetupStatus(),
+                  checkHealth: () => (baseServicesService as any).checkInfluxHealth(),
+                  getConfig: () => (baseServicesService as any).getInfluxConfig(),
+                  listBuckets: () => (baseServicesService as any).listInfluxBuckets(),
+                  setup: (options) => (baseServicesService as any).setupInfluxDB(options),
+                },
+                systemConfigService: {
+                  getAllWithMeta: () => systemConfigService.getAllWithMeta(),
+                  get: (key) => systemConfigService.get(key),
+                  setWithMeta: (key, value, options) =>
+                    systemConfigService.setWithMeta(key, value, options as any),
+                  getRestartRequired: () => systemConfigService.getRestartRequired(),
+                  triggerRestart: (username) => systemRestartService.triggerRestart(username),
+                  getRestartStatus: () => systemRestartService.getRestartStatus(),
+                },
+                // ──────────── Batch I: data governance & backup (5 tools) ────────────
+                dataExportService: {
+                  exportCsv: (tagId, startTime, endTime) =>
+                    (dataExportService as any).exportCsv?.(tagId, startTime, endTime) ??
+                    (dataExportService as any).exportCSV({ tagId, startTime, endTime }),
+                  exportJson: (tagId, startTime, endTime) =>
+                    (dataExportService as any).exportJson?.(tagId, startTime, endTime) ??
+                    Promise.reject(new Error('当前版本暂不支持 JSON 导出')),
+                  exportBatchJson: (tagIds, startTime, endTime, projectId) =>
+                    (dataExportService as any).exportBatchJson?.(
+                      tagIds,
+                      startTime,
+                      endTime,
+                      projectId,
+                    ) ?? Promise.reject(new Error('当前版本暂不支持批量 JSON 导出')),
+                  exportToResult: (filters) => (dataExportService as any).exportToResult(filters),
+                },
+                databaseService: {
+                  getAllDatabasesStatus: () => databaseService.getAllDatabasesStatus(),
+                  checkSystemIntegrity: () => databaseService.checkSystemIntegrity(),
+                  checkProjectIntegrity: (projectName) =>
+                    databaseService.checkProjectIntegrity(projectName),
+                  vacuumSystem: () => databaseService.vacuumSystem(),
+                  vacuumProject: (projectName) => databaseService.vacuumProject(projectName),
+                },
+                backupService: {
+                  listBackups: (dbType) => backupService.listBackups(dbType),
+                  getBackupStats: () => backupService.getBackupStats(),
+                  getBackupLogs: (query) => backupService.getBackupLogs(query as any),
+                  createSystemBackup: (backupType, operator) =>
+                    backupService.createSystemBackup(backupType, operator),
+                  createProjectBackup: (projectName, backupType, operator) =>
+                    backupService.createProjectBackup(projectName, backupType, operator),
+                  deleteBackup: (filename) => backupService.deleteBackup(filename),
+                  restoreBackup: (filename) => backupService.restoreBackup(filename),
+                  restoreProjectBackup: (filename, projectName) =>
+                    backupService.restoreProjectBackup(filename, projectName),
+                  cleanupExpired: (dbType, days) => backupService.cleanupExpired(dbType, days),
+                  getBackupConfig: () => backupService.getBackupConfig(),
+                  saveBackupConfig: (config) => backupService.saveBackupConfig(config),
+                },
+              } as any);
+              orchestrator.injectBackendTools(tools);
+              Logger.log(
+                `P2-T01: Registered ${tools.length} backend MCP tools (data query / devices / alarms / knowledge base / health check / templates / device creation / dictionaries / external databases / project management / trends / diagnostics / reports / tags / scripts / alarm handling / device ops / user permissions / collector ops / data governance & backup)`,
+                'BackendTools',
               );
-              const filePath = path.join(os.tmpdir(), result.filename);
-              fs.writeFileSync(filePath, result.csv, 'utf-8');
-              return { filePath, fileName: result.filename };
             },
-          } as any,
-          knowledgeService,
-          healthService,
-          templateService: deviceTemplateService as any,
-          deviceCreateService: {
-            createDevice: (dto, projectId) => deviceService.create(dto as any, projectId),
+            inject: [
+              AgentOrchestratorService,
+              DeviceService,
+              AlarmService,
+              AlarmStatisticsService,
+              AlarmSuppressionService,
+              DataQueryService,
+              KnowledgeService,
+              HealthService,
+              DeviceTemplateService,
+              DictionaryLoaderService,
+              DbConnectionService,
+              ProjectService,
+              ReportService,
+              ScriptService,
+              DataTagService,
+              // Batches E-I: newly added services
+              UserAdminService,
+              UserService,
+              RoleService,
+              SessionService,
+              OperationLogService,
+              SystemMenuConfigService,
+              DeviceDiagnosticService,
+              DeviceDataService,
+              PluginManagerService,
+              PipelineMetricsService,
+              OfflineCacheService,
+              CollectorDiagnosticsService,
+              BaseServicesService,
+              SystemConfigService,
+              SystemRestartService,
+              DataExportService,
+              DatabaseService,
+              BackupService,
+            ],
           },
-          dictService: dictLoaderService as any,
-          // Newly added services
-          dbConnectionService: {
-            findAll: (projectId) => dbConnectionService.findAll(projectId),
-            create: (projectId, dto) => dbConnectionService.create(projectId, dto as any),
-            test: (projectId, id) => dbConnectionService.test(projectId, id),
-            getTables: (projectId, id) => dbConnectionService.getTables(projectId, id),
-            getColumns: (projectId, id, tableName) =>
-              dbConnectionService.getColumns(projectId, id, tableName),
-            executeQuery: (projectId, id, sql) =>
-              dbConnectionService.executeQuery(projectId, id, sql),
-          },
-          projectService: {
-            findAll: (userId, query) => projectService.findAll(userId, query as any),
-            findOne: (id, userId) => projectService.findOne(id, userId),
-            exportProjectZip: (projectId, userId, opts) =>
-              projectService.exportProjectZip(projectId, userId, opts),
-            importProjectZip: (filePath, userId, overwrite) =>
-              projectService
-                .importProjectZip(fs.readFileSync(filePath), userId, { overwrite })
-                .then((r) => ({
-                  data: { projectId: r.project.projectId, projectName: r.project.projectName },
-                  warnings: r.warnings,
-                })),
-            getManageInfo: (projectId) => projectService.getManageInfo(projectId),
-            diagnose: (projectId) =>
-              projectService.diagnoseProject(projectId).then((r) => ({
-                health: r.health,
-                resources: r.resources as Record<string, string>,
-                issues: r.issues,
-              })),
-            initResources: (projectId, resources) =>
-              projectService.initProjectResources(projectId, resources).then((r) => ({
-                health: r.initialized.length > 0 ? 'healthy' : 'degraded',
-                resources: {} as Record<string, string>,
-                issues: r.warnings,
-                initialized: r.initialized,
-                skipped: r.skipped,
-              })),
-          },
-          reportService: {
-            generateDailyReport: (projectId, date) =>
-              reportService.generateDailyReport(projectId, date),
-            generateMonthlyReport: (projectId, month) =>
-              reportService.generateMonthlyReport(projectId, month),
-            generateCustomReport: (projectId, config) =>
-              reportService.generateCustomReport(projectId, config as any),
-            generateAlarmReport: (projectId, config) =>
-              reportService.generateAlarmReport(projectId, config as any),
-            generateTrendReport: (projectId, config) =>
-              reportService.generateTrendReport(projectId, config as any),
-            exportReport: (reportId, format) => reportService.exportReport(reportId, format as any),
-            queryReports: (projectId, query) => reportService.queryReports(projectId, query as any),
-            saveReportConfig: (projectId, config) =>
-              reportService.saveReportConfig(projectId, config as any),
-            getSchedules: (projectId) => reportService.getScheduledExports(projectId),
-            createSchedule: (projectId, schedule) =>
-              reportService.scheduleReportExport(projectId, {
-                templateId: schedule.templateId,
-                cronExpression: schedule.cronExpression,
-                exportFormat: schedule.exportFormat as any,
-                enabled: schedule.enabled,
-              }),
-          },
-          datatagService: {
-            findAll: (projectId, query) => datatagService.findAll(projectId, query as any),
-            update: (id, dto) => datatagService.update(id, dto as any),
-            batchUpdate: (ids, dto) => datatagService.batchUpdate(ids, dto),
-          },
-          scriptService: {
-            getApiFunctions: () => scriptService.getApiFunctions(),
-            create: (dto) => scriptService.create(dto as any),
-            executeScript: (id, projectId) => scriptService.executeScript(id, projectId) as any,
-          },
-          // ──────────── Batch E: alarm handling & operations (7 tools) ────────────
-          alarmOpsService: {
-            acknowledge: (recordId, userId, projectId) =>
-              alarmService.acknowledgeAlarm(recordId, userId, projectId),
-            batchAcknowledge: (ids, userId, projectId) =>
-              alarmService.batchAcknowledge(ids, userId, projectId),
-            clear: (recordId, userId, projectId) =>
-              alarmService.clearAlarm(recordId, userId, projectId),
-            shelve: (recordId, duration, userId, projectId) =>
-              (alarmService as any).shelveAlarm(recordId, userId, String(duration), projectId),
-            getStatistics: (projectId) => alarmStatsService.getStatistics(projectId),
-            toggleRule: (ruleId, enabled, projectId) =>
-              enabled
-                ? alarmService.enableRule(ruleId, projectId)
-                : alarmService.disableRule(ruleId, projectId),
-            getSuppressionRules: (_projectId) =>
-              Promise.resolve((alarmSuppressionService as any).getRules?.() ?? []),
-          },
-          // ──────────── Batch F: device ops management (6 tools) ────────────
-          deviceOpsService: {
-            update: (id, dto, projectId) => deviceService.update(id, dto as any, projectId),
-            remove: (id, projectId) => deviceService.remove(id, projectId),
-            moveDevice: (id, targetGroupId, projectId) =>
-              deviceService.moveDevice(id, targetGroupId, projectId),
-            writeTagValue: (deviceId, tagId, value, projectId) =>
-              deviceDataService.updateLatestValue(tagId, deviceId, value, 'good', projectId),
-          },
-          deviceGroupService: {
-            getGroups: (projectId) => deviceService.findAllGroups(projectId),
-            getGroupTree: (projectId) => deviceService.getGroupTree(projectId),
-            createGroup: (projectId, dto) => deviceService.createGroup(projectId, dto as any),
-            updateGroup: (projectId, groupId, dto) =>
-              deviceService.updateGroup(projectId, groupId, dto as any),
-            deleteGroup: (projectId, groupId) => deviceService.removeGroup(projectId, groupId),
-          },
-          deviceDiagnosticService: {
-            ping: (deviceId, host, port) =>
-              (deviceDiagnosticService as any).ping(deviceId, host, port),
-            readTag: (deviceId, params) =>
-              (deviceDiagnosticService as any).readTag({ deviceId, ...params }),
-            writeTag: (deviceId, params) =>
-              (deviceDiagnosticService as any).writeTag({ deviceId, ...params }),
-            scanAddresses: (deviceId, params) =>
-              (deviceDiagnosticService as any).scanAddresses({ deviceId, ...params }),
-            runDiagnostic: (deviceId, action, params) =>
-              (deviceDiagnosticService as any).runDiagnostic({ id: deviceId, ...params }, action),
-          },
-          // ──────────── Batch G: user permission management (5 tools) ────────────
-          userService: {
-            findAll: (query) => userAdminService.listUsers(query as any),
-            adminCreateUser: (dto) => userService.createUser(dto as any),
-            adminUpdateUser: (id, dto) => userAdminService.updateUserRole(id, (dto as any).role),
-            toggleUserStatus: (id, isActive) => userAdminService.toggleUserStatus(id, isActive),
-            resetPassword: (id) => userAdminService.resetPassword(id),
-            deleteUser: (id) => userAdminService.deleteUser(id),
-            assignRole: (id, roleId) => userAdminService.updateUserRole(id, roleId as any),
-          },
-          roleService: {
-            findAll: () => roleService.findAll(),
-            findById: (id) => roleService.findById(id),
-            create: (dto) => roleService.create(dto as any),
-            update: (id, dto) => roleService.update(id, dto as any),
-            delete: (id) => roleService.delete(id),
-            getProjectAuths: (roleId) => (roleService as any).getPermissions(roleId),
-            setProjectAuths: (roleId, auths) =>
-              (roleService as any).setPermissions
-                ? (roleService as any).setPermissions(roleId, auths)
-                : Promise.reject(new Error('当前版本暂不支持设置项目权限')),
-            getDeviceAuths: (roleId, projectId) =>
-              (roleService as any).getDevicePermissions
-                ? (roleService as any).getDevicePermissions(roleId, projectId)
-                : Promise.resolve([]),
-            setDeviceAuths: (roleId, projectId, auths) =>
-              (roleService as any).setDevicePermissions
-                ? (roleService as any).setDevicePermissions(roleId, projectId, auths)
-                : Promise.reject(new Error('当前版本暂不支持设置设备权限')),
-          },
-          sessionService: {
-            getUserSessions: (userId) => sessionService.getUserSessions(userId),
-            forceLogout: (sessionId) => sessionService.forceLogout(sessionId),
-            logoutAllExcept: (userId, currentSessionId) =>
-              sessionService.logoutAllExcept(userId, currentSessionId),
-            getLoginHistory: (userId) => sessionService.getLoginHistory(userId),
-          },
-          operationLogService: {
-            query: (query) => operationLogService.query(query as any),
-            getStats: () => operationLogService.getStats(),
-            cleanupExpired: () => operationLogService.cleanupExpired(),
-          },
-          menuService: {
-            getMenu: (subsystem) => menuConfigService.getMenu(subsystem),
-            createMenuItem: (item, parentId) =>
-              menuConfigService.createMenuItem(item, parentId ?? null),
-            updateMenuItem: (id, item, parentId) =>
-              menuConfigService.updateMenuItem(id, item, parentId),
-            deleteMenuItem: (id) => menuConfigService.deleteMenuItem(id),
-            getMenuButtons: () => menuConfigService.getMenuButtons(),
-            updateMenuButtons: (buttons) => menuConfigService.updateMenuButtons(buttons),
-          },
-          // ──────────── Batch H: collector & service ops (7 tools) ────────────
-          pluginManagerService: {
-            listPlugins: (query) =>
-              (pluginManagerService as any).listPluginsWithRuntime(query as any),
-            activate: (protocol) => pluginManagerService.activate(protocol),
-            deactivate: (protocol) => pluginManagerService.deactivate(protocol),
-            getPluginStatus: (protocol) =>
-              (pluginManagerService as any).getPluginStatus
-                ? (pluginManagerService as any).getPluginStatus(protocol)
-                : (pluginManagerService as any).listPluginsWithRuntime({ protocol }),
-            healthCheck: () => pluginManagerService.healthCheck(),
-            hotReload: (protocol) => pluginManagerService.hotReload(protocol),
-            rollback: (protocol) => pluginManagerService.rollback(protocol),
-            getMonitorData: (protocol) => pluginManagerService.getMonitorData(protocol),
-            validateChannelConfig: (protocol, config) =>
-              pluginManagerService.validateChannelConfig(protocol, config),
-            getPluginConfig: (protocol) =>
-              (pluginManagerService as any).getPluginConfig
-                ? (pluginManagerService as any).getPluginConfig(protocol)
-                : Promise.resolve(null),
-            updatePluginConfig: (protocol, config) =>
-              pluginManagerService.updatePluginConfig(protocol, config as any),
-          },
-          pipelineDiagService: {
-            getMetricsSnapshot: () => pipelineMetricsService.getMetricsSnapshot(),
-            getStepTimingStats: () =>
-              (pipelineMetricsService as any).getStepTimingStats
-                ? (pipelineMetricsService as any).getStepTimingStats()
-                : (pipelineMetricsService as any).getTimingStats
-                  ? (pipelineMetricsService as any).getTimingStats()
-                  : {},
-            getTimingBreakdowns: (limit) =>
-              (pipelineMetricsService as any).getTimingBreakdowns
-                ? (pipelineMetricsService as any).getTimingBreakdowns(limit)
-                : (pipelineMetricsService as any).getBreakdowns
-                  ? (pipelineMetricsService as any).getBreakdowns(limit)
-                  : [],
-            getDiagnosticInfo: () =>
-              (pipelineMetricsService as any).getDiagnosticInfo
-                ? (pipelineMetricsService as any).getDiagnosticInfo()
-                : (pipelineMetricsService as any).getDiagnosticInfo
-                  ? (pipelineMetricsService as any).getDiagnosticInfo()
-                  : {},
-          },
-          offlineCacheService: {
-            getBufferStats: () => offlineCacheService.getBufferStats(),
-            flush: (maxBatch) => offlineCacheService.flush(maxBatch),
-            clear: () => offlineCacheService.clear(),
-          },
-          collectorDiagService: {
-            runFullDiagnosis: (deviceId) => collectorDiagnosticsService.runFullDiagnosis(deviceId),
-            checkTagReadability: (tagId) => collectorDiagnosticsService.checkTagReadability(tagId),
-            checkPluginHealth: (protocol) =>
-              collectorDiagnosticsService.checkPluginHealth(protocol),
-          },
-          baseServicesService: {
-            getAllStatus: () => baseServicesService.getAllStatus(),
-            getStatus: (name) => baseServicesService.getStatus(name),
-            start: (name) => baseServicesService.start(name),
-            stop: (name) => baseServicesService.stop(name),
-            restart: (name) => baseServicesService.restart(name),
-            getLogs: (name, limit) => baseServicesService.getLogs(name, limit),
-          },
-          influxAdminService: {
-            checkSetupStatus: () => (baseServicesService as any).checkInfluxSetupStatus(),
-            checkHealth: () => (baseServicesService as any).checkInfluxHealth(),
-            getConfig: () => (baseServicesService as any).getInfluxConfig(),
-            listBuckets: () => (baseServicesService as any).listInfluxBuckets(),
-            setup: (options) => (baseServicesService as any).setupInfluxDB(options),
-          },
-          systemConfigService: {
-            getAllWithMeta: () => systemConfigService.getAllWithMeta(),
-            get: (key) => systemConfigService.get(key),
-            setWithMeta: (key, value, options) =>
-              systemConfigService.setWithMeta(key, value, options as any),
-            getRestartRequired: () => systemConfigService.getRestartRequired(),
-            triggerRestart: (username) => systemRestartService.triggerRestart(username),
-            getRestartStatus: () => systemRestartService.getRestartStatus(),
-          },
-          // ──────────── Batch I: data governance & backup (5 tools) ────────────
-          dataExportService: {
-            exportCsv: (tagId, startTime, endTime) =>
-              (dataExportService as any).exportCsv?.(tagId, startTime, endTime) ??
-              (dataExportService as any).exportCSV({ tagId, startTime, endTime }),
-            exportJson: (tagId, startTime, endTime) =>
-              (dataExportService as any).exportJson?.(tagId, startTime, endTime) ??
-              Promise.reject(new Error('当前版本暂不支持 JSON 导出')),
-            exportBatchJson: (tagIds, startTime, endTime, projectId) =>
-              (dataExportService as any).exportBatchJson?.(tagIds, startTime, endTime, projectId) ??
-              Promise.reject(new Error('当前版本暂不支持批量 JSON 导出')),
-            exportToResult: (filters) => (dataExportService as any).exportToResult(filters),
-          },
-          databaseService: {
-            getAllDatabasesStatus: () => databaseService.getAllDatabasesStatus(),
-            checkSystemIntegrity: () => databaseService.checkSystemIntegrity(),
-            checkProjectIntegrity: (projectName) =>
-              databaseService.checkProjectIntegrity(projectName),
-            vacuumSystem: () => databaseService.vacuumSystem(),
-            vacuumProject: (projectName) => databaseService.vacuumProject(projectName),
-          },
-          backupService: {
-            listBackups: (dbType) => backupService.listBackups(dbType),
-            getBackupStats: () => backupService.getBackupStats(),
-            getBackupLogs: (query) => backupService.getBackupLogs(query as any),
-            createSystemBackup: (backupType, operator) =>
-              backupService.createSystemBackup(backupType, operator),
-            createProjectBackup: (projectName, backupType, operator) =>
-              backupService.createProjectBackup(projectName, backupType, operator),
-            deleteBackup: (filename) => backupService.deleteBackup(filename),
-            restoreBackup: (filename) => backupService.restoreBackup(filename),
-            restoreProjectBackup: (filename, projectName) =>
-              backupService.restoreProjectBackup(filename, projectName),
-            cleanupExpired: (dbType, days) => backupService.cleanupExpired(dbType, days),
-            getBackupConfig: () => backupService.getBackupConfig(),
-            saveBackupConfig: (config) => backupService.saveBackupConfig(config),
-          },
-        } as any);
-        orchestrator.injectBackendTools(tools);
-        Logger.log(
-          `P2-T01: Registered ${tools.length} backend MCP tools (data query / devices / alarms / knowledge base / health check / templates / device creation / dictionaries / external databases / project management / trends / diagnostics / reports / tags / scripts / alarm handling / device ops / user permissions / collector ops / data governance & backup)`,
-          'BackendTools',
-        );
-      },
-      inject: [
-        AgentOrchestratorService,
-        DeviceService,
-        AlarmService,
-        AlarmStatisticsService,
-        AlarmSuppressionService,
-        DataQueryService,
-        KnowledgeService,
-        HealthService,
-        DeviceTemplateService,
-        DictionaryLoaderService,
-        DbConnectionService,
-        ProjectService,
-        ReportService,
-        ScriptService,
-        DataTagService,
-        // Batches E-I: newly added services
-        UserAdminService,
-        UserService,
-        RoleService,
-        SessionService,
-        OperationLogService,
-        SystemMenuConfigService,
-        DeviceDiagnosticService,
-        DeviceDataService,
-        PluginManagerService,
-        PipelineMetricsService,
-        OfflineCacheService,
-        CollectorDiagnosticsService,
-        BaseServicesService,
-        SystemConfigService,
-        SystemRestartService,
-        DataExportService,
-        DatabaseService,
-        BackupService,
-      ],
-    },
         ]
       : []),
   ],

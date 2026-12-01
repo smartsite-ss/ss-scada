@@ -109,17 +109,20 @@ export class EventLogService implements OnModuleInit, OnModuleDestroy {
    * R6-1: schedule the first cleanup (5-minute delay), then every 24 hours
    */
   private scheduleInitialCleanup(): void {
-    this.cleanupTimer = setTimeout(async () => {
-      await this.cleanExpiredEvents();
-      // Then run once every 24 hours
-      this.cleanupTimer = setInterval(() => {
-        this.cleanExpiredEvents().catch((err) => {
-          this.logger.warn(`Scheduled event log cleanup failed: ${(err as Error).message}`);
-        });
-      }, EventLogService.CLEANUP_INTERVAL_MS);
-      // Do not prevent process exit
-      if (this.cleanupTimer.unref) this.cleanupTimer.unref();
-    }, 5 * 60 * 1000);
+    this.cleanupTimer = setTimeout(
+      async () => {
+        await this.cleanExpiredEvents();
+        // Then run once every 24 hours
+        this.cleanupTimer = setInterval(() => {
+          this.cleanExpiredEvents().catch((err) => {
+            this.logger.warn(`Scheduled event log cleanup failed: ${(err as Error).message}`);
+          });
+        }, EventLogService.CLEANUP_INTERVAL_MS);
+        // Do not prevent process exit
+        if (this.cleanupTimer.unref) this.cleanupTimer.unref();
+      },
+      5 * 60 * 1000,
+    );
     if (this.cleanupTimer.unref) this.cleanupTimer.unref();
   }
 
@@ -345,11 +348,7 @@ export class EventLogService implements OnModuleInit, OnModuleDestroy {
         }
       } catch (err) {
         if (logId) {
-          await this.recordSubscriberFailure(
-            logId,
-            subscriberName,
-            (err as Error).message,
-          );
+          await this.recordSubscriberFailure(logId, subscriberName, (err as Error).message);
         }
         throw err;
       }

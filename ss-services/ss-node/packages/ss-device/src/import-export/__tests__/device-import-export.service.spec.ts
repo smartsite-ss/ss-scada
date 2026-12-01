@@ -230,7 +230,10 @@ describe('DeviceImportExportService', () => {
 
     it('should pass the creator role through to device creation', async () => {
       (deviceService.findAll as jest.Mock).mockResolvedValueOnce({ data: [], pagination: {} });
-      (deviceService.create as jest.Mock).mockResolvedValue({ id: 'dev-role', deviceCode: 'role-dev' });
+      (deviceService.create as jest.Mock).mockResolvedValue({
+        id: 'dev-role',
+        deviceCode: 'role-dev',
+      });
 
       const csvContent = `deviceCode,deviceName,type,driver
 "role-dev","Role Device","modbus_tcp","modbus"`;

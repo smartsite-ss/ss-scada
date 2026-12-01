@@ -207,7 +207,6 @@ describe('AlarmReconciliationService', () => {
   let mockEventBus: any;
   let mockProjectDbService: any;
   let mockConfigService: any;
-  let conditionEvaluator: ConditionEvaluator;
 
   beforeEach(async () => {
     redisValueQueue = [];
@@ -264,7 +263,6 @@ describe('AlarmReconciliationService', () => {
     }).compile();
 
     service = module.get<AlarmReconciliationService>(AlarmReconciliationService);
-    conditionEvaluator = module.get<ConditionEvaluator>(ConditionEvaluator);
   });
 
   // ==================== onModuleInit / onModuleDestroy ====================

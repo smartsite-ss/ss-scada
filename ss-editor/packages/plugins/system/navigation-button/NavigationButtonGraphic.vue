@@ -4,7 +4,9 @@
     :style="buttonStyle"
     :disabled="disabled"
     @click="handleClick"
-  >{{ text }}</button>
+  >
+    {{ text }}
+  </button>
 </template>
 
 <script lang="ts">
@@ -17,12 +19,6 @@ const TYPE_STYLES: Record<string, { bg: string; color: string; border: string }>
   warning: { bg: 'var(--status-warning, #FFC107)', color: '#fff', border: 'var(--status-warning, #FFC107)' },
   danger: { bg: 'var(--status-error, #F44336)', color: '#fff', border: 'var(--status-error, #F44336)' },
   default: { bg: 'var(--surface, #FFFFFF)', color: 'var(--text, #333333)', border: 'var(--border, #CCCCCC)' },
-};
-
-const SIZE_STYLES: Record<string, { padding: string; fontSize: string; height: string }> = {
-  large: { padding: '0 20px', fontSize: '14px', height: '40px' },
-  default: { padding: '0 16px', fontSize: '13px', height: '32px' },
-  small: { padding: '0 12px', fontSize: '12px', height: '24px' },
 };
 
 export default defineComponent({
@@ -57,7 +53,6 @@ export default defineComponent({
 
     const buttonStyle = computed(() => {
       const typeStyle = TYPE_STYLES[props.type] || TYPE_STYLES.default;
-      const sizeStyle = SIZE_STYLES[props.size] || SIZE_STYLES.default;
 
       // Style class: user-custom value takes precedence, empty falls back to the type preset
       const bg = props.backgroundColor || typeStyle.bg;

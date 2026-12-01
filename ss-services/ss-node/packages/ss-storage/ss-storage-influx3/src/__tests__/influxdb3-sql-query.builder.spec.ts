@@ -47,14 +47,14 @@ describe('Influxdb3SqlQueryBuilder', () => {
     it('TC-IV3-QB-003: should filter by deviceIds with quoted identifier', () => {
       const sql = builder.buildQuery({ deviceIds: ['dev-1'] }, { name: 'ss-node-data' });
 
-      expect(sql).toContain("\"deviceId\" IN ('dev-1')");
+      expect(sql).toContain('"deviceId" IN (\'dev-1\')');
     });
 
     it('TC-IV3-QB-004: should filter by projectId for shared-database isolation', () => {
       // P0 test: v3 Core's 5-database limit → shared database + "projectId" tag filter
       const sql = builder.buildQuery({ projectId: 'proj-42' }, { name: 'ss-node-data' });
 
-      expect(sql).toContain("\"projectId\" = 'proj-42'");
+      expect(sql).toContain('"projectId" = \'proj-42\'');
     });
   });
 

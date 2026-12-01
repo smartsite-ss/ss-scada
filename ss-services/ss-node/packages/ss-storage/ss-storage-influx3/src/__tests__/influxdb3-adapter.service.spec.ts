@@ -166,14 +166,12 @@ describe('Influxdb3AdapterService', () => {
     const requestBody = JSON.parse(String(init.body));
     expect(requestBody.db).toBe('ss-node-data');
     expect(requestBody.q).toContain('SELECT *');
-    expect(requestBody.q).toContain("\"tagId\" IN ('tag-1')");
+    expect(requestBody.q).toContain('"tagId" IN (\'tag-1\')');
   });
 
   it('TC-IV3-AD-022: should route read to per-project database by projectId', async () => {
     // Per-project database: options.projectId → ss-node-data-proj-9 (fallback path, no databaseService)
-    fetchSpy.mockResolvedValue(
-      createResponse({ text: () => Promise.resolve(JSON.stringify([])) }),
-    );
+    fetchSpy.mockResolvedValue(createResponse({ text: () => Promise.resolve(JSON.stringify([])) }));
 
     await adapter.read({ tagIds: ['tag-1'], projectId: 'proj-9' });
 
@@ -182,7 +180,7 @@ describe('Influxdb3AdapterService', () => {
     const requestBody = JSON.parse(String(init.body));
     expect(requestBody.db).toBe('ss-node-data-proj-9');
     // The query conditions still keep the "projectId" filter (defense in depth)
-    expect(requestBody.q).toContain("\"projectId\" = 'proj-9'");
+    expect(requestBody.q).toContain('"projectId" = \'proj-9\'');
   });
 
   it('TC-IV3-AD-021: should throw with engine label on HTTP error', async () => {

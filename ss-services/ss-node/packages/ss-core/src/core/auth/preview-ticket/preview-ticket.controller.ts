@@ -46,7 +46,8 @@ export class PreviewTicketController {
   @ApiBearerAuth('JWT-auth')
   @ApiBody({ type: PreviewTicketIssueDto })
   @ApiOperation({
-    summary: '签发一次性预览票据（移动端 Bearer 会话 → 票据 + 完整壳 URL，供 H5 运行态壳兑换 Bearer 会话）',
+    summary:
+      '签发一次性预览票据（移动端 Bearer 会话 → 票据 + 完整壳 URL，供 H5 运行态壳兑换 Bearer 会话）',
   })
   async issuePreviewTicket(
     @Req() request: Request,
@@ -55,7 +56,10 @@ export class PreviewTicketController {
     const user = (request as Request & { user: { id: string } }).user;
     const previewTicket = this.previewTicketService.issuePreviewTicket(user.id);
     // Plan C: backend assembles the full shell URL by SCADA_SHELL_BASE_URL; when unset it is undefined and the frontend falls back to local assembly
-    const previewUrl = this.previewTicketService.buildPreviewUrl(previewTicket, previewTicketIssueDto);
+    const previewUrl = this.previewTicketService.buildPreviewUrl(
+      previewTicket,
+      previewTicketIssueDto,
+    );
     return { previewTicket, previewUrl };
   }
 
@@ -64,14 +68,19 @@ export class PreviewTicketController {
   @Public()
   @Throttle({ default: { ttl: 60000, limit: 20 } })
   @ApiBody({ type: PreviewTicketExchangeDto })
-  @ApiOperation({ summary: '兑换预览票据为 Bearer 会话（H5 运行态壳启动时调用，票据一次性消费，响应体返回 Token 对）' })
+  @ApiOperation({
+    summary:
+      '兑换预览票据为 Bearer 会话（H5 运行态壳启动时调用，票据一次性消费，响应体返回 Token 对）',
+  })
   async exchangePreviewTicket(
     @Body() previewTicketExchangeDto: PreviewTicketExchangeDto,
   ): Promise<{ accessToken: string; refreshToken: string }> {
     const tokenPair = await this.previewTicketService.consumePreviewTicket(
       previewTicketExchangeDto.previewTicket,
     );
-    this.logger.log('[PreviewTicket] Exchange complete | response returns a Bearer token pair (axios in the shell injects the Authorization header)');
+    this.logger.log(
+      '[PreviewTicket] Exchange complete | response returns a Bearer token pair (axios in the shell injects the Authorization header)',
+    );
     return tokenPair;
   }
 }

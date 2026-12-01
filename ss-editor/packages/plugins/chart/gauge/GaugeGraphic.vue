@@ -6,11 +6,15 @@
     <div
       v-if="result.state === 'empty'"
       class="gauge-hint"
-    >{{ $t('chartGauge.config.noData') }}</div>
+    >
+      {{ $t('chartGauge.config.noData') }}
+    </div>
     <div
       v-else-if="result.state === 'error'"
       class="gauge-hint gauge-hint--error"
-    >{{ result.error || $t('chartGauge.config.loadError') }}</div>
+    >
+      {{ result.error || $t('chartGauge.config.loadError') }}
+    </div>
     <VChart
       v-else
       class="gauge-canvas"

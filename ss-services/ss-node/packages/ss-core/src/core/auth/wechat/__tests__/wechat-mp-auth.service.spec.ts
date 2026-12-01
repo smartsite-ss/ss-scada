@@ -222,7 +222,9 @@ describe('WechatMpAuthService', () => {
     it('Wrong password → UnauthorizedException and no binding relation written', async () => {
       const passwordHash = await bcrypt.hash('correctPassword', 10);
       mockUserService.findByWechatMpOpenId.mockResolvedValue(null);
-      mockUserService.findByUsername.mockResolvedValue(buildBoundUser({ wechatMpOpenId: null, password: passwordHash }));
+      mockUserService.findByUsername.mockResolvedValue(
+        buildBoundUser({ wechatMpOpenId: null, password: passwordHash }),
+      );
 
       await expect(service.bind('mock-code', 'operator', 'wrongPassword')).rejects.toThrow(
         UnauthorizedException,

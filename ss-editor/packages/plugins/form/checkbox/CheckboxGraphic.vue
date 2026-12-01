@@ -1,5 +1,8 @@
 <template>
-  <label class="checkbox-graphic" :style="rootStyle">
+  <label
+    class="checkbox-graphic"
+    :style="rootStyle"
+  >
     <input
       ref="inputEl"
       type="checkbox"
@@ -8,7 +11,7 @@
       :checked="innerChecked"
       :disabled="disabled"
       @change="onToggle"
-    />
+    >
     <span
       v-if="label"
       class="checkbox-graphic-label"

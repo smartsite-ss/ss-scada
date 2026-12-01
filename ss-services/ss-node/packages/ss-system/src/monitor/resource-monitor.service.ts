@@ -5,7 +5,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import * as os from 'os';
 import * as fs from 'fs';
-import * as path from 'path';
 import { EventBusService, PathResolverService } from '@ss-node/ss-core';
 
 export interface ResourceSnapshot {

@@ -2,15 +2,35 @@
   <div class="widget-template-panel">
     <!-- Toolbar: category filter + save selection as template -->
     <div class="wtp-toolbar">
-      <select v-model="category" class="wtp-select" @change="onCategoryChange">
-        <option value="all">{{ $t('widgetTemplate.category.all') }}</option>
-        <option value="chart">{{ $t('widgetTemplate.category.chart') }}</option>
-        <option value="device">{{ $t('widgetTemplate.category.device') }}</option>
-        <option value="alarm">{{ $t('widgetTemplate.category.alarm') }}</option>
-        <option value="control">{{ $t('widgetTemplate.category.control') }}</option>
-        <option value="gauge">{{ $t('widgetTemplate.category.gauge') }}</option>
-        <option value="media">{{ $t('widgetTemplate.category.media') }}</option>
-        <option value="custom">{{ $t('widgetTemplate.category.custom') }}</option>
+      <select
+        v-model="category"
+        class="wtp-select"
+        @change="onCategoryChange"
+      >
+        <option value="all">
+          {{ $t('widgetTemplate.category.all') }}
+        </option>
+        <option value="chart">
+          {{ $t('widgetTemplate.category.chart') }}
+        </option>
+        <option value="device">
+          {{ $t('widgetTemplate.category.device') }}
+        </option>
+        <option value="alarm">
+          {{ $t('widgetTemplate.category.alarm') }}
+        </option>
+        <option value="control">
+          {{ $t('widgetTemplate.category.control') }}
+        </option>
+        <option value="gauge">
+          {{ $t('widgetTemplate.category.gauge') }}
+        </option>
+        <option value="media">
+          {{ $t('widgetTemplate.category.media') }}
+        </option>
+        <option value="custom">
+          {{ $t('widgetTemplate.category.custom') }}
+        </option>
       </select>
       <button
         class="wtp-btn"
@@ -23,7 +43,10 @@
 
     <!-- List -->
     <div class="wtp-list">
-      <div v-if="isLoading" class="wtp-loading">
+      <div
+        v-if="isLoading"
+        class="wtp-loading"
+      >
         {{ $t('widgetTemplate.gallery.title') }}
       </div>
       <div
@@ -36,79 +59,168 @@
         @dblclick="instantiate(tpl)"
       >
         <div class="wtp-thumb">
-          <img v-if="tpl.thumbnail" :src="tpl.thumbnail" :alt="tpl.name" />
-          <span v-else class="wtp-thumb-placeholder">◳</span>
+          <img
+            v-if="tpl.thumbnail"
+            :src="tpl.thumbnail"
+            :alt="tpl.name"
+          >
+          <span
+            v-else
+            class="wtp-thumb-placeholder"
+          >◳</span>
         </div>
         <div class="wtp-meta">
-          <div class="wtp-name">{{ tpl.name }}</div>
+          <div class="wtp-name">
+            {{ tpl.name }}
+          </div>
           <div class="wtp-sub">
-            <span class="wtp-badge" :class="`src-${tpl.source}`">{{ tpl.source }}</span>
-            <span v-if="tpl.hasVariables" class="wtp-badge var">
+            <span
+              class="wtp-badge"
+              :class="`src-${tpl.source}`"
+            >{{ tpl.source }}</span>
+            <span
+              v-if="tpl.hasVariables"
+              class="wtp-badge var"
+            >
               {{ $t('templateVariable.title') }} ×{{ tpl.variableCount }}
             </span>
           </div>
         </div>
         <div class="wtp-actions">
-          <button class="wtp-icon" :title="$t('widgetTemplate.instanceDialog.confirm')" @click.stop="instantiate(tpl)">＋</button>
+          <button
+            class="wtp-icon"
+            :title="$t('widgetTemplate.instanceDialog.confirm')"
+            @click.stop="instantiate(tpl)"
+          >
+            ＋
+          </button>
           <button
             v-if="tpl.source === 'user'"
             class="wtp-icon danger"
             :title="$t('widgetTemplate.gallery.delete')"
             @click.stop="removeTemplate(tpl)"
-          >🗑</button>
+          >
+            🗑
+          </button>
         </div>
       </div>
-      <div v-if="!isLoading && templates.length === 0" class="wtp-empty">
+      <div
+        v-if="!isLoading && templates.length === 0"
+        class="wtp-empty"
+      >
         {{ $t('widgetTemplate.gallery.noTemplates') }}
       </div>
     </div>
 
     <!-- Save-as-component-template dialog -->
-    <div v-if="showSaveDialog" class="wtp-modal-mask" @click.self="showSaveDialog = false">
+    <div
+      v-if="showSaveDialog"
+      class="wtp-modal-mask"
+      @click.self="showSaveDialog = false"
+    >
       <div class="wtp-modal">
         <h3>{{ $t('widgetTemplate.saveDialog.title') }}</h3>
         <label>{{ $t('widgetTemplate.saveDialog.name') }}</label>
-        <input v-model="saveForm.name" class="wtp-input" :placeholder="$t('widgetTemplate.saveDialog.namePlaceholder')" />
+        <input
+          v-model="saveForm.name"
+          class="wtp-input"
+          :placeholder="$t('widgetTemplate.saveDialog.namePlaceholder')"
+        >
         <label>{{ $t('widgetTemplate.saveDialog.category') }}</label>
-        <select v-model="saveForm.category" class="wtp-input">
-          <option value="chart">{{ $t('widgetTemplate.category.chart') }}</option>
-          <option value="device">{{ $t('widgetTemplate.category.device') }}</option>
-          <option value="alarm">{{ $t('widgetTemplate.category.alarm') }}</option>
-          <option value="control">{{ $t('widgetTemplate.category.control') }}</option>
-          <option value="gauge">{{ $t('widgetTemplate.category.gauge') }}</option>
-          <option value="media">{{ $t('widgetTemplate.category.media') }}</option>
-          <option value="custom">{{ $t('widgetTemplate.category.custom') }}</option>
+        <select
+          v-model="saveForm.category"
+          class="wtp-input"
+        >
+          <option value="chart">
+            {{ $t('widgetTemplate.category.chart') }}
+          </option>
+          <option value="device">
+            {{ $t('widgetTemplate.category.device') }}
+          </option>
+          <option value="alarm">
+            {{ $t('widgetTemplate.category.alarm') }}
+          </option>
+          <option value="control">
+            {{ $t('widgetTemplate.category.control') }}
+          </option>
+          <option value="gauge">
+            {{ $t('widgetTemplate.category.gauge') }}
+          </option>
+          <option value="media">
+            {{ $t('widgetTemplate.category.media') }}
+          </option>
+          <option value="custom">
+            {{ $t('widgetTemplate.category.custom') }}
+          </option>
         </select>
         <label>{{ $t('widgetTemplate.saveDialog.description') }}</label>
-        <input v-model="saveForm.description" class="wtp-input" :placeholder="$t('widgetTemplate.saveDialog.descriptionPlaceholder')" />
+        <input
+          v-model="saveForm.description"
+          class="wtp-input"
+          :placeholder="$t('widgetTemplate.saveDialog.descriptionPlaceholder')"
+        >
         <label style="margin-top:8px">{{ $t('widgetTemplate.saveDialog.extractVariables') }}</label>
         <TemplateVariableEditor v-model="saveForm.variables" />
         <div class="wtp-modal-actions">
-          <button class="wtp-btn" @click="showSaveDialog = false">{{ $t('widgetTemplate.saveDialog.cancel') }}</button>
-          <button class="wtp-btn primary" :disabled="!saveForm.name" @click="confirmSave">{{ $t('widgetTemplate.instanceDialog.confirm') }}</button>
+          <button
+            class="wtp-btn"
+            @click="showSaveDialog = false"
+          >
+            {{ $t('widgetTemplate.saveDialog.cancel') }}
+          </button>
+          <button
+            class="wtp-btn primary"
+            :disabled="!saveForm.name"
+            @click="confirmSave"
+          >
+            {{ $t('widgetTemplate.instanceDialog.confirm') }}
+          </button>
         </div>
       </div>
     </div>
 
     <!-- Instance variable assignment dialog -->
-    <div v-if="showInstanceDialog" class="wtp-modal-mask" @click.self="showInstanceDialog = false">
+    <div
+      v-if="showInstanceDialog"
+      class="wtp-modal-mask"
+      @click.self="showInstanceDialog = false"
+    >
       <div class="wtp-modal">
         <h3>{{ $t('widgetTemplate.instanceDialog.title') }}</h3>
-        <p class="wtp-instance-name">{{ instanceFull?.name }}</p>
+        <p class="wtp-instance-name">
+          {{ instanceFull?.name }}
+        </p>
         <template v-if="instanceVars.length">
           <label>{{ $t('widgetTemplate.instanceDialog.variables') }}</label>
-          <div v-for="v in instanceVars" :key="v.key" class="wtp-var-row">
-            <span class="wtp-var-label" :title="v.key">{{ v.label || v.key }}</span>
+          <div
+            v-for="v in instanceVars"
+            :key="v.key"
+            class="wtp-var-row"
+          >
+            <span
+              class="wtp-var-label"
+              :title="v.key"
+            >{{ v.label || v.key }}</span>
             <input
               v-model="instanceValues[v.key]"
               class="wtp-input"
               :placeholder="v.key"
-            />
+            >
           </div>
         </template>
         <div class="wtp-modal-actions">
-          <button class="wtp-btn" @click="showInstanceDialog = false">{{ $t('widgetTemplate.saveDialog.cancel') }}</button>
-          <button class="wtp-btn primary" @click="confirmInstantiate">{{ $t('widgetTemplate.instanceDialog.confirm') }}</button>
+          <button
+            class="wtp-btn"
+            @click="showInstanceDialog = false"
+          >
+            {{ $t('widgetTemplate.saveDialog.cancel') }}
+          </button>
+          <button
+            class="wtp-btn primary"
+            @click="confirmInstantiate"
+          >
+            {{ $t('widgetTemplate.instanceDialog.confirm') }}
+          </button>
         </div>
       </div>
     </div>

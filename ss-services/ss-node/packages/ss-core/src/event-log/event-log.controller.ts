@@ -34,13 +34,21 @@ export class EventLogController {
   @ApiOperation({ summary: '查询事件日志（分页，支持多维筛选）' })
   @ApiQuery({ name: 'projectId', required: false, description: '项目 ID' })
   @ApiQuery({ name: 'eventType', required: false, description: '事件类型（如 device.created）' })
-  @ApiQuery({ name: 'status', required: false, description: '事件状态（emitted/processing/processed/partial/failed）' })
+  @ApiQuery({
+    name: 'status',
+    required: false,
+    description: '事件状态（emitted/processing/processed/partial/failed）',
+  })
   @ApiQuery({ name: 'emittedBy', required: false, description: '操作者（用户 ID / 系统服务名）' })
   @ApiQuery({ name: 'startTime', required: false, description: '起始时间（ISO 8601）' })
   @ApiQuery({ name: 'endTime', required: false, description: '结束时间（ISO 8601）' })
   @ApiQuery({ name: 'page', required: false, description: '页码（默认 1）' })
   @ApiQuery({ name: 'pageSize', required: false, description: '每页条数（默认 20，最大 100）' })
-  @ApiQuery({ name: 'hasSubscribers', required: false, description: '仅看有订阅者追踪记录的事件（true/false）' })
+  @ApiQuery({
+    name: 'hasSubscribers',
+    required: false,
+    description: '仅看有订阅者追踪记录的事件（true/false）',
+  })
   async findByFilter(@Query() query: EventLogQueryDto) {
     const filter: Parameters<EventLogService['findByFilter']>[0] = {
       projectId: query.projectId,

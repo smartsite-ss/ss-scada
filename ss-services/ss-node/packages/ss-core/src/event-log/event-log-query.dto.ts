@@ -88,7 +88,9 @@ export class EventLogQueryDto {
   @IsOptional()
   pageSize?: number = 20;
 
-  @ApiPropertyOptional({ description: '仅看有订阅者追踪记录的事件（true=有追踪，false=无追踪，不传=全部）' })
+  @ApiPropertyOptional({
+    description: '仅看有订阅者追踪记录的事件（true=有追踪，false=无追踪，不传=全部）',
+  })
   @Transform(({ value }) => {
     if (value === undefined || value === null) return undefined;
     if (typeof value === 'boolean') return value;

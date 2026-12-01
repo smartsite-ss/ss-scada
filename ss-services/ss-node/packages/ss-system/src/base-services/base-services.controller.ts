@@ -2,7 +2,19 @@
 // https://smartsite.top/
 // Contact: zkxxa@qq.com, zcwebms@gmail.com
 
-import { Controller, Get, Post, Put, Delete, Param, Body, Query, UseGuards, Res, StreamableFile } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Put,
+  Delete,
+  Param,
+  Body,
+  Query,
+  UseGuards,
+  Res,
+  StreamableFile,
+} from '@nestjs/common';
 import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { BaseServicesService } from './base-services.service';
 import { CreateBaseServiceDto, UpdateBaseServiceDto } from './base-service.dto';

@@ -338,7 +338,7 @@ describe('KnowledgeService', () => {
       );
     });
 
-    it('Should read the specified product\'s articles and parse frontmatter', async () => {
+    it("Should read the specified product's articles and parse frontmatter", async () => {
       const article = await service.getArticle('03-device/getting-started', 'ss-data', 'zh-CN');
       expect(article.id).toBe('03-device/getting-started');
       expect(article.title).toBe('快速入门');
@@ -448,7 +448,7 @@ describe('KnowledgeService', () => {
       );
     });
 
-    it('Should exactly match the ss-data product\'s route', async () => {
+    it("Should exactly match the ss-data product's route", async () => {
       const result = await service.matchRoute('/system/devices', 'ss-data', 'zh-CN');
       expect(result).not.toBeNull();
       expect(result?.knowledgePath).toBe('03-device');

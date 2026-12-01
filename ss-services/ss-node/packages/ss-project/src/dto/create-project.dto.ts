@@ -91,7 +91,8 @@ export class CreateProjectDto {
   image?: string;
 
   @ApiPropertyOptional({
-    description: '项目启用状态（true=启用，false=停用）。不传默认 false（停用），启用后才开始数据采集',
+    description:
+      '项目启用状态（true=启用，false=停用）。不传默认 false（停用），启用后才开始数据采集',
     example: false,
   })
   @IsBoolean()

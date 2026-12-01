@@ -360,15 +360,17 @@ describe('DataTagController', () => {
         warnings: [],
       });
 
-      const body = { tags: [], deviceId: 'device-001', options: { overwrite: true, skipErrors: false } };
+      const body = {
+        tags: [],
+        deviceId: 'device-001',
+        options: { overwrite: true, skipErrors: false },
+      };
       await controller.importTags('project-001', body as any);
 
-      expect(mockImportService.importJson).toHaveBeenCalledWith(
-        [],
-        'device-001',
-        'project-001',
-        { overwrite: true, skipErrors: false },
-      );
+      expect(mockImportService.importJson).toHaveBeenCalledWith([], 'device-001', 'project-001', {
+        overwrite: true,
+        skipErrors: false,
+      });
     });
   });
 
@@ -408,17 +410,28 @@ describe('DataTagController', () => {
 
       expect(result).toEqual(paginatedResult);
       expect(mockTagService.searchTags).toHaveBeenCalledWith(
-        'project-001', undefined, undefined, 1, 20,
+        'project-001',
+        undefined,
+        undefined,
+        1,
+        20,
       );
     });
 
     it('TC-DTC-S02: should use default limit 20 when not provided', async () => {
-      mockTagService.searchTags.mockResolvedValue({ data: [], pagination: { total: 0, page: 1, pageSize: 20, totalPages: 0 } });
+      mockTagService.searchTags.mockResolvedValue({
+        data: [],
+        pagination: { total: 0, page: 1, pageSize: 20, totalPages: 0 },
+      });
 
       await controller.searchTags('project-001');
 
       expect(mockTagService.searchTags).toHaveBeenCalledWith(
-        'project-001', undefined, undefined, 1, 20,
+        'project-001',
+        undefined,
+        undefined,
+        1,
+        20,
       );
     });
 
@@ -428,14 +441,16 @@ describe('DataTagController', () => {
         pagination: { total: 1, page: 1, pageSize: 50, totalPages: 1 },
       });
 
-      const result = await controller.searchTags(
-        'project-001', undefined, undefined, '1', '50',
-      );
+      const result = await controller.searchTags('project-001', undefined, undefined, '1', '50');
 
       expect(result.data).toHaveLength(1);
       expect(result.pagination.pageSize).toBe(50);
       expect(mockTagService.searchTags).toHaveBeenCalledWith(
-        'project-001', undefined, undefined, 1, 50,
+        'project-001',
+        undefined,
+        undefined,
+        1,
+        50,
       );
     });
 
@@ -461,7 +476,11 @@ describe('DataTagController', () => {
 
       expect(result.pagination.total).toBe(1);
       expect(mockTagService.searchTags).toHaveBeenCalledWith(
-        'project-001', 'pressure', 'float32', 1, 20,
+        'project-001',
+        'pressure',
+        'float32',
+        1,
+        20,
       );
     });
   });

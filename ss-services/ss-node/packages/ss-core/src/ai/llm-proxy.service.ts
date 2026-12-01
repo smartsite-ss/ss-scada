@@ -239,7 +239,9 @@ export class LLMProxyService implements OnModuleInit, OnModuleDestroy {
         return response;
       } catch (err) {
         lastErr = err;
-        this.logger.warn(`Provider ${pid} generation failed: ${(err as Error).message}, falling back`);
+        this.logger.warn(
+          `Provider ${pid} generation failed: ${(err as Error).message}, falling back`,
+        );
       }
     }
     throw new Error(
@@ -309,7 +311,9 @@ export class LLMProxyService implements OnModuleInit, OnModuleDestroy {
         return;
       } catch (err) {
         lastErr = err;
-        this.logger.warn(`Provider ${pid} streaming failed: ${(err as Error).message}, falling back`);
+        this.logger.warn(
+          `Provider ${pid} streaming failed: ${(err as Error).message}, falling back`,
+        );
       }
     }
     throw new Error(

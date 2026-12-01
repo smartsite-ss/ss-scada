@@ -1,7 +1,9 @@
 <template>
   <div class="tag-binding-editor">
     <div class="bind-section">
-      <div class="section-title">{{ labels?.title ?? $t('tagBinding.title') }}</div>
+      <div class="section-title">
+        {{ labels?.title ?? $t('tagBinding.title') }}
+      </div>
 
       <!-- flat: single-variable flattened fields -->
       <div
@@ -50,7 +52,9 @@
             class="bind-remove"
             :title="labels?.remove ?? $t('tagBinding.removeVariable')"
             @click="emit('remove', index)"
-          >×</button>
+          >
+            ×
+          </button>
         </div>
         <button
           type="button"

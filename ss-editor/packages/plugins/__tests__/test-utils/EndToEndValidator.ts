@@ -75,9 +75,9 @@ export class EndToEndValidator<T extends BasePlugin<any>> {
     if (!this.schema.fields || this.schema.fields.length === 0) errs.push('schema.fields is empty\r');
     for (const f of this.schema.fields) {
       if (!f.name) errs.push('Exists an unnamed field\r');
-      if (!f.type) errs.push(`${f.name: type is missing);
+      if (!f.type) errs.push(`${f.name}: type is missing`);
       if (f.type === 'select' && (!f.options || f.options.length === 0)) {
-        errs.push(`${f.name: select options is empty);
+        errs.push(`${f.name}: select options is empty`);
       }
     }
     return errs;

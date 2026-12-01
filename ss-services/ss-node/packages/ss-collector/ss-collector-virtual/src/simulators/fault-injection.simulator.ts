@@ -90,7 +90,7 @@ export class FaultInjectionSimulator implements VariableSimulator {
   }
 
   /** Slow rise: simulates sensor drift */
-  private generateSlowRise(elapsedSec: number): number {
+  private generateSlowRise(_elapsedSec: number): number {
     const riseRate = this.params.riseRatePerSec ?? 0.1;
     const noiseLevel = this.params.noiseLevel ?? 0.05;
     this.currentValue += riseRate + (Math.random() - 0.5) * noiseLevel;

@@ -47,7 +47,13 @@ describe('UpgradeService', () => {
         UpgradeService,
         { provide: DataSource, useValue: mockDataSource },
         { provide: BackupService, useValue: mockBackupService },
-        { provide: PathResolverService, useValue: { resolve: jest.fn((p: string) => p), getProjectRoot: jest.fn().mockReturnValue('/fake/project-root') } },
+        {
+          provide: PathResolverService,
+          useValue: {
+            resolve: jest.fn((p: string) => p),
+            getProjectRoot: jest.fn().mockReturnValue('/fake/project-root'),
+          },
+        },
       ],
     }).compile();
 

@@ -46,7 +46,12 @@ function makeFetchMock(existingBuckets: string[], failure?: { status: number }) 
   return jest.fn(async (url: string, init?: any) => {
     const method = (init?.method || 'GET').toUpperCase();
     if (failure) {
-      return { ok: false, status: failure.status, json: async () => ({}), text: async () => 'boom' };
+      return {
+        ok: false,
+        status: failure.status,
+        json: async () => ({}),
+        text: async () => 'boom',
+      };
     }
     if (url.includes('/api/v2/buckets?')) {
       const name = new URL(url).searchParams.get('name') || '';
@@ -207,10 +212,7 @@ describe('InfluxBucketService startup provisioning', () => {
 
     handler!({ name: 'influxdb', reason: 'start' });
     await flushMicrotasks();
-    expect(createdBucketNames(fetchMock)).toEqual([
-      'ss_node_data_proj-a',
-      'ss_node_data_proj-b',
-    ]);
+    expect(createdBucketNames(fetchMock)).toEqual(['ss_node_data_proj-a', 'ss_node_data_proj-b']);
 
     service.onModuleDestroy();
   });

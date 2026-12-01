@@ -236,7 +236,7 @@ describe('Template reference — simulating the full handleTemplateCreate code f
     p1.templateId = 'tpl-a';
     p1.templateMode = 'reference';
 
-    const p2 = pageStore.addPage('页面2');
+    pageStore.addPage('页面2');
     // page2 has no templateId
 
     expect(pageStore.pages[0].toJSON().templateId).toBe('tpl-a');

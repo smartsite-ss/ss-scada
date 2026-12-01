@@ -171,7 +171,13 @@ function sanitizeBackgroundImage(bg: string | undefined): string | undefined {
 
 /** Decide whether it is a relative resource file name (e.g. bg.png, preview.png) */
 function isRelativePath(path: string): boolean {
-  return !path.startsWith('/') && !path.startsWith('http://') && !path.startsWith('https://') && !path.startsWith('data:') && !path.startsWith('blob:');
+  return (
+    !path.startsWith('/') &&
+    !path.startsWith('http://') &&
+    !path.startsWith('https://') &&
+    !path.startsWith('data:') &&
+    !path.startsWith('blob:')
+  );
 }
 
 @Injectable()

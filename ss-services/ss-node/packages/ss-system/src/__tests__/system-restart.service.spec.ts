@@ -67,7 +67,7 @@ describe('SystemRestartService', () => {
 
     // Mock process.exit to prevent the test process from exiting
     originalProcessExit = process.exit;
-    (process as any).exit = jest.fn((code?: number) => undefined as never);
+    (process as any).exit = jest.fn((_code?: number) => undefined as never);
 
     // Clean up marker files
     markerPath = path.join(tempDir, '.restart-marker.json');
@@ -78,7 +78,13 @@ describe('SystemRestartService', () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         SystemRestartService,
-        { provide: PathResolverService, useValue: { resolve: jest.fn((p: string) => p), getProjectRoot: jest.fn().mockReturnValue('/fake/project-root') } },
+        {
+          provide: PathResolverService,
+          useValue: {
+            resolve: jest.fn((p: string) => p),
+            getProjectRoot: jest.fn().mockReturnValue('/fake/project-root'),
+          },
+        },
       ],
     }).compile();
 

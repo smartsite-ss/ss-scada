@@ -33,7 +33,11 @@ export class AuditLogController {
   @Get()
   @ApiOperation({ summary: '查询安全审计日志（分页，支持多维筛选）' })
   @ApiQuery({ name: 'date', required: false, description: '日期（YYYY-MM-DD，默认今天）' })
-  @ApiQuery({ name: 'startTime', required: false, description: '开始时间（YYYY-MM-DD，与 date 互斥）' })
+  @ApiQuery({
+    name: 'startTime',
+    required: false,
+    description: '开始时间（YYYY-MM-DD，与 date 互斥）',
+  })
   @ApiQuery({ name: 'endTime', required: false, description: '结束时间（YYYY-MM-DD）' })
   @ApiQuery({ name: 'type', required: false, description: '事件类型（如 auth.login.success）' })
   @ApiQuery({ name: 'severity', required: false, description: '严重级别（info/warning/critical）' })

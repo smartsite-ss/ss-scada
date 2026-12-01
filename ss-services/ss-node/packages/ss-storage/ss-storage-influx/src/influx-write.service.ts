@@ -185,10 +185,7 @@ export class InfluxWriteService implements OnModuleInit, OnModuleDestroy {
       this._backendUnreachable = true;
       this._consecutiveFailures += 1;
       // Exponential backoff: 1s, 2s, 4s, 8s, ... capped at 60s
-      const backoffMs = Math.min(
-        1000 * Math.pow(2, this._consecutiveFailures - 1),
-        60_000,
-      );
+      const backoffMs = Math.min(1000 * Math.pow(2, this._consecutiveFailures - 1), 60_000);
       this._nextRetryTime = Date.now() + backoffMs;
       this._silencedErrorCount += points.length;
 

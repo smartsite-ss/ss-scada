@@ -37,9 +37,7 @@ jest.mock('@ss-node/ss-core', () => {
   };
 });
 
-function createMockWidgetTemplate(
-  overrides: Partial<WidgetTemplateData> = {},
-): WidgetTemplateData {
+function createMockWidgetTemplate(overrides: Partial<WidgetTemplateData> = {}): WidgetTemplateData {
   const variables: WidgetTemplateVariable[] = [
     { key: 'title', label: '标题', type: 'text', defaultValue: '储罐' },
     { key: 'level', label: '水位', type: 'number', defaultValue: 50 },
@@ -82,15 +80,10 @@ describe('WidgetTemplateService', () => {
     );
 
     mockConfigService = {
-      get: jest.fn((key: string) =>
-        key === 'WIDGET_TEMPLATES_DIR' ? systemDir : projectDir,
-      ),
+      get: jest.fn((key: string) => (key === 'WIDGET_TEMPLATES_DIR' ? systemDir : projectDir)),
     } as unknown as ConfigService;
 
-    service = new WidgetTemplateService(
-      mockConfigService,
-      new PathResolverService() as any,
-    );
+    service = new WidgetTemplateService(mockConfigService, new PathResolverService() as any);
     service.onModuleInit();
   });
 
@@ -118,7 +111,9 @@ describe('WidgetTemplateService', () => {
       expect(res.success).toBe(true);
       expect(res.data.id).toBe(tpl.id);
       expect(fs.existsSync(path.join(systemDir, 'widget-templates', `${tpl.id}.json`))).toBe(true);
-      expect(fs.existsSync(path.join(systemDir, 'widget-templates', `${tpl.id}_meta.json`))).toBe(true);
+      expect(fs.existsSync(path.join(systemDir, 'widget-templates', `${tpl.id}_meta.json`))).toBe(
+        true,
+      );
     });
 
     it('Missing name should throw', () => {

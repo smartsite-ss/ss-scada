@@ -678,7 +678,13 @@ describe('DeviceTemplateService', () => {
         'template-001',
         makeUpdateDto({
           variables: [
-            { order: 1, name: 'temperature', address: '40001', dataType: 'float32', direction: 'read-write' },
+            {
+              order: 1,
+              name: 'temperature',
+              address: '40001',
+              dataType: 'float32',
+              direction: 'read-write',
+            },
           ],
         }),
       );
@@ -732,7 +738,13 @@ describe('DeviceTemplateService', () => {
         id: 'template-001',
         status: 'draft',
         variables: [
-          { order: 1, name: 'temperature', address: '40001', dataType: 'float32', direction: 'read' },
+          {
+            order: 1,
+            name: 'temperature',
+            address: '40001',
+            dataType: 'float32',
+            direction: 'read',
+          },
         ] as any,
       });
       mockTemplateLoader.getTemplate.mockReturnValue(template);
@@ -741,7 +753,13 @@ describe('DeviceTemplateService', () => {
         'template-001',
         makeUpdateDto({
           variables: [
-            { order: 1, name: 'temperature', address: '40001', dataType: 'float32', direction: 'read-write' },
+            {
+              order: 1,
+              name: 'temperature',
+              address: '40001',
+              dataType: 'float32',
+              direction: 'read-write',
+            },
           ],
         }),
       );
@@ -801,18 +819,14 @@ describe('DeviceTemplateService', () => {
       const template = makeLoadedTemplate({
         id: 'template-001',
         status: 'draft',
-        variables: [
-          { order: 1, name: 'temp', address: '40001', dataType: 'float32' },
-        ] as any,
+        variables: [{ order: 1, name: 'temp', address: '40001', dataType: 'float32' }] as any,
       });
       mockTemplateLoader.getTemplate.mockReturnValue(template);
 
       const result = await service.update(
         'template-001',
         makeUpdateDto({
-          variables: [
-            { order: 1, name: 'temp', address: '40001', dataType: 'int16' },
-          ],
+          variables: [{ order: 1, name: 'temp', address: '40001', dataType: 'int16' }],
         }),
       );
 
@@ -846,7 +860,14 @@ describe('DeviceTemplateService', () => {
         id: 'template-001',
         status: 'draft',
         variables: [
-          { order: 1, name: 'temp', address: '40001', dataType: 'float32', unit: '°C', description: '温度' },
+          {
+            order: 1,
+            name: 'temp',
+            address: '40001',
+            dataType: 'float32',
+            unit: '°C',
+            description: '温度',
+          },
         ] as any,
       });
       mockTemplateLoader.getTemplate.mockReturnValue(template);
@@ -855,7 +876,14 @@ describe('DeviceTemplateService', () => {
         'template-001',
         makeUpdateDto({
           variables: [
-            { order: 1, name: 'temp', address: '40001', dataType: 'float32', unit: '°F', description: '华氏温度' },
+            {
+              order: 1,
+              name: 'temp',
+              address: '40001',
+              dataType: 'float32',
+              unit: '°F',
+              description: '华氏温度',
+            },
           ],
         }),
       );
@@ -879,8 +907,13 @@ describe('DeviceTemplateService', () => {
         makeUpdateDto({
           variables: [
             {
-              order: 1, name: 'temp', address: '40001', dataType: 'float32',
-              alarmEnabled: true, alarmHigh: 100, alarmLow: 0,
+              order: 1,
+              name: 'temp',
+              address: '40001',
+              dataType: 'float32',
+              alarmEnabled: true,
+              alarmHigh: 100,
+              alarmLow: 0,
             },
           ],
         }),
@@ -896,8 +929,22 @@ describe('DeviceTemplateService', () => {
         id: 'template-001',
         status: 'draft',
         variables: [
-          { order: 1, name: 'temp', address: '40001', dataType: 'float32', direction: 'read', enabled: true },
-          { order: 2, name: 'valve', address: '00001', dataType: 'boolean', direction: 'read', enabled: true },
+          {
+            order: 1,
+            name: 'temp',
+            address: '40001',
+            dataType: 'float32',
+            direction: 'read',
+            enabled: true,
+          },
+          {
+            order: 2,
+            name: 'valve',
+            address: '00001',
+            dataType: 'boolean',
+            direction: 'read',
+            enabled: true,
+          },
         ] as any,
       });
       mockTemplateLoader.getTemplate.mockReturnValue(template);
@@ -906,8 +953,23 @@ describe('DeviceTemplateService', () => {
         'template-001',
         makeUpdateDto({
           variables: [
-            { order: 1, name: 'temp', address: '40001', dataType: 'float32', direction: 'read-write', enabled: true, scanRate: 2000 },
-            { order: 2, name: 'valve', address: '00001', dataType: 'boolean', direction: 'write', enabled: false },
+            {
+              order: 1,
+              name: 'temp',
+              address: '40001',
+              dataType: 'float32',
+              direction: 'read-write',
+              enabled: true,
+              scanRate: 2000,
+            },
+            {
+              order: 2,
+              name: 'valve',
+              address: '00001',
+              dataType: 'boolean',
+              direction: 'write',
+              enabled: false,
+            },
           ],
         }),
       );
@@ -940,10 +1002,7 @@ describe('DeviceTemplateService', () => {
       });
       mockTemplateLoader.getTemplate.mockReturnValue(template);
 
-      const result = await service.update(
-        'template-001',
-        makeUpdateDto({ industry: '环保行业' }),
-      );
+      const result = await service.update('template-001', makeUpdateDto({ industry: '环保行业' }));
 
       expect(result.industry).toBe('环保行业');
     });
@@ -1186,7 +1245,10 @@ describe('DeviceTemplateService', () => {
       mockDeviceRepo.save!.mockResolvedValue(device);
       mockDeviceRepo.count!.mockResolvedValue(1);
 
-      const result = await service.apply('template-001', { projectId: 'project-001', deviceId: 'device-001' });
+      const result = await service.apply('template-001', {
+        projectId: 'project-001',
+        deviceId: 'device-001',
+      });
 
       expect(result.deviceId).toBe('device-001');
       expect(result.templateVersion).toBe('1.0');
@@ -1205,12 +1267,12 @@ describe('DeviceTemplateService', () => {
       });
       mockTemplateLoader.getTemplate.mockReturnValue(loadedTemplate);
 
-      await expect(service.apply('template-001', { projectId: 'project-001', deviceId: 'device-001' })).rejects.toThrow(
-        BadRequestException,
-      );
-      await expect(service.apply('template-001', { projectId: 'project-001', deviceId: 'device-001' })).rejects.toThrow(
-        '已弃用的模板无法应用',
-      );
+      await expect(
+        service.apply('template-001', { projectId: 'project-001', deviceId: 'device-001' }),
+      ).rejects.toThrow(BadRequestException);
+      await expect(
+        service.apply('template-001', { projectId: 'project-001', deviceId: 'device-001' }),
+      ).rejects.toThrow('已弃用的模板无法应用');
     });
 
     it('TC-DTM-092: should throw when device not found', async () => {
@@ -1221,12 +1283,12 @@ describe('DeviceTemplateService', () => {
       mockTemplateLoader.getTemplate.mockReturnValue(loadedTemplate);
       mockDeviceRepo.findOne!.mockResolvedValue(null);
 
-      await expect(service.apply('template-001', { projectId: 'project-001', deviceId: 'device-999' })).rejects.toThrow(
-        NotFoundException,
-      );
-      await expect(service.apply('template-001', { projectId: 'project-001', deviceId: 'device-999' })).rejects.toThrow(
-        '设备不存在',
-      );
+      await expect(
+        service.apply('template-001', { projectId: 'project-001', deviceId: 'device-999' }),
+      ).rejects.toThrow(NotFoundException);
+      await expect(
+        service.apply('template-001', { projectId: 'project-001', deviceId: 'device-999' }),
+      ).rejects.toThrow('设备不存在');
     });
 
     it('TC-DTM-093: should throw when device type mismatch', async () => {
@@ -1242,12 +1304,12 @@ describe('DeviceTemplateService', () => {
       mockTemplateLoader.getTemplate.mockReturnValue(loadedTemplate);
       mockDeviceRepo.findOne!.mockResolvedValue(device);
 
-      await expect(service.apply('template-001', { projectId: 'project-001', deviceId: 'device-001' })).rejects.toThrow(
-        BadRequestException,
-      );
-      await expect(service.apply('template-001', { projectId: 'project-001', deviceId: 'device-001' })).rejects.toThrow(
-        '模板设备类型与目标设备不匹配',
-      );
+      await expect(
+        service.apply('template-001', { projectId: 'project-001', deviceId: 'device-001' }),
+      ).rejects.toThrow(BadRequestException);
+      await expect(
+        service.apply('template-001', { projectId: 'project-001', deviceId: 'device-001' }),
+      ).rejects.toThrow('模板设备类型与目标设备不匹配');
     });
 
     it('TC-DTM-094: should throw when device already bound to another template', async () => {
@@ -1264,12 +1326,12 @@ describe('DeviceTemplateService', () => {
       mockTemplateLoader.getTemplate.mockReturnValue(loadedTemplate);
       mockDeviceRepo.findOne!.mockResolvedValue(device);
 
-      await expect(service.apply('template-001', { projectId: 'project-001', deviceId: 'device-001' })).rejects.toThrow(
-        BadRequestException,
-      );
-      await expect(service.apply('template-001', { projectId: 'project-001', deviceId: 'device-001' })).rejects.toThrow(
-        '设备已关联其他模板',
-      );
+      await expect(
+        service.apply('template-001', { projectId: 'project-001', deviceId: 'device-001' }),
+      ).rejects.toThrow(BadRequestException);
+      await expect(
+        service.apply('template-001', { projectId: 'project-001', deviceId: 'device-001' }),
+      ).rejects.toThrow('设备已关联其他模板');
     });
 
     it('TC-DTM-095: should replace existing tags when replaceExisting is true', async () => {
@@ -1402,7 +1464,10 @@ describe('DeviceTemplateService', () => {
       mockDeviceRepo.save!.mockResolvedValue(device);
       mockDeviceRepo.count!.mockResolvedValue(1);
 
-      const result = await service.apply('template-001', { projectId: 'project-001', deviceId: 'device-001' });
+      const result = await service.apply('template-001', {
+        projectId: 'project-001',
+        deviceId: 'device-001',
+      });
 
       expect(result.created).toBe(0);
       expect(result.errors).toHaveLength(1);
@@ -1496,7 +1561,10 @@ describe('DeviceTemplateService', () => {
       mockTagRepo.save!.mockResolvedValue(newTag);
       mockDeviceRepo.save!.mockResolvedValue(device);
 
-      const result = await service.sync('template-001', { projectId: 'project-001', deviceIds: ['device-001'] });
+      const result = await service.sync('template-001', {
+        projectId: 'project-001',
+        deviceIds: ['device-001'],
+      });
 
       expect(result.totalDevices).toBe(1);
       expect(result.synced).toBe(1);
@@ -1545,7 +1613,13 @@ describe('DeviceTemplateService', () => {
           id: 'template-001',
           version: '1.0',
           variables: [
-            { guid: TEMP_GUID, order: 1, name: 'temperature', address: '40001', dataType: 'float32' },
+            {
+              guid: TEMP_GUID,
+              order: 1,
+              name: 'temperature',
+              address: '40001',
+              dataType: 'float32',
+            },
           ] as TemplateVariable[],
         }),
       );
@@ -1666,7 +1740,13 @@ describe('DeviceTemplateService', () => {
           id: 'template-001',
           version: '1.0',
           variables: [
-            { guid: G_TEMP, order: 1, name: 'temperature_new', address: '40001', dataType: 'float32' },
+            {
+              guid: G_TEMP,
+              order: 1,
+              name: 'temperature_new',
+              address: '40001',
+              dataType: 'float32',
+            },
             { guid: G_HUM, order: 2, name: 'humidity', address: '40002', dataType: 'float32' },
           ] as TemplateVariable[],
         }),
@@ -1720,11 +1800,15 @@ describe('DeviceTemplateService', () => {
       );
       const device = makeDevice({ id: 'device-001', templateId: 'template-001' });
       const tempTag = makeTag({
-        id: 'tag-1', name: 'temperature', deviceId: 'device-001',
+        id: 'tag-1',
+        name: 'temperature',
+        deviceId: 'device-001',
         templateVariableGuid: G_TEMP,
       });
       const humTag = makeTag({
-        id: 'tag-2', name: 'humidity', deviceId: 'device-001',
+        id: 'tag-2',
+        name: 'humidity',
+        deviceId: 'device-001',
         templateVariableGuid: G_HUM, // orphan: G_HUM not in template
       });
       mockDeviceRepo.find!.mockResolvedValue([device]);
@@ -1752,12 +1836,10 @@ describe('DeviceTemplateService', () => {
       );
       const device = makeDevice({ id: 'device-001', templateId: 'template-001' });
       const templateTag = makeTag({
-        id: 'tag-template', name: 'temperature', deviceId: 'device-001',
+        id: 'tag-template',
+        name: 'temperature',
+        deviceId: 'device-001',
         templateVariableGuid: G_TEMP,
-      });
-      const manualTag = makeTag({
-        id: 'tag-manual', name: 'manual_value', deviceId: 'device-001',
-        templateVariableGuid: null, // manually created tag
       });
       mockDeviceRepo.find!.mockResolvedValue([device]);
       // mockTagRepo.find had { where: { deviceId, templateVariableGuid: Not(IsNull()) } }
@@ -1788,11 +1870,15 @@ describe('DeviceTemplateService', () => {
       const device = makeDevice({ id: 'device-001', templateId: 'template-001' });
       // Only temperature exists, humidity (G_HUM) is new
       const tempTag = makeTag({
-        id: 'tag-1', name: 'temperature', deviceId: 'device-001',
+        id: 'tag-1',
+        name: 'temperature',
+        deviceId: 'device-001',
         templateVariableGuid: G_TEMP,
       });
       const newHumTag = makeTag({
-        id: 'tag-new', name: 'humidity', deviceId: 'device-001',
+        id: 'tag-new',
+        name: 'humidity',
+        deviceId: 'device-001',
         templateVariableGuid: G_HUM,
       });
       mockDeviceRepo.find!.mockResolvedValue([device]);
@@ -1833,9 +1919,24 @@ describe('DeviceTemplateService', () => {
         }),
       );
       // 3 devices: 2 in project-A, 1 in project-B
-      const dev1 = makeDevice({ id: 'device-001', templateId: 'template-001', projectId: 'project-A', type: 'modbus_tcp' as any });
-      const dev2 = makeDevice({ id: 'device-002', templateId: 'template-001', projectId: 'project-A', type: 'modbus_tcp' as any });
-      const dev3 = makeDevice({ id: 'device-003', templateId: 'template-001', projectId: 'project-B', type: 'modbus_tcp' as any });
+      const dev1 = makeDevice({
+        id: 'device-001',
+        templateId: 'template-001',
+        projectId: 'project-A',
+        type: 'modbus_tcp' as any,
+      });
+      const dev2 = makeDevice({
+        id: 'device-002',
+        templateId: 'template-001',
+        projectId: 'project-A',
+        type: 'modbus_tcp' as any,
+      });
+      const dev3 = makeDevice({
+        id: 'device-003',
+        templateId: 'template-001',
+        projectId: 'project-B',
+        type: 'modbus_tcp' as any,
+      });
 
       // Mock discoverProjects to return project-A and project-B
       (fs.readdirSync as jest.Mock).mockReturnValue([
@@ -1995,7 +2096,9 @@ describe('DeviceTemplateService', () => {
       const device = makeDevice({ id: 'device-001', templateId: 'template-specific' });
       mockDeviceRepo.find!.mockResolvedValue([device]);
       const nullTag = makeTag({
-        id: 'tag-old', name: 'temperature', deviceId: 'device-001',
+        id: 'tag-old',
+        name: 'temperature',
+        deviceId: 'device-001',
         templateVariableGuid: null,
       });
       mockTagRepo.find!.mockResolvedValue([nullTag]);

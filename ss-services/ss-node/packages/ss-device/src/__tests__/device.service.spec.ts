@@ -21,7 +21,11 @@ import { DataSource } from 'typeorm';
 import { DeviceStatus, DeviceType } from '@ss-node/ss-sdk';
 import { ConflictException, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { AuthorizationService, DataPointCacheService, ProjectDatabaseService } from '@ss-node/ss-core';
+import {
+  AuthorizationService,
+  DataPointCacheService,
+  ProjectDatabaseService,
+} from '@ss-node/ss-core';
 import { ChannelConfigService } from '../channel/channel-config.service';
 
 type MockRepository<T = any> = Partial<Record<keyof Repository<T>, jest.Mock>>;

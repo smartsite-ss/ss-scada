@@ -7,7 +7,11 @@ import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import type { Request } from 'express';
 import { WechatMpAuthService } from './wechat-mp-auth.service';
-import { WechatMpLoginDto, WechatMpBindAccountDto, WechatMpPasswordLoginDto } from './dto/wechat-mp-auth.dto';
+import {
+  WechatMpLoginDto,
+  WechatMpBindAccountDto,
+  WechatMpPasswordLoginDto,
+} from './dto/wechat-mp-auth.dto';
 import { Public } from '../decorators/public.decorator';
 
 /** User payload mounted by the guard after JWT auth (written by JwtStrategy) */

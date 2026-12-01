@@ -6,11 +6,15 @@
     <div
       v-if="tags.length === 0"
       class="radar-hint"
-    >{{ $t('tagRadar.config.unbound') }}</div>
+    >
+      {{ $t('tagRadar.config.unbound') }}
+    </div>
     <div
       v-else-if="result.state === 'error'"
       class="radar-hint radar-hint--error"
-    >{{ result.error || $t('tagRadar.config.loadError') }}</div>
+    >
+      {{ result.error || $t('tagRadar.config.loadError') }}
+    </div>
     <VChart
       v-else
       class="radar-canvas"

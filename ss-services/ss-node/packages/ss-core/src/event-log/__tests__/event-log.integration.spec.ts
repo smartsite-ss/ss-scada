@@ -86,8 +86,7 @@ describe('EventLog + EventBus integration tests', () => {
   });
 
   // Helper: wait for all async operations to complete (both emit hooks and subscriber tracing are async)
-  const flushAsync = (ms = 200): Promise<void> =>
-    new Promise((resolve) => setTimeout(resolve, ms));
+  const flushAsync = (ms = 200): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
   /**
    * Wrap wrapSubscriber to simulate production error-capture behavior
@@ -121,10 +120,7 @@ describe('EventLog + EventBus integration tests', () => {
       deviceOnline: true,
     });
 
-    eventBus.on(
-      'device.created',
-      wrapForTest('device.created', 'DeviceConfigWatcher', handler),
-    );
+    eventBus.on('device.created', wrapForTest('device.created', 'DeviceConfigWatcher', handler));
 
     // 2. Emit the event (use emitAsync to await all async subscribers, avoiding unhandled rejection)
     await eventBus.emitAsync('device.created', {
@@ -142,9 +138,7 @@ describe('EventLog + EventBus integration tests', () => {
 
     // 4. Verify the handler was called
     expect(handler).toHaveBeenCalledTimes(1);
-    expect(handler).toHaveBeenCalledWith(
-      expect.objectContaining({ deviceId: 'dev-int-1' }),
-    );
+    expect(handler).toHaveBeenCalledWith(expect.objectContaining({ deviceId: 'dev-int-1' }));
 
     // 5. Query the event log and verify the record
     const allLogs = await eventLogService.findByFilter({
@@ -185,15 +179,10 @@ describe('EventLog + EventBus integration tests', () => {
   });
 
   it('Failure flow: handler throws → records failed status + errorMessage', async () => {
-    const handler = jest
-      .fn()
-      .mockRejectedValue(new Error('Connection timeout 192.168.1.99:502'));
+    const handler = jest.fn().mockRejectedValue(new Error('Connection timeout 192.168.1.99:502'));
 
     // Use the new event type device.updated (avoiding conflict with the device.created test subscriber above)
-    eventBus.on(
-      'device.updated',
-      wrapForTest('device.updated', 'DeviceConfigWatcher', handler),
-    );
+    eventBus.on('device.updated', wrapForTest('device.updated', 'DeviceConfigWatcher', handler));
 
     // Modify the device IP to simulate a connection-failure scenario
     await eventBus.emitAsync('device.updated', {
@@ -238,8 +227,7 @@ describe('EventLog + EventBus integration tests', () => {
     expect(
       failedLogs.some(
         (l) =>
-          l.eventType === 'device.updated' &&
-          l.subscribers?.some((s) => s.status === 'failed'),
+          l.eventType === 'device.updated' && l.subscribers?.some((s) => s.status === 'failed'),
       ),
     ).toBe(true);
   });
@@ -255,19 +243,14 @@ describe('EventLog + EventBus integration tests', () => {
     });
 
     // Subscriber 2: failure
-    const failHandler = jest
-      .fn()
-      .mockRejectedValue(new Error('WebSocket room not found'));
+    const failHandler = jest.fn().mockRejectedValue(new Error('WebSocket room not found'));
 
     // Use device.deleted (no subscriber registered for this event in earlier tests)
     eventBus.on(
       'device.deleted',
       wrapForTest('device.deleted', 'EnhancedScheduler', successHandler),
     );
-    eventBus.on(
-      'device.deleted',
-      wrapForTest('device.deleted', 'DataPushBridge', failHandler),
-    );
+    eventBus.on('device.deleted', wrapForTest('device.deleted', 'DataPushBridge', failHandler));
 
     await eventBus.emitAsync('device.deleted', {
       deviceId: 'dev-int-3',
@@ -316,10 +299,7 @@ describe('EventLog + EventBus integration tests', () => {
 
   it('Events outside the whitelist are not persisted: data_point_changed should not be written to evt_event_log', async () => {
     const handler = jest.fn().mockResolvedValue(undefined);
-    eventBus.on(
-      'data_point_changed',
-      wrapForTest('data_point_changed', 'NoOpSubscriber', handler),
-    );
+    eventBus.on('data_point_changed', wrapForTest('data_point_changed', 'NoOpSubscriber', handler));
 
     await eventBus.emitAsync('data_point_changed', {
       tagId: 'tag-1',

@@ -38,7 +38,12 @@ export default defineConfig({
     vue(),
     dts({
       insertTypesEntry: true,
-      include: ['src/**/*.ts', 'src/**/*.d.ts', 'src/**/*.vue'],
+      include: [
+        'src/**/*.ts',
+        'src/**/*.d.ts',
+        'src/**/*.vue',
+        '../plugin-sdk/src/**/*.d.ts',
+      ],
       exclude: ['src/__tests__/**'],
       tsconfigPath: resolve(__dirname, 'tsconfig.json'),
       // @ts-expect-error skipDiagnostics is a valid option for vite-plugin-dts but not in type defs

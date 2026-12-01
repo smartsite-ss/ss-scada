@@ -58,11 +58,10 @@ export class ProjectController {
 
   @Get()
   @ReadRoles()
-  @ApiOperation({ summary: '获取所有项目（支持分页，默认排除停用项目，传 includeDisabled=true 获取全部）' })
-  findAll(
-    @Request() req,
-    @Query() query: FindAllProjectsQueryDto,
-  ) {
+  @ApiOperation({
+    summary: '获取所有项目（支持分页，默认排除停用项目，传 includeDisabled=true 获取全部）',
+  })
+  findAll(@Request() req, @Query() query: FindAllProjectsQueryDto) {
     return this.projectService.findAll(req.user.id, query, query.includeDisabled === true);
   }
 

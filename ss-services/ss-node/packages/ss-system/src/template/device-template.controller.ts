@@ -42,7 +42,11 @@ export class DeviceTemplateController {
   @Post()
   @WriteRoles()
   @ApiOperation({ summary: '创建设备采集变量模板' })
-  @ApiQuery({ name: 'locale', required: false, description: '目标语言目录，如 zh-CN / en-US，默认 zh-CN' })
+  @ApiQuery({
+    name: 'locale',
+    required: false,
+    description: '目标语言目录，如 zh-CN / en-US，默认 zh-CN',
+  })
   create(
     @Body() dto: CreateDeviceTemplateDto,
     @Req() req: any,
@@ -149,7 +153,10 @@ export class DeviceTemplateController {
   @ReadRoles()
   @ApiOperation({ summary: '获取模板详情（支持 locale 参数）' })
   @ApiQuery({ name: 'locale', required: false })
-  findById(@Param('templateId') templateId: string, @Query('locale') locale?: string): Promise<TemplateResponse> {
+  findById(
+    @Param('templateId') templateId: string,
+    @Query('locale') locale?: string,
+  ): Promise<TemplateResponse> {
     return this.templateService.findById(templateId, locale);
   }
 
@@ -164,7 +171,11 @@ export class DeviceTemplateController {
   @WriteRoles()
   @ApiOperation({ summary: '更新模板（支持 locale 参数）' })
   @ApiQuery({ name: 'locale', required: false })
-  update(@Param('templateId') templateId: string, @Body() dto: UpdateDeviceTemplateDto, @Query('locale') locale?: string): Promise<TemplateResponse> {
+  update(
+    @Param('templateId') templateId: string,
+    @Body() dto: UpdateDeviceTemplateDto,
+    @Query('locale') locale?: string,
+  ): Promise<TemplateResponse> {
     return this.templateService.update(templateId, dto, locale);
   }
 
@@ -180,7 +191,10 @@ export class DeviceTemplateController {
   @WriteRoles()
   @ApiOperation({ summary: '发布模板（支持 locale 参数）' })
   @ApiQuery({ name: 'locale', required: false })
-  publish(@Param('templateId') templateId: string, @Query('locale') locale?: string): Promise<TemplateResponse> {
+  publish(
+    @Param('templateId') templateId: string,
+    @Query('locale') locale?: string,
+  ): Promise<TemplateResponse> {
     return this.templateService.publish(templateId, locale);
   }
 
@@ -188,7 +202,10 @@ export class DeviceTemplateController {
   @WriteRoles()
   @ApiOperation({ summary: '弃用模板（支持 locale 参数）' })
   @ApiQuery({ name: 'locale', required: false })
-  deprecate(@Param('templateId') templateId: string, @Query('locale') locale?: string): Promise<TemplateResponse> {
+  deprecate(
+    @Param('templateId') templateId: string,
+    @Query('locale') locale?: string,
+  ): Promise<TemplateResponse> {
     return this.templateService.deprecate(templateId, locale);
   }
 

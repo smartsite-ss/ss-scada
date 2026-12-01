@@ -68,7 +68,10 @@ export class SubscribeMessageService {
    * Report subscribe-authorization result: accept accumulates quota, others only record status
    * @returns latest remaining quota
    */
-  async reportAuthorization(userId: string, dto: AuthorizationReportDto): Promise<{ quotaRemaining: number }> {
+  async reportAuthorization(
+    userId: string,
+    dto: AuthorizationReportDto,
+  ): Promise<{ quotaRemaining: number }> {
     if (!dto.templateId || !VALID_AUTHORIZATION_RESULTS.includes(dto.result)) {
       throw new BadRequestException('无效的订阅授权上报参数');
     }

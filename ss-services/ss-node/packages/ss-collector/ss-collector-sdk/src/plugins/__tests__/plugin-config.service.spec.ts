@@ -67,10 +67,7 @@ describe('PluginConfigService', () => {
         path.join(tempDir, 'mqtt.json'),
         JSON.stringify({ isolationMode: 'child_process', activated: false }),
       );
-      fs.writeFileSync(
-        path.join(tempDir, 'calc.json'),
-        JSON.stringify({ activated: true }),
-      );
+      fs.writeFileSync(path.join(tempDir, 'calc.json'), JSON.stringify({ activated: true }));
       const service = makeService();
 
       await service.onModuleInit();

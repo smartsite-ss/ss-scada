@@ -133,8 +133,13 @@ function createMockQueueService() {
   // Queue mock: execute executeFn synchronously and return the result (simulates immediate execution without backpressure)
   return {
     enqueue: jest.fn(
-      (_id: string, _scriptId: string, _projectId: string, _priority: number, executeFn: () => Promise<any>) =>
-        executeFn(),
+      (
+        _id: string,
+        _scriptId: string,
+        _projectId: string,
+        _priority: number,
+        executeFn: () => Promise<any>,
+      ) => executeFn(),
     ),
     getStats: jest.fn(),
     cancelJob: jest.fn().mockReturnValue(false),
@@ -556,7 +561,8 @@ describe('ScriptService', () => {
 
       expect(result.success).toBe(false);
       // The last save should be with failed status
-      const lastSaveCall = mockExecutionRepo.save.mock.calls[mockExecutionRepo.save.mock.calls.length - 1][0];
+      const lastSaveCall =
+        mockExecutionRepo.save.mock.calls[mockExecutionRepo.save.mock.calls.length - 1][0];
       expect(lastSaveCall.status).toBe('failed');
       expect(lastSaveCall.error).toBe('Runtime error');
     });

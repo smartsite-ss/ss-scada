@@ -167,7 +167,7 @@ describe('CostMonitorService — model pricing', () => {
 });
 
 describe('CostMonitorService — statistics', () => {
-  it('Should return the current month\'s statistics', async () => {
+  it("Should return the current month's statistics", async () => {
     const { service, mockLogRepo } = makeService();
     mockLogRepo.find = jest.fn(() =>
       Promise.resolve([

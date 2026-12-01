@@ -276,11 +276,15 @@ describe('AiController — full-endpoint API tests', () => {
   // ============================================================
   describe('POST /chat', () => {
     it('Should reject empty messages', async () => {
-      await expect(controller.chat({ messages: [] }, { user: { id: 'user-1' } } as any)).rejects.toThrow(HttpException);
+      await expect(
+        controller.chat({ messages: [] }, { user: { id: 'user-1' } } as any),
+      ).rejects.toThrow(HttpException);
     });
 
     it('Should call proxy.generate and return the result', async () => {
-      const result = await controller.chat({ messages: [{ role: 'user', content: 'hi' }] }, { user: { id: 'user-1' } } as any);
+      const result = await controller.chat({ messages: [{ role: 'user', content: 'hi' }] }, {
+        user: { id: 'user-1' },
+      } as any);
       expect(result).toBeDefined();
     });
   });
@@ -291,7 +295,11 @@ describe('AiController — full-endpoint API tests', () => {
   describe('POST /chat/stream', () => {
     it('Should set the SSE response headers', async () => {
       const res = mockResponse();
-      await controller.chatStream({ messages: [{ role: 'user', content: 'hi' }] }, { user: { id: 'user-1' } } as any, res);
+      await controller.chatStream(
+        { messages: [{ role: 'user', content: 'hi' }] },
+        { user: { id: 'user-1' } } as any,
+        res,
+      );
       expect(res.headers['content-type']).toBe('text/event-stream');
       expect(res.headers['cache-control']).toBe('no-cache');
       expect(res.headers['connection']).toBe('keep-alive');
@@ -299,7 +307,9 @@ describe('AiController — full-endpoint API tests', () => {
 
     it('Should reject empty messages', async () => {
       const res = mockResponse();
-      await expect(controller.chatStream({ messages: [] }, { user: { id: 'user-1' } } as any, res)).rejects.toThrow(HttpException);
+      await expect(
+        controller.chatStream({ messages: [] }, { user: { id: 'user-1' } } as any, res),
+      ).rejects.toThrow(HttpException);
     });
 
     it('Should call proxy.streamChat and set the SSE headers', async () => {
@@ -309,7 +319,11 @@ describe('AiController — full-endpoint API tests', () => {
       const proxy = { streamChat };
       controller = await createController({ proxy });
       const res = mockResponse();
-      await controller.chatStream({ messages: [{ role: 'user', content: 'hi' }] }, { user: { id: 'user-1' } } as any, res);
+      await controller.chatStream(
+        { messages: [{ role: 'user', content: 'hi' }] },
+        { user: { id: 'user-1' } } as any,
+        res,
+      );
       // verify SSE response headers (set synchronously, before stream.pipe)
       expect(res.headers['content-type']).toBe('text/event-stream');
       expect(res.headers['cache-control']).toBe('no-cache');
@@ -468,7 +482,11 @@ describe('AiController — full-endpoint API tests', () => {
   describe('POST /agent/execute', () => {
     it('Should set the SSE response headers and write heartbeat', async () => {
       const res = mockResponse();
-      await controller.agentExecute({ messages: [], taskType: 'chat' } as any, { user: { id: 'user-1' } } as any, res);
+      await controller.agentExecute(
+        { messages: [], taskType: 'chat' } as any,
+        { user: { id: 'user-1' } } as any,
+        res,
+      );
       expect(res.headers['content-type']).toBe('text/event-stream');
       // heartbeat is the first line
       expect(res.chunks[0]).toContain('heartbeat');
@@ -476,7 +494,11 @@ describe('AiController — full-endpoint API tests', () => {
 
     it('Should stream steps and end with [DONE]', async () => {
       const res = mockResponse();
-      await controller.agentExecute({ messages: [], taskType: 'chat' } as any, { user: { id: 'user-1' } } as any, res);
+      await controller.agentExecute(
+        { messages: [], taskType: 'chat' } as any,
+        { user: { id: 'user-1' } } as any,
+        res,
+      );
       const data = res.chunks.join('');
       expect(data).toContain('data: ');
       expect(data).toContain('[DONE]');
@@ -491,7 +513,11 @@ describe('AiController — full-endpoint API tests', () => {
         },
       });
       const res = mockResponse();
-      await controller.agentExecute({ messages: [], taskType: 'chat' } as any, { user: { id: 'user-1' } } as any, res);
+      await controller.agentExecute(
+        { messages: [], taskType: 'chat' } as any,
+        { user: { id: 'user-1' } } as any,
+        res,
+      );
       const data = res.chunks.join('');
       expect(data).toContain('event: error');
     });

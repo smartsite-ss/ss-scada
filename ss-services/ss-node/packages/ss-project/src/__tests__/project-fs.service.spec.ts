@@ -99,14 +99,12 @@ describe('ProjectFsService', () => {
   // ==================== assertSafeSegment ====================
 
   describe('assertSafeSegment', () => {
-    it.each([
-      'kebab-case-id',
-      'a',
-      '项目中文名',
-      '3f2a1b4c-5d6e-4f70-8a90-1b2c3d4e5f60',
-    ])('合法路径段 [%s] 应通过', (segment) => {
-      expect(() => service.assertSafeSegment(segment, 'projectId')).not.toThrow();
-    });
+    it.each(['kebab-case-id', 'a', '项目中文名', '3f2a1b4c-5d6e-4f70-8a90-1b2c3d4e5f60'])(
+      '合法路径段 [%s] 应通过',
+      (segment) => {
+        expect(() => service.assertSafeSegment(segment, 'projectId')).not.toThrow();
+      },
+    );
 
     it.each([
       ['', '空值'],
@@ -126,7 +124,7 @@ describe('ProjectFsService', () => {
   // ==================== extractZipSafely ====================
 
   describe('extractZipSafely', () => {
-    it('Should fully extract a normal ZIP\'s directories and files', () => {
+    it("Should fully extract a normal ZIP's directories and files", () => {
       const zip = new AdmZip();
       zip.addFile('proj/projectinfo.json', Buffer.from(JSON.stringify({ pid: 'p1' }), 'utf-8'));
       zip.addFile('proj/db/system.db', Buffer.from([0x53, 0x51, 0x4c]));
@@ -163,9 +161,7 @@ describe('ProjectFsService', () => {
       } as unknown as AdmZip;
 
       const targetDir = path.join(tempDir, 'extract');
-      expect(() => service.extractZipSafely(maliciousZip, targetDir)).toThrow(
-        BadRequestException,
-      );
+      expect(() => service.extractZipSafely(maliciousZip, targetDir)).toThrow(BadRequestException);
 
       // Out-of-bounds files must never be written out (whether inside the target directory or its parent)
       expect(fs.existsSync(path.join(targetDir, 'evil.txt'))).toBe(false);
@@ -184,9 +180,7 @@ describe('ProjectFsService', () => {
       } as unknown as AdmZip;
 
       const targetDir = path.join(tempDir, 'extract');
-      expect(() => service.extractZipSafely(maliciousZip, targetDir)).toThrow(
-        BadRequestException,
-      );
+      expect(() => service.extractZipSafely(maliciousZip, targetDir)).toThrow(BadRequestException);
       expect(fs.existsSync(path.join(tempDir, 'abs'))).toBe(false);
     });
   });

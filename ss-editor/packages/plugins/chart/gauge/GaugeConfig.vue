@@ -1,7 +1,9 @@
 <template>
   <div class="gauge-config">
     <div class="ds-section">
-      <div class="section-title">{{ $t('chartGauge.config.dataSource') }}</div>
+      <div class="section-title">
+        {{ $t('chartGauge.config.dataSource') }}
+      </div>
       <ChartDataSourceEditor
         :model-value="dataSource"
         @update:model-value="setDataSource"

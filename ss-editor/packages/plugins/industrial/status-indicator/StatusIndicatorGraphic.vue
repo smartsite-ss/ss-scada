@@ -1,6 +1,12 @@
 <template>
-  <div class="status-indicator-root" :title="bindTitle">
-    <div class="status-indicator-dot" :style="dotStyle" />
+  <div
+    class="status-indicator-root"
+    :title="bindTitle"
+  >
+    <div
+      class="status-indicator-dot"
+      :style="dotStyle"
+    />
   </div>
 </template>
 

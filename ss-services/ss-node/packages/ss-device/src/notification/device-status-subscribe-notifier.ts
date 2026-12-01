@@ -12,7 +12,14 @@
  * Device-name completion: the event payload lacks deviceName; the device entity is queried per the project-DB mode to complete it
  * (falling back to the device ID when not found).
  */
-import { Injectable, Inject, Logger, OnModuleDestroy, OnModuleInit, Optional } from '@nestjs/common';
+import {
+  Injectable,
+  Inject,
+  Logger,
+  OnModuleDestroy,
+  OnModuleInit,
+  Optional,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';

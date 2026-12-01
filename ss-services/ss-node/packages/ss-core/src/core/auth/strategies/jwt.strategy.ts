@@ -54,9 +54,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   async validate(payload: any) {
     // payload is obtained by JWT decoding; the signature has already been verified at this point
     // payload.exp may be undefined (test payload or token without expiration); handle defensively
-    const expStr = payload.exp
-      ? new Date(payload.exp * 1000).toISOString()
-      : 'N/A';
+    const expStr = payload.exp ? new Date(payload.exp * 1000).toISOString() : 'N/A';
     this.logger.debug(
       `[JWTVerify] Token valid | userId="${payload.sub}" username="${payload.username}" role="${payload.role}" | exp=${expStr}`,
     );

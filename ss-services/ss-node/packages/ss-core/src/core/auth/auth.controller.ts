@@ -289,7 +289,9 @@ export class AuthController {
         userAgent: req.headers['user-agent'],
       });
     } else {
-      this.logger.debug(`[POST /auth/logout] No refreshToken, clearing cookies only | ip=${clientIp}`);
+      this.logger.debug(
+        `[POST /auth/logout] No refreshToken, clearing cookies only | ip=${clientIp}`,
+      );
     }
     this.clearAuthCookies(res);
 

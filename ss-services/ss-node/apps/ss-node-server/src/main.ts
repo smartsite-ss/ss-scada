@@ -94,7 +94,9 @@ function validateJwtSecret(): void {
   ];
 
   if (!secret) {
-    console.error('[FATAL] JWT_SECRET is not set. Configure a random secret of at least 32 characters in .env.');
+    console.error(
+      '[FATAL] JWT_SECRET is not set. Configure a random secret of at least 32 characters in .env.',
+    );
     process.exit(1);
   }
 
@@ -175,37 +177,37 @@ async function bootstrap() {
   // Unified logger: Nest and every @nestjs/common copy loaded in this process must share it
   // (see applyLoggerToAllNestCommonCopies for the pnpm duplicate-instance problem)
   const winstonLogger = WinstonModule.createLogger({
-      transports: [
-        // P1 optimization: disable the Console transport in production, keep only the file transport
-        // Eliminates the log stalling caused by Winston's Console (internal synchronous process.stdout.write)
-        ...(process.env.NODE_ENV !== 'production'
-          ? [
-              new winston.transports.Console({
-                // Controlled by the LOG_LEVEL env var (default 'info')
-                // Set LOG_LEVEL=warn to see only warn+error, or LOG_LEVEL=error to see only error while debugging
-                level: process.env.LOG_LEVEL || 'info',
-                format: winston.format.combine(
-                  winston.format.timestamp(),
-                  winston.format.ms(),
-                  winston.format((info) => {
-                    if (info.context === 'RouterExplorer' || info.context === 'RoutesResolver') {
-                      return false;
-                    }
-                    return info;
-                  })(),
-                  winston.format.colorize(),
-                  winston.format.printf(({ timestamp, level, message, context, ms }) => {
-                    return `${timestamp} [${level}] [${context || 'Nest'}] ${message} ${ms}`;
-                  }),
-                ),
-              }),
-            ]
-          : []),
-        // Error-log transport: error/error-%DATE%.log (daily + size rotation, gzip-compressed)
-        createErrorFileTransport(logConfig),
-        // Application-log transport: app/app-%DATE%.log (daily + size rotation, gzip-compressed)
-        createAppFileTransport(logConfig),
-      ],
+    transports: [
+      // P1 optimization: disable the Console transport in production, keep only the file transport
+      // Eliminates the log stalling caused by Winston's Console (internal synchronous process.stdout.write)
+      ...(process.env.NODE_ENV !== 'production'
+        ? [
+            new winston.transports.Console({
+              // Controlled by the LOG_LEVEL env var (default 'info')
+              // Set LOG_LEVEL=warn to see only warn+error, or LOG_LEVEL=error to see only error while debugging
+              level: process.env.LOG_LEVEL || 'info',
+              format: winston.format.combine(
+                winston.format.timestamp(),
+                winston.format.ms(),
+                winston.format((info) => {
+                  if (info.context === 'RouterExplorer' || info.context === 'RoutesResolver') {
+                    return false;
+                  }
+                  return info;
+                })(),
+                winston.format.colorize(),
+                winston.format.printf(({ timestamp, level, message, context, ms }) => {
+                  return `${timestamp} [${level}] [${context || 'Nest'}] ${message} ${ms}`;
+                }),
+              ),
+            }),
+          ]
+        : []),
+      // Error-log transport: error/error-%DATE%.log (daily + size rotation, gzip-compressed)
+      createErrorFileTransport(logConfig),
+      // Application-log transport: app/app-%DATE%.log (daily + size rotation, gzip-compressed)
+      createAppFileTransport(logConfig),
+    ],
   });
 
   const app = await NestFactory.create(AppModule, { logger: winstonLogger });
@@ -218,9 +220,7 @@ async function bootstrap() {
   const loggerCopies = applyLoggerToAllNestCommonCopies(winstonLogger);
   if (loggerCopies > 1) {
     // eslint-disable-next-line no-console
-    console.log(
-      `[${STARTUP_TAG}] Logger unified across ${loggerCopies} @nestjs/common copies`,
-    );
+    console.log(`[${STARTUP_TAG}] Logger unified across ${loggerCopies} @nestjs/common copies`);
   }
 
   // ──────── Phase 1.5: database migration (authoritative entry for schema changes) ────────

@@ -30,7 +30,7 @@ export function collectGroupBranchIds(rootId: string, tree: DeviceTree[]): Set<s
 /** Bucket devices by group, following the tree order and keeping ungrouped devices last. */
 export function buildDeviceGroupSections(
   devices: Device[],
-  groups: DeviceGroup[],
+  groups: Pick<DeviceGroup, 'id' | 'name'>[],
   ungroupedLabel: string,
   resolveGroupName: (groupId: string) => string,
 ): DeviceGroupSection[] {
