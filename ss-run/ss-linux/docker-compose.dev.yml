@@ -10,11 +10,17 @@
 #  nanomq.exe). Those cannot run on Linux. This compose file
 #  provides equivalent services for Linux developers.
 #
-#  Usage:
+#  Usage (from this directory):
 #    docker compose -f docker-compose.dev.yml up -d
 #    docker compose -f docker-compose.dev.yml ps
 #    docker compose -f docker-compose.dev.yml logs -f
 #    docker compose -f docker-compose.dev.yml down
+#
+#  Usage (from the repository root):
+#    docker compose -f ss-run/ss-linux/docker-compose.dev.yml up -d
+#    docker compose -f ss-run/ss-linux/docker-compose.dev.yml ps
+#    docker compose -f ss-run/ss-linux/docker-compose.dev.yml logs -f
+#    docker compose -f ss-run/ss-linux/docker-compose.dev.yml down
 #
 #  Credentials and ports are aligned with ss-services/ss-node/.env.dev:
 #    Redis       : localhost:6379   (no password, dev only)
