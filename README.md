@@ -4,8 +4,6 @@
 
 Smart Site is an open-source SCADA platform for industrial scenarios: an integrated **HMI / SCADA editor + data middle platform + backend services**. It supports drag-and-drop monitoring screen editing, device data acquisition (Modbus / OPC UA / MQTT / Siemens S7), data tags and templates, an alarm engine, a script engine, reporting, time-series data storage, and multi-language internationalization.
 
-> **Also known as SS Industrial Cloud** — the commercial platform is published under that brand; **Smart Site** is the open-source project name for the same product.
-
 ![Smart Site platform overview](docs/images/SmartSiteLite-EN.gif)
 
 > ✨✨✨ **Online Demo** ✨✨✨
@@ -104,34 +102,19 @@ It also covers day-to-day SCADA engineering scenarios:
 .\bin\start-scada.bat  # HMI editor only (frontend 5174 / backend 4100)
 ```
 
-## 🚨 Editions: Open Source vs Commercial
+## Community & Support
 
-Smart Site uses a dual-track **open source + commercial** model:
+Questions, bugs and feature requests: open an [Issue on Gitee](https://gitee.com/stuhu/ss-scada/issues) or an [Issue on GitHub](https://github.com/smartsite-ss/ss-scada/issues). Pull requests are welcome.
 
-| | Open Source (this repo) | Commercial |
-| --- | --- | --- |
-| License | Apache-2.0, free for commercial use (keep copyright notice) | Commercial license incl. white-label / logo removal |
-| HMI & acquisition | HMI editor + data middle platform + multi-protocol acquisition, **all core features** | Enterprise extensions on demand |
-| RAG knowledge base | — | ✅ Built-in RAG knowledge base: intelligent retrieval and Q&A over engineering docs / manuals / FAQ |
-| Scripting | Basic scripts (timer triggers, online editing) | ✅ Full front & back-end scripting: richer APIs and triggers, server-side task orchestration |
-| AI capabilities | — | ✅ Deep AI integration: generate and refine engineering data (devices / tags / alarm rules), AI-generated HMI pages |
-| Multi-language | Basic Chinese / English support | ✅ Extended language support: language expansion, terminology base and translation management |
-| Support | Community (Gitee / GitHub issues) | Dedicated technical support and SLA, training, custom development |
-| Use case | Personal learning, small & medium projects, product validation | Enterprise delivery, bulk deployment, deep industry customization |
+**Email**: [zkxxa@qq.com](mailto:zkxxa@qq.com) — the fastest way for users outside China to reach us (deployment, bug reports, integration).
 
-**Commercial cooperation / technical consulting contacts**:
+**Join the support group** — scan the QR code below and add WeChat with the note *join support group*:
 
-<table>
-  <tr>
-    <td align="center"><img src="docs/contact/official-account.jpg" width="258"/><br/><strong>Official WeChat Account</strong><br/>Product news and updates</td>
-    <td align="center"><img src="docs/contact/video-account.jpg" width="258"/><br/><strong>Video Account</strong><br/>Product demos and tutorials</td>
-    <td align="center"><img src="docs/contact/developer-wechat.png" width="258"/><br/><strong>Developer WeChat</strong><br/>Technical exchange and business consulting</td>
-  </tr>
-</table>
+![Scan to join the support group](docs/contact/developer-wechat.png)
 
-**Phone**: 15116488853 (technical consulting and business cooperation)
+### 👤 About the Developer
 
-> If this project helps you, please **follow our official and video accounts**, and **like & share** it with more people who need it.
+**20+ years in industrial software.** Started with assembly and C, and has built SCADA, PLC and embedded systems hands-on; today he writes with AI — the old craft as the backbone, unification first and simplicity above all — to rebuild the industrial data platform.
 
 ---
 

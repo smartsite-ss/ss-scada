@@ -4,8 +4,6 @@
 
 Smart Site es una plataforma SCADA de código abierto para entornos industriales: **editor HMI/SCADA, plataforma de datos y servicios backend** integrados en un solo producto. Incluye edición de pantallas de supervisión mediante arrastrar y soltar, adquisición de datos de dispositivos (Modbus / OPC UA / MQTT / Siemens S7), etiquetas y plantillas, motor de alarmas, motor de scripts, informes, almacenamiento de series temporales y soporte multilingüe.
 
-> **También conocido como SS Industrial Cloud** — la plataforma comercial se publica con esa marca; **Smart Site** es el nombre del proyecto de código abierto del mismo producto.
-
 ![Vista general de Smart Site](docs/images/SmartSiteLite-EN.gif)
 
 > ✨✨✨ **Demostración en línea** ✨✨✨
@@ -97,22 +95,21 @@ Casos habituales de ingeniería SCADA:
 .\bin\start-scada.bat  # Solo editor HMI (frontend 5174 / backend 4100)
 ```
 
-## 🚨 Ediciones: código abierto y comercial
+## Comunidad y soporte
 
-Smart Site aplica un modelo dual de **código abierto + licencia comercial**:
+Errores y propuestas de funciones: abrir un [Issue (Gitee)](https://gitee.com/stuhu/ss-scada/issues) o un [Issue (GitHub)](https://github.com/smartsite-ss/ss-scada/issues). Los Pull Requests son bienvenidos.
 
-| | Código abierto (este repositorio) | Comercial |
-| --- | --- | --- |
-| Licencia | Apache-2.0, uso comercial permitido (mantener el aviso de copyright) | Licencia comercial, incluido white-label / eliminación de logotipo |
-| HMI y adquisición | Editor HMI + plataforma de datos + adquisición multiprotocolo, **todas las funciones principales** | Ampliaciones empresariales según necesidad |
-| Base de conocimiento RAG | — | ✅ Base RAG integrada: búsqueda y Q&A sobre documentación técnica, manuales y FAQ |
-| Scripts | Scripts básicos (disparadores por temporizador, edición en línea) | ✅ Scripting completo de frontend y backend: más APIs y disparadores, orquestación de tareas en servidor |
-| Funciones de IA | — | ✅ Integración profunda de IA: generación y refinamiento de dispositivos / etiquetas / reglas de alarma, generación de pantallas HMI por IA |
-| Multilingüe | Soporte básico de chino / inglés | ✅ Ampliación de idiomas, base terminológica y gestión de traducciones |
-| Soporte | Comunidad (GitHub Issues) | Soporte dedicado con SLA, formación y desarrollo a medida |
-| Uso | Aprendizaje personal, proyectos pequeños y medianos, validación de producto | Entrega empresarial, despliegue masivo, personalización sectorial profunda |
+**Correo**: [zkxxa@qq.com](mailto:zkxxa@qq.com) — la vía más rápida para usuarios fuera de China (despliegue, incidencias, integración).
 
-**Licencias comerciales y consultoría técnica**: contactar mediante [GitHub Issues](https://github.com/smartsite-ss/ss-scada/issues). Los contactos para el mercado chino (WeChat / teléfono) figuran en el [README en inglés](./README.md).
+**Únase al grupo de soporte**: escanee el código QR y añada la nota *grupo de soporte* en la solicitud de amistad.
+
+![Código QR para unirse al grupo de soporte](docs/contact/developer-wechat.png)
+
+### 👤 Sobre el desarrollador
+
+**Más de 20 años en software industrial.** Empezó con ensamblador y C y ha construido SCADA, PLC y sistemas embebidos con sus propias manos; hoy escribe con IA — el oficio de siempre como base, unificación primero y simplicidad ante todo — para reconstruir la plataforma de datos industrial.
+
+---
 
 ## 🖼️ Capturas de pantalla
 

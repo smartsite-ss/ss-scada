@@ -4,8 +4,6 @@
 
 Smart Site 是一套面向工业场景的开源 SCADA 平台：**组态编辑器（HMI / SCADA Editor）+ 数据中台 + 后端服务**一体化。支持拖拽式监控画面编辑、设备数据采集（Modbus / OPC UA / MQTT / Siemens S7）、数据标签与模板、报警引擎、脚本引擎、报表、时序数据存储与多语言国际化。
 
-> **又名 SS 工控云（SS Industrial Cloud）** —— 商业版对外品牌为该名称，**Smart Site** 是同一产品的开源项目名。
-
 ![Smart Site 平台概览](docs/images/SmartSiteLite.gif)
 
 > ✨✨✨ **在线演示** ✨✨✨
@@ -104,34 +102,19 @@ Smart Site 是一套面向工业场景的开源 SCADA 平台：**组态编辑器
 .\bin\start-scada.bat  # 仅组态编辑器（前端 5174 / 后端 4100）
 ```
 
-## 🚨 版本说明：开源版与商业版
+## 社区与支持
 
-Smart Site 采用 **开源版 + 商业版** 双轨模式：
+问题、缺陷与功能建议请提交 [Issue（Gitee）](https://gitee.com/stuhu/ss-scada/issues) 或 [Issue（GitHub）](https://github.com/smartsite-ss/ss-scada/issues)，欢迎提交 Pull Request。
 
-| | 开源版（本仓库） | 商业版 |
-| --- | --- | --- |
-| 授权 | Apache-2.0，免费商用（保留版权声明） | 商业授权，含品牌定制 / 去 Logo 授权 |
-| 组态与采集 | 组态编辑器 + 数据中台 + 多协议采集，**全部核心功能** | 在开源版基础上按需扩展 |
-| RAG 知识库 | — | ✅ 内置 RAG 知识库：工程文档 / 手册 / FAQ 的智能检索与问答 |
-| 脚本能力 | 基础脚本（定时触发、在线编辑） | ✅ 前后端完整脚本能力：更丰富的 API 与触发方式、服务端任务编排 |
-| AI 能力 | — | ✅ AI 接入深度集成：生成与优化工程数据（设备 / 点表 / 报警规则）、AI 生成组态页面 |
-| 多语言 | 中 / 英文基础支持 | ✅ 多语言深度支持：语种扩展、术语库与翻译管理 |
-| 服务 | 社区支持（Gitee / GitHub Issue） | 专属技术支持与 SLA、培训、定制开发 |
-| 适用 | 个人学习、中小项目、产品验证 | 企业级交付、批量部署、行业深度定制 |
+**邮件联系**：[zkxxa@qq.com](mailto:zkxxa@qq.com) —— 海外用户建议优先邮件（部署、问题反馈、集成咨询）。
 
-**商业合作 / 技术咨询联系方式**：
+**扫码入支持群**（扫描该二维码，申请备注：加入支持群）
 
-<table>
-  <tr>
-    <td align="center"><img src="docs/contact/official-account.jpg" width="258"/><br/><strong>微信公众号</strong><br/>产品动态与更新通知</td>
-    <td align="center"><img src="docs/contact/video-account.jpg" width="258"/><br/><strong>视频号</strong><br/>产品演示与使用教程</td>
-    <td align="center"><img src="docs/contact/developer-wechat.png" width="258"/><br/><strong>开发者微信</strong><br/>技术交流与商务咨询</td>
-  </tr>
-</table>
+![扫码加入支持群](docs/contact/developer-wechat.png)
 
-**联系电话**：15116488853（技术咨询与商务合作）
+### 👤 关于开发者
 
-> 如果本项目对您有帮助，欢迎 **关注公众号与视频号**，并帮忙 **点赞、转发** 给更多有需要的朋友。
+**工业软件二十余年。** 汇编起家，C 言筑基，SCADA、PLC、嵌入式皆曾亲历；今执 AI 之笔，以古法为骨，以统一为先、简单为上的理念，重构工业数据平台。
 
 ---
 

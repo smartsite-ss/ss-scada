@@ -4,8 +4,6 @@
 
 Smart Site ist eine Open-Source-SCADA-Plattform für industrielle Anwendungen: **HMI-/SCADA-Editor, Datenplattform und Backend-Services** in einem integrierten System. Unterstützt werden Drag-and-Drop-Konfiguration von Prozessbildern, Gerätedatenerfassung (Modbus / OPC UA / MQTT / Siemens S7), Tags und Vorlagen, eine Alarm-Engine, eine Script-Engine, Berichte, Zeitreihenspeicherung und Mehrsprachigkeit.
 
-> **Auch bekannt als SS Industrial Cloud** — die kommerzielle Plattform wird unter dieser Marke veröffentlicht; **Smart Site** ist der Name des Open-Source-Projekts für dasselbe Produkt.
-
 ![Smart Site Plattformübersicht](docs/images/SmartSiteLite-EN.gif)
 
 > ✨✨✨ **Online-Demo** ✨✨✨
@@ -97,22 +95,21 @@ Typische SCADA-Aufgaben:
 .\bin\start-scada.bat  # Nur HMI-Editor (Frontend 5174 / Backend 4100)
 ```
 
-## 🚨 Editionen: Open Source und Kommerziell
+## Community und Support
 
-Smart Site verfolgt ein duales Modell aus **Open Source und kommerzieller Lizenz**:
+Fehler und Funktionswünsche bitte als [Issue (Gitee)](https://gitee.com/stuhu/ss-scada/issues) oder [Issue (GitHub)](https://github.com/smartsite-ss/ss-scada/issues) melden. Pull Requests sind willkommen.
 
-| | Open Source (dieses Repository) | Kommerziell |
-| --- | --- | --- |
-| Lizenz | Apache-2.0, kommerzielle Nutzung erlaubt (Copyright-Hinweis beibehalten) | Kommerzielle Lizenz inkl. White-Label / Logo-Entfernung |
-| HMI und Erfassung | HMI-Editor + Datenplattform + Multiprotokoll-Erfassung, **alle Kernfunktionen** | Enterprise-Erweiterungen nach Bedarf |
-| RAG-Wissensbasis | — | ✅ Integrierte RAG-Wissensbasis: Suche und Q&A zu technischen Dokumenten, Handbüchern, FAQ |
-| Skripting | Basisskripte (Timer-Trigger, Online-Bearbeitung) | ✅ Vollständiges Frontend-/Backend-Scripting: mehr APIs und Trigger, serverseitige Task-Orchestrierung |
-| KI-Funktionen | — | ✅ Tiefe KI-Integration: Generierung und Verfeinerung von Geräten / Tags / Alarmregeln, KI-generierte HMI-Seiten |
-| Mehrsprachigkeit | Grundlegende Unterstützung für Chinesisch / Englisch | ✅ Spracherweiterung, Terminologie-Datenbank, Übersetzungsmanagement |
-| Support | Community (GitHub Issues) | Dedizierter Support mit SLA, Schulungen, kundenspezifische Entwicklung |
-| Einsatz | Persönliches Lernen, kleine und mittlere Projekte, Produktvalidierung | Enterprise-Lieferung, Massen-Rollout, tiefe Branchenanpassung |
+**E-Mail**: [zkxxa@qq.com](mailto:zkxxa@qq.com) — für Nutzer außerhalb Chinas der schnellste Weg (Deployment, Fehlerberichte, Integration).
 
-**Kommerzielle Lizenzierung / technische Beratung**: Bitte über [GitHub Issues](https://github.com/smartsite-ss/ss-scada/issues) kontaktieren. Kontakte für den chinesischen Markt (WeChat / Telefon) stehen im [englischen README](./README.md).
+**Support-Gruppe beitreten** — QR-Code scannen und in der Freundschaftsanfrage als Notiz *Support-Gruppe* angeben:
+
+![QR-Code zum Beitritt zur Support-Gruppe](docs/contact/developer-wechat.png)
+
+### 👤 Über den Entwickler
+
+**Über 20 Jahre Industrie-Software.** Angefangen mit Assembler und C, SCADA-, SPS- und Embedded-Systeme selbst gebaut; heute schreibt er mit KI — altes Handwerk als Grundlage, Vereinheitlichung zuerst, Einfachheit über alles — und baut die industrielle Datenplattform neu auf.
+
+---
 
 ## 🖼️ Screenshots
 
