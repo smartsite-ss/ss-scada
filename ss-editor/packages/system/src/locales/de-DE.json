@@ -1065,6 +1065,7 @@
       "offset": "Offset"
     },
     "deviceDetail": {
+      "tabBasic": "Grundinformationen",
       "loading": "Wird geladen...",
       "retry": "Wiederholen",
       "notFound": "Gerät nicht vorhanden",

@@ -1065,6 +1065,7 @@
       "offset": "Offset"
     },
     "deviceDetail": {
+      "tabBasic": "Informasi Dasar",
       "loading": "Memuat...",
       "retry": "Coba lagi",
       "notFound": "Perangkat tidak ditemukan",

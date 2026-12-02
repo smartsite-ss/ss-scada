@@ -1069,6 +1069,7 @@
       "offset": "Offset"
     },
     "deviceDetail": {
+      "tabBasic": "Basic Info",
       "loading": "Loading...",
       "retry": "Retry",
       "notFound": "Device not found",

@@ -20,6 +20,27 @@
         /><polyline points="12 19 5 12 12 5" /></svg>
         {{ $t('common.back') }}
       </button>
+      <div class="header-tabs">
+        <button
+          :class="['tab-btn', { active: activeTab === 'basic' }]"
+          @click="activeTab = 'basic'"
+        >
+          {{ $t('system.deviceDetail.tabBasic') }}
+        </button>
+        <button
+          v-if="hasChannelConfig"
+          :class="['tab-btn', { active: activeTab === 'channel' }]"
+          @click="activeTab = 'channel'"
+        >
+          {{ $t('system.devices.channelConfig') }}
+        </button>
+        <button
+          :class="['tab-btn', { active: activeTab === 'tags' }]"
+          @click="activeTab = 'tags'"
+        >
+          {{ $t('system.deviceDetail.dataTags') }}
+        </button>
+      </div>
     </div>
 
     <SsLoading
@@ -49,120 +70,132 @@
             <span class="type-badge">{{ deviceTypeLabel(device.type) }}</span>
           </div>
         </div>
-        <div class="info-grid">
-          <div class="info-item">
-            <span class="info-label">{{ $t('common.deviceCode') }}</span>
-            <span class="info-value mono">{{ deviceDeviceCode }}</span>
+      </div>
+
+      <div class="tab-content">
+        <div
+          v-if="activeTab === 'basic'"
+          class="info-panel"
+        >
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-label">{{ $t('common.deviceCode') }}</span>
+              <span class="info-value mono">{{ deviceDeviceCode }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">{{ $t('system.deviceDetail.description') }}</span>
+              <span class="info-value">{{ device.description || '-' }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">{{ $t('common.nameAlias') }}</span>
+              <span class="info-value">{{ deviceNameAlias || '-' }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">{{ $t('system.deviceDetail.tagCount') }}</span>
+              <span class="info-value">{{ deviceTags.length }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">{{ $t('common.template') }}</span>
+              <span class="info-value">{{ getTemplateName(deviceTemplateId) || deviceTemplateId || '-' }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">{{ $t('system.deviceDetail.lastOnline') }}</span>
+              <span class="info-value">{{ formatDate(device.lastOnlineAt) }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">{{ $t('system.deviceDetail.updateTime') }}</span>
+              <span class="info-value">{{ formatDate(device.updatedAt) }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">{{ $t('system.deviceDetail.errorCount') }}</span>
+              <span
+                class="info-value"
+                :class="{ 'text-danger': device.errorCount }"
+              >{{ device.errorCount || 0 }}</span>
+            </div>
           </div>
-          <div class="info-item">
-            <span class="info-label">{{ $t('system.deviceDetail.description') }}</span>
-            <span class="info-value">{{ device.description || '-' }}</span>
-          </div>
-          <div class="info-item">
-            <span class="info-label">{{ $t('common.nameAlias') }}</span>
-            <span class="info-value">{{ deviceNameAlias || '-' }}</span>
-          </div>
-          <div class="info-item">
-            <span class="info-label">{{ $t('system.deviceDetail.tagCount') }}</span>
-            <span class="info-value">{{ deviceTags.length }}</span>
-          </div>
-          <div class="info-item">
-            <span class="info-label">{{ $t('common.template') }}</span>
-            <span class="info-value">{{ getTemplateName(deviceTemplateId) || deviceTemplateId || '-' }}</span>
-          </div>
-          <div class="info-item">
-            <span class="info-label">{{ $t('system.deviceDetail.lastOnline') }}</span>
-            <span class="info-value">{{ formatDate(device.lastOnlineAt) }}</span>
-          </div>
-          <div class="info-item">
-            <span class="info-label">{{ $t('system.deviceDetail.updateTime') }}</span>
-            <span class="info-value">{{ formatDate(device.updatedAt) }}</span>
-          </div>
-          <div class="info-item">
-            <span class="info-label">{{ $t('system.deviceDetail.errorCount') }}</span>
+        </div>
+
+        <div
+          v-else-if="activeTab === 'channel' && hasChannelConfig"
+          class="channel-panel"
+        >
+          <div class="channel-header">
+            <h3>{{ $t('system.devices.channelConfig') }}</h3>
             <span
-              class="info-value"
-              :class="{ 'text-danger': device.errorCount }"
-            >{{ device.errorCount || 0 }}</span>
+              v-if="deviceDriver"
+              class="driver-tag"
+            >{{ deviceDriver }}</span>
+          </div>
+          <div class="channel-grid">
+            <div
+              v-for="(value, key) in deviceConnection"
+              :key="key"
+              class="channel-item"
+            >
+              <span class="channel-label">{{ key }}</span>
+              <span class="channel-value">{{ maskSensitive(String(key), value) }}</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div
-        v-if="deviceConnection && Object.keys(deviceConnection).length > 0"
-        class="channel-panel"
-      >
-        <div class="channel-header">
-          <h3>{{ $t('system.devices.channelConfig') }}</h3>
-          <span
-            v-if="deviceDriver"
-            class="driver-tag"
-          >{{ deviceDriver }}</span>
-        </div>
-        <div class="channel-grid">
+
+        <div
+          v-else-if="activeTab === 'tags'"
+          class="tags-panel"
+        >
+          <div class="tags-header">
+            <h3>{{ $t('system.deviceDetail.dataTags') }}</h3>
+          </div>
+
           <div
-            v-for="(value, key) in deviceConnection"
-            :key="key"
-            class="channel-item"
+            v-if="deviceTags.length === 0"
+            class="tags-empty"
           >
-            <span class="channel-label">{{ key }}</span>
-            <span class="channel-value">{{ maskSensitive(String(key), value) }}</span>
+            {{ $t('system.deviceDetail.noTagsDesc') }}
           </div>
-        </div>
-      </div>
 
-      <div class="tags-panel">
-        <div class="tags-header">
-          <h3>{{ $t('system.deviceDetail.dataTags') }}</h3>
-        </div>
-
-        <div
-          v-if="deviceTags.length === 0"
-          class="tags-empty"
-        >
-          {{ $t('system.deviceDetail.noTagsDesc') }}
-        </div>
-
-        <div
-          v-else
-          class="tags-table-wrapper"
-        >
-          <table class="tags-table">
-            <thead>
-              <tr>
-                <th>{{ $t('system.deviceDetail.tagName') }}</th>
-                <th>{{ $t('system.deviceDetail.address') }}</th>
-                <th>{{ $t('system.deviceDetail.dataType') }}</th>
-                <th>{{ $t('common.latestValue') }}</th>
-                <th>{{ $t('common.quality') }}</th>
-                <th>{{ $t('system.deviceDetail.lastUpdate') }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                v-for="tag in deviceTags"
-                :key="tag.id"
-              >
-                <td class="cell-name">
-                  {{ tag.name }}
-                </td>
-                <td><code class="code">{{ tag.address }}</code></td>
-                <td>{{ tag.dataType }}</td>
-                <td>{{ latestValues[tag.id]?.value ?? '-' }}</td>
-                <td>
-                  <span
-                    class="quality-badge"
-                    :class="latestValues[tag.id]?.quality === 'good' ? 'quality-good' : 'quality-bad'"
-                  >
-                    {{ latestValues[tag.id]?.quality ?? 'N/A' }}
-                  </span>
-                </td>
-                <td class="cell-time">
-                  {{ formatDate(latestValues[tag.id]?.timestamp) }}
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <div
+            v-else
+            class="tags-table-wrapper"
+          >
+            <table class="tags-table">
+              <thead>
+                <tr>
+                  <th>{{ $t('system.deviceDetail.tagName') }}</th>
+                  <th>{{ $t('system.deviceDetail.address') }}</th>
+                  <th>{{ $t('system.deviceDetail.dataType') }}</th>
+                  <th>{{ $t('common.latestValue') }}</th>
+                  <th>{{ $t('common.quality') }}</th>
+                  <th>{{ $t('system.deviceDetail.lastUpdate') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="tag in deviceTags"
+                  :key="tag.id"
+                >
+                  <td class="cell-name">
+                    {{ tag.name }}
+                  </td>
+                  <td><code class="code">{{ tag.address }}</code></td>
+                  <td>{{ tag.dataType }}</td>
+                  <td>{{ latestValues[tag.id]?.value ?? '-' }}</td>
+                  <td>
+                    <span
+                      class="quality-badge"
+                      :class="latestValues[tag.id]?.quality === 'good' ? 'quality-good' : 'quality-bad'"
+                    >
+                      {{ latestValues[tag.id]?.quality ?? 'N/A' }}
+                    </span>
+                  </td>
+                  <td class="cell-time">
+                    {{ formatDate(latestValues[tag.id]?.timestamp) }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </template>
@@ -191,6 +224,7 @@ const deviceId = route.params.deviceId as string;
 const device = computed(() => deviceStore.currentDevice);
 const deviceTags = computed(() => deviceStore.currentDeviceTags);
 const loading = computed(() => deviceStore.loading);
+const activeTab = ref<'basic' | 'channel' | 'tags'>('basic');
 
 /** Merge HTTPS initial values + WebSocket live updates */
 const latestValues = computed(() => {
@@ -241,6 +275,11 @@ const deviceDriver = computed(() => (device.value as any)?.driver || '');
 const deviceConnection = computed(() => {
   const conn = (device.value as any)?.connection || (device.value as any)?.config || {};
   return typeof conn === 'object' ? conn : {};
+});
+const hasChannelConfig = computed(() => Object.keys(deviceConnection.value).length > 0);
+
+watch(hasChannelConfig, (available) => {
+  if (!available && activeTab.value === 'channel') activeTab.value = 'basic';
 });
 
 const SENSITIVE_KEYS = new Set(['password', 'passphrase', 'secret', 'token', 'apikey', 'privateKey', 'cert']);
@@ -339,7 +378,56 @@ onActivated(() => {
 }
 
 .page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.header-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--background);
+  border-radius: 8px;
+  padding: 3px;
+}
+
+.tab-btn {
+  padding: 6px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  color: var(--text);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: var(--text);
+}
+
+.tab-content {
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.info-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 20px 24px;
 }
 
 .loading-state,

@@ -1065,6 +1065,7 @@
       "offset": "Desplazamiento"
     },
     "deviceDetail": {
+      "tabBasic": "Información básica",
       "loading": "Cargando...",
       "retry": "Reintentar",
       "notFound": "El dispositivo no existe",

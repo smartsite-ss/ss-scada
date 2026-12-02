@@ -32,6 +32,12 @@
           {{ $t('system.projectManage.tabInfo') }}
         </button>
         <button
+          :class="['tab-btn', { active: activeTab === 'storage' }]"
+          @click="activeTab = 'storage'"
+        >
+          {{ $t('system.projectManage.groupStorage') }}
+        </button>
+        <button
           :class="['tab-btn', { active: activeTab === 'importExport' }]"
           @click="activeTab = 'importExport'"
         >
@@ -65,10 +71,10 @@
       </button>
     </div>
 
-    <!-- Project info tab -->
+    <!-- Project summary -->
     <div
-      v-else-if="activeTab === 'info'"
-      class="tab-content"
+      v-if="!loading && !error"
+      class="project-summary"
     >
       <div class="info-panel">
         <!-- Project header -->
@@ -224,7 +230,15 @@
             </template>
           </div>
         </div>
+      </div>
+    </div>
 
+    <!-- Project info tab -->
+    <div
+      v-if="!loading && !error && activeTab === 'info'"
+      class="tab-content"
+    >
+      <div class="info-panel">
         <!-- Group card -->
         <div class="info-cards">
           <!-- Identification info -->
@@ -385,6 +399,66 @@
             </div>
           </div>
 
+
+          <!-- Time info -->
+          <div class="info-card">
+            <div class="card-header">
+              <svg
+                class="card-icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span class="card-title">{{ $t('system.projectManage.groupTimestamps') }}</span>
+            </div>
+            <div class="card-body">
+              <div class="field-row">
+                <span class="field-label">{{ $t('system.projectManage.createdAt') }}</span>
+                <span class="field-value">{{ formatDate(manageInfo?.createdAt) }}</span>
+              </div>
+              <div class="field-row">
+                <span class="field-label">{{ $t('system.projectManage.updatedAt') }}</span>
+                <span class="field-value">{{ formatDate(manageInfo?.updatedAt) }}</span>
+              </div>
+              <div
+                v-if="manageInfo?.createdBy"
+                class="field-row"
+              >
+                <span class="field-label">{{ $t('system.projectManage.createdBy') }}</span>
+                <span class="field-value">{{ manageInfo.createdBy }}</span>
+              </div>
+              <div
+                v-if="manageInfo?.updatedBy"
+                class="field-row"
+              >
+                <span class="field-label">{{ $t('system.projectManage.updatedBy') }}</span>
+                <span class="field-value">{{ manageInfo.updatedBy }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Storage tab -->
+    <div
+      v-else-if="!loading && !error && activeTab === 'storage'"
+      class="tab-content"
+    >
+      <div class="info-panel">
+        <div class="info-cards">
           <!-- Storage path -->
           <div class="info-card">
             <div class="card-header">
@@ -526,62 +600,12 @@
               </div>
             </div>
           </div>
-
-          <!-- Time info -->
-          <div class="info-card">
-            <div class="card-header">
-              <svg
-                class="card-icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="10"
-                />
-                <polyline points="12 6 12 12 16 14" />
-              </svg>
-              <span class="card-title">{{ $t('system.projectManage.groupTimestamps') }}</span>
-            </div>
-            <div class="card-body">
-              <div class="field-row">
-                <span class="field-label">{{ $t('system.projectManage.createdAt') }}</span>
-                <span class="field-value">{{ formatDate(manageInfo?.createdAt) }}</span>
-              </div>
-              <div class="field-row">
-                <span class="field-label">{{ $t('system.projectManage.updatedAt') }}</span>
-                <span class="field-value">{{ formatDate(manageInfo?.updatedAt) }}</span>
-              </div>
-              <div
-                v-if="manageInfo?.createdBy"
-                class="field-row"
-              >
-                <span class="field-label">{{ $t('system.projectManage.createdBy') }}</span>
-                <span class="field-value">{{ manageInfo.createdBy }}</span>
-              </div>
-              <div
-                v-if="manageInfo?.updatedBy"
-                class="field-row"
-              >
-                <span class="field-label">{{ $t('system.projectManage.updatedBy') }}</span>
-                <span class="field-value">{{ manageInfo.updatedBy }}</span>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
-
     <!-- Import/export tab -->
     <div
-      v-else-if="activeTab === 'importExport'"
+      v-else-if="!loading && !error && activeTab === 'importExport'"
       class="tab-content"
     >
       <div class="import-export-panel">
@@ -695,7 +719,7 @@
 
     <!-- Resource diagnostics tab -->
     <div
-      v-else-if="activeTab === 'diagnose'"
+      v-else-if="!loading && !error && activeTab === 'diagnose'"
       class="tab-content"
     >
       <div class="diagnose-panel">
@@ -836,7 +860,7 @@ const { t } = useI18n();
 
 const projectId = route.params.projectId as string;
 
-const activeTab = ref<'info' | 'importExport' | 'diagnose'>('info');
+const activeTab = ref<'info' | 'storage' | 'importExport' | 'diagnose'>('info');
 const loading = ref(false);
 const error = ref('');
 const manageInfo = ref<ManageInfo | null>(null);
@@ -1180,6 +1204,10 @@ onMounted(() => {
   gap: 16px;
   margin-bottom: 20px;
   flex-wrap: wrap;
+}
+
+.project-summary {
+  margin-bottom: 20px;
 }
 
 .header-tabs {

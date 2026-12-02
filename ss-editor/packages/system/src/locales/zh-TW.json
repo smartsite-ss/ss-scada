@@ -1065,6 +1065,7 @@
       "offset": "偏移量"
     },
     "deviceDetail": {
+      "tabBasic": "基本資訊",
       "loading": "載入中...",
       "retry": "重試",
       "notFound": "設備不存在",

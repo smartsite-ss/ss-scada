@@ -1065,6 +1065,7 @@
       "offset": "Ofset"
     },
     "deviceDetail": {
+      "tabBasic": "Temel Bilgiler",
       "loading": "Yükleniyor...",
       "retry": "Yeniden dene",
       "notFound": "Cihaz bulunamadı",

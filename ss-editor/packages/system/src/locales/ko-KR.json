@@ -1065,6 +1065,7 @@
       "offset": "오프셋"
     },
     "deviceDetail": {
+      "tabBasic": "기본 정보",
       "loading": "불러오는 중...",
       "retry": "다시 시도",
       "notFound": "디바이스가 존재하지 않습니다",

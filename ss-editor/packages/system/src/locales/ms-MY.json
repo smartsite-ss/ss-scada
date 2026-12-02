@@ -1065,6 +1065,7 @@
       "offset": "Ofset"
     },
     "deviceDetail": {
+      "tabBasic": "Maklumat Asas",
       "loading": "Memuatkan...",
       "retry": "Cuba Lagi",
       "notFound": "Peranti tidak wujud",

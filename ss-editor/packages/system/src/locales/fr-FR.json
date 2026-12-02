@@ -1065,6 +1065,7 @@
       "offset": "Décalage"
     },
     "deviceDetail": {
+      "tabBasic": "Informations de base",
       "loading": "Chargement...",
       "retry": "Réessayer",
       "notFound": "Appareil introuvable",

@@ -1065,6 +1065,7 @@
       "offset": "ค่าชดเชย"
     },
     "deviceDetail": {
+      "tabBasic": "ข้อมูลพื้นฐาน",
       "loading": "กำลังโหลด...",
       "retry": "ลองใหม่",
       "notFound": "ไม่พบอุปกรณ์",

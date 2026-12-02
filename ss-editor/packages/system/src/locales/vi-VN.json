@@ -1065,6 +1065,7 @@
       "offset": "Độ lệch"
     },
     "deviceDetail": {
+      "tabBasic": "Thông tin cơ bản",
       "loading": "Đang tải...",
       "retry": "Thử lại",
       "notFound": "Thiết bị không tồn tại",
