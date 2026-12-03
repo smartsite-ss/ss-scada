@@ -110,7 +110,7 @@ Smart Site 是一套面向工业场景的开源 SCADA 平台：**组态编辑器
 
 **扫码入支持群**（扫描该二维码，申请备注：加入支持群）
 
-![扫码加入支持群](docs/contact/developer-wechat.png)
+<img src="docs/contact/developer-wechat.png" alt="扫码加入支持群" width="118" />
 
 ### 👤 关于开发者
 

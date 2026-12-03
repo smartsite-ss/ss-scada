@@ -103,7 +103,7 @@ Fehler und Funktionswünsche bitte als [Issue (Gitee)](https://gitee.com/stuhu/s
 
 **Support-Gruppe beitreten** — QR-Code scannen und in der Freundschaftsanfrage als Notiz *Support-Gruppe* angeben:
 
-![QR-Code zum Beitritt zur Support-Gruppe](docs/contact/developer-wechat.png)
+<img src="docs/contact/developer-wechat.png" alt="QR-Code zum Beitritt zur Support-Gruppe" width="118" />
 
 ### 👤 Über den Entwickler
 

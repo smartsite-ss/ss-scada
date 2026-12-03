@@ -110,7 +110,7 @@ Questions, bugs and feature requests: open an [Issue on Gitee](https://gitee.com
 
 **Join the support group** — scan the QR code below and add WeChat with the note *join support group*:
 
-![Scan to join the support group](docs/contact/developer-wechat.png)
+<img src="docs/contact/developer-wechat.png" alt="Scan to join the support group" width="118" />
 
 ### 👤 About the Developer
 

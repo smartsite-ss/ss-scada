@@ -103,7 +103,7 @@ Errores y propuestas de funciones: abrir un [Issue (Gitee)](https://gitee.com/st
 
 **Únase al grupo de soporte**: escanee el código QR y añada la nota *grupo de soporte* en la solicitud de amistad.
 
-![Código QR para unirse al grupo de soporte](docs/contact/developer-wechat.png)
+<img src="docs/contact/developer-wechat.png" alt="Código QR para unirse al grupo de soporte" width="118" />
 
 ### 👤 Sobre el desarrollador
 

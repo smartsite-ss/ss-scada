@@ -103,7 +103,7 @@ Smart Site は産業向けのオープンソース SCADA プラットフォー�
 
 **サポートグループに参加**（QR コードを読み取り、友だち申請の備考に「サポートグループ参加」と記入してください）
 
-![サポートグループ参加用 QR コード](docs/contact/developer-wechat.png)
+<img src="docs/contact/developer-wechat.png" alt="サポートグループ参加用 QR コード" width="118" />
 
 ### 👤 開発者について
 
