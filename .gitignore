@@ -77,6 +77,8 @@ ss-run/ss/base_services/
 
 # 采集器子进程隔离 — 运行时复制的 node.exe 副本
 **/.ss-collector-isolation/
+# 后端实例锁文件（每次启动都会变化，仅本地）
+**/.ss-instance.lock
 # ============================================
 # 企业专有目录（仅在 enterprise 分支存在）
 # 开源版 main 分支整体排除以下目录

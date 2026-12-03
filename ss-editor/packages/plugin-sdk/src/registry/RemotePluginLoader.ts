@@ -50,7 +50,8 @@ export class RemotePluginLoader {
     }
 
     try {
-      const mod = await import(entry.url);
+      // The plugin URL comes from a remote manifest at runtime, so Vite cannot analyze it statically.
+      const mod = await import(/* @vite-ignore */ entry.url);
       const exported = mod.default;
 
       if (exported && exported.type) {
