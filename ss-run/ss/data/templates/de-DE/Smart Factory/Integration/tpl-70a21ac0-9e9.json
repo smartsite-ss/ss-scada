@@ -29,7 +29,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "26d59363-2355-4f8a-8b17-ff4ec1b0a5a5"
+      "guid": "26d59363-2355-4f8a-8b17-ff4ec1b0a5a5",
+      "alarmEnabled": false
     },
     {
       "name": "MES-Rückschreibung",
@@ -37,7 +38,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "28c0d38b-bb50-4699-9ef4-a057bb4d0be0"
+      "guid": "28c0d38b-bb50-4699-9ef4-a057bb4d0be0",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

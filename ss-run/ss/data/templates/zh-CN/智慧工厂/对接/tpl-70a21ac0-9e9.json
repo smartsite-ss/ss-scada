@@ -24,7 +24,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "1e510d7c-dce6-4e3b-a497-cc7f4afc80df"
+      "guid": "1e510d7c-dce6-4e3b-a497-cc7f4afc80df",
+      "alarmEnabled": false
     },
     {
       "name": "MES回写",
@@ -32,7 +33,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "a9858374-eba7-4e85-88b4-6e0a2ce78a1c"
+      "guid": "a9858374-eba7-4e85-88b4-6e0a2ce78a1c",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

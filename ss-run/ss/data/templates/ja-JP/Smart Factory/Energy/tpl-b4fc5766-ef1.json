@@ -32,7 +32,8 @@
       "maxValue": 245,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "7110c251-8f52-482c-857d-75ad8f62f371"
+      "guid": "7110c251-8f52-482c-857d-75ad8f62f371",
+      "alarmEnabled": false
     },
     {
       "name": "電流",
@@ -43,7 +44,8 @@
       "maxValue": 40,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "cdccf282-598c-4d20-a255-c5ab1550a62b"
+      "guid": "cdccf282-598c-4d20-a255-c5ab1550a62b",
+      "alarmEnabled": false
     },
     {
       "name": "電力",
@@ -54,7 +56,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "8adb428d-645e-4343-810b-e9cc67a8a9fa"
+      "guid": "8adb428d-645e-4343-810b-e9cc67a8a9fa",
+      "alarmEnabled": false
     },
     {
       "name": "電力量",
@@ -65,7 +68,8 @@
       "maxValue": 100000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "6354cd83-f143-4991-aafc-ace5d2a45f0c"
+      "guid": "6354cd83-f143-4991-aafc-ace5d2a45f0c",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

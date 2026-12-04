@@ -29,7 +29,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "3d679e2b-ec3c-4887-b5bd-15f790e71680"
+      "guid": "3d679e2b-ec3c-4887-b5bd-15f790e71680",
+      "alarmEnabled": false
     },
     {
       "name": "MES Write-back",
@@ -37,7 +38,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "26d1f6dc-1eab-4403-b0ce-db04b80b3a17"
+      "guid": "26d1f6dc-1eab-4403-b0ce-db04b80b3a17",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

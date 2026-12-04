@@ -29,7 +29,8 @@
       "dataType": "bool",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "58f09fc4-021e-4cc1-b133-304700763097"
+      "guid": "58f09fc4-021e-4cc1-b133-304700763097",
+      "alarmEnabled": false
     },
     {
       "name": "Jumlah Keluaran",
@@ -40,7 +41,8 @@
       "maxValue": 5000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "6e63f6f3-2270-412a-b4a3-5fb85d37c369"
+      "guid": "6e63f6f3-2270-412a-b4a3-5fb85d37c369",
+      "alarmEnabled": false
     },
     {
       "name": "Masa Kitaran",
@@ -51,7 +53,8 @@
       "maxValue": 32,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "a3c89ac6-71f8-4894-8fd1-cd39ceff2422"
+      "guid": "a3c89ac6-71f8-4894-8fd1-cd39ceff2422",
+      "alarmEnabled": false
     },
     {
       "name": "Suhu Gelendong",
@@ -62,7 +65,8 @@
       "maxValue": 85,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "268be3df-d08c-461c-9649-0e1e581d29a4"
+      "guid": "268be3df-d08c-461c-9649-0e1e581d29a4",
+      "alarmEnabled": false
     },
     {
       "name": "Kuasa",
@@ -73,7 +77,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "49dad815-70c4-4c6e-8e90-f606c6a3fda8"
+      "guid": "49dad815-70c4-4c6e-8e90-f606c6a3fda8",
+      "alarmEnabled": false
     },
     {
       "name": "Masa Operasi",
@@ -84,7 +89,8 @@
       "maxValue": 86400,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "9a46a7f3-b64c-4ebf-ad65-76a3889052c5"
+      "guid": "9a46a7f3-b64c-4ebf-ad65-76a3889052c5",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

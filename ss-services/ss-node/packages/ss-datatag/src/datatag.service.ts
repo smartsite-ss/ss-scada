@@ -71,6 +71,8 @@ export class DataTagService {
       alarmLow: dto.alarmLow,
       alarmLowLow: dto.alarmLowLow,
       alarmDeviation: dto.alarmDeviation,
+      alarmSetpoint: dto.alarmSetpoint,
+      alarmRate: dto.alarmRate,
       alarmEnabled: dto.alarmEnabled ?? true,
       qualityCheckEnabled: dto.qualityCheckEnabled ?? false,
       maxAge: dto.maxAge,
@@ -221,6 +223,8 @@ export class DataTagService {
     if (dto.alarmLow !== undefined) updates.alarmLow = dto.alarmLow;
     if (dto.alarmLowLow !== undefined) updates.alarmLowLow = dto.alarmLowLow;
     if (dto.alarmDeviation !== undefined) updates.alarmDeviation = dto.alarmDeviation;
+    if (dto.alarmSetpoint !== undefined) updates.alarmSetpoint = dto.alarmSetpoint;
+    if (dto.alarmRate !== undefined) updates.alarmRate = dto.alarmRate;
     if (dto.alarmEnabled !== undefined) updates.alarmEnabled = dto.alarmEnabled;
     if (dto.qualityCheckEnabled !== undefined)
       updates.qualityCheckEnabled = dto.qualityCheckEnabled;

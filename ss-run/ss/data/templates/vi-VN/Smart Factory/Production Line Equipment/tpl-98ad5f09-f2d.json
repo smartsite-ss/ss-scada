@@ -29,7 +29,8 @@
       "dataType": "bool",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "fdb1f974-9132-4a42-9995-d63ac8cc185d"
+      "guid": "fdb1f974-9132-4a42-9995-d63ac8cc185d",
+      "alarmEnabled": false
     },
     {
       "name": "Tổng sản lượng",
@@ -40,7 +41,8 @@
       "maxValue": 5000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "f72cb312-8403-4553-8b42-8183b3f1c997"
+      "guid": "f72cb312-8403-4553-8b42-8183b3f1c997",
+      "alarmEnabled": false
     },
     {
       "name": "Thời gian chu kỳ",
@@ -51,7 +53,8 @@
       "maxValue": 32,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "bd66f6d5-fa85-40c2-ace3-95f0447dacb0"
+      "guid": "bd66f6d5-fa85-40c2-ace3-95f0447dacb0",
+      "alarmEnabled": false
     },
     {
       "name": "Nhiệt độ trục chính",
@@ -62,7 +65,8 @@
       "maxValue": 85,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "32b35129-2199-4d42-af2a-cb47f89693cf"
+      "guid": "32b35129-2199-4d42-af2a-cb47f89693cf",
+      "alarmEnabled": false
     },
     {
       "name": "Công suất",
@@ -73,7 +77,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "608f3981-1d54-4de2-a697-2d53af0bc5aa"
+      "guid": "608f3981-1d54-4de2-a697-2d53af0bc5aa",
+      "alarmEnabled": false
     },
     {
       "name": "Thời gian hoạt động",
@@ -84,7 +89,8 @@
       "maxValue": 86400,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "f00f3cb6-5abd-4d0b-b886-c872aef86b02"
+      "guid": "f00f3cb6-5abd-4d0b-b886-c872aef86b02",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

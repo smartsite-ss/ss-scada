@@ -24,7 +24,8 @@
       "dataType": "bool",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "0b56c3c8-3cc3-4800-bada-63610bc4688f"
+      "guid": "0b56c3c8-3cc3-4800-bada-63610bc4688f",
+      "alarmEnabled": false
     },
     {
       "name": "累计产量",
@@ -35,7 +36,8 @@
       "maxValue": 5000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "a4e7f60d-5401-48fc-96d7-0c7bd74a2c14"
+      "guid": "a4e7f60d-5401-48fc-96d7-0c7bd74a2c14",
+      "alarmEnabled": false
     },
     {
       "name": "节拍时间",
@@ -46,7 +48,8 @@
       "maxValue": 32,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "b4fcfb86-c5f5-4f80-ad1b-df6c8fc8435b"
+      "guid": "b4fcfb86-c5f5-4f80-ad1b-df6c8fc8435b",
+      "alarmEnabled": false
     },
     {
       "name": "主轴温度",
@@ -57,7 +60,8 @@
       "maxValue": 85,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "982d9d1e-347b-4fb4-8203-ca91b0f14761"
+      "guid": "982d9d1e-347b-4fb4-8203-ca91b0f14761",
+      "alarmEnabled": false
     },
     {
       "name": "功率",
@@ -68,7 +72,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "f86fe185-a24e-4687-82da-add327f2d241"
+      "guid": "f86fe185-a24e-4687-82da-add327f2d241",
+      "alarmEnabled": false
     },
     {
       "name": "运行时间",
@@ -79,7 +84,8 @@
       "maxValue": 86400,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "f34459a4-764a-46b5-af5d-974e738d27c6"
+      "guid": "f34459a4-764a-46b5-af5d-974e738d27c6",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

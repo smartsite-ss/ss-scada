@@ -32,7 +32,8 @@
       "maxValue": 245,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "fbe82623-7c2a-48aa-826a-3d971d061973"
+      "guid": "fbe82623-7c2a-48aa-826a-3d971d061973",
+      "alarmEnabled": false
     },
     {
       "name": "전류",
@@ -43,7 +44,8 @@
       "maxValue": 40,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "b1a7bad6-13c1-40fb-b44f-018536cc609b"
+      "guid": "b1a7bad6-13c1-40fb-b44f-018536cc609b",
+      "alarmEnabled": false
     },
     {
       "name": "전력",
@@ -54,7 +56,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "99421617-6f13-4bea-9e50-9c138630f034"
+      "guid": "99421617-6f13-4bea-9e50-9c138630f034",
+      "alarmEnabled": false
     },
     {
       "name": "전력량",
@@ -65,7 +68,8 @@
       "maxValue": 100000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "4eafcee0-45e2-45bd-99bd-3e0fb0689360"
+      "guid": "4eafcee0-45e2-45bd-99bd-3e0fb0689360",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

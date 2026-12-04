@@ -28,28 +28,32 @@
       "label": "Running Status",
       "address": "0",
       "dataType": "int",
-      "guid": "26a9d2aa-7c85-470d-abaa-2da59f6bc181"
+      "guid": "26a9d2aa-7c85-470d-abaa-2da59f6bc181",
+      "alarmEnabled": false
     },
     {
       "name": "Inlet Temperature",
       "label": "Inlet Temperature",
       "address": "4",
       "dataType": "float",
-      "guid": "540540a5-be25-4cbc-b0ab-aa30fdeceae6"
+      "guid": "540540a5-be25-4cbc-b0ab-aa30fdeceae6",
+      "alarmEnabled": false
     },
     {
       "name": "Outlet Temperature",
       "label": "Outlet Temperature",
       "address": "8",
       "dataType": "float",
-      "guid": "5559249b-f9f2-468a-ab39-ab51cc2e875a"
+      "guid": "5559249b-f9f2-468a-ab39-ab51cc2e875a",
+      "alarmEnabled": false
     },
     {
       "name": "Differential Pressure",
       "label": "Differential Pressure",
       "address": "12",
       "dataType": "float",
-      "guid": "7224a5f2-3152-4769-8cd0-35072431dce1"
+      "guid": "7224a5f2-3152-4769-8cd0-35072431dce1",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

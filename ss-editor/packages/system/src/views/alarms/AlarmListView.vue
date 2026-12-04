@@ -529,7 +529,7 @@
         <div class="rules-toolbar">
           <button
             class="sys-btn sys-btn-primary sys-btn-sm"
-            @click="router.push({ name: 'system-alarm-rules' })"
+            @click="router.push({ name: 'system-templates' })"
           >
             <svg
               width="14"

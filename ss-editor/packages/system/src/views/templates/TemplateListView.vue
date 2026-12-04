@@ -1511,6 +1511,24 @@
                   step="any"
                 >
               </div>
+              <div class="form-group">
+                <label>{{ t('system.deviceTemplate.alarmSetpoint') }}</label>
+                <input
+                  v-model.number="varEditForm.alarmSetpoint"
+                  type="number"
+                  class="form-input"
+                  step="any"
+                >
+              </div>
+              <div class="form-group">
+                <label>{{ t('system.deviceTemplate.alarmRate') }}</label>
+                <input
+                  v-model.number="varEditForm.alarmRate"
+                  type="number"
+                  class="form-input"
+                  step="any"
+                >
+              </div>
             </div>
           </div>
 
@@ -1854,6 +1872,8 @@ const varEditForm = ref({
   alarmLow: null as number | null,
   alarmLowLow: null as number | null,
   alarmDeviation: null as number | null,
+  alarmSetpoint: null as number | null,
+  alarmRate: null as number | null,
   qualityCheckEnabled: false,
   maxAge: undefined as number | undefined,
   archiveEnabled: false,
@@ -2483,6 +2503,8 @@ function openVarEditDialog(v: DeviceTemplateVariable) {
     alarmLow: v.alarmLow ?? null,
     alarmLowLow: v.alarmLowLow ?? null,
     alarmDeviation: v.alarmDeviation ?? null,
+    alarmSetpoint: v.alarmSetpoint ?? null,
+    alarmRate: v.alarmRate ?? null,
     qualityCheckEnabled: v.qualityCheckEnabled ?? false,
     maxAge: v.maxAge ?? undefined,
     archiveEnabled: v.archiveEnabled ?? false,
@@ -2529,6 +2551,8 @@ const NEW_VARIABLE_DEFAULTS = {
   alarmLow: null as number | null,
   alarmLowLow: null as number | null,
   alarmDeviation: null as number | null,
+  alarmSetpoint: null as number | null,
+  alarmRate: null as number | null,
   qualityCheckEnabled: false,
   maxAge: undefined as number | undefined,
   archiveEnabled: false,

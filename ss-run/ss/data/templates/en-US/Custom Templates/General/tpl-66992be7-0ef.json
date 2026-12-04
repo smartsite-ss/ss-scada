@@ -29,7 +29,8 @@
       "address": "40014",
       "dataType": "float32",
       "unit": "m³/h",
-      "guid": "340a681b-ead0-456e-8f5c-f0b344c0d46a"
+      "guid": "340a681b-ead0-456e-8f5c-f0b344c0d46a",
+      "alarmEnabled": false
     },
     {
       "name": "power",
@@ -37,7 +38,8 @@
       "address": "40015",
       "dataType": "float32",
       "unit": "kW",
-      "guid": "19e55550-ef5a-4cd9-89a1-3d5ac97365f5"
+      "guid": "19e55550-ef5a-4cd9-89a1-3d5ac97365f5",
+      "alarmEnabled": false
     },
     {
       "name": "inletTemp",
@@ -45,7 +47,8 @@
       "address": "40016",
       "dataType": "float32",
       "unit": "℃",
-      "guid": "94145c52-fbcc-44a9-93e4-1c11b914611c"
+      "guid": "94145c52-fbcc-44a9-93e4-1c11b914611c",
+      "alarmEnabled": false
     },
     {
       "name": "status",
@@ -53,7 +56,8 @@
       "address": "40017",
       "dataType": "bool",
       "unit": "",
-      "guid": "dba9f18d-fb36-4f47-90d2-46d12070f28f"
+      "guid": "dba9f18d-fb36-4f47-90d2-46d12070f28f",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

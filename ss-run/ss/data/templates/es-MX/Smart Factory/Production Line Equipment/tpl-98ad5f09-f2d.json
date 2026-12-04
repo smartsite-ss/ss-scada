@@ -29,7 +29,8 @@
       "dataType": "bool",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "57eb5f4b-7aa9-429d-ae3e-76048aef4a1d"
+      "guid": "57eb5f4b-7aa9-429d-ae3e-76048aef4a1d",
+      "alarmEnabled": false
     },
     {
       "name": "Producción acumulada",
@@ -40,7 +41,8 @@
       "maxValue": 5000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "45afcca3-94df-4858-8c9e-eeebd3929667"
+      "guid": "45afcca3-94df-4858-8c9e-eeebd3929667",
+      "alarmEnabled": false
     },
     {
       "name": "Tiempo de ciclo",
@@ -51,7 +53,8 @@
       "maxValue": 32,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "f676ad8f-5811-48ea-90b8-526b8935f5d9"
+      "guid": "f676ad8f-5811-48ea-90b8-526b8935f5d9",
+      "alarmEnabled": false
     },
     {
       "name": "Temperatura del husillo",
@@ -62,7 +65,8 @@
       "maxValue": 85,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "c1d27081-822f-444f-85e5-100640b0f166"
+      "guid": "c1d27081-822f-444f-85e5-100640b0f166",
+      "alarmEnabled": false
     },
     {
       "name": "Potencia",
@@ -73,7 +77,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "b643995c-9a19-4631-a2e8-85603837222c"
+      "guid": "b643995c-9a19-4631-a2e8-85603837222c",
+      "alarmEnabled": false
     },
     {
       "name": "Tiempo de operación",
@@ -84,7 +89,8 @@
       "maxValue": 86400,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "612e34ca-78b3-478f-bc16-411406431f1e"
+      "guid": "612e34ca-78b3-478f-bc16-411406431f1e",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

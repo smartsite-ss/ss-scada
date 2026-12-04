@@ -29,7 +29,8 @@
       "dataType": "bool",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "1f363575-f764-428e-a172-43fa44bc865e"
+      "guid": "1f363575-f764-428e-a172-43fa44bc865e",
+      "alarmEnabled": false
     },
     {
       "name": "累計生産量",
@@ -40,7 +41,8 @@
       "maxValue": 5000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "b1491fa9-f317-460b-85a8-7169163a085a"
+      "guid": "b1491fa9-f317-460b-85a8-7169163a085a",
+      "alarmEnabled": false
     },
     {
       "name": "タクトタイム",
@@ -51,7 +53,8 @@
       "maxValue": 32,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "17581134-6b6c-4676-a1a7-1b671de801ae"
+      "guid": "17581134-6b6c-4676-a1a7-1b671de801ae",
+      "alarmEnabled": false
     },
     {
       "name": "主軸温度",
@@ -62,7 +65,8 @@
       "maxValue": 85,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "9d06dc61-1429-4be7-8046-4cbb1b42707c"
+      "guid": "9d06dc61-1429-4be7-8046-4cbb1b42707c",
+      "alarmEnabled": false
     },
     {
       "name": "電力",
@@ -73,7 +77,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "b22b98e7-9bfc-4f79-a51f-47eda7ebb497"
+      "guid": "b22b98e7-9bfc-4f79-a51f-47eda7ebb497",
+      "alarmEnabled": false
     },
     {
       "name": "稼働時間",
@@ -84,7 +89,8 @@
       "maxValue": 86400,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "bebd303e-3c1a-4ed3-8aab-01ce2eba3787"
+      "guid": "bebd303e-3c1a-4ed3-8aab-01ce2eba3787",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

@@ -29,7 +29,8 @@
       "dataType": "bool",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "9f3b1518-cbbd-4738-8e5d-94876ab45b74"
+      "guid": "9f3b1518-cbbd-4738-8e5d-94876ab45b74",
+      "alarmEnabled": false
     },
     {
       "name": "Total Output",
@@ -40,7 +41,8 @@
       "maxValue": 5000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "1b3ff150-e0c4-4449-8a81-45b4da3f1a0c"
+      "guid": "1b3ff150-e0c4-4449-8a81-45b4da3f1a0c",
+      "alarmEnabled": false
     },
     {
       "name": "Waktu Siklus",
@@ -51,7 +53,8 @@
       "maxValue": 32,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "fb417511-6545-408c-9f9b-0f39026f7faf"
+      "guid": "fb417511-6545-408c-9f9b-0f39026f7faf",
+      "alarmEnabled": false
     },
     {
       "name": "Suhu Spindel",
@@ -62,7 +65,8 @@
       "maxValue": 85,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "a21fae0d-5c76-4ecb-91cf-c70e1e0b7779"
+      "guid": "a21fae0d-5c76-4ecb-91cf-c70e1e0b7779",
+      "alarmEnabled": false
     },
     {
       "name": "Daya",
@@ -73,7 +77,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "58babe25-989b-4868-acca-a5cb4cd7a79c"
+      "guid": "58babe25-989b-4868-acca-a5cb4cd7a79c",
+      "alarmEnabled": false
     },
     {
       "name": "Waktu Operasi",
@@ -84,7 +89,8 @@
       "maxValue": 86400,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "704480eb-23bb-45ab-8686-af8f77c96d69"
+      "guid": "704480eb-23bb-45ab-8686-af8f77c96d69",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

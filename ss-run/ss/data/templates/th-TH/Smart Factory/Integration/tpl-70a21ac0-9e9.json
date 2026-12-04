@@ -29,7 +29,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "7e93bf12-b844-4d00-a79b-d35f9c5c2509"
+      "guid": "7e93bf12-b844-4d00-a79b-d35f9c5c2509",
+      "alarmEnabled": false
     },
     {
       "name": "การเขียนกลับ MES",
@@ -37,7 +38,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "d7fb7b2c-b2d4-431d-8c42-d44f745d2d38"
+      "guid": "d7fb7b2c-b2d4-431d-8c42-d44f745d2d38",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

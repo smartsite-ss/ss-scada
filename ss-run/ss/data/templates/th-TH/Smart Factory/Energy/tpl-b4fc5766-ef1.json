@@ -32,7 +32,8 @@
       "maxValue": 245,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "93073e70-dcbe-43e2-9f29-f819e727dc17"
+      "guid": "93073e70-dcbe-43e2-9f29-f819e727dc17",
+      "alarmEnabled": false
     },
     {
       "name": "กระแส",
@@ -43,7 +44,8 @@
       "maxValue": 40,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "95ae2026-5f03-4587-bab6-cbc80ca02fc5"
+      "guid": "95ae2026-5f03-4587-bab6-cbc80ca02fc5",
+      "alarmEnabled": false
     },
     {
       "name": "กำลังไฟ",
@@ -54,7 +56,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "2249a248-fefc-4386-bba9-71de16274cfe"
+      "guid": "2249a248-fefc-4386-bba9-71de16274cfe",
+      "alarmEnabled": false
     },
     {
       "name": "ปริมาณการใช้พลังงาน",
@@ -65,7 +68,8 @@
       "maxValue": 100000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "c8e25e20-7669-4fc1-bee1-0254005d9eb1"
+      "guid": "c8e25e20-7669-4fc1-bee1-0254005d9eb1",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

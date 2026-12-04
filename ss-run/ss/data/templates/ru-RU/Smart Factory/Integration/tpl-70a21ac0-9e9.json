@@ -29,7 +29,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "361e2be1-9c4c-429d-9501-cd47e3ab64b9"
+      "guid": "361e2be1-9c4c-429d-9501-cd47e3ab64b9",
+      "alarmEnabled": false
     },
     {
       "name": "Обратная запись MES",
@@ -37,7 +38,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "715d10df-c7b7-4f6f-b0a4-ca0f5b18dc0b"
+      "guid": "715d10df-c7b7-4f6f-b0a4-ca0f5b18dc0b",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

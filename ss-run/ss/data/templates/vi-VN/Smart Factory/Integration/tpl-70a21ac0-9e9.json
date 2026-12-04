@@ -29,7 +29,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "d084623b-0683-4f92-9c13-aa1902bedcb9"
+      "guid": "d084623b-0683-4f92-9c13-aa1902bedcb9",
+      "alarmEnabled": false
     },
     {
       "name": "Ghi ngược MES",
@@ -37,7 +38,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "f9a63740-ced2-4edc-ba48-a19ce75a1a25"
+      "guid": "f9a63740-ced2-4edc-ba48-a19ce75a1a25",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

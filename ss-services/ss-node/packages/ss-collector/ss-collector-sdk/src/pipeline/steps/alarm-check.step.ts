@@ -30,6 +30,8 @@ export class AlarmCheckStep implements PipelineStep {
 
   private readonly logger = new Logger(AlarmCheckStep.name);
   private alarmStates = new Map<string, AlarmState>();
+  /** Previous accepted sample per tag, used by rate alarms which need a time delta. */
+  private lastValues = new Map<string, { value: number; timestamp: Date }>();
   /** Set of tags whose alarm state has been diagnosed (each tag logs diagnosis only once) */
   private diagnosedTags = new Set<string>();
 
@@ -87,7 +89,9 @@ export class AlarmCheckStep implements PipelineStep {
 
         try {
           const isTriggered = this.checkAlarmCondition(value, condition, ctx);
-          const alarmKey = `${ctx.tagId}:${condition.type}`;
+          // Include severity so HH/LL (critical) and H/L (warning) limits are
+          // tracked as independent alarm states instead of masking each other.
+          const alarmKey = `${ctx.tagId}:${condition.type}:${condition.severity}`;
           const state = this.alarmStates.get(alarmKey);
 
           if (isTriggered) {
@@ -162,6 +166,10 @@ export class AlarmCheckStep implements PipelineStep {
         }
       }
 
+      // Record this sample only after all conditions were evaluated, so rate
+      // alarms compare against the previous cycle instead of the current value.
+      this.lastValues.set(ctx.tagId, { value, timestamp: new Date() });
+
       // Attach the triggered alarm event to the context (for PublishStep)
       if (triggeredAlarms.length > 0) {
         (ctx as any).triggeredAlarms = triggeredAlarms;
@@ -190,11 +198,17 @@ export class AlarmCheckStep implements PipelineStep {
 
     switch (condition.type) {
       case 'limit': {
-        const { high, low, highHigh, lowLow } = tagConfig.alarmLimits || {};
-        if (highHigh !== undefined && value >= highHigh) return true;
-        if (lowLow !== undefined && value <= lowLow) return true;
-        if (high !== undefined && value >= high) return true;
-        if (low !== undefined && value <= low) return true;
+        const limits = tagConfig.alarmLimits || {};
+        // Each severity band checks only its own pair of thresholds. Previously
+        // every limit condition compared against all four thresholds, so HH/LL
+        // and H/L produced duplicate alarms for the same value.
+        if (condition.severity === 'critical') {
+          if (limits.highHigh !== undefined && value >= limits.highHigh) return true;
+          if (limits.lowLow !== undefined && value <= limits.lowLow) return true;
+          return false;
+        }
+        if (limits.high !== undefined && value >= limits.high) return true;
+        if (limits.low !== undefined && value <= limits.low) return true;
         return false;
       }
 
@@ -283,18 +297,22 @@ export class AlarmCheckStep implements PipelineStep {
     switch (condition.type) {
       case 'limit': {
         const limits = tagConfig?.alarmLimits || {};
-        // Determine which threshold triggered, by priority (consistent with checkAlarmCondition)
-        if (limits.highHigh !== undefined && value >= limits.highHigh) {
-          return `[${severityLabel}] ${tagName} 超过上上限 ${this.formatAlarmValue(limits.highHigh)}，当前值: ${fmtVal}`;
-        }
-        if (limits.lowLow !== undefined && value <= limits.lowLow) {
-          return `[${severityLabel}] ${tagName} 低于下下限 ${this.formatAlarmValue(limits.lowLow)}，当前值: ${fmtVal}`;
-        }
-        if (limits.high !== undefined && value >= limits.high) {
-          return `[${severityLabel}] ${tagName} 超过上限 ${this.formatAlarmValue(limits.high)}，当前值: ${fmtVal}`;
-        }
-        if (limits.low !== undefined && value <= limits.low) {
-          return `[${severityLabel}] ${tagName} 低于下限 ${this.formatAlarmValue(limits.low)}，当前值: ${fmtVal}`;
+        // Match the severity band used by checkAlarmCondition so the reported
+        // threshold is the one that actually triggered this condition.
+        if (condition.severity === 'critical') {
+          if (limits.highHigh !== undefined && value >= limits.highHigh) {
+            return `[${severityLabel}] ${tagName} 超过上上限 ${this.formatAlarmValue(limits.highHigh)}，当前值: ${fmtVal}`;
+          }
+          if (limits.lowLow !== undefined && value <= limits.lowLow) {
+            return `[${severityLabel}] ${tagName} 低于下下限 ${this.formatAlarmValue(limits.lowLow)}，当前值: ${fmtVal}`;
+          }
+        } else {
+          if (limits.high !== undefined && value >= limits.high) {
+            return `[${severityLabel}] ${tagName} 超过上限 ${this.formatAlarmValue(limits.high)}，当前值: ${fmtVal}`;
+          }
+          if (limits.low !== undefined && value <= limits.low) {
+            return `[${severityLabel}] ${tagName} 低于下限 ${this.formatAlarmValue(limits.low)}，当前值: ${fmtVal}`;
+          }
         }
         return `[${severityLabel}] ${tagName} 限值报警触发，当前值: ${fmtVal}`;
       }
@@ -322,9 +340,8 @@ export class AlarmCheckStep implements PipelineStep {
     }
   }
 
-  private getLastValue(_tagId: string): { value: number; timestamp: Date } | undefined {
-    // Get the last value from DeadbandStep or Cache
-    return undefined;
+  private getLastValue(tagId: string): { value: number; timestamp: Date } | undefined {
+    return this.lastValues.get(tagId);
   }
 
   clearAlarmState(tagId: string): void {
@@ -333,10 +350,12 @@ export class AlarmCheckStep implements PipelineStep {
         this.alarmStates.delete(key);
       }
     }
+    this.lastValues.delete(tagId);
   }
 
   clearAllAlarmStates(): void {
     this.alarmStates.clear();
+    this.lastValues.clear();
     this.diagnosedTags.clear();
   }
 }

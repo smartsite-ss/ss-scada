@@ -29,7 +29,8 @@
       "dataType": "bool",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "dee6867d-a251-4aa3-9e21-1648bc413247"
+      "guid": "dee6867d-a251-4aa3-9e21-1648bc413247",
+      "alarmEnabled": false
     },
     {
       "name": "Toplam Üretim",
@@ -40,7 +41,8 @@
       "maxValue": 5000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "9a3d9e2e-1a99-4443-baf8-1084cec67e07"
+      "guid": "9a3d9e2e-1a99-4443-baf8-1084cec67e07",
+      "alarmEnabled": false
     },
     {
       "name": "Çevrim Süresi",
@@ -51,7 +53,8 @@
       "maxValue": 32,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "0176092d-9ec6-4044-a9c0-b8940958d865"
+      "guid": "0176092d-9ec6-4044-a9c0-b8940958d865",
+      "alarmEnabled": false
     },
     {
       "name": "İş Mili Sıcaklığı",
@@ -62,7 +65,8 @@
       "maxValue": 85,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "dc01f55d-c17d-4c33-849a-f59f979d5ec5"
+      "guid": "dc01f55d-c17d-4c33-849a-f59f979d5ec5",
+      "alarmEnabled": false
     },
     {
       "name": "Güç",
@@ -73,7 +77,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "d64e9921-6fec-46e0-aba2-1b0da53c8040"
+      "guid": "d64e9921-6fec-46e0-aba2-1b0da53c8040",
+      "alarmEnabled": false
     },
     {
       "name": "Çalışma Süresi",
@@ -84,7 +89,8 @@
       "maxValue": 86400,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "97e716a6-bf8a-4f7c-b573-29d8f51dd2e1"
+      "guid": "97e716a6-bf8a-4f7c-b573-29d8f51dd2e1",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

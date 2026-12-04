@@ -49,6 +49,8 @@ export interface CreateTagDto {
   alarmLow?: number;
   alarmLowLow?: number;
   alarmDeviation?: number;
+  alarmSetpoint?: number;
+  alarmRate?: number;
   alarmEnabled?: boolean;
   qualityCheckEnabled?: boolean;
   maxAge?: number;
@@ -102,6 +104,8 @@ export interface UpdateTagDto {
   alarmLow?: number;
   alarmLowLow?: number;
   alarmDeviation?: number;
+  alarmSetpoint?: number;
+  alarmRate?: number;
   alarmEnabled?: boolean;
   qualityCheckEnabled?: boolean;
   maxAge?: number;

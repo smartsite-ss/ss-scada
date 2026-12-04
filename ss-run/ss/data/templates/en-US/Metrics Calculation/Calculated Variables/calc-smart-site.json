@@ -46,7 +46,8 @@
         "schedule": {
           "mode": "scanRate"
         }
-      }
+      },
+      "alarmEnabled": false
     },
     {
       "guid": "80d29923-94fa-474d-a575-5e4ee1440b09",
@@ -67,7 +68,8 @@
         "schedule": {
           "mode": "scanRate"
         }
-      }
+      },
+      "alarmEnabled": false
     },
     {
       "guid": "cbce93a7-bb47-4f4a-aeef-3d62ba791480",
@@ -88,7 +90,8 @@
         "schedule": {
           "mode": "scanRate"
         }
-      }
+      },
+      "alarmEnabled": false
     },
     {
       "guid": "9c95320d-ce8c-4d39-bb9b-274a730227d4",
@@ -109,7 +112,8 @@
         "schedule": {
           "mode": "scanRate"
         }
-      }
+      },
+      "alarmEnabled": false
     },
     {
       "guid": "370f3228-f870-4f6b-82af-27fa7251dd5e",
@@ -130,7 +134,8 @@
         "schedule": {
           "mode": "scanRate"
         }
-      }
+      },
+      "alarmEnabled": false
     },
     {
       "guid": "006db767-5ba8-4238-98a6-b219aa104562",
@@ -151,7 +156,8 @@
         "schedule": {
           "mode": "scanRate"
         }
-      }
+      },
+      "alarmEnabled": false
     },
     {
       "guid": "cb2cca6e-c516-4cf0-9b51-4b9d62ccc267",
@@ -174,7 +180,8 @@
         "schedule": {
           "mode": "scanRate"
         }
-      }
+      },
+      "alarmEnabled": false
     },
     {
       "guid": "10817266-010e-4c05-bab2-5a0f95b9dc86",
@@ -197,7 +204,8 @@
         "schedule": {
           "mode": "scanRate"
         }
-      }
+      },
+      "alarmEnabled": false
     },
     {
       "guid": "99f28585-a018-45fd-a73a-e007b931cd3f",
@@ -220,7 +228,8 @@
         "schedule": {
           "mode": "scanRate"
         }
-      }
+      },
+      "alarmEnabled": false
     },
     {
       "guid": "3c38bb13-b8e2-42da-86fe-5afb18455034",

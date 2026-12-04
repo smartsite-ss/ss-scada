@@ -29,7 +29,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "46f4f968-ad83-4214-8c7d-933fb9b91d36"
+      "guid": "46f4f968-ad83-4214-8c7d-933fb9b91d36",
+      "alarmEnabled": false
     },
     {
       "name": "MES Geri Yazma",
@@ -37,7 +38,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "87f56a0b-d125-41d0-a1bd-ebd4e2956794"
+      "guid": "87f56a0b-d125-41d0-a1bd-ebd4e2956794",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

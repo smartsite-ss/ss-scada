@@ -71,6 +71,8 @@ export interface TagBackupEntry {
   alarmLow?: number;
   alarmLowLow?: number;
   alarmDeviation?: number;
+  alarmSetpoint?: number;
+  alarmRate?: number;
   archiveEnabled?: boolean;
   archiveInterval?: number;
   retentionDays?: number;
@@ -538,6 +540,8 @@ export class DeviceBackupService {
         alarmLow: (tag as any).alarmLow,
         alarmLowLow: (tag as any).alarmLowLow,
         alarmDeviation: (tag as any).alarmDeviation,
+        alarmSetpoint: (tag as any).alarmSetpoint,
+        alarmRate: (tag as any).alarmRate,
         archiveEnabled: (tag as any).archiveEnabled,
         archiveInterval: (tag as any).archiveInterval,
         retentionDays: (tag as any).retentionDays,

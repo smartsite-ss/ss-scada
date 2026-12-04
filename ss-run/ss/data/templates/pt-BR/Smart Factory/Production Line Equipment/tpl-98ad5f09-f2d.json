@@ -29,7 +29,8 @@
       "dataType": "bool",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "2ef3d2af-eaee-40e8-8e93-ec6b0ec7d8da"
+      "guid": "2ef3d2af-eaee-40e8-8e93-ec6b0ec7d8da",
+      "alarmEnabled": false
     },
     {
       "name": "Produção Acumulada",
@@ -40,7 +41,8 @@
       "maxValue": 5000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "03f3a3ff-257a-406a-9652-ff15ea70f61a"
+      "guid": "03f3a3ff-257a-406a-9652-ff15ea70f61a",
+      "alarmEnabled": false
     },
     {
       "name": "Tempo de Ciclo",
@@ -51,7 +53,8 @@
       "maxValue": 32,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "e249f225-8c1e-4697-bec9-a049c14d9d83"
+      "guid": "e249f225-8c1e-4697-bec9-a049c14d9d83",
+      "alarmEnabled": false
     },
     {
       "name": "Temperatura do Fuso",
@@ -62,7 +65,8 @@
       "maxValue": 85,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "b7b1cdf1-4953-4db8-b5c5-73fea4f476d9"
+      "guid": "b7b1cdf1-4953-4db8-b5c5-73fea4f476d9",
+      "alarmEnabled": false
     },
     {
       "name": "Potência",
@@ -73,7 +77,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "f45fa0e6-9e84-46a2-9380-52522e4998d2"
+      "guid": "f45fa0e6-9e84-46a2-9380-52522e4998d2",
+      "alarmEnabled": false
     },
     {
       "name": "Tempo de Operação",
@@ -84,7 +89,8 @@
       "maxValue": 86400,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "d9b9382e-dff8-43da-bb91-451eb9a03c88"
+      "guid": "d9b9382e-dff8-43da-bb91-451eb9a03c88",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

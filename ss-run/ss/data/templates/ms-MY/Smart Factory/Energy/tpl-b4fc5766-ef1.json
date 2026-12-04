@@ -32,7 +32,8 @@
       "maxValue": 245,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "f76f8d52-0446-4fce-b48e-ca05a87dd161"
+      "guid": "f76f8d52-0446-4fce-b48e-ca05a87dd161",
+      "alarmEnabled": false
     },
     {
       "name": "Arus",
@@ -43,7 +44,8 @@
       "maxValue": 40,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "838f8c57-b4d5-48c8-8047-4f3bceb6410c"
+      "guid": "838f8c57-b4d5-48c8-8047-4f3bceb6410c",
+      "alarmEnabled": false
     },
     {
       "name": "Kuasa",
@@ -54,7 +56,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "f4009ee3-873b-4745-8267-6ebb7b398e69"
+      "guid": "f4009ee3-873b-4745-8267-6ebb7b398e69",
+      "alarmEnabled": false
     },
     {
       "name": "Penggunaan Tenaga",
@@ -65,7 +68,8 @@
       "maxValue": 100000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "a79c4972-1439-4d9f-b409-8ca2d550f43f"
+      "guid": "a79c4972-1439-4d9f-b409-8ca2d550f43f",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

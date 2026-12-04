@@ -379,6 +379,8 @@ export class TemplateLoaderService implements OnModuleInit {
         alarmLow: v.alarmLow,
         alarmLowLow: v.alarmLowLow,
         alarmDeviation: v.alarmDeviation,
+        alarmSetpoint: v.alarmSetpoint,
+        alarmRate: v.alarmRate,
         qualityCheckEnabled: v.qualityCheckEnabled,
         maxAge: v.maxAge,
         archiveEnabled: v.archiveEnabled,

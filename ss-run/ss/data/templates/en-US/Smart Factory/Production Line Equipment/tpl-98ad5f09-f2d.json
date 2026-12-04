@@ -29,7 +29,8 @@
       "dataType": "bool",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "212e5b17-659e-45d4-9177-3f0e756e93d3"
+      "guid": "212e5b17-659e-45d4-9177-3f0e756e93d3",
+      "alarmEnabled": false
     },
     {
       "name": "Total Output",
@@ -40,7 +41,8 @@
       "maxValue": 5000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "a0efd683-90fc-44e5-96a1-a9a682078534"
+      "guid": "a0efd683-90fc-44e5-96a1-a9a682078534",
+      "alarmEnabled": false
     },
     {
       "name": "Cycle Time",
@@ -51,7 +53,8 @@
       "maxValue": 32,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "81fc6f59-47ff-47ee-84ad-912f9ace1547"
+      "guid": "81fc6f59-47ff-47ee-84ad-912f9ace1547",
+      "alarmEnabled": false
     },
     {
       "name": "Spindle Temperature",
@@ -62,7 +65,8 @@
       "maxValue": 85,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "3b380475-b5e6-466a-9af3-d2b55c8caac6"
+      "guid": "3b380475-b5e6-466a-9af3-d2b55c8caac6",
+      "alarmEnabled": false
     },
     {
       "name": "Power",
@@ -73,7 +77,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "7a99fe6b-6cfd-46f8-a751-b330efc6461a"
+      "guid": "7a99fe6b-6cfd-46f8-a751-b330efc6461a",
+      "alarmEnabled": false
     },
     {
       "name": "Running Time",
@@ -84,7 +89,8 @@
       "maxValue": 86400,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "21d06878-3e9b-4404-b18b-00f0a454d0ee"
+      "guid": "21d06878-3e9b-4404-b18b-00f0a454d0ee",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

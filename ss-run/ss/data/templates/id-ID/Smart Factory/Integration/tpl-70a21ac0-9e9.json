@@ -29,7 +29,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "f3eb11d9-9b62-47ab-900d-89cd22ea1183"
+      "guid": "f3eb11d9-9b62-47ab-900d-89cd22ea1183",
+      "alarmEnabled": false
     },
     {
       "name": "Penulisan Balik MES",
@@ -37,7 +38,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "59a5666a-6857-4915-8e04-8fa7df9b54c0"
+      "guid": "59a5666a-6857-4915-8e04-8fa7df9b54c0",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

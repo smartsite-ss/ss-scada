@@ -89,7 +89,8 @@
       "enabled": true,
       "unit": "A",
       "minValue": 5,
-      "maxValue": 40
+      "maxValue": 40,
+      "alarmEnabled": false
     },
     {
       "guid": "158a3e4f-4431-4906-9624-ba4caef51fb2",
@@ -100,7 +101,8 @@
       "enabled": true,
       "unit": "kW",
       "minValue": 15,
-      "maxValue": 65
+      "maxValue": 65,
+      "alarmEnabled": false
     },
     {
       "guid": "009334c1-99f4-4747-b658-a729db5d7964",
@@ -111,7 +113,8 @@
       "enabled": true,
       "unit": "kWh",
       "minValue": 0,
-      "maxValue": 200000
+      "maxValue": 200000,
+      "alarmEnabled": false
     }
   ],
   "metadata": {

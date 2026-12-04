@@ -213,6 +213,16 @@ export class CreateDataTagDto {
   @IsOptional()
   alarmDeviation?: number;
 
+  @ApiPropertyOptional({ description: '报警设定值（偏差报警基准）' })
+  @IsNumber()
+  @IsOptional()
+  alarmSetpoint?: number;
+
+  @ApiPropertyOptional({ description: '报警变化率限值（单位/秒）' })
+  @IsNumber()
+  @IsOptional()
+  alarmRate?: number;
+
   @ApiPropertyOptional({ description: '报警开关', default: true })
   @IsBoolean()
   @IsOptional()

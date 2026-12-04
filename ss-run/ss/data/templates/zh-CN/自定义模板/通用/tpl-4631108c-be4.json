@@ -23,21 +23,24 @@
       "label": "运行状态",
       "address": "20",
       "dataType": "int",
-      "guid": "832ff686-7731-4a94-b078-ce454039dbcf"
+      "guid": "832ff686-7731-4a94-b078-ce454039dbcf",
+      "alarmEnabled": false
     },
     {
       "name": "电流",
       "label": "电流",
       "address": "24",
       "dataType": "float",
-      "guid": "35176460-de7c-4fb8-96e6-c0b2d305ac2d"
+      "guid": "35176460-de7c-4fb8-96e6-c0b2d305ac2d",
+      "alarmEnabled": false
     },
     {
       "name": "频率",
       "label": "频率",
       "address": "28",
       "dataType": "float",
-      "guid": "146c9185-3f19-4ffd-8467-28ceb6950e1b"
+      "guid": "146c9185-3f19-4ffd-8467-28ceb6950e1b",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

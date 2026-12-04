@@ -23,35 +23,40 @@
       "label": "液位",
       "address": "0",
       "dataType": "float",
-      "guid": "dec47ce2-59b5-4932-8581-0c396340b4d4"
+      "guid": "dec47ce2-59b5-4932-8581-0c396340b4d4",
+      "alarmEnabled": false
     },
     {
       "name": "温度",
       "label": "温度",
       "address": "4",
       "dataType": "float",
-      "guid": "4464bb31-0f19-4deb-8bb7-a2e4ea5f760b"
+      "guid": "4464bb31-0f19-4deb-8bb7-a2e4ea5f760b",
+      "alarmEnabled": false
     },
     {
       "name": "溶解氧",
       "label": "溶解氧",
       "address": "8",
       "dataType": "float",
-      "guid": "503a2329-dfb4-45f3-adfc-a001807e837d"
+      "guid": "503a2329-dfb4-45f3-adfc-a001807e837d",
+      "alarmEnabled": false
     },
     {
       "name": "污泥浓度",
       "label": "污泥浓度",
       "address": "12",
       "dataType": "float",
-      "guid": "be2d04d5-2026-4627-907a-2e085d958ebd"
+      "guid": "be2d04d5-2026-4627-907a-2e085d958ebd",
+      "alarmEnabled": false
     },
     {
       "name": "ORP",
       "label": "ORP",
       "address": "16",
       "dataType": "int",
-      "guid": "39f435b5-d8a0-4d20-a6ba-29aadba1dc67"
+      "guid": "39f435b5-d8a0-4d20-a6ba-29aadba1dc67",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

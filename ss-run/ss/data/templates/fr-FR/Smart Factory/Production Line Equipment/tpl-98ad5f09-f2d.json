@@ -29,7 +29,8 @@
       "dataType": "bool",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "2f4a048d-9dd7-469e-a238-0d6bbbf8c953"
+      "guid": "2f4a048d-9dd7-469e-a238-0d6bbbf8c953",
+      "alarmEnabled": false
     },
     {
       "name": "Production cumulée",
@@ -40,7 +41,8 @@
       "maxValue": 5000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "b1e78498-7e55-403d-b9d9-5a67a9775a4d"
+      "guid": "b1e78498-7e55-403d-b9d9-5a67a9775a4d",
+      "alarmEnabled": false
     },
     {
       "name": "Temps de cycle",
@@ -51,7 +53,8 @@
       "maxValue": 32,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "e295733d-8e9b-4944-8e5e-caab3dbe1dbb"
+      "guid": "e295733d-8e9b-4944-8e5e-caab3dbe1dbb",
+      "alarmEnabled": false
     },
     {
       "name": "Température de broche",
@@ -62,7 +65,8 @@
       "maxValue": 85,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "b3be0b00-7206-4005-af5c-0cd0e3083a27"
+      "guid": "b3be0b00-7206-4005-af5c-0cd0e3083a27",
+      "alarmEnabled": false
     },
     {
       "name": "Puissance",
@@ -73,7 +77,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "9baa5c40-724d-42df-a1af-c503ea33d4b8"
+      "guid": "9baa5c40-724d-42df-a1af-c503ea33d4b8",
+      "alarmEnabled": false
     },
     {
       "name": "Temps de fonctionnement",
@@ -84,7 +89,8 @@
       "maxValue": 86400,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "7293d6fa-d2ca-4b52-8ee0-212aef24a6e4"
+      "guid": "7293d6fa-d2ca-4b52-8ee0-212aef24a6e4",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

@@ -25,7 +25,8 @@
       "address": "",
       "dataType": "float32",
       "enabled": true,
-      "unit": "℃"
+      "unit": "℃",
+      "alarmEnabled": false
     },
     {
       "guid": "e9784ade-c93a-47dd-9864-e275f35b17cb",
@@ -34,7 +35,8 @@
       "address": "",
       "dataType": "float32",
       "enabled": true,
-      "unit": "℃"
+      "unit": "℃",
+      "alarmEnabled": false
     },
     {
       "name": "deltaTemp",
@@ -67,7 +69,8 @@
           "timestampAt": "period-start"
         }
       },
-      "guid": "c13b64a9-45c5-484e-b252-d79817d6cf2e"
+      "guid": "c13b64a9-45c5-484e-b252-d79817d6cf2e",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

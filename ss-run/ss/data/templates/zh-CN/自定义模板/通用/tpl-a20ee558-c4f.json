@@ -24,7 +24,8 @@
       "address": "40001",
       "dataType": "float32",
       "unit": "℃",
-      "guid": "e8d1dcfb-0873-4716-af03-ab93d7cd0112"
+      "guid": "e8d1dcfb-0873-4716-af03-ab93d7cd0112",
+      "alarmEnabled": false
     },
     {
       "name": "returnTemp",
@@ -32,7 +33,8 @@
       "address": "40002",
       "dataType": "float32",
       "unit": "℃",
-      "guid": "214d76ad-0f27-4115-8e18-1d7b59c94ebf"
+      "guid": "214d76ad-0f27-4115-8e18-1d7b59c94ebf",
+      "alarmEnabled": false
     },
     {
       "name": "inletTemp",
@@ -40,7 +42,8 @@
       "address": "40003",
       "dataType": "float32",
       "unit": "℃",
-      "guid": "cfabacbd-f672-44f0-9d88-5e22217cc548"
+      "guid": "cfabacbd-f672-44f0-9d88-5e22217cc548",
+      "alarmEnabled": false
     },
     {
       "name": "eer",
@@ -48,7 +51,8 @@
       "address": "40004",
       "dataType": "float32",
       "unit": "",
-      "guid": "e2d5c2b9-a557-459f-98d1-90122068be59"
+      "guid": "e2d5c2b9-a557-459f-98d1-90122068be59",
+      "alarmEnabled": false
     },
     {
       "name": "eerAvg",
@@ -56,7 +60,8 @@
       "address": "40005",
       "dataType": "float32",
       "unit": "",
-      "guid": "1aa403b3-4b11-4dd3-b2a5-8b3276fac0b1"
+      "guid": "1aa403b3-4b11-4dd3-b2a5-8b3276fac0b1",
+      "alarmEnabled": false
     },
     {
       "name": "cop",
@@ -64,7 +69,8 @@
       "address": "40006",
       "dataType": "float32",
       "unit": "",
-      "guid": "fd2b1b0f-d163-4891-9860-31ea8fcf070d"
+      "guid": "fd2b1b0f-d163-4891-9860-31ea8fcf070d",
+      "alarmEnabled": false
     },
     {
       "name": "copAvg",
@@ -72,7 +78,8 @@
       "address": "40007",
       "dataType": "float32",
       "unit": "",
-      "guid": "0df79196-0996-4f0e-9f56-0c41aea2fafe"
+      "guid": "0df79196-0996-4f0e-9f56-0c41aea2fafe",
+      "alarmEnabled": false
     },
     {
       "name": "power1",
@@ -80,7 +87,8 @@
       "address": "40008",
       "dataType": "float32",
       "unit": "kW",
-      "guid": "2b92e232-17c6-4e5f-9f03-68c59dbcea32"
+      "guid": "2b92e232-17c6-4e5f-9f03-68c59dbcea32",
+      "alarmEnabled": false
     },
     {
       "name": "power2",
@@ -88,7 +96,8 @@
       "address": "40009",
       "dataType": "float32",
       "unit": "kW",
-      "guid": "f1e47a74-43ae-4d08-93b1-d44515cef243"
+      "guid": "f1e47a74-43ae-4d08-93b1-d44515cef243",
+      "alarmEnabled": false
     },
     {
       "name": "eerDev",
@@ -96,7 +105,8 @@
       "address": "40010",
       "dataType": "float32",
       "unit": "%",
-      "guid": "a59b975f-14d6-4b00-a4b4-846c2e5a7bd8"
+      "guid": "a59b975f-14d6-4b00-a4b4-846c2e5a7bd8",
+      "alarmEnabled": false
     },
     {
       "name": "flowDev",
@@ -104,7 +114,8 @@
       "address": "40011",
       "dataType": "float32",
       "unit": "%",
-      "guid": "14ae8bfe-4a09-494b-94c2-207e01084e92"
+      "guid": "14ae8bfe-4a09-494b-94c2-207e01084e92",
+      "alarmEnabled": false
     },
     {
       "name": "loadKw",
@@ -112,7 +123,8 @@
       "address": "40012",
       "dataType": "float32",
       "unit": "kW",
-      "guid": "fd472231-5893-4965-b180-92402cbcc751"
+      "guid": "fd472231-5893-4965-b180-92402cbcc751",
+      "alarmEnabled": false
     },
     {
       "name": "status",
@@ -120,7 +132,8 @@
       "address": "40013",
       "dataType": "bool",
       "unit": "",
-      "guid": "64f1645a-f6b3-47de-951b-bc12461ac01e"
+      "guid": "64f1645a-f6b3-47de-951b-bc12461ac01e",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

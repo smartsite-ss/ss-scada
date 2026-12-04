@@ -29,7 +29,8 @@
       "dataType": "bool",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "06383bb4-1c37-4e88-86ae-001ec25bbcbc"
+      "guid": "06383bb4-1c37-4e88-86ae-001ec25bbcbc",
+      "alarmEnabled": false
     },
     {
       "name": "누적 생산량",
@@ -40,7 +41,8 @@
       "maxValue": 5000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "481aa011-f952-466e-89f9-d089be82ec59"
+      "guid": "481aa011-f952-466e-89f9-d089be82ec59",
+      "alarmEnabled": false
     },
     {
       "name": "택트 타임",
@@ -51,7 +53,8 @@
       "maxValue": 32,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "1fcfb2e7-e3fc-424b-8946-7432a3202843"
+      "guid": "1fcfb2e7-e3fc-424b-8946-7432a3202843",
+      "alarmEnabled": false
     },
     {
       "name": "스핀들 온도",
@@ -62,7 +65,8 @@
       "maxValue": 85,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "b139ee2b-9004-43e3-b4b5-d0c5406cc578"
+      "guid": "b139ee2b-9004-43e3-b4b5-d0c5406cc578",
+      "alarmEnabled": false
     },
     {
       "name": "전력",
@@ -73,7 +77,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "e80e81e0-5a21-4708-b79e-669e15d8b70f"
+      "guid": "e80e81e0-5a21-4708-b79e-669e15d8b70f",
+      "alarmEnabled": false
     },
     {
       "name": "가동 시간",
@@ -84,7 +89,8 @@
       "maxValue": 86400,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "7a605c29-55d4-4722-843e-91d12b341b35"
+      "guid": "7a605c29-55d4-4722-843e-91d12b341b35",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

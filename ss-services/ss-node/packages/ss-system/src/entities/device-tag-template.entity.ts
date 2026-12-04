@@ -48,6 +48,8 @@ export interface TemplateVariable {
   alarmLow?: number | null;
   alarmLowLow?: number | null;
   alarmDeviation?: number | null;
+  alarmSetpoint?: number | null;
+  alarmRate?: number | null;
   qualityCheckEnabled?: boolean;
   maxAge?: number;
   archiveEnabled?: boolean;

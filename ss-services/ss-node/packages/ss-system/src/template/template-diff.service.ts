@@ -130,6 +130,8 @@ export class TemplateDiffService {
       'alarmLow',
       'alarmLowLow',
       'alarmDeviation',
+      'alarmSetpoint',
+      'alarmRate',
       'qualityCheckEnabled',
       'maxAge',
       'archiveEnabled',

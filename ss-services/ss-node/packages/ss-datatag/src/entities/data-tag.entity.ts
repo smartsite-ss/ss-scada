@@ -97,6 +97,12 @@ export class DataTag extends ProjectScopedEntity {
   @Column({ type: 'double', nullable: true })
   alarmDeviation: number;
 
+  @Column({ type: 'double', nullable: true })
+  alarmSetpoint?: number;
+
+  @Column({ type: 'double', nullable: true })
+  alarmRate?: number;
+
   @Column({ default: true })
   alarmEnabled: boolean;
 

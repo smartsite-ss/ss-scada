@@ -29,7 +29,8 @@
       "address": "40018",
       "dataType": "float32",
       "unit": "℃",
-      "guid": "243137a6-f875-44be-8308-6eb651ef4186"
+      "guid": "243137a6-f875-44be-8308-6eb651ef4186",
+      "alarmEnabled": false
     },
     {
       "name": "humidity",
@@ -37,7 +38,8 @@
       "address": "40019",
       "dataType": "float32",
       "unit": "%",
-      "guid": "65019754-ba02-4ba1-bed1-7696d85a880f"
+      "guid": "65019754-ba02-4ba1-bed1-7696d85a880f",
+      "alarmEnabled": false
     },
     {
       "name": "freshAir",
@@ -45,7 +47,8 @@
       "address": "40020",
       "dataType": "float32",
       "unit": "m³/h",
-      "guid": "340889ec-e173-4012-968e-11495791f638"
+      "guid": "340889ec-e173-4012-968e-11495791f638",
+      "alarmEnabled": false
     },
     {
       "name": "airSpeed",
@@ -53,7 +56,8 @@
       "address": "40021",
       "dataType": "float32",
       "unit": "m/s",
-      "guid": "0799d8c3-c0f5-48ee-9127-1c27586d3049"
+      "guid": "0799d8c3-c0f5-48ee-9127-1c27586d3049",
+      "alarmEnabled": false
     },
     {
       "name": "pm25",
@@ -61,7 +65,8 @@
       "address": "40022",
       "dataType": "float32",
       "unit": "μg/m³",
-      "guid": "187a99da-91ca-4fbe-9db1-10e893999a6c"
+      "guid": "187a99da-91ca-4fbe-9db1-10e893999a6c",
+      "alarmEnabled": false
     },
     {
       "name": "status",
@@ -69,7 +74,8 @@
       "address": "40023",
       "dataType": "bool",
       "unit": "",
-      "guid": "1a428f3f-e9fa-4c45-be2e-6181c15c6601"
+      "guid": "1a428f3f-e9fa-4c45-be2e-6181c15c6601",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

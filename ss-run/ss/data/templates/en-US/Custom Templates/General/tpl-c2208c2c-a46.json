@@ -27,28 +27,32 @@
       "label": "pH",
       "address": "32",
       "dataType": "float",
-      "guid": "0f60a1e0-a3b8-48fb-90d2-5b9250530b20"
+      "guid": "0f60a1e0-a3b8-48fb-90d2-5b9250530b20",
+      "alarmEnabled": false
     },
     {
       "name": "COD",
       "label": "COD",
       "address": "36",
       "dataType": "float",
-      "guid": "2ef442f8-8f20-4424-bccd-5632334146e5"
+      "guid": "2ef442f8-8f20-4424-bccd-5632334146e5",
+      "alarmEnabled": false
     },
     {
       "name": "Ammonia Nitrogen",
       "label": "Ammonia Nitrogen",
       "address": "40",
       "dataType": "float",
-      "guid": "d46c790d-3bf5-4d67-b23d-98fc6e783c05"
+      "guid": "d46c790d-3bf5-4d67-b23d-98fc6e783c05",
+      "alarmEnabled": false
     },
     {
       "name": "Turbidity",
       "label": "Turbidity",
       "address": "44",
       "dataType": "float",
-      "guid": "dcb9b8a5-ef88-4633-b693-01a0e46cebd3"
+      "guid": "dcb9b8a5-ef88-4633-b693-01a0e46cebd3",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

@@ -256,6 +256,88 @@ export class TaskRegistrationService {
   //  Private methods
   // -----------------------------------------------------------------------
 
+  /**
+   * Build the alarm portion of tagConfig from the flat alarm limits stored on a
+   * template variable or a DataTag. Alarm limits are configured once on the
+   * template point table; the collector pipeline consumes the nested shape
+   * (alarms/alarmLimits/alarmDeviation). Keeping the translation here avoids a
+   * separate per-device alarm configuration.
+   */
+  private buildAlarmTagConfig(source: {
+    alarmEnabled?: boolean;
+    alarmHighHigh?: number | null;
+    alarmHigh?: number | null;
+    alarmLow?: number | null;
+    alarmLowLow?: number | null;
+    alarmDeviation?: number | null;
+    alarmSetpoint?: number | null;
+    alarmRate?: number | null;
+  }): Record<string, unknown> {
+    if (source.alarmEnabled === false) {
+      return {};
+    }
+
+    const config: Record<string, unknown> = {};
+    const alarms: Array<{
+      type: 'limit' | 'deviation' | 'rate';
+      severity: 'warning' | 'critical';
+      enabled: boolean;
+    }> = [];
+
+    const alarmLimits: Record<string, number> = {};
+    if (source.alarmHighHigh !== null && source.alarmHighHigh !== undefined) {
+      alarmLimits.highHigh = source.alarmHighHigh;
+    }
+    if (source.alarmHigh !== null && source.alarmHigh !== undefined) {
+      alarmLimits.high = source.alarmHigh;
+    }
+    if (source.alarmLow !== null && source.alarmLow !== undefined) {
+      alarmLimits.low = source.alarmLow;
+    }
+    if (source.alarmLowLow !== null && source.alarmLowLow !== undefined) {
+      alarmLimits.lowLow = source.alarmLowLow;
+    }
+
+    if (Object.keys(alarmLimits).length > 0) {
+      // One condition per severity band so HH/LL (critical) and H/L (warning)
+      // are tracked independently (the state key includes the severity).
+      if (alarmLimits.highHigh !== undefined || alarmLimits.lowLow !== undefined) {
+        alarms.push({ type: 'limit', severity: 'critical', enabled: true });
+      }
+      if (alarmLimits.high !== undefined || alarmLimits.low !== undefined) {
+        alarms.push({ type: 'limit', severity: 'warning', enabled: true });
+      }
+      config.alarmLimits = alarmLimits;
+    }
+
+    // Deviation alarm needs both the tolerance and a setpoint; ignore a lone
+    // deviation value so a partially configured template cannot misfire.
+    if (
+      source.alarmDeviation !== null &&
+      source.alarmDeviation !== undefined &&
+      source.alarmSetpoint !== null &&
+      source.alarmSetpoint !== undefined
+    ) {
+      config.alarmDeviation = {
+        setpoint: source.alarmSetpoint,
+        deviation: source.alarmDeviation,
+      };
+      alarms.push({ type: 'deviation', severity: 'warning', enabled: true });
+    }
+
+    if (source.alarmRate !== null && source.alarmRate !== undefined) {
+      config.alarmRate = { rateLimit: source.alarmRate };
+      alarms.push({ type: 'rate', severity: 'warning', enabled: true });
+    }
+
+    if (alarms.length === 0) {
+      return {};
+    }
+
+    config.alarms = alarms;
+    return config;
+  }
+
   /** Create a collection task from a template variable */
   private createTemplateTasks(
     device: Device,
@@ -282,6 +364,7 @@ export class TaskRegistrationService {
           deviceName: device.deviceName,
           scanRate: variable.scanRate || scanRate,
           description: variable.description,
+          ...this.buildAlarmTagConfig(variable),
         },
         deviceClient: {
           id: device.id,
@@ -320,6 +403,7 @@ export class TaskRegistrationService {
         deviceCode: device.deviceCode,
         deviceName: device.deviceName,
         scanRate: tag.scanRate || scanRate,
+        ...this.buildAlarmTagConfig(tag),
       },
       deviceClient: {
         id: device.id,

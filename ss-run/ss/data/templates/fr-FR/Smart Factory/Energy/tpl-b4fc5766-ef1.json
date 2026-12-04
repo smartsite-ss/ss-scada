@@ -32,7 +32,8 @@
       "maxValue": 245,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "2dc18bb2-8dc7-48ef-9b08-8067858ffcd4"
+      "guid": "2dc18bb2-8dc7-48ef-9b08-8067858ffcd4",
+      "alarmEnabled": false
     },
     {
       "name": "Courant",
@@ -43,7 +44,8 @@
       "maxValue": 40,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "576b7f20-0c79-4b4d-b1c0-3d8412d5d038"
+      "guid": "576b7f20-0c79-4b4d-b1c0-3d8412d5d038",
+      "alarmEnabled": false
     },
     {
       "name": "Puissance",
@@ -54,7 +56,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "952d611f-b8e5-4117-bf77-f727988e18a7"
+      "guid": "952d611f-b8e5-4117-bf77-f727988e18a7",
+      "alarmEnabled": false
     },
     {
       "name": "Consommation d'énergie",
@@ -65,7 +68,8 @@
       "maxValue": 100000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "72175566-efff-44f6-b08c-09a4f84096f2"
+      "guid": "72175566-efff-44f6-b08c-09a4f84096f2",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

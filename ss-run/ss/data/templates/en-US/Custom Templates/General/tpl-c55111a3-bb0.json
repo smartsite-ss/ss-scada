@@ -28,42 +28,48 @@
       "label": "Running Status",
       "address": "0",
       "dataType": "int",
-      "guid": "018a61a1-8616-4801-bd09-bc7f31d80394"
+      "guid": "018a61a1-8616-4801-bd09-bc7f31d80394",
+      "alarmEnabled": false
     },
     {
       "name": "Current",
       "label": "Current",
       "address": "4",
       "dataType": "float",
-      "guid": "b1b517e1-c724-4d3e-98e8-e6ad91368925"
+      "guid": "b1b517e1-c724-4d3e-98e8-e6ad91368925",
+      "alarmEnabled": false
     },
     {
       "name": "Frequency",
       "label": "Frequency",
       "address": "8",
       "dataType": "float",
-      "guid": "fd1a4dd4-0160-4342-a42c-8cb7bc3a2892"
+      "guid": "fd1a4dd4-0160-4342-a42c-8cb7bc3a2892",
+      "alarmEnabled": false
     },
     {
       "name": "Opening",
       "label": "Opening",
       "address": "12",
       "dataType": "float",
-      "guid": "c453e759-eed7-4a3b-81d0-c5d98fe1710d"
+      "guid": "c453e759-eed7-4a3b-81d0-c5d98fe1710d",
+      "alarmEnabled": false
     },
     {
       "name": "Outlet Temperature",
       "label": "Outlet Temperature",
       "address": "16",
       "dataType": "float",
-      "guid": "ecebaad2-0232-472b-8e55-e41414969a6f"
+      "guid": "ecebaad2-0232-472b-8e55-e41414969a6f",
+      "alarmEnabled": false
     },
     {
       "name": "Outlet Pressure",
       "label": "Outlet Pressure",
       "address": "20",
       "dataType": "float",
-      "guid": "bce07e22-dd85-46be-8306-cff58c064149"
+      "guid": "bce07e22-dd85-46be-8306-cff58c064149",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

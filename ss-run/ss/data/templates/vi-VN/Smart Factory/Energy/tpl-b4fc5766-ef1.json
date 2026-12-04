@@ -32,7 +32,8 @@
       "maxValue": 245,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "5c1775a2-6218-4d99-b27a-e1989b905a68"
+      "guid": "5c1775a2-6218-4d99-b27a-e1989b905a68",
+      "alarmEnabled": false
     },
     {
       "name": "Dòng điện",
@@ -43,7 +44,8 @@
       "maxValue": 40,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "e56bfdcf-a998-4184-8746-ffdffacf713f"
+      "guid": "e56bfdcf-a998-4184-8746-ffdffacf713f",
+      "alarmEnabled": false
     },
     {
       "name": "Công suất",
@@ -54,7 +56,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "52d4dc59-c801-4d10-bf0c-185cdfa47771"
+      "guid": "52d4dc59-c801-4d10-bf0c-185cdfa47771",
+      "alarmEnabled": false
     },
     {
       "name": "Mức tiêu thụ năng lượng",
@@ -65,7 +68,8 @@
       "maxValue": 100000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "4d8d7c65-f1b2-4a7f-8f4a-5fa9b3f59930"
+      "guid": "4d8d7c65-f1b2-4a7f-8f4a-5fa9b3f59930",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

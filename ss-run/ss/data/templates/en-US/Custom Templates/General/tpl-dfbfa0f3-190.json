@@ -107,7 +107,8 @@
       "enabled": true,
       "unit": "times",
       "minValue": 0,
-      "maxValue": 1000
+      "maxValue": 1000,
+      "alarmEnabled": false
     }
   ],
   "metadata": {

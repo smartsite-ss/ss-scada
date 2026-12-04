@@ -27,7 +27,8 @@
       "minValue": 5,
       "maxValue": 60,
       "simulationMode": 1,
-      "guid": "0217a5af-77c4-493d-a40e-9debdd50046b"
+      "guid": "0217a5af-77c4-493d-a40e-9debdd50046b",
+      "alarmEnabled": false
     },
     {
       "name": "usage",
@@ -38,7 +39,8 @@
       "minValue": 0,
       "maxValue": 50000,
       "simulationMode": 1,
-      "guid": "431bb352-7cfb-448f-b773-92ad8ad934fb"
+      "guid": "431bb352-7cfb-448f-b773-92ad8ad934fb",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

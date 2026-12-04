@@ -32,7 +32,8 @@
       "maxValue": 245,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "65d0ef0e-d240-4ebb-afb6-88238cc1c184"
+      "guid": "65d0ef0e-d240-4ebb-afb6-88238cc1c184",
+      "alarmEnabled": false
     },
     {
       "name": "Current",
@@ -43,7 +44,8 @@
       "maxValue": 40,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "056bad0c-c5bb-4c7a-ab81-d3a283564cb5"
+      "guid": "056bad0c-c5bb-4c7a-ab81-d3a283564cb5",
+      "alarmEnabled": false
     },
     {
       "name": "Power",
@@ -54,7 +56,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "a2c581de-82a2-4f8a-9525-fcf7758eb7c3"
+      "guid": "a2c581de-82a2-4f8a-9525-fcf7758eb7c3",
+      "alarmEnabled": false
     },
     {
       "name": "Energy Consumption",
@@ -65,7 +68,8 @@
       "maxValue": 100000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "f97c1752-f8a5-4ddd-aa65-f48d8822d32a"
+      "guid": "f97c1752-f8a5-4ddd-aa65-f48d8822d32a",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

@@ -23,28 +23,32 @@
       "label": "运行状态",
       "address": "0",
       "dataType": "int",
-      "guid": "43242a60-6a83-4977-95df-a6a4101a2ea7"
+      "guid": "43242a60-6a83-4977-95df-a6a4101a2ea7",
+      "alarmEnabled": false
     },
     {
       "name": "入口温度",
       "label": "入口温度",
       "address": "4",
       "dataType": "float",
-      "guid": "d1775a71-ef98-4c3c-95fe-39252a1ba90a"
+      "guid": "d1775a71-ef98-4c3c-95fe-39252a1ba90a",
+      "alarmEnabled": false
     },
     {
       "name": "出口温度",
       "label": "出口温度",
       "address": "8",
       "dataType": "float",
-      "guid": "8d59733b-9f65-4f91-a731-b9fb9614b17b"
+      "guid": "8d59733b-9f65-4f91-a731-b9fb9614b17b",
+      "alarmEnabled": false
     },
     {
       "name": "压差",
       "label": "压差",
       "address": "12",
       "dataType": "float",
-      "guid": "961ebbf5-7dc6-4ee4-9bda-95eae5fbada5"
+      "guid": "961ebbf5-7dc6-4ee4-9bda-95eae5fbada5",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

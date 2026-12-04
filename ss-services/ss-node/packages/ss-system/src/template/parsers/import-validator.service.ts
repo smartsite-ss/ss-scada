@@ -73,6 +73,8 @@ const ALLOWED_FIELDS = new Set([
   'alarmLow',
   'alarmLowLow',
   'alarmDeviation',
+  'alarmSetpoint',
+  'alarmRate',
   'qualityCheckEnabled',
   'maxAge',
   'archiveEnabled',

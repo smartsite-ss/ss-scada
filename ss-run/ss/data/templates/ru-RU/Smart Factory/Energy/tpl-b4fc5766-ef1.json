@@ -32,7 +32,8 @@
       "maxValue": 245,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "2820c3e5-f277-4869-a671-a5ab80622c67"
+      "guid": "2820c3e5-f277-4869-a671-a5ab80622c67",
+      "alarmEnabled": false
     },
     {
       "name": "Ток",
@@ -43,7 +44,8 @@
       "maxValue": 40,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "1e030849-e3ee-462d-8be9-2689e692141c"
+      "guid": "1e030849-e3ee-462d-8be9-2689e692141c",
+      "alarmEnabled": false
     },
     {
       "name": "Мощность",
@@ -54,7 +56,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "c082d5c9-ac39-43a5-b1d6-aa45e36fd54c"
+      "guid": "c082d5c9-ac39-43a5-b1d6-aa45e36fd54c",
+      "alarmEnabled": false
     },
     {
       "name": "Энергопотребление",
@@ -65,7 +68,8 @@
       "maxValue": 100000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "15976042-b760-4aa0-bcee-99060ff04d6f"
+      "guid": "15976042-b760-4aa0-bcee-99060ff04d6f",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

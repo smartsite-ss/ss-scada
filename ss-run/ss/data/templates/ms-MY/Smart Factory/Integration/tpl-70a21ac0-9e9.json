@@ -29,7 +29,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "199e1bf0-027d-488f-8eb7-54db2b833035"
+      "guid": "199e1bf0-027d-488f-8eb7-54db2b833035",
+      "alarmEnabled": false
     },
     {
       "name": "Tulis Balik MES",
@@ -37,7 +38,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "06e6bbd6-311f-4309-a491-7def62db7e3e"
+      "guid": "06e6bbd6-311f-4309-a491-7def62db7e3e",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

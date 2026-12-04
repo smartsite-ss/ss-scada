@@ -32,7 +32,8 @@
       "maxValue": 245,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "6f5926e6-e6c2-4fa9-89b7-8e6bfeaaa801"
+      "guid": "6f5926e6-e6c2-4fa9-89b7-8e6bfeaaa801",
+      "alarmEnabled": false
     },
     {
       "name": "Arus",
@@ -43,7 +44,8 @@
       "maxValue": 40,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "7d6a289b-8a3b-402a-b5ad-3ab300c6cc7d"
+      "guid": "7d6a289b-8a3b-402a-b5ad-3ab300c6cc7d",
+      "alarmEnabled": false
     },
     {
       "name": "Daya",
@@ -54,7 +56,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "3dd7ffda-99cb-4eb3-949a-5fa835b2d861"
+      "guid": "3dd7ffda-99cb-4eb3-949a-5fa835b2d861",
+      "alarmEnabled": false
     },
     {
       "name": "Konsumsi Energi",
@@ -65,7 +68,8 @@
       "maxValue": 100000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "ca929299-3682-44bf-81c1-d2b069f4bfaa"
+      "guid": "ca929299-3682-44bf-81c1-d2b069f4bfaa",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

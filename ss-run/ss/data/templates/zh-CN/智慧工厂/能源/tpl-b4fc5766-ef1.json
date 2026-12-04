@@ -27,7 +27,8 @@
       "maxValue": 245,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "420d4c23-6141-4864-bd19-bf99646dcdce"
+      "guid": "420d4c23-6141-4864-bd19-bf99646dcdce",
+      "alarmEnabled": false
     },
     {
       "name": "电流",
@@ -38,7 +39,8 @@
       "maxValue": 40,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "53abdcaa-9d0b-477d-9fb8-400034525e19"
+      "guid": "53abdcaa-9d0b-477d-9fb8-400034525e19",
+      "alarmEnabled": false
     },
     {
       "name": "功率",
@@ -49,7 +51,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "f070a3fc-5b0e-4a27-a03a-2ff91b0f4b32"
+      "guid": "f070a3fc-5b0e-4a27-a03a-2ff91b0f4b32",
+      "alarmEnabled": false
     },
     {
       "name": "用电量",
@@ -60,7 +63,8 @@
       "maxValue": 100000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "dec4d908-24ad-468a-8fd7-6e1560e79213"
+      "guid": "dec4d908-24ad-468a-8fd7-6e1560e79213",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

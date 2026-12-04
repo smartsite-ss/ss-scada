@@ -29,7 +29,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "49371ad4-8549-467f-af4e-c56e7fae0af5"
+      "guid": "49371ad4-8549-467f-af4e-c56e7fae0af5",
+      "alarmEnabled": false
     },
     {
       "name": "MES書き戻し",
@@ -37,7 +38,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "af42aca2-fff1-43d1-80a7-b730164129b4"
+      "guid": "af42aca2-fff1-43d1-80a7-b730164129b4",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

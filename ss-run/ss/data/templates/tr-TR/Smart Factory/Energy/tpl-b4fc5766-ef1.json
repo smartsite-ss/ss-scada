@@ -32,7 +32,8 @@
       "maxValue": 245,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "9ae8d956-642f-4e60-9dde-923604142ed1"
+      "guid": "9ae8d956-642f-4e60-9dde-923604142ed1",
+      "alarmEnabled": false
     },
     {
       "name": "Akım",
@@ -43,7 +44,8 @@
       "maxValue": 40,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "68ac4ad3-83cc-4db4-9513-583be7e58d70"
+      "guid": "68ac4ad3-83cc-4db4-9513-583be7e58d70",
+      "alarmEnabled": false
     },
     {
       "name": "Güç",
@@ -54,7 +56,8 @@
       "maxValue": 130,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "cda44147-3be8-463a-ada4-8e95adaa78c7"
+      "guid": "cda44147-3be8-463a-ada4-8e95adaa78c7",
+      "alarmEnabled": false
     },
     {
       "name": "Enerji Tüketimi",
@@ -65,7 +68,8 @@
       "maxValue": 100000,
       "simulationMode": 1,
       "enabled": true,
-      "guid": "923d388a-4373-4148-8cd5-543400bb0333"
+      "guid": "923d388a-4373-4148-8cd5-543400bb0333",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

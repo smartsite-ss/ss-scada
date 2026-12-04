@@ -23,28 +23,32 @@
       "label": "PH值",
       "address": "32",
       "dataType": "float",
-      "guid": "fa36f01e-9b42-4d7f-b6cf-d90c024f95fd"
+      "guid": "fa36f01e-9b42-4d7f-b6cf-d90c024f95fd",
+      "alarmEnabled": false
     },
     {
       "name": "COD",
       "label": "COD",
       "address": "36",
       "dataType": "float",
-      "guid": "df05b8de-167f-413a-96d7-604fc6a7d4c5"
+      "guid": "df05b8de-167f-413a-96d7-604fc6a7d4c5",
+      "alarmEnabled": false
     },
     {
       "name": "氨氮",
       "label": "氨氮",
       "address": "40",
       "dataType": "float",
-      "guid": "5844e7a5-3450-45ac-ab59-22a4aa8cab13"
+      "guid": "5844e7a5-3450-45ac-ab59-22a4aa8cab13",
+      "alarmEnabled": false
     },
     {
       "name": "浊度",
       "label": "浊度",
       "address": "44",
       "dataType": "float",
-      "guid": "a2f0082d-6d8e-4af9-8eae-1d593ed48a40"
+      "guid": "a2f0082d-6d8e-4af9-8eae-1d593ed48a40",
+      "alarmEnabled": false
     }
   ],
   "metadata": {

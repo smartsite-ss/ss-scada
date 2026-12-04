@@ -29,7 +29,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "3018e755-42a1-453a-954b-d5df9488ae4f"
+      "guid": "3018e755-42a1-453a-954b-d5df9488ae4f",
+      "alarmEnabled": false
     },
     {
       "name": "Gravação de Retorno do MES",
@@ -37,7 +38,8 @@
       "dataType": "string",
       "simulationMode": 1,
       "enabled": true,
-      "guid": "4ae4efde-a53f-4c03-9672-58866e1f0a94"
+      "guid": "4ae4efde-a53f-4c03-9672-58866e1f0a94",
+      "alarmEnabled": false
     }
   ],
   "metadata": {
