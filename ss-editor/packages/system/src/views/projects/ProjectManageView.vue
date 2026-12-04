@@ -71,9 +71,9 @@
       </button>
     </div>
 
-    <!-- Project summary -->
+    <!-- Project summary (only shown on the info tab so each tab shows its own function) -->
     <div
-      v-if="!loading && !error"
+      v-if="!loading && !error && activeTab === 'info'"
       class="project-summary"
     >
       <div class="info-panel">
@@ -1194,8 +1194,7 @@ onMounted(() => {
 <style scoped>
 .project-manage {
   padding: 20px 24px 32px;
-  max-width: 1000px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 .page-header {
