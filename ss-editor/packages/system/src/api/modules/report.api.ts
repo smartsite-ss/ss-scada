@@ -90,10 +90,13 @@ export interface Report {
   data: ReportData;
 }
 
+/** Export formats supported by the report generator */
+export type ReportExportFormat = 'pdf' | 'excel' | 'html';
+
 /** Export report result */
 export interface ReportExportResult {
   reportId: string;
-  format: 'pdf' | 'excel';
+  format: ReportExportFormat;
   fileName: string;
   filePath: string;
   fileUrl: string;
@@ -145,7 +148,7 @@ export interface TrendReportDto {
 }
 
 export interface ExportReportDto {
-  format: 'pdf' | 'excel';
+  format: ReportExportFormat;
 }
 
 export interface ReportQueryParams {
@@ -159,6 +162,105 @@ export interface SaveReportConfigDto {
   name: string;
   description?: string;
   config: Record<string, unknown>;
+}
+
+// ==================== Report designer types ====================
+
+/** Data source categories from the report design specification */
+export type ReportDataSourceType = 'history' | 'realtime' | 'alarm' | 'device' | 'custom';
+
+/** Aggregation functions supported by historical data queries */
+export type ReportAggregation =
+  | 'mean'
+  | 'max'
+  | 'min'
+  | 'sum'
+  | 'count'
+  | 'first'
+  | 'last'
+  | 'median';
+
+/** Data source binding of a designed report */
+export interface ReportDataSourceConfig {
+  type: ReportDataSourceType;
+  tagIds?: string[];
+  deviceIds?: string[];
+  alarmLevels?: string[];
+  aggregation?: ReportAggregation;
+  interval?: string;
+  fill?: string;
+  query?: string;
+}
+
+/** A single output column of a table report */
+export interface ReportColumnDef {
+  field: string;
+  label: string;
+}
+
+/** Scheduled export settings stored with a report design */
+export interface ReportScheduleSettings {
+  enabled?: boolean;
+  cronExpression?: string;
+  format?: ReportExportFormat;
+  templateId?: string;
+}
+
+/** Full design stored in a saved report config or a report template */
+export interface ReportDesignConfig {
+  name?: string;
+  description?: string;
+  type: ReportType;
+  dataSource: ReportDataSourceConfig;
+  columns: ReportColumnDef[];
+  filters?: Record<string, unknown>;
+  schedule?: ReportScheduleSettings;
+  timeRange?: { start: string; end: string };
+  granularity?: ReportGranularity;
+}
+
+/** Report template returned by the backend */
+export interface ReportTemplate {
+  id: string;
+  projectId: string;
+  name: string;
+  type: ReportType;
+  config: ReportDesignConfig | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** Scheduled export task returned by the backend */
+export interface ReportScheduleTask {
+  id: string;
+  projectId: string;
+  templateId: string | null;
+  cronExpression: string;
+  exportFormat: 'pdf' | 'excel';
+  enabled: boolean;
+  lastRunAt: string | null;
+  lastExportPath: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateReportTemplateDto {
+  name: string;
+  type: ReportType;
+  config?: Record<string, unknown>;
+}
+
+export interface UpdateReportTemplateDto {
+  name?: string;
+  type?: ReportType;
+  config?: Record<string, unknown>;
+}
+
+export interface CreateScheduleDto {
+  templateId?: string;
+  cronExpression: string;
+  exportFormat: 'pdf' | 'excel';
+  enabled?: boolean;
 }
 
 // ==================== API methods ====================
@@ -223,5 +325,80 @@ export const reportApi = {
   /** Get the report configuration list */
   getReportConfigs(projectId: string): Promise<ApiResponse<SavedReportConfig[]>> {
     return client.get(buildUrl(projectId, '/configs')).then((res) => res.data);
+  },
+
+  /** Delete a saved report configuration */
+  deleteReportConfig(projectId: string, configId: string): Promise<void> {
+    return client.delete(buildUrl(projectId, `/configs/${configId}`)).then(() => undefined);
+  },
+
+  /** List report templates */
+  getTemplates(
+    projectId: string,
+    params?: { type?: ReportType },
+  ): Promise<ApiResponse<ReportTemplate[]>> {
+    return client.get(buildUrl(projectId, '/templates'), { params }).then((res) => res.data);
+  },
+
+  /** Get one report template */
+  getTemplate(projectId: string, templateId: string): Promise<ApiResponse<ReportTemplate>> {
+    return client.get(buildUrl(projectId, `/templates/${templateId}`)).then((res) => res.data);
+  },
+
+  /** Create a report template */
+  createTemplate(
+    projectId: string,
+    dto: CreateReportTemplateDto,
+  ): Promise<ApiResponse<ReportTemplate>> {
+    return client.post(buildUrl(projectId, '/templates'), dto).then((res) => res.data);
+  },
+
+  /** Update a report template */
+  updateTemplate(
+    projectId: string,
+    templateId: string,
+    dto: UpdateReportTemplateDto,
+  ): Promise<ApiResponse<ReportTemplate>> {
+    return client.put(buildUrl(projectId, `/templates/${templateId}`), dto).then((res) => res.data);
+  },
+
+  /** Delete a report template */
+  deleteTemplate(projectId: string, templateId: string): Promise<void> {
+    return client.delete(buildUrl(projectId, `/templates/${templateId}`)).then(() => undefined);
+  },
+
+  /** List scheduled export tasks */
+  getSchedules(projectId: string): Promise<ApiResponse<ReportScheduleTask[]>> {
+    return client.get(buildUrl(projectId, '/schedules')).then((res) => res.data);
+  },
+
+  /** Register a scheduled export task */
+  createSchedule(
+    projectId: string,
+    dto: CreateScheduleDto,
+  ): Promise<ApiResponse<ReportScheduleTask>> {
+    return client.post(buildUrl(projectId, '/schedules'), dto).then((res) => res.data);
+  },
+
+  /** Cancel a scheduled export task */
+  deleteSchedule(projectId: string, scheduleId: string): Promise<void> {
+    return client.delete(buildUrl(projectId, `/schedules/${scheduleId}`)).then(() => undefined);
+  },
+
+  /**
+   * Download an exported report file through the authenticated API.
+   * Blob + axios keeps the Authorization header in desktop Bearer mode.
+   */
+  downloadReportFile(
+    projectId: string,
+    reportId: string,
+    fileName: string,
+  ): Promise<Blob> {
+    return client
+      .get(buildUrl(projectId, `/${reportId}/download`), {
+        params: { fileName },
+        responseType: 'blob',
+      })
+      .then((res) => res.data as Blob);
   },
 };

@@ -77,7 +77,14 @@ export class GlobalExceptionFilter implements ExceptionFilter {
           code = r.code;
         }
         if (Array.isArray(r.message)) {
-          details = r.message.map((m: string) => {
+          // Validation errors may carry nested objects (e.g. constraint maps).
+          // Calling String.prototype.match on them crashed the whole process.
+          details = r.message.map((m: unknown) => {
+            if (typeof m !== 'string') {
+              return {
+                message: typeof m === 'object' && m !== null ? JSON.stringify(m) : String(m),
+              };
+            }
             const match = m.match(/^(\w+)\s+(.+)$/);
             return match ? { field: match[1], message: match[2] } : { message: m };
           });
