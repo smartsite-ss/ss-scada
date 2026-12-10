@@ -1829,7 +1829,7 @@ const contextMenu = ref<{
 // ====== Category directory edit dialog ======
 const showCategoryDialog = ref(false);
 const categoryDialogMode = ref<'create' | 'rename'>('create');
-const categoryDialogForm = ref({ industryName: '', categoryName: '' });
+const categoryDialogForm = ref({ industryName: '', categoryName: '', oldCategoryName: '' });
 const categoryDialogError = ref('');
 const categorySubmitting = ref(false);
 
@@ -2140,6 +2140,7 @@ function contextCreateCategory() {
   categoryDialogForm.value = {
     industryName: contextMenu.value.industryName,
     categoryName: '',
+    oldCategoryName: '',
   };
   categoryDialogError.value = '';
   showCategoryDialog.value = true;
@@ -2150,7 +2151,8 @@ function contextRenameCategory() {
   categoryDialogMode.value = 'rename';
   categoryDialogForm.value = {
     industryName: contextMenu.value.industryName,
-    categoryName: contextMenu.value.categoryName,
+    categoryName: '',
+    oldCategoryName: contextMenu.value.categoryName || '',
   };
   categoryDialogError.value = '';
   showCategoryDialog.value = true;
@@ -2321,7 +2323,10 @@ async function submitForm() {
       await templateStore.updateTemplate(editingId.value, {
         name: form.value.name,
         description: form.value.description,
+        deviceType: form.value.deviceType,
         industry: form.value.industry,
+        category: form.value.category,
+        version: form.value.version,
         tags: form.value.tags,
         status: form.value.status,
       }, locale.value);
@@ -2447,7 +2452,7 @@ async function submitCategoryDialog() {
     } else {
       await templateApi.renameCategory({
         industryName: categoryDialogForm.value.industryName,
-        oldCategoryName: categoryDialogForm.value.categoryName,
+        oldCategoryName: categoryDialogForm.value.oldCategoryName,
         newCategoryName: name,
       }, locale.value);
       showSuccess(t('system.deviceTemplate.directory.renameSuccess', { name }));

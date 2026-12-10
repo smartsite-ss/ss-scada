@@ -826,4 +826,272 @@ describe('TemplateListView', () => {
       expect(vm.varEditForm.guid).toMatch(/^var-/);
     });
   });
+
+  // ================ TC-TLV-043 ~ TC-TLV-052: Group and template operations ================
+  describe('group and template operations', () => {
+    async function mountView() {
+      mockTemplateStore.templates = [];
+      mockTemplateStore.hasTemplates = false;
+      mockTemplateApi.getById.mockResolvedValue({ data: null });
+      showConfirm.mockResolvedValue(true);
+      const wrapper = await mountListView();
+      await flushPromises();
+      return { wrapper, vm: wrapper.vm as any };
+    }
+
+    function setCategoryContext(vm: any, categoryName = 'PLC controller') {
+      vm.contextMenu = {
+        visible: true,
+        x: 0,
+        y: 0,
+        type: 'category',
+        industryName: 'Industrial automation',
+        categoryName,
+        template: null,
+      };
+    }
+
+    function setTemplateContext(vm: any, template: any) {
+      vm.contextMenu = {
+        visible: true,
+        x: 0,
+        y: 0,
+        type: 'template',
+        industryName: 'Industrial automation',
+        categoryName: 'General',
+        template,
+      };
+    }
+
+    it('TC-TLV-043: should create a category with the entered name', async () => {
+      const { vm } = await mountView();
+      setCategoryContext(vm);
+
+      vm.contextCreateCategory();
+      await flushPromises();
+      expect(vm.categoryDialogMode).toBe('create');
+      expect(vm.categoryDialogForm).toEqual({
+        industryName: 'Industrial automation',
+        categoryName: '',
+        oldCategoryName: '',
+      });
+
+      vm.categoryDialogForm = { ...vm.categoryDialogForm, categoryName: 'New category' };
+      await vm.submitCategoryDialog();
+      await flushPromises();
+
+      expect(mockTemplateApi.createCategory).toHaveBeenCalledWith(
+        { industryName: 'Industrial automation', categoryName: 'New category' },
+        'zh-CN',
+      );
+      expect(showSuccess).toHaveBeenCalledWith('system.deviceTemplate.directory.createSuccess');
+      expect(vm.showCategoryDialog).toBe(false);
+      expect(mockTemplateApi.rebuildIndex).toHaveBeenCalledWith('zh-CN');
+      expect(mockTemplateApi.reload).toHaveBeenCalled();
+    });
+
+    it('TC-TLV-044: should rename a category using the original name as the source', async () => {
+      const { vm } = await mountView();
+      setCategoryContext(vm, 'PLC controller');
+
+      vm.contextRenameCategory();
+      await flushPromises();
+      expect(vm.categoryDialogMode).toBe('rename');
+      expect(vm.categoryDialogForm.oldCategoryName).toBe('PLC controller');
+      expect(vm.categoryDialogForm.categoryName).toBe('');
+
+      vm.categoryDialogForm = { ...vm.categoryDialogForm, categoryName: 'Renamed category' };
+      await vm.submitCategoryDialog();
+      await flushPromises();
+
+      expect(mockTemplateApi.renameCategory).toHaveBeenCalledWith(
+        {
+          industryName: 'Industrial automation',
+          oldCategoryName: 'PLC controller',
+          newCategoryName: 'Renamed category',
+        },
+        'zh-CN',
+      );
+      expect(mockTemplateApi.createCategory).not.toHaveBeenCalled();
+      expect(showSuccess).toHaveBeenCalledWith('system.deviceTemplate.directory.renameSuccess');
+      expect(vm.showCategoryDialog).toBe(false);
+    });
+
+    it('TC-TLV-045: should delete a category only after confirmation', async () => {
+      const { vm } = await mountView();
+      setCategoryContext(vm, 'PLC controller');
+
+      showConfirm.mockResolvedValueOnce(false);
+      await vm.contextDeleteCategory();
+      await flushPromises();
+      expect(mockTemplateApi.deleteCategory).not.toHaveBeenCalled();
+
+      showConfirm.mockResolvedValueOnce(true);
+      await vm.contextDeleteCategory();
+      await flushPromises();
+
+      expect(mockTemplateApi.deleteCategory).toHaveBeenCalledWith(
+        'Industrial automation',
+        'PLC controller',
+        'zh-CN',
+      );
+      expect(showSuccess).toHaveBeenCalledWith('system.deviceTemplate.directory.deleteSuccess');
+    });
+
+    it('TC-TLV-046: should submit all editable fields when editing a template', async () => {
+      const { vm } = await mountView();
+      const template = mockTemplate({
+        id: 'tpl-edit',
+        name: 'Old name',
+        deviceType: 'modbus_tcp',
+        category: 'Old category',
+        version: '1.0.0',
+        tags: ['old'],
+      });
+
+      vm.openEditDialog(template);
+      await flushPromises();
+      expect(vm.form.deviceType).toBe('modbus_tcp');
+      expect(vm.form.category).toBe('Old category');
+
+      vm.form = {
+        ...vm.form,
+        name: 'New name',
+        description: 'New description',
+        deviceType: 'opc_ua',
+        industry: 'New industry',
+        category: 'New category',
+        version: '2.0.0',
+        status: 'published',
+      };
+      vm.formTagsText = 'tag1, tag2';
+      await vm.submitForm();
+      await flushPromises();
+
+      expect(mockTemplateStore.updateTemplate).toHaveBeenCalledWith(
+        'tpl-edit',
+        {
+          name: 'New name',
+          description: 'New description',
+          deviceType: 'opc_ua',
+          industry: 'New industry',
+          category: 'New category',
+          version: '2.0.0',
+          tags: ['tag1', 'tag2'],
+          status: 'published',
+        },
+        'zh-CN',
+      );
+      expect(mockTemplateStore.createTemplate).not.toHaveBeenCalled();
+      expect(vm.showFormModal).toBe(false);
+      expect(showSuccess).toHaveBeenCalledWith('system.deviceTemplate.saveSuccess');
+    });
+
+    it('TC-TLV-047: should delete a template only after confirmation and clear selection', async () => {
+      const { vm } = await mountView();
+      const template = mockTemplate({ id: 'tpl-delete', name: 'To delete' });
+      setTemplateContext(vm, template);
+      vm.loadedTemplates = [template];
+      await vm.selectTemplate('tpl-delete');
+      await flushPromises();
+      expect(vm.selectedTemplate.id).toBe('tpl-delete');
+
+      showConfirm.mockResolvedValueOnce(false);
+      await vm.contextDeleteTemplate();
+      await flushPromises();
+      expect(mockTemplateStore.deleteTemplate).not.toHaveBeenCalled();
+
+      showConfirm.mockResolvedValueOnce(true);
+      await vm.contextDeleteTemplate();
+      await flushPromises();
+
+      expect(mockTemplateStore.deleteTemplate).toHaveBeenCalledWith('tpl-delete', 'zh-CN');
+      expect(vm.selectedTemplate).toBeNull();
+      expect(showSuccess).toHaveBeenCalledWith('system.deviceTemplate.deleteSuccess');
+    });
+
+    it('TC-TLV-048: should publish and deprecate a template after confirmation', async () => {
+      const { vm } = await mountView();
+      const draft = mockTemplate({ id: 'tpl-publish', status: 'draft' });
+      setTemplateContext(vm, draft);
+      await vm.contextPublishTemplate();
+      await flushPromises();
+      expect(mockTemplateStore.publishTemplate).toHaveBeenCalledWith('tpl-publish', 'zh-CN');
+      expect(showSuccess).toHaveBeenCalledWith('system.deviceTemplate.publishSuccess');
+
+      const published = mockTemplate({ id: 'tpl-deprecate', status: 'published' });
+      setTemplateContext(vm, published);
+      await vm.contextDeprecateTemplate();
+      await flushPromises();
+      expect(mockTemplateStore.deprecateTemplate).toHaveBeenCalledWith('tpl-deprecate', 'zh-CN');
+      expect(showSuccess).toHaveBeenCalledWith('system.deviceTemplate.deprecateSuccess');
+    });
+
+    it('TC-TLV-049: should copy a template and clone it into another category', async () => {
+      const { vm } = await mountView();
+      setTemplateContext(vm, mockTemplate({ id: 'tpl-source' }));
+      vm.contextCopyTemplate();
+      await flushPromises();
+      expect(vm.copiedTemplateId).toBe('tpl-source');
+
+      setCategoryContext(vm, 'Target category');
+      await vm.contextPasteTemplateToCategory();
+      await flushPromises();
+
+      expect(mockTemplateStore.cloneTemplate).toHaveBeenCalledWith('tpl-source', 'zh-CN');
+      expect(mockTemplateStore.updateTemplate).toHaveBeenCalledWith(
+        'cloned-tpl',
+        { industry: 'Industrial automation', category: 'Target category' },
+        'zh-CN',
+      );
+      expect(showSuccess).toHaveBeenCalledWith('system.deviceTemplate.pasteSuccess');
+    });
+
+    it('TC-TLV-050: should import a parsed template JSON', async () => {
+      const { vm } = await mountView();
+      const payload = { name: 'Imported template', variables: [] };
+      vm.openImportDialog();
+      vm.importJsonText = JSON.stringify(payload);
+
+      await vm.doImport();
+      await flushPromises();
+
+      expect(mockTemplateApi.importTemplate).toHaveBeenCalledWith(payload, 'zh-CN');
+      expect(vm.importResult).toEqual({ valid: true });
+      expect(showSuccess).toHaveBeenCalledWith('system.deviceTemplate.importSuccess');
+    });
+
+    it('TC-TLV-051: should reload the template cache after confirmation', async () => {
+      const { vm } = await mountView();
+      showConfirm.mockResolvedValueOnce(false);
+      await vm.handleReload();
+      await flushPromises();
+      expect(mockTemplateApi.reload).not.toHaveBeenCalled();
+
+      showConfirm.mockResolvedValueOnce(true);
+      await vm.handleReload();
+      await flushPromises();
+
+      expect(mockTemplateApi.reload).toHaveBeenCalled();
+      expect(showSuccess).toHaveBeenCalledWith('system.deviceTemplate.reloadSuccess');
+      expect(vm.reloading).toBe(false);
+    });
+
+    it('TC-TLV-052: should rebuild the index and reload templates after confirmation', async () => {
+      const { vm } = await mountView();
+      showConfirm.mockResolvedValueOnce(false);
+      await vm.handleRebuildIndex();
+      await flushPromises();
+      expect(mockTemplateApi.rebuildIndex).not.toHaveBeenCalled();
+
+      showConfirm.mockResolvedValueOnce(true);
+      await vm.handleRebuildIndex();
+      await flushPromises();
+
+      expect(mockTemplateApi.rebuildIndex).toHaveBeenCalledWith('zh-CN');
+      expect(mockTemplateApi.reload).toHaveBeenCalled();
+      expect(showSuccess).toHaveBeenCalledWith('system.deviceTemplate.rebuildSuccess');
+      expect(vm.rebuilding).toBe(false);
+    });
+  });
 });

@@ -87,8 +87,10 @@ export interface CreateDeviceTemplateDto {
 export interface UpdateDeviceTemplateDto {
   name?: string;
   description?: string;
+  deviceType?: string;
   industry?: string;
   category?: string;
+  version?: string;
   variables?: DeviceTemplateVariable[];
   status?: 'draft' | 'published' | 'deprecated';
   isDefault?: boolean;
