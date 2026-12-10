@@ -366,6 +366,14 @@ describe('DeviceTemplateService', () => {
     };
   }
 
+  function lastWrittenTemplateJson(): any {
+    const calls = (fs.writeFileSync as jest.Mock).mock.calls;
+    expect(calls.length).toBeGreaterThan(0);
+    const [filePath, content] = calls[calls.length - 1];
+    expect(String(filePath)).toMatch(/\.json\.tmp$/);
+    return JSON.parse(content as string);
+  }
+
   beforeEach(() => {
     mockDeviceRepo = createMockDeviceRepo();
     mockTagRepo = createMockTagRepo();
@@ -491,6 +499,18 @@ describe('DeviceTemplateService', () => {
       const result = await service.create(dto, 'author-001');
       expect(result.variables).toEqual([]);
       expect(result.tags).toEqual([]);
+    });
+
+    it('TC-DTM-135: should persist variables supplied at template creation', async () => {
+      const variables = [
+        { order: 1, name: 'temperature', address: '40001', dataType: 'float32', guid: 'guid-temperature' },
+        { order: 2, name: 'humidity', address: '40002', dataType: 'float32', guid: 'guid-humidity' },
+      ];
+      (fs.writeFileSync as jest.Mock).mockClear();
+
+      await service.create(makeCreateDto({ variables }), 'author-001');
+
+      expect(lastWrittenTemplateJson().variables).toEqual(variables);
     });
   });
 
@@ -1039,6 +1059,92 @@ describe('DeviceTemplateService', () => {
 
       expect(result.deviceType).toBe('opc_ua');
       expect(result.version).toBe('2.0');
+    });
+
+    // ==================== Variable add / edit / delete persistence ====================
+    it('TC-DTM-136: should append a variable to an existing template and persist the full array', async () => {
+      const existing = [
+        { order: 1, name: 'temperature', address: '40001', dataType: 'float32', guid: 'guid-temperature' },
+      ];
+      const added = {
+        order: 2,
+        name: 'pressure',
+        address: '40003',
+        dataType: 'int16',
+        guid: 'guid-pressure',
+      };
+      mockTemplateLoader.getTemplate.mockReturnValue(makeLoadedTemplate({ variables: existing as any }));
+      (fs.writeFileSync as jest.Mock).mockClear();
+
+      const result = await service.update('template-001', makeUpdateDto({ variables: [...existing, added] }));
+
+      expect(result.variables).toHaveLength(2);
+      expect(lastWrittenTemplateJson().variables).toEqual([existing[0], added]);
+    });
+
+    it('TC-DTM-137: should delete a variable from an existing template and persist the remaining array', async () => {
+      const remaining = {
+        order: 2,
+        name: 'humidity',
+        address: '40002',
+        dataType: 'float32',
+        guid: 'guid-humidity',
+      };
+      mockTemplateLoader.getTemplate.mockReturnValue(makeLoadedTemplate({
+        variables: [
+          { order: 1, name: 'temperature', address: '40001', dataType: 'float32', guid: 'guid-temperature' },
+          remaining,
+        ] as any,
+      }));
+      (fs.writeFileSync as jest.Mock).mockClear();
+
+      const result = await service.update('template-001', makeUpdateDto({ variables: [remaining] }));
+
+      expect(result.variables).toEqual([remaining]);
+      expect(lastWrittenTemplateJson().variables).toEqual([remaining]);
+    });
+
+    it('TC-DTM-138: should keep the variable guid when an edit changes other fields', async () => {
+      const original = {
+        order: 1,
+        name: 'temperature',
+        address: '40001',
+        dataType: 'float32',
+        guid: 'guid-temperature',
+        unit: '°C',
+      };
+      const edited = { ...original, dataType: 'int16', unit: '°F', description: 'Updated reading' };
+      mockTemplateLoader.getTemplate.mockReturnValue(makeLoadedTemplate({ variables: [original] as any }));
+      (fs.writeFileSync as jest.Mock).mockClear();
+
+      const result = await service.update('template-001', makeUpdateDto({ variables: [edited] }));
+
+      expect((result.variables[0] as any).guid).toBe('guid-temperature');
+      expect(lastWrittenTemplateJson().variables).toEqual([edited]);
+    });
+
+    it('TC-DTM-139: should persist an empty variables array when all variables are deleted', async () => {
+      mockTemplateLoader.getTemplate.mockReturnValue(makeLoadedTemplate());
+      (fs.writeFileSync as jest.Mock).mockClear();
+
+      const result = await service.update('template-001', makeUpdateDto({ variables: [] }));
+
+      expect(result.variables).toEqual([]);
+      expect(lastWrittenTemplateJson().variables).toEqual([]);
+    });
+
+    it('TC-DTM-140: should keep variable edits in the target locale directory', async () => {
+      const variables = [
+        { order: 1, name: 'temperature', address: '40001', dataType: 'float32', guid: 'guid-temperature' },
+      ];
+      mockTemplateLoader.getTemplate.mockReturnValue(makeLoadedTemplate({ variables: variables as any }));
+      (fs.writeFileSync as jest.Mock).mockClear();
+
+      await service.update('template-001', makeUpdateDto({ variables }), 'en-US');
+
+      const calls = (fs.writeFileSync as jest.Mock).mock.calls;
+      expect(String(calls[0][0])).toContain('/en-US/');
+      expect(lastWrittenTemplateJson().variables).toEqual(variables);
     });
   });
 

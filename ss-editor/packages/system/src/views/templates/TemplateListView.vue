@@ -2464,13 +2464,21 @@ async function submitCategoryDialog() {
 
 // ====== Variable editing ======
 
+// crypto.randomUUID is unavailable on non-secure origins (plain HTTP LAN access)
+function createVariableGuid(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `var-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 function openVarEditDialog(v: DeviceTemplateVariable) {
   const tpl = selectedTemplate.value;
   if (!tpl) return;
   const idx = tpl.variables.findIndex(vv => vv.order === v.order && vv.name === v.name);
   editingVariableIndex.value = idx >= 0 ? idx : -1;
   varEditForm.value = {
-    guid: v.guid || crypto.randomUUID(),
+    guid: v.guid || createVariableGuid(),
     order: v.order,
     name: v.name,
     address: v.address,
@@ -2566,7 +2574,7 @@ function openVarAddDialog() {
   editingVariableIndex.value = -1;
   varEditForm.value = {
     ...NEW_VARIABLE_DEFAULTS,
-    guid: crypto.randomUUID(),
+    guid: createVariableGuid(),
   };
   varEditError.value = '';
   showVarEditModal.value = true;

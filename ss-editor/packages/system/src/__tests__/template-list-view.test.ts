@@ -536,4 +536,294 @@ describe('TemplateListView', () => {
       expect(wrapper.find('.template-library').exists()).toBe(true);
     });
   });
+
+  // ================ TC-TLV-031 ~ TC-TLV-041: Variable CRUD ================
+  describe('variable CRUD', () => {
+    const crudVariables = () => [
+      mockVariable({
+        order: 1,
+        name: 'temperature',
+        address: '40001',
+        dataType: 'float32',
+        guid: 'guid-temperature',
+        description: 'Temperature reading',
+        category: 'AI',
+      }),
+      mockVariable({
+        order: 2,
+        name: 'humidity',
+        address: '40002',
+        dataType: 'float32',
+        guid: 'guid-humidity',
+        description: 'Humidity reading',
+        category: 'AI',
+      }),
+    ];
+
+    beforeEach(() => {
+      mockTemplateStore.templates = [];
+      mockTemplateStore.hasTemplates = false;
+      mockTemplateStore.updateTemplate.mockResolvedValue({});
+      mockTemplateApi.getById.mockResolvedValue({ data: null });
+      vi.stubGlobal('crypto', { randomUUID: vi.fn().mockReturnValue('generated-guid') });
+    });
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    async function mountWithVariables(variables = crudVariables()) {
+      mockTemplateApi.getById.mockResolvedValue({
+        data: mockTemplate({ id: 'tpl-crud', variables }),
+      });
+      const wrapper = await mountListView();
+      await flushPromises();
+      const vm = wrapper.vm as any;
+      vm.loadedTemplates = [mockTemplate({ id: 'tpl-crud', variables })];
+      await vm.selectTemplate('tpl-crud');
+      await flushPromises();
+      return { wrapper, vm, variables };
+    }
+
+    it('TC-TLV-031: should open the add-variable dialog with defaults and a generated guid', async () => {
+      const { wrapper, vm } = await mountWithVariables();
+
+      vm.openVarAddDialog();
+      await flushPromises();
+
+      expect(vm.showVarEditModal).toBe(true);
+      expect(vm.editingVariableIndex).toBe(-1);
+      expect(vm.varEditForm).toMatchObject({
+        guid: 'generated-guid',
+        name: '',
+        address: '',
+        description: '',
+        category: '',
+        dataType: 'float32',
+        direction: 'read',
+        enabled: true,
+        scanRate: 1000,
+      });
+      expect(wrapper.find('.modal-header h2').text()).toBe('system.deviceTemplate.addVariable');
+    });
+
+    it('TC-TLV-032: should prefill the edit dialog from the matching variable', async () => {
+      const { wrapper, vm, variables } = await mountWithVariables();
+
+      vm.openVarEditDialog(variables[1]);
+      await flushPromises();
+
+      expect(vm.showVarEditModal).toBe(true);
+      expect(vm.editingVariableIndex).toBe(1);
+      expect(vm.varEditForm).toMatchObject({
+        guid: 'guid-humidity',
+        order: 2,
+        name: 'humidity',
+        address: '40002',
+        dataType: 'float32',
+        description: 'Humidity reading',
+        category: 'AI',
+      });
+      expect(wrapper.find('.modal-header h2').text()).toBe('system.deviceTemplate.editVariable');
+    });
+
+    it('TC-TLV-033: should append a new variable through updateTemplate', async () => {
+      const { vm } = await mountWithVariables();
+
+      vm.openVarAddDialog();
+      vm.varEditForm = {
+        ...vm.varEditForm,
+        name: 'pressure',
+        address: '40003',
+        description: 'Pressure reading',
+        category: 'AI',
+        dataType: 'int16',
+        scanRate: 2000,
+      };
+      await vm.submitVarEdit();
+      await flushPromises();
+
+      expect(mockTemplateStore.updateTemplate).toHaveBeenCalledTimes(1);
+      const [id, dto, locale] = mockTemplateStore.updateTemplate.mock.calls[0];
+      expect(id).toBe('tpl-crud');
+      expect(locale).toBe('zh-CN');
+      expect(dto.variables).toHaveLength(3);
+      expect(dto.variables[2]).toMatchObject({
+        guid: 'generated-guid',
+        order: 0,
+        name: 'pressure',
+        address: '40003',
+        description: 'Pressure reading',
+        category: 'AI',
+        dataType: 'int16',
+        scanRate: 2000,
+      });
+      expect(showSuccess).toHaveBeenCalledWith('system.deviceTemplate.saveSuccess');
+      expect(vm.showVarEditModal).toBe(false);
+    });
+
+    it('TC-TLV-034: should replace the edited variable while preserving its guid and untouched variables', async () => {
+      const { vm, variables } = await mountWithVariables();
+
+      vm.openVarEditDialog(variables[0]);
+      vm.varEditForm = {
+        ...vm.varEditForm,
+        description: 'Updated temperature reading',
+        dataType: 'int16',
+      };
+      await vm.submitVarEdit();
+      await flushPromises();
+
+      expect(mockTemplateStore.updateTemplate).toHaveBeenCalledTimes(1);
+      const [, dto] = mockTemplateStore.updateTemplate.mock.calls[0];
+      expect(dto.variables).toHaveLength(2);
+      expect(dto.variables[0]).toMatchObject({
+        guid: 'guid-temperature',
+        order: 1,
+        name: 'temperature',
+        address: '40001',
+        dataType: 'int16',
+        description: 'Updated temperature reading',
+      });
+      expect(dto.variables[1]).toEqual(variables[1]);
+      expect(vm.showVarEditModal).toBe(false);
+    });
+
+    it.each([
+      [{ name: '' }, 'system.deviceTemplate.errorNameRequired'],
+      [{ name: '1temperature' }, 'system.deviceTemplate.errorNameInvalid'],
+      [{ name: 'pressure', address: '' }, 'system.deviceTemplate.errorAddressRequired'],
+      [{ name: 'pressure', address: '40003', description: '' }, 'system.deviceTemplate.errorDescriptionRequired'],
+      [{ name: 'pressure', address: '40003', description: 'Pressure', category: '' }, 'system.deviceTemplate.errorCategoryRequired'],
+    ])('TC-TLV-035: should reject invalid variable form %j', async (overrides, expectedError) => {
+      const { vm } = await mountWithVariables();
+
+      vm.openVarAddDialog();
+      vm.varEditForm = {
+        ...vm.varEditForm,
+        name: 'pressure',
+        address: '40003',
+        description: 'Pressure',
+        category: 'AI',
+        ...overrides,
+      };
+      await vm.submitVarEdit();
+      await flushPromises();
+
+      expect(vm.varEditError).toBe(expectedError);
+      expect(vm.showVarEditModal).toBe(true);
+      expect(mockTemplateStore.updateTemplate).not.toHaveBeenCalled();
+    });
+
+    it('TC-TLV-036: should report a failed variable save without closing the dialog', async () => {
+      const { vm } = await mountWithVariables();
+      mockTemplateStore.updateTemplate.mockRejectedValueOnce(new Error('save failed'));
+
+      vm.openVarAddDialog();
+      vm.varEditForm = {
+        ...vm.varEditForm,
+        name: 'pressure',
+        address: '40003',
+        description: 'Pressure',
+        category: 'AI',
+      };
+      await vm.submitVarEdit();
+      await flushPromises();
+
+      expect(vm.varEditError).toBe('system.deviceTemplate.saveFailed');
+      expect(vm.showVarEditModal).toBe(true);
+      expect(vm.varEditSubmitting).toBe(false);
+    });
+
+    it('TC-TLV-037: should delete the confirmed variable and keep the others', async () => {
+      const { wrapper, variables } = await mountWithVariables();
+      showConfirm.mockResolvedValueOnce(true);
+
+      const deleteButtons = wrapper.findAll('.btn-icon-danger');
+      expect(deleteButtons.length).toBe(2);
+      await deleteButtons[0].trigger('click');
+      await flushPromises();
+
+      expect(showConfirm).toHaveBeenCalledWith(
+        'system.deviceTemplate.deleteVariableConfirm',
+        'system.deviceTemplate.deleteVariable',
+      );
+      expect(mockTemplateStore.updateTemplate).toHaveBeenCalledTimes(1);
+      const [id, dto, locale] = mockTemplateStore.updateTemplate.mock.calls[0];
+      expect(id).toBe('tpl-crud');
+      expect(locale).toBe('zh-CN');
+      expect(dto.variables).toEqual([variables[1]]);
+      expect(showSuccess).toHaveBeenCalledWith('system.deviceTemplate.deleteVariableSuccess');
+    });
+
+    it('TC-TLV-038: should not delete a variable when confirmation is cancelled', async () => {
+      const { wrapper } = await mountWithVariables();
+      showConfirm.mockResolvedValueOnce(false);
+
+      await wrapper.find('.btn-icon-danger').trigger('click');
+      await flushPromises();
+
+      expect(showConfirm).toHaveBeenCalled();
+      expect(mockTemplateStore.updateTemplate).not.toHaveBeenCalled();
+      expect(showSuccess).not.toHaveBeenCalled();
+    });
+
+    it('TC-TLV-039: should report a failed variable deletion', async () => {
+      const { wrapper } = await mountWithVariables();
+      showConfirm.mockResolvedValueOnce(true);
+      mockTemplateStore.updateTemplate.mockRejectedValueOnce(new Error('delete failed'));
+
+      await wrapper.find('.btn-icon-danger').trigger('click');
+      await flushPromises();
+
+      expect(showError).toHaveBeenCalledWith('system.deviceTemplate.deleteVariableFailed');
+      expect(showSuccess).not.toHaveBeenCalled();
+    });
+
+    it('TC-TLV-040: should filter variables by name, address, type and description', async () => {
+      const { wrapper, vm } = await mountWithVariables();
+
+      vm.varSearchQuery = 'humidity';
+      await flushPromises();
+      let rows = wrapper.findAll('.data-table tbody tr');
+      expect(rows.length).toBe(1);
+      expect(rows[0].find('.col-name').text()).toBe('humidity');
+
+      vm.varSearchQuery = '40001';
+      await flushPromises();
+      rows = wrapper.findAll('.data-table tbody tr');
+      expect(rows.length).toBe(1);
+      expect(rows[0].find('.col-address code').text()).toBe('40001');
+
+      vm.varSearchQuery = 'float32';
+      await flushPromises();
+      expect(wrapper.findAll('.data-table tbody tr').length).toBe(2);
+    });
+
+    it('TC-TLV-041: should close the variable dialog on cancel', async () => {
+      const { wrapper, vm } = await mountWithVariables();
+
+      vm.openVarAddDialog();
+      await flushPromises();
+      expect(vm.showVarEditModal).toBe(true);
+
+      await wrapper.find('.modal-close').trigger('click');
+      await flushPromises();
+
+      expect(vm.showVarEditModal).toBe(false);
+      expect(vm.varEditError).toBe('');
+      expect(mockTemplateStore.updateTemplate).not.toHaveBeenCalled();
+    });
+
+    it('TC-TLV-042: should open the add dialog when crypto.randomUUID is unavailable', async () => {
+      vi.stubGlobal('crypto', undefined);
+      const { wrapper, vm } = await mountWithVariables();
+
+      await wrapper.find('.btn-add').trigger('click');
+      await flushPromises();
+
+      expect(vm.showVarEditModal).toBe(true);
+      expect(vm.varEditForm.guid).toMatch(/^var-/);
+    });
+  });
 });
