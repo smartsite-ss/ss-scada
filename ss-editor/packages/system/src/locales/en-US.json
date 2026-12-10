@@ -99,7 +99,7 @@
       "close": "Close"
     },
     "nav": {
-      "overview": "Overview",
+      "overview": "Home",
       "projects": "Projects",
       "devices": "Devices",
       "deviceMonitor": "Device Monitor",
@@ -112,7 +112,7 @@
       "reports": "Data Reports",
       "reportManagement": "Reports",
       "controlLogs": "Control Logs",
-      "deviceTemplates": "Device Templates",
+      "deviceTemplates": "Thing Model",
       "canvasTemplates": "Canvases",
       "settings": "System",
       "users": "Users",

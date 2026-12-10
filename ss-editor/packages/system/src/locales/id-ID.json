@@ -99,7 +99,7 @@
       "close": "Tutup"
     },
     "nav": {
-      "overview": "Ikhtisar",
+      "overview": "Beranda",
       "projects": "Proyek",
       "devices": "Perangkat",
       "deviceMonitor": "Pemantauan Perangkat",
@@ -112,7 +112,7 @@
       "reports": "Laporan Data",
       "reportManagement": "Laporan",
       "controlLogs": "Log Kontrol",
-      "deviceTemplates": "Templat perangkat",
+      "deviceTemplates": "Model",
       "canvasTemplates": "Kanvas",
       "settings": "Sistem",
       "users": "Pengguna",

@@ -99,11 +99,11 @@
       "close": "ปิด"
     },
     "nav": {
-      "overview": "ภาพรวม",
+      "overview": "หน้าแรก",
       "projects": "โปรเจกต์",
       "devices": "อุปกรณ์",
       "deviceMonitor": "ตรวจสอบอุปกรณ์",
-      "plugins": "ปลั๊กอิน",
+      "plugins": "ตัวเก็บข้อมูล",
       "pipelineMetrics": "ตรวจสอบ Pipeline",
       "alarms": "เหตุการณ์",
       "realtimeAlarms": "เหตุการณ์เรียลไทม์",
@@ -112,7 +112,7 @@
       "reports": "รายงานข้อมูล",
       "reportManagement": "รายงาน",
       "controlLogs": "บันทึกการควบคุม",
-      "deviceTemplates": "เทมเพลตอุปกรณ์",
+      "deviceTemplates": "โมเดล",
       "canvasTemplates": "แคนวาส",
       "settings": "ระบบ",
       "users": "ผู้ใช้",

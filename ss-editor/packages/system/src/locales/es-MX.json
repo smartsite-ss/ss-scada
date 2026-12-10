@@ -99,11 +99,11 @@
       "close": "Cerrar"
     },
     "nav": {
-      "overview": "Resumen",
+      "overview": "Inicio",
       "projects": "Proyectos",
       "devices": "Dispositivos",
       "deviceMonitor": "Monitoreo de dispositivos",
-      "plugins": "Plugins",
+      "plugins": "Complementos",
       "pipelineMetrics": "Monitoreo de Pipeline",
       "alarms": "Eventos",
       "realtimeAlarms": "Eventos en tiempo real",
@@ -112,7 +112,7 @@
       "reports": "Reportes de datos",
       "reportManagement": "Reportes",
       "controlLogs": "Registro de control",
-      "deviceTemplates": "Plantillas de dispositivos",
+      "deviceTemplates": "Modelos",
       "canvasTemplates": "Lienzos",
       "settings": "Sistema",
       "users": "Usuarios",

@@ -99,7 +99,7 @@
       "close": "Kapat"
     },
     "nav": {
-      "overview": "Genel bakış",
+      "overview": "Ana Sayfa",
       "projects": "Projeler",
       "devices": "Cihazlar",
       "deviceMonitor": "Cihaz izleme",
@@ -112,7 +112,7 @@
       "reports": "Veri raporları",
       "reportManagement": "Raporlar",
       "controlLogs": "Kontrol günlükleri",
-      "deviceTemplates": "Cihaz şablonları",
+      "deviceTemplates": "Modeller",
       "canvasTemplates": "Tuvaller",
       "settings": "Sistem",
       "users": "Kullanıcılar",

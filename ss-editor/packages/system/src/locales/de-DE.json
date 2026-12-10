@@ -99,7 +99,7 @@
       "close": "Schließen"
     },
     "nav": {
-      "overview": "Übersicht",
+      "overview": "Startseite",
       "projects": "Projekte",
       "devices": "Geräte",
       "deviceMonitor": "Geräteüberwachung",
@@ -112,7 +112,7 @@
       "reports": "Datenberichte",
       "reportManagement": "Berichte",
       "controlLogs": "Steuerungsprotokolle",
-      "deviceTemplates": "Gerätevorlagen",
+      "deviceTemplates": "Gerätemodell",
       "canvasTemplates": "Canvas",
       "settings": "System",
       "users": "Benutzer",

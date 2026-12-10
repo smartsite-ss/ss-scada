@@ -99,11 +99,11 @@
       "close": "關閉"
     },
     "nav": {
-      "overview": "總覽",
+      "overview": "首頁",
       "projects": "專案",
       "devices": "設備",
       "deviceMonitor": "設備監控",
-      "plugins": "外掛",
+      "plugins": "採集器",
       "pipelineMetrics": "Pipeline 監控",
       "alarms": "事件",
       "realtimeAlarms": "即時事件",
@@ -112,7 +112,7 @@
       "reports": "資料報表",
       "reportManagement": "報表",
       "controlLogs": "控制日誌",
-      "deviceTemplates": "設備範本",
+      "deviceTemplates": "物模型",
       "canvasTemplates": "畫布",
       "settings": "系統",
       "users": "使用者",

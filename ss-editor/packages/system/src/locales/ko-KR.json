@@ -99,11 +99,11 @@
       "close": "닫기"
     },
     "nav": {
-      "overview": "개요",
+      "overview": "홈",
       "projects": "프로젝트",
       "devices": "디바이스",
       "deviceMonitor": "디바이스 모니터링",
-      "plugins": "플러그인",
+      "plugins": "수집기",
       "pipelineMetrics": "Pipeline 모니터링",
       "alarms": "이벤트",
       "realtimeAlarms": "실시간 이벤트",
@@ -112,7 +112,7 @@
       "reports": "데이터 리포트",
       "reportManagement": "리포트",
       "controlLogs": "제어 로그",
-      "deviceTemplates": "디바이스 템플릿",
+      "deviceTemplates": "모델",
       "canvasTemplates": "캔버스",
       "settings": "시스템",
       "users": "사용자",

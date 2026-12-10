@@ -99,11 +99,11 @@
       "close": "关闭"
     },
     "nav": {
-      "overview": "概览",
+      "overview": "首页",
       "projects": "项目",
       "devices": "设备",
       "deviceMonitor": "设备监控",
-      "plugins": "插件",
+      "plugins": "采集器",
       "pipelineMetrics": "Pipeline 监控",
       "alarms": "事件",
       "realtimeAlarms": "实时事件",
@@ -112,7 +112,7 @@
       "reports": "数据报表",
       "reportManagement": "报表",
       "controlLogs": "控制日志",
-      "deviceTemplates": "设备模板",
+      "deviceTemplates": "物模型",
       "canvasTemplates": "画布",
       "settings": "系统",
       "users": "用户",

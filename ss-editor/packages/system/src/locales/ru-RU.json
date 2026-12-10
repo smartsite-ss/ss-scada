@@ -99,7 +99,7 @@
       "close": "Закрыть"
     },
     "nav": {
-      "overview": "Обзор",
+      "overview": "Главная",
       "projects": "Проекты",
       "devices": "Устройства",
       "deviceMonitor": "Мониторинг устройств",
@@ -112,7 +112,7 @@
       "reports": "Отчёты по данным",
       "reportManagement": "Отчёты",
       "controlLogs": "Журнал управления",
-      "deviceTemplates": "Шаблоны устройств",
+      "deviceTemplates": "Модели",
       "canvasTemplates": "Холсты",
       "settings": "Система",
       "users": "Пользователи",

@@ -99,11 +99,11 @@
       "close": "Tutup"
     },
     "nav": {
-      "overview": "Gambaran",
+      "overview": "Utama",
       "projects": "Projek",
       "devices": "Peranti",
       "deviceMonitor": "Pemantauan Peranti",
-      "plugins": "Plugin",
+      "plugins": "Pemalam",
       "pipelineMetrics": "Pemantauan Pipeline",
       "alarms": "Peristiwa",
       "realtimeAlarms": "Peristiwa Masa Nyata",
@@ -112,7 +112,7 @@
       "reports": "Laporan Data",
       "reportManagement": "Laporan",
       "controlLogs": "Log Kawalan",
-      "deviceTemplates": "Templat peranti",
+      "deviceTemplates": "Model",
       "canvasTemplates": "Kanvas",
       "settings": "Sistem",
       "users": "Pengguna",

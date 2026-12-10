@@ -99,7 +99,7 @@
       "close": "Fermer"
     },
     "nav": {
-      "overview": "Aperçu",
+      "overview": "Accueil",
       "projects": "Projets",
       "devices": "Appareils",
       "deviceMonitor": "Surveillance des appareils",
@@ -112,7 +112,7 @@
       "reports": "Rapports de données",
       "reportManagement": "Rapports",
       "controlLogs": "Journal des commandes",
-      "deviceTemplates": "Modèles d'appareil",
+      "deviceTemplates": "Modèles",
       "canvasTemplates": "Canevas",
       "settings": "Système",
       "users": "Utilisateurs",

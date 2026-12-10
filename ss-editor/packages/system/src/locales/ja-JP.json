@@ -99,11 +99,11 @@
       "close": "閉じる"
     },
     "nav": {
-      "overview": "概要",
+      "overview": "ホーム",
       "projects": "プロジェクト",
       "devices": "デバイス",
       "deviceMonitor": "デバイス監視",
-      "plugins": "プラグイン",
+      "plugins": "コレクター",
       "pipelineMetrics": "Pipeline 監視",
       "alarms": "イベント",
       "realtimeAlarms": "リアルタイムイベント",
@@ -112,7 +112,7 @@
       "reports": "データレポート",
       "reportManagement": "レポート",
       "controlLogs": "制御ログ",
-      "deviceTemplates": "デバイステンプレート",
+      "deviceTemplates": "モデル",
       "canvasTemplates": "キャンバス",
       "settings": "システム",
       "users": "ユーザー",

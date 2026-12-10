@@ -99,7 +99,7 @@
       "close": "Đóng"
     },
     "nav": {
-      "overview": "Tổng quan",
+      "overview": "Trang chủ",
       "projects": "Dự án",
       "devices": "Thiết bị",
       "deviceMonitor": "Giám sát thiết bị",
@@ -112,7 +112,7 @@
       "reports": "Báo cáo dữ liệu",
       "reportManagement": "Báo cáo",
       "controlLogs": "Nhật ký điều khiển",
-      "deviceTemplates": "Mẫu thiết bị",
+      "deviceTemplates": "Mô hình",
       "canvasTemplates": "Canvas",
       "settings": "Hệ thống",
       "users": "Người dùng",
