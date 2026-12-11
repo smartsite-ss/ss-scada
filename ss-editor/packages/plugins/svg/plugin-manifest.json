@@ -1,14 +1,14 @@
 {
   "name": "scada-editor-plugins-svg",
   "version": "1.0.0",
-  "generatedAt": "2026-11-29T04:03:28.536Z",
+  "generatedAt": "2026-12-11T02:35:53.076Z",
   "entries": [
     {
       "type": "svg-pipe",
       "category": "svg",
       "label": "svg-pipe.label",
       "labelEn": "svg-pipe",
-      "url": "@plugins/svg/svg-pipe/index.ts",
+      "url": "/plugins/svg/svg-pipe/0.1.0/index.mjs",
       "version": "0.1.0",
       "checksum": "",
       "deployMode": "directory",
