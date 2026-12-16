@@ -25,6 +25,7 @@ export const systemRouteConfigs = [
       { path: 'plugins', name: 'system-plugins', meta: { titleKey: 'system.nav.plugins' } },
       { path: 'plugins/:protocol', name: 'system-plugin-detail', meta: { titleKey: 'system.routes.pluginDetail' } },
       { path: 'plugins/:protocol/monitor', name: 'system-plugin-monitor', meta: { titleKey: 'system.routes.pluginMonitor' } },
+      { path: 'graphic-plugins', name: 'system-graphic-plugins', meta: { titleKey: 'system.nav.graphicPlugins' } },
       { path: 'pipeline-metrics', name: 'system-pipeline-metrics', meta: { titleKey: 'system.nav.pipelineMetrics' } },
       { path: 'alarms', name: 'system-alarms', meta: { titleKey: 'system.nav.alarms' } },
       { path: 'realtime-alarms', name: 'system-realtime-alarms', meta: { titleKey: 'system.nav.realtimeAlarms' } },

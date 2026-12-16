@@ -6,6 +6,10 @@
       "selectBtn": "Select Image",
       "urlPlaceholder": "Enter image URL or paste path",
       "clear": "Clear image",
+      "batchTransform": "Batch Transform",
+      "batchScale": "Scale 2x",
+      "batchRotate": "Rotate 90°",
+      "smartPaste": "Smart Paste",
       "fileSizeError": "File size cannot exceed 10MB"
     }
   },
@@ -860,6 +864,7 @@
       "ungroupGraphicFailed": "Failed to ungroup graphics",
       "alignGraphicFailed": "Failed to align graphics",
       "distributeGraphicFailed": "Failed to distribute graphics",
+      "batchTransformFailed": "Failed to apply batch transform",
       "autoLayoutFailed": "Failed to auto layout",
       "importGraphicFailed": "Failed to import graphics",
       "exportGraphicFailed": "Failed to export graphics",

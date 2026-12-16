@@ -87,3 +87,15 @@ export {
 } from './chart';
 export type { CategoryChartOptionInput, GaugeChartOptionInput, ChartSourceDeps } from './chart';
 export { default as ChartDataSourceEditor } from './chart/ChartDataSourceEditor.vue';
+
+// Graphic plugin enable/disable state shared between the editor library and management page
+export {
+  GRAPHIC_PLUGIN_STATE_KEY,
+  GRAPHIC_PLUGIN_STATE_EVENT,
+  initGraphicPluginState,
+  reloadGraphicPluginState,
+  getDisabledGraphicPlugins,
+  isGraphicPluginEnabled,
+  setGraphicPluginEnabled,
+  toggleGraphicPlugin,
+} from './graphicPluginState';

@@ -42,6 +42,7 @@ export type { EventBindingConfig } from './components/script/panels/EventBinding
 export { default as ReportsView } from './views/reports/ReportsView.vue';
 export { default as ControlLogsView } from './views/reports/ControlLogsView.vue';
 export { default as SettingsView } from './views/settings/SettingsView.vue';
+export { default as SetupWizardView } from './views/settings/SetupWizardView.vue';
 export { default as SystemInfoView } from './views/settings/SystemInfoView.vue';
 export { default as HealthView } from './views/settings/HealthView.vue';
 export { default as DatabaseOpsView } from './views/settings/DatabaseOpsView.vue';
@@ -89,6 +90,7 @@ export { default as CanvasTemplateAdmin } from './views/templates/CanvasTemplate
 export { default as PluginListView } from './views/plugins/PluginListView.vue';
 export { default as PluginDetailView } from './views/plugins/PluginDetailView.vue';
 export { default as PluginMonitorView } from './views/plugins/PluginMonitorView.vue';
+export { default as GraphicPluginListView } from './views/plugins/GraphicPluginListView.vue';
 export { default as PipelineMetricsView } from './views/pipeline/PipelineMetricsView.vue';
 export { default as AlarmStatisticsView } from './views/alarms/AlarmStatisticsView.vue';
 export { default as HistoricalTrendView } from './views/historical-trend/HistoricalTrendView.vue';

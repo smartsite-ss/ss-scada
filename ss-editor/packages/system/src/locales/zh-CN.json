@@ -1,5 +1,24 @@
 {
   "system": {
+    "setup": {
+      "title": "统一初始化向导",
+      "intro": "按三步完成项目、存储与菜单初始化。",
+      "stepProject": "创建项目",
+      "stepProjectDesc": "创建并启用第一个项目。",
+      "projectName": "项目名称",
+      "projectNamePlaceholder": "例如：示范工厂",
+      "projectId": "项目编码",
+      "projectIdPlaceholder": "留空自动生成",
+      "stepStorage": "初始化存储",
+      "stepStorageDesc": "初始化 InfluxDB 并创建项目 bucket。",
+      "stepMenu": "初始化菜单",
+      "stepMenuDesc": "向数据库写入默认菜单与按钮。",
+      "run": "执行",
+      "done": "已完成",
+      "summary": "初始化进度",
+      "stepSuccess": "该步骤已完成。",
+      "completed": "初始化全部完成。"
+    },
     "title": "数据中台",
     "brand": "Smart Scada",
     "login": {
@@ -104,6 +123,7 @@
       "devices": "设备",
       "deviceMonitor": "设备监控",
       "plugins": "采集器",
+      "graphicPlugins": "图元插件",
       "pipelineMetrics": "Pipeline 监控",
       "alarms": "事件",
       "realtimeAlarms": "实时事件",
@@ -2249,6 +2269,29 @@
       "confirmDeleteScheme": "确定要删除该查询方案吗？",
       "exportImage": "导出图片",
       "exportExcel": "导出Excel"
+    },
+    "graphicPlugins": {
+      "title": "图元插件管理",
+      "count": "共 {count} 个图元插件",
+      "refresh": "刷新",
+      "total": "总数",
+      "enabledCount": "已启用",
+      "disabledCount": "已停用",
+      "searchPlaceholder": "搜索图元名称、类型或分类...",
+      "allCategories": "全部分类",
+      "loading": "加载中...",
+      "retry": "重试",
+      "empty": "暂无图元插件",
+      "type": "类型",
+      "category": "分类",
+      "source": "来源",
+      "sourceBuiltin": "内置",
+      "sourceDirectory": "目录插件",
+      "enabled": "已启用",
+      "disabled": "已停用",
+      "enable": "启用",
+      "disable": "停用",
+      "loadFailed": "加载图元插件失败"
     },
     "plugins": {
       "title": "采集管理",

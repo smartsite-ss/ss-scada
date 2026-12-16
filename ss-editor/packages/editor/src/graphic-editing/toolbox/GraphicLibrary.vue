@@ -82,6 +82,7 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue';
 import { useTheme, GraphicFactory, i18n } from '@scada-editor/core';
+import { isGraphicPluginEnabled } from '@scada-editor/shared';
 import { getThreeLevelCategoryTree, type PrimaryCategory } from '../../utils/pluginCategories';
 import { getPluginIconMap, type PluginIconInfo } from '../../utils/PluginIconResolver';
 import { directoryPluginIcons } from '../../shared/directoryIcons';
@@ -190,7 +191,9 @@ watch(selectedPrimaryCategory, (_newVal) => {
 }, { immediate: true });
 
 const allComponents = computed<ComponentItem[]>(() => {
-  const items: ComponentItem[] = GraphicFactory.getGraphicTypes().map((info) => ({
+  const items: ComponentItem[] = GraphicFactory.getGraphicTypes()
+    .filter((info) => isGraphicPluginEnabled(info.type))
+    .map((info) => ({
     type: info.type,
     name: info.name,
     category: info.category,

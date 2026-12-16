@@ -174,6 +174,12 @@ export const dataRoutes: RouteRecordRaw[] = [
         meta: { titleKey: 'system.routes.pluginMonitor' },
       },
       {
+        path: 'graphic-plugins',
+        name: 'graphic-plugins',
+        component: () => import('@scada-editor/system').then((m: any) => m.GraphicPluginListView),
+        meta: { titleKey: 'system.nav.graphicPlugins' },
+      },
+      {
         path: 'pipeline-metrics',
         name: 'pipeline-metrics',
         component: () => import('@scada-editor/system').then((m: any) => m.PipelineMetricsView),
@@ -286,6 +292,12 @@ export const dataRoutes: RouteRecordRaw[] = [
         name: 'base-services',
         component: () => import('@scada-editor/system').then((m: any) => m.BaseServicesView),
         meta: { titleKey: 'system.nav.baseServices' },
+      },
+      {
+        path: 'setup',
+        name: 'setup-wizard',
+        component: () => import('@scada-editor/system').then((m: any) => m.SetupWizardView),
+        meta: { titleKey: 'system.setup.title' },
       },
       {
         path: 'ws-monitor',
@@ -434,10 +446,12 @@ export const ROUTE_PERMISSIONS: Record<string, PermissionCode> = {
   '/system/devices': PermissionCodes.DEVICE_VIEW,
   '/system/device-monitor': PermissionCodes.DEVICE_VIEW,
   '/system/plugins': PermissionCodes.PLUGIN_VIEW,
+  '/system/graphic-plugins': PermissionCodes.PLUGIN_VIEW,
   '/system/alarms': PermissionCodes.ALARM_VIEW,
   '/system/realtime-alarms': PermissionCodes.ALARM_VIEW,
   '/system/scripts': PermissionCodes.SCRIPT_VIEW,
   '/system/script-templates': PermissionCodes.SCRIPT_VIEW,
+  '/system/setup': PermissionCodes.SYSTEM_SETTINGS,
   '/system/reports': PermissionCodes.REPORT_VIEW,
   '/system/control-logs': PermissionCodes.REPORT_VIEW,
   '/system/templates': PermissionCodes.TEMPLATE_VIEW,

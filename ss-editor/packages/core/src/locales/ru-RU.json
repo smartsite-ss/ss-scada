@@ -6,6 +6,10 @@
       "selectBtn": "Выбрать изображение",
       "urlPlaceholder": "Введите URL изображения или вставьте путь",
       "clear": "Удалить изображение",
+      "batchTransform": "Batch Transform",
+      "batchScale": "Scale 2x",
+      "batchRotate": "Rotate 90°",
+      "smartPaste": "Smart Paste",
       "fileSizeError": "Размер файла не должен превышать 10 МБ"
     }
   },
@@ -859,6 +863,7 @@
       "ungroupGraphicFailed": "Не удалось разгруппировать элементы",
       "alignGraphicFailed": "Не удалось выровнять элементы",
       "distributeGraphicFailed": "Не удалось распределить элементы",
+      "batchTransformFailed": "Failed to apply batch transform",
       "autoLayoutFailed": "Не удалось применить автоматический макет",
       "importGraphicFailed": "Не удалось импортировать элемент",
       "exportGraphicFailed": "Не удалось экспортировать элемент",

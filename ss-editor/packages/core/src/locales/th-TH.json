@@ -6,6 +6,10 @@
       "selectBtn": "เลือกรูปภาพ",
       "urlPlaceholder": "ใส่ URL รูปภาพหรือวางพาธ",
       "clear": "ล้างรูปภาพ",
+      "batchTransform": "Batch Transform",
+      "batchScale": "Scale 2x",
+      "batchRotate": "Rotate 90°",
+      "smartPaste": "Smart Paste",
       "fileSizeError": "ขนาดไฟล์ต้องไม่เกิน 10MB"
     }
   },
@@ -859,6 +863,7 @@
       "ungroupGraphicFailed": "ยกเลิกการจัดกลุ่มไม่สำเร็จ",
       "alignGraphicFailed": "จัดแนวไม่สำเร็จ",
       "distributeGraphicFailed": "กระจายกราฟิกไม่สำเร็จ",
+      "batchTransformFailed": "Failed to apply batch transform",
       "autoLayoutFailed": "จัดเลย์เอาต์อัตโนมัติไม่สำเร็จ",
       "importGraphicFailed": "นำเข้ากราฟิกไม่สำเร็จ",
       "exportGraphicFailed": "ส่งออกกราฟิกไม่สำเร็จ",

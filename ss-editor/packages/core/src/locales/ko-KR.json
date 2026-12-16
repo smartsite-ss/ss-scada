@@ -6,6 +6,10 @@
       "selectBtn": "이미지 선택",
       "urlPlaceholder": "이미지 URL 입력 또는 경로 붙여넣기",
       "clear": "이미지 지우기",
+      "batchTransform": "Batch Transform",
+      "batchScale": "Scale 2x",
+      "batchRotate": "Rotate 90°",
+      "smartPaste": "Smart Paste",
       "fileSizeError": "파일 크기는 10MB를 초과할 수 없습니다"
     }
   },
@@ -859,6 +863,7 @@
       "ungroupGraphicFailed": "그룹 해제 실패",
       "alignGraphicFailed": "도형 정렬 실패",
       "distributeGraphicFailed": "도형 균등 배분 실패",
+      "batchTransformFailed": "Failed to apply batch transform",
       "autoLayoutFailed": "자동 레이아웃 실패",
       "importGraphicFailed": "도형 가져오기 실패",
       "exportGraphicFailed": "도형 내보내기 실패",

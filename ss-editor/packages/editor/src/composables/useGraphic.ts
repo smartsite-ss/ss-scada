@@ -264,6 +264,19 @@ export function useGraphic() {
   const distributeHorizontal = () => distributeGraphics('horizontal');
   const distributeVertical = () => distributeGraphics('vertical');
 
+  const batchScale = (scaleX: number, scaleY: number, origin?: { x: number; y: number }) => {
+    try { getPage()?.batchScale(scaleX, scaleY, origin); } catch (error) { handleError(error, 'graphic.errorMessages.batchTransformFailed'); }
+  };
+  const batchRotate = (degrees: number, origin?: { x: number; y: number }) => {
+    try { getPage()?.batchRotate(degrees, origin); } catch (error) { handleError(error, 'graphic.errorMessages.batchTransformFailed'); }
+  };
+  const batchApplyStyle = (style: Record<string, any>) => {
+    try { getPage()?.batchApplyStyle(style as any); } catch (error) { handleError(error, 'graphic.errorMessages.batchTransformFailed'); }
+  };
+  const smartPaste = (direction: 'horizontal' | 'vertical' = 'horizontal', spacing = 20, count = 1) => {
+    try { return getPage()?.smartPaste({ direction, spacing, count }) ?? []; } catch (error) { handleError(error, 'graphic.errorMessages.batchTransformFailed'); return []; }
+  };
+
   const autoLayout = (layoutType: 'grid' | 'flow' | 'circle') => {
     try { getPage()?.autoLayout(layoutType); } catch (error) { handleError(error, 'graphic.errorMessages.autoLayoutFailed'); }
   };
@@ -361,6 +374,7 @@ export function useGraphic() {
     groupSelectedGraphics, ungroupGraphics,
     alignGraphics, alignLeft, alignRight, alignTop, alignBottom, alignCenter, alignMiddle,
     distributeGraphics, distributeHorizontal, distributeVertical,
+    batchScale, batchRotate, batchApplyStyle, smartPaste,
     autoLayout, importGraphics, exportGraphics,
     exportPage, exportPageRaw, exportScene,
     getPageJsonData, importPageJson, downloadJson,

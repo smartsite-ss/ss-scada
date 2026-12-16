@@ -13,6 +13,8 @@ export { useTagStore } from './tag.store';
 export { useTemplateStore } from './template.store';
 export { useWsStore, WebSocketDriver } from './ws.store';
 export { usePluginStore } from './plugin.store';
+export { useGraphicPluginStore } from './graphicPlugin.store';
+export type { GraphicPluginItem, GraphicPluginSource } from './graphicPlugin.store';
 export { useConnectionStore } from './connection.store';
 
 export type { TagValueEntry, ConnectionStatus } from './ws.store';

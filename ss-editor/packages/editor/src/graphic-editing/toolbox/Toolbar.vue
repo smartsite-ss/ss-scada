@@ -117,6 +117,15 @@
     </div>
 
     <div class="toolbar-section">
+      <h3>{{ t('toolbar.batchTransform') }}</h3>
+      <div class="toolbar-buttons">
+        <button class="batch-btn" :title="t('toolbar.batchScale')" @click="onBatchScale">{{ t('toolbar.batchScale') }}</button>
+        <button class="batch-btn" :title="t('toolbar.batchRotate')" @click="onBatchRotate">{{ t('toolbar.batchRotate') }}</button>
+        <button class="batch-btn" :title="t('toolbar.smartPaste')" @click="onSmartPaste">{{ t('toolbar.smartPaste') }}</button>
+      </div>
+    </div>
+
+    <div class="toolbar-section">
       <h3>{{ t('toolbar.view') }}</h3>
       <div class="toolbar-buttons">
         <button
@@ -152,6 +161,7 @@ import { useConfigStore, i18n } from '@scada-editor/core';
 import { ThemeSwitcher, LanguageSwitcher } from '@scada-editor/plugin-sdk';
 import { useSelection } from '../../composables/useSelection';
 import { useLayout } from '../../composables/useLayout';
+import { useGraphic } from '../../composables/useGraphic';
 
 // Preload all toolbar icons (in library mode static src cannot be parsed by Rollup; explicit import needed)
 const iconModules = import.meta.glob('../../assets/icons/*.svg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
@@ -162,6 +172,11 @@ const configStore = useConfigStore();
 const { t } = i18n.global;
 const { deleteSelectedGraphic, duplicateSelectedGraphic } = useSelection();
 const { setPageLayout } = useLayout();
+const { batchScale, batchRotate, smartPaste } = useGraphic();
+
+const onBatchScale = () => batchScale(2, 2);
+const onBatchRotate = () => batchRotate(90);
+const onSmartPaste = () => smartPaste('horizontal', 20, 1);
 
 const isCanvasPreviewMode = ref(false);
 const themeSwitcherContainer = ref<HTMLDivElement | null>(null);
@@ -324,6 +339,22 @@ const clearAll = () => {
 }
 
 .render-toggle-btn:hover {
+  background-color: #e3f2fd;
+  border-color: #2196f3;
+}
+
+.batch-btn {
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: white;
+  cursor: pointer;
+  font-size: 12px;
+  color: #333;
+  transition: all 0.2s;
+}
+
+.batch-btn:hover {
   background-color: #e3f2fd;
   border-color: #2196f3;
 }

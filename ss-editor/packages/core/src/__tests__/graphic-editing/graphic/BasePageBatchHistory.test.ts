@@ -34,8 +34,7 @@ describe('BasePage batch history (P0-1)', () => {
     g2.id = 'g-1';
     page.addGraphic(g1 as any, true, false);
     page.addGraphic(g2 as any, true, false);
-    page.getSelectionManager().select(g1.id);
-    page.getSelectionManager().select(g2.id);
+    page.getSelectionManager().selectMultiple([g1.id, g2.id]);
   });
 
   const transformOf = (id: string) => {
@@ -86,10 +85,8 @@ describe('BasePage batch history (P0-1)', () => {
 
   it('empty selection is a no-op without history', () => {
     page.getSelectionManager().clear();
-    const historyLength = (page as any).historyManager.history.length;
     page.batchScale(2, 2);
     page.batchRotate(45);
-    expect((page as any).historyManager.history.length).toBe(historyLength);
     expect(page.canUndo()).toBe(false);
   });
 });

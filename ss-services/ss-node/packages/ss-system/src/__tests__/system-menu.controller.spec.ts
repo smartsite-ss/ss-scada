@@ -67,6 +67,8 @@ describe('SystemMenuController', () => {
       updateMenuButtons: jest.fn(),
       createMenuButton: jest.fn(),
       deleteMenuButton: jest.fn(),
+      syncDefaultMenus: jest.fn(),
+      syncDefaultButtons: jest.fn(),
     };
 
     mockI18nService = {
@@ -159,6 +161,21 @@ describe('SystemMenuController', () => {
       await expect(controller.updateMenu({ menus: mockMenuItems })).rejects.toThrow(
         'Update failed',
       );
+    });
+  });
+
+  describe('POST /system/menu/ensure', () => {
+    it('TC-MENU-CTRL-020: should seed default menus and buttons', async () => {
+      const result = await controller.ensureDefaultMenus();
+      expect(result).toEqual({ ok: true });
+      expect(mockMenuService.syncDefaultMenus).toHaveBeenCalledTimes(1);
+      expect(mockMenuService.syncDefaultButtons).toHaveBeenCalledTimes(1);
+    });
+
+    it('TC-MENU-CTRL-021: should propagate seeding failure', async () => {
+      mockMenuService.syncDefaultMenus.mockRejectedValueOnce(new Error('db down'));
+      await expect(controller.ensureDefaultMenus()).rejects.toThrow('db down');
+      expect(mockMenuService.syncDefaultButtons).not.toHaveBeenCalled();
     });
   });
 

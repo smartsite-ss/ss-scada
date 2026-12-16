@@ -22,6 +22,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src'),
+      '@scada-editor/plugin-sdk': resolve(__dirname, '../plugin-sdk/src/index.ts'),
     },
   },
 });

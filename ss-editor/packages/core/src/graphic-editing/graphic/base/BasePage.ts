@@ -1483,7 +1483,7 @@ export class BasePage implements IPage {
     this.historyManager.withBatch(i18n.global.t('history.batchOperation'), () => {
       result = this.batchOperationManager.smartPaste(selectedGraphics, options);
       for (const g of result) {
-        g.config.name = getNextGraphicName(g.type, this._graphics);
+        g.config.name = getNextGraphicName(g.config.type, this._graphics);
         this.addGraphic(g);
       }
       // Paste semantics: clear then select only the newly pasted graphics.

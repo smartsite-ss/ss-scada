@@ -37,6 +37,17 @@ export class SystemMenuController {
     return { ok: true };
   }
 
+  @Post('ensure')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.ADMIN)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: '初始化/同步默认菜单与按钮（管理员）' })
+  async ensureDefaultMenus(): Promise<{ ok: boolean }> {
+    await this.menuService.syncDefaultMenus();
+    await this.menuService.syncDefaultButtons();
+    return { ok: true };
+  }
+
   @Post('item')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN)

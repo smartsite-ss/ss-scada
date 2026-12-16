@@ -6,6 +6,10 @@
       "selectBtn": "Chọn ảnh",
       "urlPlaceholder": "Nhập URL ảnh hoặc dán đường dẫn",
       "clear": "Xóa ảnh",
+      "batchTransform": "Batch Transform",
+      "batchScale": "Scale 2x",
+      "batchRotate": "Rotate 90°",
+      "smartPaste": "Smart Paste",
       "fileSizeError": "Kích thước tệp không được vượt quá 10MB"
     }
   },
@@ -859,6 +863,7 @@
       "ungroupGraphicFailed": "Bỏ nhóm thất bại",
       "alignGraphicFailed": "Căn chỉnh hình thất bại",
       "distributeGraphicFailed": "Phân bố hình thất bại",
+      "batchTransformFailed": "Failed to apply batch transform",
       "autoLayoutFailed": "Tự động bố cục thất bại",
       "importGraphicFailed": "Nhập hình thất bại",
       "exportGraphicFailed": "Xuất hình thất bại",

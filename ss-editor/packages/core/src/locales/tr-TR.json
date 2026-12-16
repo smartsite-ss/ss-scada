@@ -6,6 +6,10 @@
       "selectBtn": "Görsel seç",
       "urlPlaceholder": "Görsel URL'si girin veya yol yapıştırın",
       "clear": "Görseli temizle",
+      "batchTransform": "Batch Transform",
+      "batchScale": "Scale 2x",
+      "batchRotate": "Rotate 90°",
+      "smartPaste": "Smart Paste",
       "fileSizeError": "Dosya boyutu 10MB'ı aşamaz"
     }
   },
@@ -859,6 +863,7 @@
       "ungroupGraphicFailed": "Grup çözülemedi",
       "alignGraphicFailed": "Grafikler hizalanamadı",
       "distributeGraphicFailed": "Grafikler dağıtılamadı",
+      "batchTransformFailed": "Failed to apply batch transform",
       "autoLayoutFailed": "Otomatik yerleşim başarısız",
       "importGraphicFailed": "Grafik içe aktarılamadı",
       "exportGraphicFailed": "Grafik dışa aktarılamadı",

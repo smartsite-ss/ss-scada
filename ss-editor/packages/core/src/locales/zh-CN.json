@@ -6,6 +6,10 @@
       "selectBtn": "选择图片",
       "urlPlaceholder": "输入图片 URL 或粘贴路径",
       "clear": "清除图片",
+      "batchTransform": "批量变换",
+      "batchScale": "放大2倍",
+      "batchRotate": "旋转90°",
+      "smartPaste": "智能粘贴",
       "fileSizeError": "文件大小不能超过 10MB"
     }
   },
@@ -860,6 +864,7 @@
       "ungroupGraphicFailed": "取消组合失败",
       "alignGraphicFailed": "对齐图形失败",
       "distributeGraphicFailed": "分布图形失败",
+      "batchTransformFailed": "批量变换失败",
       "autoLayoutFailed": "自动布局失败",
       "importGraphicFailed": "导入图形失败",
       "exportGraphicFailed": "导出图形失败",

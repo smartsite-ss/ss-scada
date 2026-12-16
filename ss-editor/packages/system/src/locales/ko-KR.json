@@ -1,5 +1,24 @@
 {
   "system": {
+    "setup": {
+      "title": "Unified Setup Wizard",
+      "intro": "Complete project, storage and menu initialization in three steps.",
+      "stepProject": "Create Project",
+      "stepProjectDesc": "Create and enable the first project.",
+      "projectName": "Project Name",
+      "projectNamePlaceholder": "e.g. Demo Factory",
+      "projectId": "Project Code",
+      "projectIdPlaceholder": "Auto-generated if empty",
+      "stepStorage": "Initialize Storage",
+      "stepStorageDesc": "Initialize InfluxDB and provision project buckets.",
+      "stepMenu": "Initialize Menu",
+      "stepMenuDesc": "Seed default menus and buttons into the database.",
+      "run": "Run",
+      "done": "Done",
+      "summary": "Setup progress",
+      "stepSuccess": "Step completed.",
+      "completed": "All setup steps completed."
+    },
     "title": "데이터 센터",
     "brand": "Smart Scada",
     "login": {
@@ -104,6 +123,7 @@
       "devices": "디바이스",
       "deviceMonitor": "디바이스 모니터링",
       "plugins": "수집기",
+      "graphicPlugins": "Graphic Plugins",
       "pipelineMetrics": "Pipeline 모니터링",
       "alarms": "이벤트",
       "realtimeAlarms": "실시간 이벤트",
@@ -2244,6 +2264,29 @@
       "confirmDeleteScheme": "이 조회 방식을 삭제하시겠습니까?",
       "exportImage": "이미지 내보내기",
       "exportExcel": "Excel로 내보내기"
+    },
+    "graphicPlugins": {
+      "title": "Graphic Plugin Management",
+      "count": "{count} graphic plugins",
+      "refresh": "Refresh",
+      "total": "Total",
+      "enabledCount": "Enabled",
+      "disabledCount": "Disabled",
+      "searchPlaceholder": "Search graphic name, type or category...",
+      "allCategories": "All Categories",
+      "loading": "Loading...",
+      "retry": "Retry",
+      "empty": "No graphic plugins",
+      "type": "Type",
+      "category": "Category",
+      "source": "Source",
+      "sourceBuiltin": "Built-in",
+      "sourceDirectory": "Directory Plugin",
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "enable": "Enable",
+      "disable": "Disable",
+      "loadFailed": "Failed to load graphic plugins"
     },
     "plugins": {
       "title": "수집 관리",

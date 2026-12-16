@@ -6,6 +6,10 @@
       "selectBtn": "Pilih gambar",
       "urlPlaceholder": "Masukkan URL gambar atau tempel path",
       "clear": "Hapus gambar",
+      "batchTransform": "Batch Transform",
+      "batchScale": "Scale 2x",
+      "batchRotate": "Rotate 90°",
+      "smartPaste": "Smart Paste",
       "fileSizeError": "Ukuran file tidak boleh melebihi 10MB"
     }
   },
@@ -859,6 +863,7 @@
       "ungroupGraphicFailed": "Gagal membatalkan pengelompokan",
       "alignGraphicFailed": "Gagal meratakan grafik",
       "distributeGraphicFailed": "Gagal mendistribusikan grafik",
+      "batchTransformFailed": "Failed to apply batch transform",
       "autoLayoutFailed": "Tata letak otomatis gagal",
       "importGraphicFailed": "Gagal mengimpor grafik",
       "exportGraphicFailed": "Gagal mengekspor grafik",

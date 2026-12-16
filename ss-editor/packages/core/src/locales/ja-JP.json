@@ -6,6 +6,10 @@
       "selectBtn": "画像を選択",
       "urlPlaceholder": "画像 URL を入力するかパスを貼り付け",
       "clear": "画像をクリア",
+      "batchTransform": "Batch Transform",
+      "batchScale": "Scale 2x",
+      "batchRotate": "Rotate 90°",
+      "smartPaste": "Smart Paste",
       "fileSizeError": "ファイルサイズは 10MB 以下にしてください"
     }
   },
@@ -859,6 +863,7 @@
       "ungroupGraphicFailed": "グループ解除に失敗しました",
       "alignGraphicFailed": "図形の整列に失敗しました",
       "distributeGraphicFailed": "図形の分布に失敗しました",
+      "batchTransformFailed": "Failed to apply batch transform",
       "autoLayoutFailed": "自動レイアウトに失敗しました",
       "importGraphicFailed": "図形のインポートに失敗しました",
       "exportGraphicFailed": "図形のエクスポートに失敗しました",

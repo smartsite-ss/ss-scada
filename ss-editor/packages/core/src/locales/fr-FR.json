@@ -6,6 +6,10 @@
       "selectBtn": "Sélectionner une image",
       "urlPlaceholder": "Saisissez une URL d'image ou collez un chemin",
       "clear": "Effacer l'image",
+      "batchTransform": "Batch Transform",
+      "batchScale": "Scale 2x",
+      "batchRotate": "Rotate 90°",
+      "smartPaste": "Smart Paste",
       "fileSizeError": "La taille du fichier ne doit pas dépasser 10 Mo"
     }
   },
@@ -859,6 +863,7 @@
       "ungroupGraphicFailed": "Échec de la dissociation",
       "alignGraphicFailed": "Échec de l'alignement des éléments",
       "distributeGraphicFailed": "Échec de la répartition des éléments",
+      "batchTransformFailed": "Failed to apply batch transform",
       "autoLayoutFailed": "Échec de la disposition automatique",
       "importGraphicFailed": "Échec de l'importation de l'élément",
       "exportGraphicFailed": "Échec de l'exportation de l'élément",

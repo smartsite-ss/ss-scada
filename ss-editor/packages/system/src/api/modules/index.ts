@@ -12,6 +12,7 @@ export { dictApi } from './dict.api';
 export { pageApi } from './page.api';
 export { projectApi } from './project.api';
 export { scriptApi } from './script.api';
+export { setupApi } from './setup.api';
 export { systemApi } from './system.api';
 export { templateApi } from './template.api';
 export { templatesApi } from './templates.api';
