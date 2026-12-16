@@ -28,6 +28,7 @@ import { BatchOperationManager, BatchStyleOptions, SmartPasteOptions } from '../
 import { TimerManager } from '../../../runtime/managers/TimerManager';
 import { ZoomManager, FitMode, defaultAutoFitConfig, ScaleRange } from '../../../canvas-page/managers/ZoomManager';
 import { BaseGraphic } from '@scada-editor/plugin-sdk';
+import { i18n } from '../../../locales';
 import { PageContextImpl } from './PageContextImpl';
 import { BindingEngine } from './BindingEngine';
 import { EnterAnimationEngine } from '../../../animations/EnterAnimationEngine';
@@ -1372,6 +1373,33 @@ export class BasePage implements IPage {
 
   // ==================== Batch Operations ====================
 
+  /** Snapshot the geometry fields used by TransformGraphicChange. */
+  private _snapshotTransform(graphic: IGraphic): { x: number; y: number; width: number; height: number; rotation: number } {
+    const geometry = graphic.config.geometry;
+    return {
+      x: geometry.x ?? 0,
+      y: geometry.y ?? 0,
+      width: geometry.width ?? 0,
+      height: geometry.height ?? 0,
+      rotation: geometry.rotation ?? 0,
+    };
+  }
+
+  /** Save one TransformGraphicChange per graphic whose transform actually changed. */
+  private _recordTransformChanges(snapshots: Map<string, { x: number; y: number; width: number; height: number; rotation: number }>): void {
+    for (const [id, oldTransform] of snapshots) {
+      const graphic = this.findGraphicById(id);
+      if (!graphic) continue;
+      const newTransform = this._snapshotTransform(graphic);
+      const changed = oldTransform.x !== newTransform.x || oldTransform.y !== newTransform.y
+        || oldTransform.width !== newTransform.width || oldTransform.height !== newTransform.height
+        || oldTransform.rotation !== newTransform.rotation;
+      if (changed) {
+        this.historyManager.saveChange(new TransformGraphicChange(this, id, oldTransform, newTransform));
+      }
+    }
+  }
+
   batchEdit(properties: Record<string, any>): void {
     if (this.selectedGraphicIds.length === 0) return;
     this.graphics
@@ -1384,46 +1412,87 @@ export class BasePage implements IPage {
   batchMove(deltaX: number, deltaY: number): void {
     const selectedGraphics = this.getSelectionGraphics();
     if (selectedGraphics.length === 0) return;
-    this.batchOperationManager.batchMove(selectedGraphics, deltaX, deltaY);
+    const snapshots = new Map(selectedGraphics.map((g) => [g.id, this._snapshotTransform(g)]));
+    this.historyManager.withBatch(i18n.global.t('history.batchOperation'), () => {
+      this.batchOperationManager.batchMove(selectedGraphics, deltaX, deltaY);
+      this._recordTransformChanges(snapshots);
+    });
     this.markDirty();
   }
 
   batchScale(scaleX: number, scaleY: number, origin?: { x: number; y: number }): void {
     const selectedGraphics = this.getSelectionGraphics();
     if (selectedGraphics.length === 0) return;
-    this.batchOperationManager.batchScale(selectedGraphics, scaleX, scaleY, origin);
+    const snapshots = new Map(selectedGraphics.map((g) => [g.id, this._snapshotTransform(g)]));
+    this.historyManager.withBatch(i18n.global.t('history.batchOperation'), () => {
+      this.batchOperationManager.batchScale(selectedGraphics, scaleX, scaleY, origin);
+      this._recordTransformChanges(snapshots);
+    });
     this.markDirty();
   }
 
   batchRotate(degrees: number, origin?: { x: number; y: number }): void {
     const selectedGraphics = this.getSelectionGraphics();
     if (selectedGraphics.length === 0) return;
-    this.batchOperationManager.batchRotate(selectedGraphics, degrees, origin);
+    const snapshots = new Map(selectedGraphics.map((g) => [g.id, this._snapshotTransform(g)]));
+    this.historyManager.withBatch(i18n.global.t('history.batchOperation'), () => {
+      this.batchOperationManager.batchRotate(selectedGraphics, degrees, origin);
+      this._recordTransformChanges(snapshots);
+    });
     this.markDirty();
   }
 
   batchApplyStyle(styleProperties: BatchStyleOptions): void {
     const selectedGraphics = this.getSelectionGraphics();
     if (selectedGraphics.length === 0) return;
-    this.batchOperationManager.batchApplyStyle(selectedGraphics, styleProperties);
+    const before = new Map(selectedGraphics.map((g) => [g.id, safeCopyObject(g.config)]));
+    this.historyManager.withBatch(i18n.global.t('history.batchOperation'), () => {
+      this.batchOperationManager.batchApplyStyle(selectedGraphics, styleProperties);
+      for (const graphic of selectedGraphics) {
+        const oldConfig = before.get(graphic.id);
+        if (!oldConfig) continue;
+        const newConfig = safeCopyObject(graphic.config);
+        if (JSON.stringify(oldConfig) === JSON.stringify(newConfig)) continue;
+        this.historyManager.saveChange(new UpdateGraphicChange(this, graphic.id, { config: oldConfig }, { config: newConfig }));
+      }
+    });
     this.markDirty();
   }
 
   batchSetProperty(propertyPath: string, value: any): void {
     const selectedGraphics = this.getSelectionGraphics();
     if (selectedGraphics.length === 0) return;
-    this.batchOperationManager.batchSetProperty(selectedGraphics, propertyPath, value);
+    const before = new Map(selectedGraphics.map((g) => [g.id, safeCopyObject(g.config)]));
+    this.historyManager.withBatch(i18n.global.t('history.batchOperation'), () => {
+      this.batchOperationManager.batchSetProperty(selectedGraphics, propertyPath, value);
+      for (const graphic of selectedGraphics) {
+        const oldConfig = before.get(graphic.id);
+        if (!oldConfig) continue;
+        const newConfig = safeCopyObject(graphic.config);
+        if (JSON.stringify(oldConfig) === JSON.stringify(newConfig)) continue;
+        this.historyManager.saveChange(new UpdateGraphicChange(this, graphic.id, { config: oldConfig }, { config: newConfig }));
+      }
+    });
     this.markDirty();
   }
 
   smartPaste(options: SmartPasteOptions): IGraphic[] {
     const selectedGraphics = this.getSelectionGraphics();
     if (selectedGraphics.length === 0) return [];
-    const result = this.batchOperationManager.smartPaste(selectedGraphics, options);
-    // ★ Increment name by the largest code among same-type graphics
-    for (const g of result) {
-      g.config.name = getNextGraphicName(g.type, this._graphics);
-    }
+    let result: IGraphic[] = [];
+    this.historyManager.withBatch(i18n.global.t('history.batchOperation'), () => {
+      result = this.batchOperationManager.smartPaste(selectedGraphics, options);
+      for (const g of result) {
+        g.config.name = getNextGraphicName(g.type, this._graphics);
+        this.addGraphic(g);
+      }
+      // Paste semantics: clear then select only the newly pasted graphics.
+      const newIds = result.map((g) => g.id);
+      this.getSelectionManager().clear();
+      newIds.forEach((id) => this.getSelectionManager().select(id));
+      eventBus.emit(Events.SELECTION_CHANGED, { pageId: this.id, selectedIds: newIds });
+    });
+    if (result[0]) this._notifyPropertyChanged(result[0], {});
     return result;
   }
 

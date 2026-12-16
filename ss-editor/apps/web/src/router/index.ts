@@ -101,7 +101,7 @@ const scadaRoutes: RouteRecordRaw[] = [
 ];
 
 /** ss-data routing (full + data mode loading): System Management*/
-const dataRoutes: RouteRecordRaw[] = [
+export const dataRoutes: RouteRecordRaw[] = [
   {
     path: '/system',
     component: () => import('@scada-editor/editor').then((m: any) => m.SystemLayout),
@@ -202,6 +202,12 @@ const dataRoutes: RouteRecordRaw[] = [
         name: 'scripts',
         component: () => import('@scada-editor/system').then((m: any) => m.ScriptListView),
         meta: { titleKey: 'system.nav.scripts' },
+      },
+      {
+        path: 'script-templates',
+        name: 'script-templates',
+        component: () => import('@scada-editor/system').then((m: any) => m.ScriptTemplateView),
+        meta: { titleKey: 'system.scriptTemplates.title' },
       },
       {
         path: 'reports',
@@ -420,7 +426,7 @@ const router = createRouter({
 //──────── Permission Code Level Route Guard (Option B Enhancement) ────────
 
 /** Routing path → Permission code mapping (used for fine-grained permission verification)*/
-const ROUTE_PERMISSIONS: Record<string, PermissionCode> = {
+export const ROUTE_PERMISSIONS: Record<string, PermissionCode> = {
   '/system/projects': PermissionCodes.PROJECT_VIEW,
   '/system/projects/': PermissionCodes.PROJECT_VIEW,
   '/system/page-management': PermissionCodes.PROJECT_VIEW,
@@ -460,7 +466,7 @@ const ROUTE_PERMISSIONS: Record<string, PermissionCode> = {
 };
 
 /** Check if the user has an access code to access the specified path*/
-function canAccessByPermission(path: string, userPermissions: PermissionCode[]): boolean {
+export function canAccessByPermission(path: string, userPermissions: PermissionCode[]): boolean {
   //Non-/system path allowed
   if (!path.startsWith('/system')) return true;
   //The home page (/system or /system/) is always accessible
