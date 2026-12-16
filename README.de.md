@@ -99,11 +99,22 @@ Typische SCADA-Aufgaben:
 
 Fehler und Funktionswünsche bitte als [Issue (Gitee)](https://gitee.com/stuhu/ss-scada/issues) oder [Issue (GitHub)](https://github.com/smartsite-ss/ss-scada/issues) melden. Pull Requests sind willkommen.
 
-**E-Mail**: [zkxxa@qq.com](mailto:zkxxa@qq.com) — für Nutzer außerhalb Chinas der schnellste Weg (Deployment, Fehlerberichte, Integration).
+**E-Mail**: [zkxxa@qq.com](mailto:zkxxa@qq.com), [zcwebms@gmail.com](mailto:zcwebms@gmail.com) — für Nutzer außerhalb Chinas der schnellste Weg (Deployment, Fehlerberichte, Integration).
 
-**Support-Gruppe beitreten** — QR-Code scannen und in der Freundschaftsanfrage als Notiz *Support-Gruppe* angeben:
+**Kontaktwege** — für technischen Austausch, geschäftliche Zusammenarbeit oder individuelle Entwicklung:
 
-<img src="docs/contact/developer-wechat.png" alt="QR-Code zum Beitritt zur Support-Gruppe" width="118" />
+<table>
+  <tr>
+    <td align="center"><img src="docs/contact/official-account.jpg" width="220" /><br /><strong>WeChat offizieller Account</strong><br />Produktnews und Release Notes</td>
+    <td align="center"><img src="docs/contact/video-account.jpg" width="220" /><br /><strong>WeChat Channels (Video)</strong><br />Demos und Tutorials</td>
+    <td align="center"><img src="docs/contact/developer-wechat.png" width="220" /><br /><strong>Entwickler-WeChat</strong><br />Technischer Austausch — bei der Freundschaftsanfrage *Support-Gruppe* angeben</td>
+  </tr>
+</table>
+
+- Website: <https://smartsite.top/>
+- Telefon: 15116488853
+- E-Mail: zkxxa@qq.com, zcwebms@gmail.com
+- Verwandtes Projekt: [ss-rtdb](https://github.com/smartsite-ss/ss-rtdb) · [Gitee](https://gitee.com/stuhu/ss-rtdb) — leichtgewichtige Echtzeit-/Zeitreihen-Datenbank, als Historian-Backend für Smart Site einsetzbar
 
 ### 👤 Über den Entwickler
 

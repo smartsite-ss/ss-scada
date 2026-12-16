@@ -106,11 +106,22 @@ Smart Site 是一套面向工业场景的开源 SCADA 平台：**组态编辑器
 
 问题、缺陷与功能建议请提交 [Issue（Gitee）](https://gitee.com/stuhu/ss-scada/issues) 或 [Issue（GitHub）](https://github.com/smartsite-ss/ss-scada/issues)，欢迎提交 Pull Request。
 
-**邮件联系**：[zkxxa@qq.com](mailto:zkxxa@qq.com) —— 海外用户建议优先邮件（部署、问题反馈、集成咨询）。
+**邮件联系**：[zkxxa@qq.com](mailto:zkxxa@qq.com)、[zcwebms@gmail.com](mailto:zcwebms@gmail.com) —— 海外用户建议优先邮件（部署、问题反馈、集成咨询）。
 
-**扫码入支持群**（扫描该二维码，申请备注：加入支持群）
+**联系方式** —— 技术交流、商务合作或定制开发，可通过以下任意渠道：
 
-<img src="docs/contact/developer-wechat.png" alt="扫码加入支持群" width="118" />
+<table>
+  <tr>
+    <td align="center"><img src="docs/contact/official-account.jpg" width="220" /><br /><strong>微信公众号</strong><br />产品动态与版本发布</td>
+    <td align="center"><img src="docs/contact/video-account.jpg" width="220" /><br /><strong>微信视频号</strong><br />演示与教程</td>
+    <td align="center"><img src="docs/contact/developer-wechat.png" width="220" /><br /><strong>开发者微信</strong><br />技术交流 —— 加好友时备注「加入支持群」</td>
+  </tr>
+</table>
+
+- 官网：<https://smartsite.top/>
+- 电话：15116488853
+- 邮箱：zkxxa@qq.com、zcwebms@gmail.com
+- 姊妹项目：[ss-rtdb](https://github.com/smartsite-ss/ss-rtdb) · [Gitee](https://gitee.com/stuhu/ss-rtdb) —— 轻量级实时/时序数据库，可作为 Smart Site 的历史库后端
 
 ### 👤 关于开发者
 

@@ -106,11 +106,22 @@ It also covers day-to-day SCADA engineering scenarios:
 
 Questions, bugs and feature requests: open an [Issue on Gitee](https://gitee.com/stuhu/ss-scada/issues) or an [Issue on GitHub](https://github.com/smartsite-ss/ss-scada/issues). Pull requests are welcome.
 
-**Email**: [zkxxa@qq.com](mailto:zkxxa@qq.com) — the fastest way for users outside China to reach us (deployment, bug reports, integration).
+**Email**: [zkxxa@qq.com](mailto:zkxxa@qq.com), [zcwebms@gmail.com](mailto:zcwebms@gmail.com) — the fastest way for users outside China to reach us (deployment, bug reports, integration).
 
-**Join the support group** — scan the QR code below and add WeChat with the note *join support group*:
+**Contact channels** — for technical exchange, commercial cooperation or custom development, use any channel below:
 
-<img src="docs/contact/developer-wechat.png" alt="Scan to join the support group" width="118" />
+<table>
+  <tr>
+    <td align="center"><img src="docs/contact/official-account.jpg" width="220" /><br /><strong>WeChat official account</strong><br />Product news and release notes</td>
+    <td align="center"><img src="docs/contact/video-account.jpg" width="220" /><br /><strong>WeChat Channels</strong><br />Demos and tutorials</td>
+    <td align="center"><img src="docs/contact/developer-wechat.png" width="220" /><br /><strong>Developer WeChat</strong><br />Technical exchange — note *join support group* when adding</td>
+  </tr>
+</table>
+
+- Website: <https://smartsite.top/>
+- Phone: 15116488853
+- Email: zkxxa@qq.com, zcwebms@gmail.com
+- Related project: [ss-rtdb](https://github.com/smartsite-ss/ss-rtdb) · [Gitee](https://gitee.com/stuhu/ss-rtdb) — lightweight real-time / time-series database that can serve as Smart Site's history backend
 
 ### 👤 About the Developer
 

@@ -99,11 +99,22 @@ Casos habituales de ingeniería SCADA:
 
 Errores y propuestas de funciones: abrir un [Issue (Gitee)](https://gitee.com/stuhu/ss-scada/issues) o un [Issue (GitHub)](https://github.com/smartsite-ss/ss-scada/issues). Los Pull Requests son bienvenidos.
 
-**Correo**: [zkxxa@qq.com](mailto:zkxxa@qq.com) — la vía más rápida para usuarios fuera de China (despliegue, incidencias, integración).
+**Correo**: [zkxxa@qq.com](mailto:zkxxa@qq.com), [zcwebms@gmail.com](mailto:zcwebms@gmail.com) — la vía más rápida para usuarios fuera de China (despliegue, incidencias, integración).
 
-**Únase al grupo de soporte**: escanee el código QR y añada la nota *grupo de soporte* en la solicitud de amistad.
+**Canales de contacto** — para intercambio técnico, cooperación comercial o desarrollo a medida:
 
-<img src="docs/contact/developer-wechat.png" alt="Código QR para unirse al grupo de soporte" width="118" />
+<table>
+  <tr>
+    <td align="center"><img src="docs/contact/official-account.jpg" width="220" /><br /><strong>Cuenta oficial de WeChat</strong><br />Novedades del producto y notas de versión</td>
+    <td align="center"><img src="docs/contact/video-account.jpg" width="220" /><br /><strong>Canales de WeChat (video)</strong><br />Demos y tutoriales</td>
+    <td align="center"><img src="docs/contact/developer-wechat.png" width="220" /><br /><strong>WeChat del desarrollador</strong><br />Intercambio técnico — indique *grupo de soporte* en la solicitud</td>
+  </tr>
+</table>
+
+- Sitio web: <https://smartsite.top/>
+- Teléfono: 15116488853
+- Correo: zkxxa@qq.com, zcwebms@gmail.com
+- Proyecto relacionado: [ss-rtdb](https://github.com/smartsite-ss/ss-rtdb) · [Gitee](https://gitee.com/stuhu/ss-rtdb) — base de datos ligera de series temporales que puede servir como backend histórico de Smart Site
 
 ### 👤 Sobre el desarrollador
 

@@ -99,11 +99,22 @@ Smart Site は産業向けのオープンソース SCADA プラットフォー�
 
 不具合や機能要望は [Issue（Gitee）](https://gitee.com/stuhu/ss-scada/issues) または [Issue（GitHub）](https://github.com/smartsite-ss/ss-scada/issues) でご報告ください。Pull Request も歓迎します。
 
-**メール**: [zkxxa@qq.com](mailto:zkxxa@qq.com) — 中国国外からのお問い合わせ（導入、不具合報告、連携相談）はメールが最速です。
+**メール**: [zkxxa@qq.com](mailto:zkxxa@qq.com)、[zcwebms@gmail.com](mailto:zcwebms@gmail.com) — 中国国外からのお問い合わせ（導入、不具合報告、連携相談）はメールが最速です。
 
-**サポートグループに参加**（QR コードを読み取り、友だち申請の備考に「サポートグループ参加」と記入してください）
+**連絡先** — 技術交流・商用提携・カスタム開発は、以下のいずれかのチャネルをご利用ください：
 
-<img src="docs/contact/developer-wechat.png" alt="サポートグループ参加用 QR コード" width="118" />
+<table>
+  <tr>
+    <td align="center"><img src="docs/contact/official-account.jpg" width="220" /><br /><strong>WeChat 公式アカウント</strong><br />製品ニュースとリリースノート</td>
+    <td align="center"><img src="docs/contact/video-account.jpg" width="220" /><br /><strong>WeChat チャンネル（動画）</strong><br />デモとチュートリアル</td>
+    <td align="center"><img src="docs/contact/developer-wechat.png" width="220" /><br /><strong>開発者 WeChat</strong><br />技術交流 — 友だち申請の備考に「サポートグループ参加」と記入</td>
+  </tr>
+</table>
+
+- ウェブサイト: <https://smartsite.top/>
+- 電話: 15116488853
+- メール: zkxxa@qq.com、zcwebms@gmail.com
+- 関連プロジェクト: [ss-rtdb](https://github.com/smartsite-ss/ss-rtdb) · [Gitee](https://gitee.com/stuhu/ss-rtdb) — Smart Site の履歴データバックエンドとして使える軽量リアルタイム/時系列データベース
 
 ### 👤 開発者について
 
