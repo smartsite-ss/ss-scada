@@ -1,20 +1,20 @@
 <template>
   <div class="script-debug-panel">
     <div class="debug-header">
-      <span class="debug-title">{{ t('system.scriptEditor.debug.title') }}</span>
+      <span class="debug-title">{{ $t('system.scriptEditor.debug.title') }}</span>
       <div class="debug-header-actions">
         <button
           class="btn-run"
           :disabled="isRunning"
           @click="handleRunTest"
         >
-          {{ isRunning ? t('system.scriptEditor.debug.running') : t('system.scriptEditor.debug.runTest') }}
+          {{ isRunning ? $t('system.scriptEditor.debug.running') : $t('system.scriptEditor.debug.runTest') }}
         </button>
         <button
           class="btn-reset"
           @click="handleReset"
         >
-          {{ t('system.scriptEditor.debug.reset') }}
+          {{ $t('system.scriptEditor.debug.reset') }}
         </button>
       </div>
       <button
@@ -25,32 +25,18 @@
       </button>
     </div>
 
-    <!-- Syntax check status -->
+    <!-- Syntax-check status -->
     <div class="debug-section">
       <div class="section-title">
-        {{ t('system.scriptEditor.debug.syntaxCheck') }}
+        {{ $t('system.scriptEditor.debug.syntaxCheck') }}
       </div>
       <div
         class="syntax-status"
         :class="{ error: !valid }"
       >
-        <span v-if="valid">{{ t('system.scriptEditor.debug.syntaxValid') }}</span>
-        <span v-else>�?{{ errors[0]?.message }}</span>
+        <span v-if="valid">{{ $t('system.scriptEditor.debug.syntaxValid') }}</span>
+        <span v-else>❌ {{ errors[0]?.message }}</span>
       </div>
-    </div>
-
-    <!-- Test input -->
-    <div class="debug-section">
-      <div class="section-title">
-        {{ t('system.scriptEditor.debug.testInput') }}
-      </div>
-      <textarea
-        v-model="testInputJson"
-        class="test-input"
-        rows="4"
-        :placeholder="t('system.scriptEditor.debug.testInputPlaceholder')"
-        :disabled="isRunning"
-      />
     </div>
 
     <!-- Execution result -->
@@ -59,15 +45,15 @@
       class="debug-section"
     >
       <div class="section-title">
-        {{ t('system.scriptEditor.debug.result') }}
+        {{ $t('system.scriptEditor.debug.result') }}
       </div>
       <div
         class="result-card"
         :class="result.success ? 'success' : 'error'"
       >
         <div class="result-header">
-          {{ result.success ? t('system.scriptEditor.debug.success') : t('system.scriptEditor.debug.failure') }}
-          | {{ t('system.scriptEditor.debug.executionTime', { time: result.executionTime.toFixed(1) }) }}
+          {{ result.success ? $t('system.scriptEditor.debug.execSuccess') : $t('system.scriptEditor.debug.execFailed') }}
+          | {{ $t('system.scriptEditor.debug.elapsed', { time: result.executionTime.toFixed(1) }) }}
         </div>
         <div class="result-body">
           <div
@@ -75,7 +61,7 @@
             class="result-output"
           >
             <div class="result-label">
-              {{ t('system.scriptEditor.debug.output') }}
+              {{ $t('system.scriptEditor.debug.output') }}
             </div>
             <pre>{{ formatOutput(result.output) }}</pre>
           </div>
@@ -84,7 +70,7 @@
             class="result-error"
           >
             <div class="result-label">
-              {{ t('system.scriptEditor.debug.error') }}
+              {{ $t('system.scriptEditor.debug.error') }}
             </div>
             <pre>{{ result.error }}</pre>
           </div>
@@ -93,7 +79,7 @@
             class="result-api-calls"
           >
             <div class="result-label">
-              {{ t('system.scriptEditor.debug.apiCalls') }}
+              {{ $t('system.scriptEditor.debug.apiCalls') }}
             </div>
             <div
               v-for="(call, i) in result.apiCalls"
@@ -106,15 +92,26 @@
         </div>
       </div>
     </div>
+
+    <!-- Test input -->
+    <div class="debug-section">
+      <div class="section-title">
+        {{ $t('system.scriptEditor.debug.testInput') }}
+      </div>
+      <textarea
+        v-model="testInputJson"
+        class="test-input"
+        rows="4"
+        :placeholder="$t('system.scriptEditor.debug.testInputPlaceholder')"
+        :disabled="isRunning"
+      />
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { useI18n } from '@scada-editor/core';
 import type { TestRunResult, EditorDiagnostic } from '../ScriptEditor.types';
-
-const { t } = useI18n();
 
 const _props = defineProps<{
   valid: boolean;
@@ -159,7 +156,7 @@ function formatOutput(output: any): string {
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: #1e293b;
+  background: var(--surface);
   font-size: 13px;
 }
 .debug-header {
@@ -167,8 +164,8 @@ function formatOutput(output: any): string {
   justify-content: space-between;
   align-items: center;
   padding: 8px 12px;
-  background: #0f172a;
-  border-bottom: 1px solid #334155;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
 .debug-header-actions {
@@ -179,18 +176,18 @@ function formatOutput(output: any): string {
 }
 .debug-title {
   font-weight: 600;
-  color: #e2e8f0;
+  color: var(--text);
 }
 .debug-close {
   background: none;
   border: none;
-  color: #64748b;
+  color: var(--text-tertiary);
   cursor: pointer;
   font-size: 16px;
 }
 .debug-section {
   padding: 8px 12px;
-  border-bottom: 1px solid #334155;
+  border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
 .debug-section:last-of-type {
@@ -198,34 +195,38 @@ function formatOutput(output: any): string {
   overflow-y: auto;
 }
 .section-title {
-  color: #94a3b8;
+  color: var(--text-secondary);
   font-size: 12px;
   margin-bottom: 4px;
   font-weight: 600;
 }
 .syntax-status {
-  color: #4ade80;
+  color: var(--status-success);
 }
 .syntax-status.error {
-  color: #f87171;
+  color: var(--status-error);
 }
 .test-input {
   width: 100%;
-  background: #0f172a;
-  border: 1px solid #334155;
-  color: #e2e8f0;
+  background: var(--background);
+  border: 1px solid var(--border);
+  color: var(--text);
   padding: 8px;
-  border-radius: 4px;
-  font-family: 'JetBrains Mono', monospace;
+  border-radius: var(--radius-md);
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
   font-size: 13px;
   resize: vertical;
 }
+.test-input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+}
 .btn-run {
-  background: #3b82f6;
-  color: white;
+  background: var(--button-background);
+  color: var(--button-text);
   border: none;
   padding: 4px 10px;
-  border-radius: 4px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   font-size: 12px;
 }
@@ -234,37 +235,37 @@ function formatOutput(output: any): string {
   cursor: not-allowed;
 }
 .btn-reset {
-  background: #334155;
-  color: #e2e8f0;
-  border: none;
+  background: var(--elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
   padding: 4px 10px;
-  border-radius: 4px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   font-size: 12px;
 }
 .result-card {
   padding: 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-md);
   border: 1px solid;
 }
 .result-card.success {
-  border-color: #4ade80;
-  background: #052e16;
+  border-color: var(--status-success);
+  background: var(--surface);
 }
 .result-card.error {
-  border-color: #f87171;
-  background: #450a0a;
+  border-color: var(--status-error);
+  background: var(--surface);
 }
 .result-header {
   font-weight: 600;
   margin-bottom: 6px;
-  color: #e2e8f0;
+  color: var(--text);
 }
 .result-body {
-  color: #cbd5e1;
+  color: var(--text-secondary);
 }
 .result-label {
-  color: #94a3b8;
+  color: var(--text-secondary);
   font-size: 12px;
   margin: 4px 0 2px;
 }
@@ -272,8 +273,8 @@ function formatOutput(output: any): string {
 .result-error pre {
   margin: 0;
   padding: 4px 8px;
-  background: #0f172a;
-  border-radius: 4px;
+  background: var(--background);
+  border-radius: var(--radius-md);
   font-size: 12px;
   white-space: pre-wrap;
   word-break: break-all;
@@ -284,6 +285,6 @@ function formatOutput(output: any): string {
 .api-call-item {
   font-size: 12px;
   padding: 2px 8px;
-  color: #94a3b8;
+  color: var(--text-secondary);
 }
 </style>

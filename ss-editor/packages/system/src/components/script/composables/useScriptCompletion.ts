@@ -6,7 +6,7 @@ import { getCompletionsByMode } from '../utils/completionData';
 import type { ScriptEditorMode } from '../ScriptEditor.types';
 
 /**
- * Context-aware prefix mapping: filter completion items by input prefix
+ * Context-aware prefix mapping: filter completion items by the input prefix
  * For example: typing `api.` shows only api.* methods
  */
 const CONTEXT_PREFIXES: Record<string, string> = {
@@ -25,7 +25,7 @@ export function useScriptCompletion(
   mode: ScriptEditorMode,
 ) {
   let disposed = false;
-  // Cache completion data to avoid recomputing on every input
+  // Cache completion data, avoiding recomputation on every keystroke
   const completionItems = getCompletionsByMode(mode);
 
   function register() {

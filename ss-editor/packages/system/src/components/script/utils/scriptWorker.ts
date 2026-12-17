@@ -46,24 +46,24 @@ function createMockApi(apiCalls, tagValues, postApiCall) {
       apiCalls.push({ method: 'getTagQuality', args: [tagId] });
       return 'good';
     },
-    setGraphicProps: function(graphicId, props) {
-      apiCalls.push({ method: 'setGraphicProps', args: [graphicId, props] });
-      postApiCall('setGraphicProps', [graphicId, props]);
+    setGraphicProps: function(gid, props) {
+      apiCalls.push({ method: 'setGraphicProps', args: [gid, props] });
+      postApiCall('setGraphicProps', [gid, props]);
     },
-    showGraphic: function(graphicId) {
-      apiCalls.push({ method: 'showGraphic', args: [graphicId] });
-      postApiCall('showGraphic', [graphicId]);
+    showGraphic: function(gid) {
+      apiCalls.push({ method: 'showGraphic', args: [gid] });
+      postApiCall('showGraphic', [gid]);
     },
-    hideGraphic: function(graphicId) {
-      apiCalls.push({ method: 'hideGraphic', args: [graphicId] });
-      postApiCall('hideGraphic', [graphicId]);
+    hideGraphic: function(gid) {
+      apiCalls.push({ method: 'hideGraphic', args: [gid] });
+      postApiCall('hideGraphic', [gid]);
     },
-    moveGraphic: function(graphicId, x, y) {
-      apiCalls.push({ method: 'moveGraphic', args: [graphicId, x, y] });
-      postApiCall('moveGraphic', [graphicId, x, y]);
+    moveGraphic: function(gid, x, y) {
+      apiCalls.push({ method: 'moveGraphic', args: [gid, x, y] });
+      postApiCall('moveGraphic', [gid, x, y]);
     },
-    rotateGraphic: function(graphicId, angle) {
-      apiCalls.push({ method: 'rotateGraphic', args: [graphicId, angle] });
+    rotateGraphic: function(gid, angle) {
+      apiCalls.push({ method: 'rotateGraphic', args: [gid, angle] });
     },
     triggerAlarm: function(config) {
       apiCalls.push({ method: 'triggerAlarm', args: [config] });

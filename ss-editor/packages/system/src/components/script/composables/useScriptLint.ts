@@ -15,6 +15,14 @@ export function useScriptLint(
     const monaco = monacoRef.value;
     const editor = editorRef.value;
 
+    // Initially clear the TS language service's semantic diagnostic markers (setupLinting is called 500ms later in onMounted,
+    // by which time the TS service has completed its first diagnostics and the false markers on the initial template code already exist)
+    const initialModel = editor.getModel();
+    if (initialModel) {
+      monaco.editor.setModelMarkers(initialModel, 'typescript', []);
+      monaco.editor.setModelMarkers(initialModel, 'javascript', []);
+    }
+
     editor.onDidChangeModelContent(() => {
       const model = editor.getModel();
       if (!model) return;
@@ -37,6 +45,20 @@ export function useScriptLint(
       }
 
       monaco.editor.setModelMarkers(model, 'script-engine', markers);
+
+      // Clear the semantic diagnostic markers of Monaco's built-in TS language service
+      // (e.g. custom APIs like showGraphic and readTag being falsely reported as "undefined")
+      // Use setTimeout to ensure the markers are cleared after the TS service finishes diagnosing
+      setTimeout(() => {
+        if (monacoRef.value && editorRef.value) {
+          const m = editorRef.value.getModel();
+          if (m) {
+            const monacoInst = monacoRef.value;
+            monacoInst.editor.setModelMarkers(m, 'typescript', []);
+            monacoInst.editor.setModelMarkers(m, 'javascript', []);
+          }
+        }
+      }, 50);
     });
   }
 

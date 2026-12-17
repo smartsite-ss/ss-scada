@@ -3,10 +3,10 @@
     <!-- Header: title + search + refresh -->
     <div class="kb-header">
       <div class="kb-header-top">
-        <span class="kb-title">📚 脚本知识库</span>
+        <span class="kb-title">📚 {{ $t('scriptEditor.knowledge.title') }}</span>
         <button
           class="kb-refresh-btn"
-          title="刷新知识库"
+          :title="$t('scriptEditor.knowledge.refresh')"
           :disabled="isLoading"
           @click="handleRefresh"
         >
@@ -17,48 +17,45 @@
           <span v-else>↻</span>
         </button>
       </div>
-      <input
-        v-model="searchText"
-        class="kb-search"
-        placeholder="搜索示例..."
-      >
+      <div class="kb-search-row">
+        <select
+          v-model="activeCategory"
+          class="kb-category-select"
+        >
+          <option value="">
+            {{ $t('scriptEditor.knowledge.allCategories') }}
+          </option>
+          <option
+            v-for="cat in categories"
+            :key="cat.category"
+            :value="cat.category"
+          >
+            {{ cat.icon }} {{ cat.label }} ({{ cat.items.length }})
+          </option>
+        </select>
+        <input
+          v-model="searchText"
+          class="kb-search"
+          :placeholder="$t('scriptEditor.knowledge.searchPlaceholder')"
+        >
+      </div>
       <!-- Version info -->
-      <div class="kb-version-bar">
+      <div
+        v-if="versionCheck"
+        class="kb-version-bar"
+        :class="{ 'kb-version-bar--warn': !versionCheck.compatible }"
+      >
         <span class="kb-version-text">
-          版本: {{ kbVersion }}
+          {{ $t('scriptEditor.knowledge.version') }}: {{ kbVersion }}
           <span
             v-if="fromFallback"
             class="kb-fallback-tag"
-          >内置</span>
-          <span
-            v-if="fromCache"
-            class="kb-cache-tag"
-          >缓存</span>
+          >{{ $t('scriptEditor.knowledge.fallback') }}</span>
         </span>
-        <span
-          v-if="versionCheck && !versionCheck.compatible"
-          class="kb-version-warn"
-        >{{ versionCheck.message }}</span>
       </div>
     </div>
 
-    <!-- Category label -->
-    <div
-      v-if="!searchText && categories.length > 0"
-      class="kb-tabs"
-    >
-      <button
-        v-for="cat in categories"
-        :key="cat.category"
-        class="kb-tab"
-        :class="{ 'kb-tab--active': activeCategory === cat.category }"
-        @click="activeCategory = cat.category"
-      >
-        <span class="kb-tab-icon">{{ cat.icon }}</span>
-        {{ cat.label }}
-        <span class="kb-tab-count">({{ cat.items.length }})</span>
-      </button>
-    </div>
+
 
     <!-- Example list -->
     <div class="kb-list">
@@ -108,39 +105,18 @@
               class="kb-insert-btn"
               @click="insertExample(example.code)"
             >
-              插入代码
+              {{ $t('scriptEditor.knowledge.insertCode') }}
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Empty state: loading -->
+      <!-- No result -->
       <div
-        v-if="isLoading"
+        v-if="filteredExamples.length === 0"
         class="kb-empty"
       >
-        加载中...
-      </div>
-
-      <!-- Empty state: no result -->
-      <div
-        v-if="!isLoading && filteredExamples.length === 0 && isLoaded"
-        class="kb-empty"
-      >
-        {{ searchText ? '无匹配结果' : '暂无示例' }}
-      </div>
-
-      <!-- Empty state: not loaded -->
-      <div
-        v-if="!isLoading && !isLoaded"
-        class="kb-empty"
-      >
-        <button
-          class="kb-load-btn"
-          @click="handleRefresh"
-        >
-          加载知识库
-        </button>
+        {{ $t('scriptEditor.knowledge.noMatch') }}
       </div>
     </div>
   </div>
@@ -149,20 +125,21 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue';
 import { useKnowledgeBase } from '../composables/useKnowledgeBase';
+import type { ScriptExample } from '../rules/types';
 
 const emit = defineEmits<{
   (e: 'insertSnippet', code: string): void;
 }>();
 
+// Use the knowledge-base service
 const {
-  isLoading: _kbLoading,
-  isLoaded,
-  fromCache,
-  fromFallback,
+  isLoading,
   versionCheck,
   kbVersion,
+  fromFallback,
   examples,
   allExamples,
+  searchExamples,
   loadKb,
   refreshKb,
 } = useKnowledgeBase();
@@ -171,36 +148,27 @@ const {
 const searchText = ref('');
 const activeCategory = ref('');
 const expandedId = ref<string | null>(null);
-const isLoading = ref(false);
 
 // Initial load
-onMounted(async () => {
-  isLoading.value = true;
-  await loadKb();
-  isLoading.value = false;
+onMounted(() => {
+  loadKb();
 });
 
 // Category list
 const categories = computed(() => examples.value);
 
 // Filtered examples
-const filteredExamples = computed(() => {
+const filteredExamples = computed<ScriptExample[]>(() => {
   if (searchText.value) {
-    const lower = searchText.value.toLowerCase();
-    return allExamples.value.filter(
-      (ex) =>
-        ex.title.toLowerCase().includes(lower) ||
-        ex.description.toLowerCase().includes(lower) ||
-        ex.code.toLowerCase().includes(lower) ||
-        ex.tags.some((tag) => tag.toLowerCase().includes(lower))
-    );
+    return searchExamples(searchText.value);
   }
 
   if (activeCategory.value) {
-    const cat = (examples.value as any[]).find((c: any) => c.category === activeCategory.value);
+    const cat = examples.value.find((c) => c.category === activeCategory.value);
     return cat?.items ?? [];
   }
 
+  // Show all by default
   return allExamples.value;
 });
 
@@ -238,16 +206,14 @@ function insertExample(code: string) {
 
 // Refresh the knowledge base
 async function handleRefresh() {
-  isLoading.value = true;
   await refreshKb();
-  isLoading.value = false;
 }
 </script>
 
 <style scoped>
 .script-knowledge-panel {
-  border: 1px solid #334155;
-  background: #1e293b;
+  border: 1px solid var(--border);
+  background: var(--surface);
   border-radius: 8px;
   overflow: hidden;
   font-size: 13px;
@@ -259,8 +225,8 @@ async function handleRefresh() {
 /* ── Header ── */
 .kb-header {
   padding: 8px 12px;
-  background: #0f172a;
-  border-bottom: 1px solid #334155;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
 .kb-header-top {
@@ -271,21 +237,21 @@ async function handleRefresh() {
 }
 .kb-title {
   font-weight: 600;
-  color: #e2e8f0;
+  color: var(--text);
   font-size: 13px;
 }
 .kb-refresh-btn {
   background: none;
   border: none;
-  color: #64748b;
+  color: var(--text-secondary);
   cursor: pointer;
   font-size: 14px;
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--radius-md);
 }
 .kb-refresh-btn:hover:not(:disabled) {
-  background: #334155;
-  color: #e2e8f0;
+  background: var(--elevated);
+  color: var(--text);
 }
 .kb-refresh-btn:disabled {
   opacity: 0.5;
@@ -299,87 +265,57 @@ async function handleRefresh() {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
-.kb-search {
-  width: 100%;
-  background: #1e293b;
-  border: 1px solid #334155;
-  color: #e2e8f0;
+.kb-search-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.kb-category-select {
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
   padding: 4px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  cursor: pointer;
+}
+.kb-category-select:focus {
+  outline: none;
+  border-color: var(--border-focus);
+}
+.kb-search {
+  flex: 1;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 4px 8px;
+  border-radius: var(--radius-md);
   font-size: 12px;
   box-sizing: border-box;
-  margin-bottom: 4px;
 }
 .kb-search:focus {
   outline: none;
-  border-color: #3b82f6;
+  border-color: var(--border-focus);
 }
 
 /* ── Version bar ── */
 .kb-version-bar {
   font-size: 11px;
-  color: #64748b;
+  color: var(--text-tertiary);
   padding: 2px 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
 }
-.kb-version-warn {
-  color: #f59e0b;
-  font-size: 10px;
+.kb-version-bar--warn {
+  color: var(--status-warning);
 }
 .kb-fallback-tag {
-  background: #f59e0b;
-  color: #0f172a;
+  background: var(--status-warning);
+  color: var(--button-text);
   padding: 1px 4px;
   border-radius: 3px;
   font-size: 10px;
   margin-left: 4px;
-}
-.kb-cache-tag {
-  background: #3b82f6;
-  color: #fff;
-  padding: 1px 4px;
-  border-radius: 3px;
-  font-size: 10px;
-  margin-left: 4px;
-}
-
-/* ── Category label ── */
-.kb-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding: 8px 12px;
-  border-bottom: 1px solid #334155;
-  background: #0f172a;
-  flex-shrink: 0;
-}
-.kb-tab {
-  background: #1e293b;
-  border: 1px solid #334155;
-  color: #94a3b8;
-  padding: 3px 8px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 11px;
-  white-space: nowrap;
-}
-.kb-tab:hover {
-  background: #334155;
-  color: #e2e8f0;
-}
-.kb-tab--active {
-  background: #3b82f6;
-  color: #fff;
-  border-color: #3b82f6;
-}
-.kb-tab-icon {
-  margin-right: 2px;
-}
-.kb-tab-count {
-  opacity: 0.7;
-  margin-left: 2px;
 }
 
 /* ── Example list ── */
@@ -390,10 +326,10 @@ async function handleRefresh() {
   min-height: 0;
 }
 .kb-item {
-  border: 1px solid #334155;
-  border-radius: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
   margin-bottom: 4px;
-  background: #0f172a;
+  background: var(--background);
   overflow: hidden;
 }
 .kb-item-header {
@@ -401,7 +337,7 @@ async function handleRefresh() {
   cursor: pointer;
 }
 .kb-item-header:hover {
-  background: #1e293b;
+  background: var(--elevated);
 }
 .kb-item-title-row {
   display: flex;
@@ -411,7 +347,7 @@ async function handleRefresh() {
 }
 .kb-item-title {
   font-weight: 600;
-  color: #e2e8f0;
+  color: var(--text);
   font-size: 12px;
 }
 .kb-item-difficulty {
@@ -421,16 +357,16 @@ async function handleRefresh() {
   font-weight: 500;
 }
 .kb-item-difficulty--easy {
-  background: #10b981;
-  color: #fff;
+  background: var(--status-success);
+  color: var(--button-text);
 }
 .kb-item-difficulty--medium {
-  background: #f59e0b;
-  color: #fff;
+  background: var(--status-warning);
+  color: var(--button-text);
 }
 .kb-item-difficulty--hard {
-  background: #ef4444;
-  color: #fff;
+  background: var(--status-error);
+  color: var(--button-text);
 }
 .kb-item-meta {
   display: flex;
@@ -441,8 +377,8 @@ async function handleRefresh() {
 }
 .kb-item-trigger {
   font-size: 10px;
-  color: #3b82f6;
-  background: #1e293b;
+  color: var(--accent);
+  background: var(--elevated);
   padding: 1px 5px;
   border-radius: 3px;
 }
@@ -453,32 +389,32 @@ async function handleRefresh() {
 }
 .kb-tag {
   font-size: 10px;
-  color: #64748b;
-  background: #1e293b;
+  color: var(--text-tertiary);
+  background: var(--surface);
   padding: 1px 4px;
   border-radius: 3px;
 }
 .kb-item-desc {
   font-size: 11px;
-  color: #94a3b8;
+  color: var(--text-secondary);
   line-height: 1.4;
 }
 
 /* ── Expanded content ── */
 .kb-item-body {
-  border-top: 1px solid #334155;
+  border-top: 1px solid var(--border);
   padding: 8px 10px;
-  background: #1e293b;
+  background: var(--surface);
 }
 .kb-item-code {
   margin: 0;
   padding: 8px;
-  background: #0f172a;
-  border-radius: 4px;
+  background: var(--background);
+  border-radius: var(--radius-md);
   font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
   font-size: 11px;
   line-height: 1.5;
-  color: #94a3b8;
+  color: var(--text-secondary);
   white-space: pre-wrap;
   max-height: 200px;
   overflow-y: auto;
@@ -489,36 +425,24 @@ async function handleRefresh() {
   justify-content: flex-end;
 }
 .kb-insert-btn {
-  background: #10b981;
-  color: #fff;
-  border: 1px solid #10b981;
+  background: var(--status-success);
+  color: var(--button-text);
+  border: 1px solid var(--status-success);
   padding: 5px 12px;
-  border-radius: 4px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   font-size: 12px;
   font-weight: 500;
 }
 .kb-insert-btn:hover {
-  background: #059669;
+  background: var(--button-hover, color-mix(in srgb, var(--status-success) 80%, black));
 }
 
 /* ── Empty state ── */
 .kb-empty {
-  color: #64748b;
+  color: var(--text-tertiary);
   text-align: center;
   padding: 20px;
   font-size: 12px;
-}
-.kb-load-btn {
-  background: #3b82f6;
-  color: #fff;
-  border: none;
-  padding: 6px 16px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 12px;
-}
-.kb-load-btn:hover {
-  background: #2563eb;
 }
 </style>

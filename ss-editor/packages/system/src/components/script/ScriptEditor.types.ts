@@ -2,8 +2,9 @@
 // https://smartsite.top/
 // Contact: zkxxa@qq.com, zcwebms@gmail.com
 
-// ─── Script editor mode (kept consistent with the core package) ───
-export type ScriptEditorMode = 'filter' | 'driver' | 'interaction' | 'timer' | 'expression';
+import type { ScriptEditorMode } from '@scada-editor/core';
+
+export type { ScriptEditorMode };
 
 export interface ScriptEditorProps {
   mode: ScriptEditorMode;
@@ -23,7 +24,7 @@ export interface ScriptEditorProps {
 
 export interface ScriptEditorEmits {
   (e: 'update:modelValue', value: string): void;
-  (e: 'save', value?: string): void;
+  (e: 'save', value: string): void;
   (e: 'execute', result: TestRunResult): void;
 }
 

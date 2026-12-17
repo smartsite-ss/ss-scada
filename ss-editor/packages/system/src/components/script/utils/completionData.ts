@@ -2,18 +2,16 @@
 // https://smartsite.top/
 // Contact: zkxxa@qq.com, zcwebms@gmail.com
 
+import type { ScriptEditorMode, ScriptCompletionItem } from '../ScriptEditor.types';
+import { API_REGISTRY, type ApiMethodDef } from '../rules/script-api-registry';
+import type { KnowledgeBaseJson, GraphicFieldDef } from './knowledgeBaseLoader';
+
 /**
- * Script editor completion data definitions (system package)
- *
- * Core API data comes from the remote knowledge base JSON, falling back to the local api-definitions.ts on load failure.
- * Supports graphic property IntelliSense (customProps completions per graphic plugin type).
+ * Completion data definitions per mode
+ * Core API data comes from the remote knowledge base JSON, falling back to the local script-api-registry.ts on load failure
  */
 
-import type { ScriptEditorMode, ScriptCompletionItem } from '../ScriptEditor.types';
-import { API_DEFINITIONS, type ApiMethodDefinition } from './api-definitions';
-import type { GraphicSchema, GraphicFieldDef } from '../composables/useKnowledgeBase';
-
-// ── Driver mode exclusive: direct current-graphic operation APIs (10) ──
+// ── Driver mode exclusive: direct graphic operation APIs (10) ──
 
 const DRIVER_GRAPHIC_COMPLETIONS: ScriptCompletionItem[] = [
   { label: 'api.setText', kind: 'function', detail: '(text: string) => void', documentation: '设置图元文本内容', insertText: 'setText(${1:text})', sortText: 'a0' },
@@ -36,22 +34,60 @@ const COMMON_CONTEXT_COMPLETIONS: ScriptCompletionItem[] = [
 ];
 
 /**
- * Convert an ApiMethodDefinition into a Monaco ScriptCompletionItem
+ * Convert an ApiMethodDef into a Monaco ScriptCompletionItem
+ * Uses the rich fields from the rule registry: description/params/returns/notes/example
  */
-function apiDefToCompletion(api: ApiMethodDefinition): ScriptCompletionItem {
+function apiDefToCompletion(api: ApiMethodDef): ScriptCompletionItem {
+  const docParts: string[] = [];
+
+  if (api.description) {
+    docParts.push(api.description);
+  }
+
+  if (api.params && api.params.length > 0) {
+    docParts.push('');
+    docParts.push('参数：');
+    for (const p of api.params) {
+      const required = p.required ? '(必填)' : '(可选)';
+      const defaultVal = p.defaultValue ? ` 默认=${p.defaultValue}` : '';
+      docParts.push(`  ${p.name}: ${p.type} ${required} — ${p.description}${defaultVal}`);
+    }
+  }
+
+  if (api.returns) {
+    docParts.push('');
+    docParts.push(`返回值：${api.returns}`);
+  }
+
+  if (api.availableIn && api.availableIn.length > 0) {
+    docParts.push('');
+    docParts.push(`可用环境：${api.availableIn.join(' / ')}`);
+  }
+
+  if (api.notes) {
+    docParts.push('');
+    docParts.push(`注意：${api.notes}`);
+  }
+
+  if (api.example) {
+    docParts.push('');
+    docParts.push(`示例：`);
+    docParts.push(api.example);
+  }
+
   return {
-    label: api.label,
-    kind: api.kind,
+    label: `api.${api.name}`,
+    kind: 'function',
     detail: api.detail,
-    documentation: api.documentation,
+    documentation: docParts.join('\n'),
     insertText: api.insertText,
     sortText: api.sortText,
   };
 }
 
-/** Generate all API completion items from the knowledge base registry or local definitions */
-function getCommonApiCompletions(apiRegistry?: ApiMethodDefinition[]): ScriptCompletionItem[] {
-  const registry = apiRegistry ?? API_DEFINITIONS;
+/** Generate all API completion items from the knowledge base or the local registry */
+function getCommonApiCompletions(kbData?: KnowledgeBaseJson | null): ScriptCompletionItem[] {
+  const registry = kbData?.apiRegistry ?? API_REGISTRY;
   return registry.map(apiDefToCompletion);
 }
 
@@ -90,21 +126,23 @@ function graphicFieldToCompletion(field: GraphicFieldDef): ScriptCompletionItem 
  */
 export function getGraphicPropCompletions(
   pluginType: string,
-  schemas?: GraphicSchema[]
+  kbData?: KnowledgeBaseJson | null
 ): ScriptCompletionItem[] {
-  const schema = schemas?.find((s) => s.pluginType === pluginType);
+  const schemas = kbData?.graphicSchemas ?? [];
+  const schema = schemas.find((s) => s.pluginType === pluginType);
   if (!schema || !schema.fields.length) return [];
 
   return schema.fields.map(graphicFieldToCompletion);
 }
 
 /**
- * Get completion hints for all graphic types
+ * Get completion hints for all graphic types (for the graphicId parameter of setGraphicProps)
  */
 export function getGraphicTypeCompletions(
-  schemas?: GraphicSchema[]
+  kbData?: KnowledgeBaseJson | null
 ): ScriptCompletionItem[] {
-  return (schemas ?? []).map((s) => ({
+  const schemas = kbData?.graphicSchemas ?? [];
+  return schemas.map((s) => ({
     label: s.pluginType,
     kind: 'keyword',
     detail: s.displayName,
@@ -120,19 +158,18 @@ export function getGraphicTypeCompletions(
 
 export function getCompletionsByMode(
   mode: ScriptEditorMode,
-  apiRegistry?: ApiMethodDefinition[],
-  graphicSchemas?: GraphicSchema[],
+  kbData?: KnowledgeBaseJson | null,
   graphicPluginType?: string
 ): ScriptCompletionItem[] {
   switch (mode) {
     case 'filter':
-      return getFilterCompletions(apiRegistry);
+      return getFilterCompletions(kbData);
     case 'driver':
-      return getDriverCompletions(apiRegistry, graphicSchemas, graphicPluginType);
+      return getDriverCompletions(kbData, graphicPluginType);
     case 'interaction':
-      return getInteractionCompletions(apiRegistry);
+      return getInteractionCompletions(kbData);
     case 'timer':
-      return getTimerCompletions(apiRegistry);
+      return getTimerCompletions(kbData);
     case 'expression':
       return [];
     default:
@@ -141,43 +178,42 @@ export function getCompletionsByMode(
 }
 
 function getDriverCompletions(
-  apiRegistry?: ApiMethodDefinition[],
-  graphicSchemas?: GraphicSchema[],
+  kbData?: KnowledgeBaseJson | null,
   graphicPluginType?: string
 ): ScriptCompletionItem[] {
   const completions: ScriptCompletionItem[] = [
     ...DRIVER_GRAPHIC_COMPLETIONS,
-    ...getCommonApiCompletions(apiRegistry),
+    ...getCommonApiCompletions(kbData),
     ...COMMON_CONTEXT_COMPLETIONS,
   ];
 
   // If a specific graphic type is given, append its customProps completions
   if (graphicPluginType) {
-    completions.push(...getGraphicPropCompletions(graphicPluginType, graphicSchemas));
+    completions.push(...getGraphicPropCompletions(graphicPluginType, kbData));
   }
 
   return completions;
 }
 
-function getFilterCompletions(apiRegistry?: ApiMethodDefinition[]): ScriptCompletionItem[] {
+function getFilterCompletions(kbData?: KnowledgeBaseJson | null): ScriptCompletionItem[] {
   return [
-    ...getCommonApiCompletions(apiRegistry),
+    ...getCommonApiCompletions(kbData),
     { label: 'data', kind: 'variable', detail: '{ number, unit, color, text, raw }', documentation: '数据对象', insertText: 'data', sortText: 'a' },
     { label: 'return', kind: 'keyword', detail: 'return statement', documentation: '返回数据', insertText: 'return ${1:data};', sortText: 'a' },
   ];
 }
 
-function getInteractionCompletions(apiRegistry?: ApiMethodDefinition[]): ScriptCompletionItem[] {
+function getInteractionCompletions(kbData?: KnowledgeBaseJson | null): ScriptCompletionItem[] {
   return [
-    ...getCommonApiCompletions(apiRegistry),
+    ...getCommonApiCompletions(kbData),
     { label: 'event', kind: 'variable', detail: '{ graphicId, x, y, type }', documentation: '事件数据', insertText: 'event', sortText: 'y' },
     ...COMMON_CONTEXT_COMPLETIONS,
   ];
 }
 
-function getTimerCompletions(apiRegistry?: ApiMethodDefinition[]): ScriptCompletionItem[] {
+function getTimerCompletions(kbData?: KnowledgeBaseJson | null): ScriptCompletionItem[] {
   return [
-    ...getCommonApiCompletions(apiRegistry),
+    ...getCommonApiCompletions(kbData),
     { label: 'page', kind: 'variable', detail: '{ getGraphics, getCurrentPageId, switchPage }', documentation: '页面 API', insertText: 'page', sortText: 'y' },
     { label: 'timer', kind: 'variable', detail: '{ interval, count }', documentation: '定时器信息', insertText: 'timer', sortText: 'y' },
     ...COMMON_CONTEXT_COMPLETIONS,

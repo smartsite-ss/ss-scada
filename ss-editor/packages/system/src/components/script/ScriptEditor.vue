@@ -2,6 +2,7 @@
   <div
     class="script-editor"
     :style="{ height: normalizedHeight }"
+    @keydown="handleKeydown"
   >
     <!-- Toolbar -->
     <ScriptToolbar
@@ -162,29 +163,69 @@ function formatCode(): void {
 
 /**
  * Safely defer editor operations.
- * Uses requestAnimationFrame + setTimeout double delay
- * to ensure the browser fully processes the click event before operating the editor, avoiding main-thread deadlock.
+ * Uses setTimeout delay to ensure the browser fully processes the click event before operating the editor.
+ * Note: requestAnimationFrame is not used because rAF may be blocked while the native select dropdown is closing.
  */
-function deferEditorOp(fn: () => void, delayMs: number = 30) {
-  requestAnimationFrame(() => {
-    setTimeout(fn, delayMs);
-  });
+function deferEditorOp(fn: () => void, delayMs: number = 100) {
+  setTimeout(fn, delayMs);
 }
 
 function insertSnippet(snippet: string): void {
+  // Operate Monaco's underlying text model (ITextModel) directly, fully bypassing the editor pipeline.
+  // executeEdits / trigger('type') / setPosition all go through the editor pipeline,
+  // Involves: syntax re-parse → view reflow → scroll calculation → decorator update → undo stack → Marker update
+  // These steps, combined with the current component + lint + completion, cause the main thread to block.
+  //
+  // model.applyEdits() only triggers model changes and onDidChangeModelContent,
+  // Does not trigger view update or move the cursor. Undo behavior is managed by applyEdits itself.
   const editor = editorRef.value;
   if (!editor) return;
 
-  const selection = editor.getSelection();
-  editor.executeEdits('snippet', [{
-    range: selection,
-    text: snippet,
-  }]);
-  // Use double delay to focus the editor, ensuring the native dropdown is fully closed before focusing,
-  // Avoid a focus race with the select dropdown's close operation that freezes the browser
-  deferEditorOp(() => {
-    editor.focus();
-  });
+  const model = editor.getModel();
+  if (!model) return;
+
+  const existingCode = model.getValue().trim();
+  const snippetWithSemicolon = snippet.endsWith(';') ? snippet : snippet + ';';
+
+  let textToInsert: string;
+  let insertRange: {
+    startLineNumber: number;
+    startColumn: number;
+    endLineNumber: number;
+    endColumn: number;
+  };
+
+  if (existingCode.length > 0) {
+    // Existing code: append ";" at the end of the last line, then insert the new code on a new line
+    const lastLine = model.getLineCount();
+    const lastColumn = model.getLineMaxColumn(lastLine);
+    const lastLineContent = model.getLineContent(lastLine).trimEnd();
+    const needsSemicolon = !lastLineContent.endsWith(';');
+
+    textToInsert = (needsSemicolon ? ';' : '') + '\n' + snippetWithSemicolon;
+    insertRange = {
+      startLineNumber: lastLine,
+      startColumn: lastColumn,
+      endLineNumber: lastLine,
+      endColumn: lastColumn,
+    };
+  } else {
+    // Empty editor: insert directly
+    textToInsert = snippetWithSemicolon;
+    insertRange = {
+      startLineNumber: 1,
+      startColumn: 1,
+      endLineNumber: 1,
+      endColumn: 1,
+    };
+  }
+
+  model.applyEdits([
+    {
+      range: insertRange,
+      text: textToInsert,
+    },
+  ]);
 }
 
 function toggleComment(): void {
@@ -225,13 +266,28 @@ function handleTestRun(testData: Record<string, any>): void {
   });
 }
 
-function handleTestReset(): void {
-  debug.testResult.value = null;
-  debug.error.value = null;
+/**
+ * Ctrl+S saves the script — prevents the browser's default "保存网页" dialog
+ */
+function handleKeydown(event: KeyboardEvent): void {
+  const isCtrlS = (event.ctrlKey || event.metaKey) && event.key === 's';
+  if (isCtrlS) {
+    event.preventDefault();
+    handleSave();
+  }
 }
 
 function handleSave(): void {
-  emit('save', getValue());
+  // Defer save execution to avoid synchronously calling getValue() in the click handler and freezing the browser
+  deferEditorOp(() => {
+    const value = getValue();
+    emit('save', value);
+  });
+}
+
+function handleTestReset(): void {
+  debug.testResult.value = null;
+  debug.error.value = null;
 }
 
 function getEditorInstance(): any {
@@ -279,12 +335,14 @@ defineExpose<ScriptEditorExpose>({
   width: 240px;
   flex-shrink: 0;
   border-left: 1px solid var(--border);
+  transition: width 0.15s;
 }
 
 .knowledge-side-panel {
   width: 320px;
   flex-shrink: 0;
   border-left: 1px solid var(--border);
+  transition: width 0.15s;
 }
 
 .debug-side-panel {
@@ -292,6 +350,44 @@ defineExpose<ScriptEditorExpose>({
   flex-shrink: 0;
   border-left: 1px solid var(--border);
   overflow-y: auto;
+  transition: width 0.15s;
+}
+
+/* ── Responsive side panel ── */
+@media (max-width: 1200px) {
+  .api-side-panel {
+    width: 180px;
+  }
+  .knowledge-side-panel {
+    width: 260px;
+  }
+  .debug-side-panel {
+    width: 220px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .api-side-panel {
+    width: 160px;
+  }
+  .knowledge-side-panel {
+    width: 220px;
+  }
+  .debug-side-panel {
+    width: 200px;
+  }
+}
+
+@media (max-width: 700px) {
+  .api-side-panel {
+    display: none;
+  }
+  .knowledge-side-panel {
+    display: none;
+  }
+  .debug-side-panel {
+    width: 180px;
+  }
 }
 
 .editor-placeholder {

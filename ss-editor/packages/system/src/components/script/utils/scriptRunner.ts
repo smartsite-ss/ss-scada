@@ -2,9 +2,7 @@
 // https://smartsite.top/
 // Contact: zkxxa@qq.com, zcwebms@gmail.com
 
-import { ScriptEngine } from '@scada-editor/core';
-import type { ScriptContext, ScriptResult } from '@scada-editor/core';
-import type { ScriptEngine as IScriptEngine } from '@scada-editor/core';
+import { ScriptEngine, type ScriptContext, type ScriptResult } from '@scada-editor/core';
 import { createMockApi } from './mockApiFactory';
 
 /**
@@ -12,7 +10,7 @@ import { createMockApi } from './mockApiFactory';
  * Used for test runs of scripts in ScriptDebugPanel
  */
 export class ScriptRunner {
-  private engine: IScriptEngine;
+  private engine: ScriptEngine;
 
   constructor() {
     this.engine = ScriptEngine.getInstance();
@@ -35,7 +33,7 @@ export class ScriptRunner {
     apiCalls: Array<{ method: string; args: any[] }>;
   }> {
     const apiCalls: Array<{ method: string; args: any[] }> = [];
-    const _mockApi = createMockApi(apiCalls);
+    createMockApi(apiCalls);
 
     const context: ScriptContext = {
       graphicId: mockContext?.graphicId ?? 'test-graphic',

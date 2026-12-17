@@ -3,25 +3,45 @@
 // Contact: zkxxa@qq.com, zcwebms@gmail.com
 
 import type { ScriptEditorMode } from '../ScriptEditor.types';
-import { API_DEFINITIONS, API_CATEGORY_LABELS, type ApiCategory } from '../utils/api-definitions';
+import {
+  API_REGISTRY,
+  API_CATEGORY_LABELS,
+  getApiByName,
+  type ApiCategory,
+  type ApiMethodDef,
+} from '../rules/script-api-registry';
 
-// ── API category grouping: generated from the static definition file ──
+// ── API category grouping: generated from the rule registry ──
+
+interface ApiGroupItem {
+  /** Dropdown display text */
+  label: string;
+  /** Inserted code */
+  code: string;
+  /** Method name (used to look up details) */
+  name: string;
+  /** Category */
+  category: ApiCategory;
+}
 
 interface ApiGroup {
   label: string;
-  items: Array<{ label: string; code: string }>;
+  items: ApiGroupItem[];
 }
 
+/** Generate category groups from API_REGISTRY */
 function getApiGroups(): ApiGroup[] {
-  const categoryMap = new Map<ApiCategory, Array<{ label: string; code: string }>>();
+  const categoryMap = new Map<ApiCategory, ApiGroupItem[]>();
 
-  for (const def of API_DEFINITIONS) {
-    if (!categoryMap.has(def.category)) {
-      categoryMap.set(def.category, []);
+  for (const api of API_REGISTRY) {
+    if (!categoryMap.has(api.category)) {
+      categoryMap.set(api.category, []);
     }
-    categoryMap.get(def.category)!.push({
-      label: `${def.signature} — ${def.documentation}`,
-      code: def.insertText,
+    categoryMap.get(api.category)!.push({
+      label: `${api.signature} — ${api.summary}`,
+      code: api.insertText,
+      name: api.name,
+      category: api.category,
     });
   }
 
@@ -29,6 +49,32 @@ function getApiGroups(): ApiGroup[] {
     label: API_CATEGORY_LABELS[cat],
     items,
   }));
+}
+
+/** Get API details (from the rule registry) */
+function getApiDetail(name: string): ApiMethodDef | undefined {
+  return getApiByName(name);
+}
+
+/** Get API list by category (with full details) */
+function getApisByCategory(): Array<{ category: string; label: string; apis: ApiMethodDef[] }> {
+  const categoryMap = new Map<ApiCategory, ApiMethodDef[]>();
+  for (const api of API_REGISTRY) {
+    if (!categoryMap.has(api.category)) {
+      categoryMap.set(api.category, []);
+    }
+    categoryMap.get(api.category)!.push(api);
+  }
+  return Array.from(categoryMap.entries()).map(([cat, apis]) => ({
+    category: cat,
+    label: API_CATEGORY_LABELS[cat],
+    apis,
+  }));
+}
+
+/** Get all APIs (with full details) */
+function getAllApis(): ApiMethodDef[] {
+  return API_REGISTRY;
 }
 
 // ── Basic templates ──
@@ -87,6 +133,21 @@ export function useScriptTemplates(mode: ScriptEditorMode) {
     return getApiGroups();
   }
 
+  /** Get API details (for displaying full documentation) */
+  function getApiDetailFromRegistry(name: string): ApiMethodDef | undefined {
+    return getApiDetail(name);
+  }
+
+  /** Get API list by category (with full details, for the API reference panel) */
+  function getApiCategoriesFromRegistry(): Array<{ category: string; label: string; apis: ApiMethodDef[] }> {
+    return getApisByCategory();
+  }
+
+  /** Get all APIs (with full details) */
+  function getAllApisFromRegistry(): ApiMethodDef[] {
+    return getAllApis();
+  }
+
   function getQuickSnippets(): Array<{ label: string; code: string }> {
     const snippets: Array<{ label: string; code: string }> = [];
 
@@ -108,5 +169,13 @@ export function useScriptTemplates(mode: ScriptEditorMode) {
     return snippets;
   }
 
-  return { getDefaultTemplate, getQuickSnippets, getApiGroups: getApiGroupsFromDefs };
+  return {
+    getDefaultTemplate,
+    getQuickSnippets,
+    getApiGroups: getApiGroupsFromDefs,
+    // Added: rich API data from the rule registry
+    getApiDetail: getApiDetailFromRegistry,
+    getApiCategories: getApiCategoriesFromRegistry,
+    getAllApis: getAllApisFromRegistry,
+  };
 }

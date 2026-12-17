@@ -21,16 +21,16 @@ export function useScriptDebug(mode: ScriptEditorMode) {
     isRunning.value = true;
     error.value = null;
 
-    // Use setTimeout(0) so the Vue reactive update renders to the DOM first,
-    // ensuring the button switches to "Running..." before the script executes
+    // Use setTimeout(0) so Vue's reactive updates render to the DOM first,
+    // ensuring the button state switches to "Running..." before the script executes
     await new Promise<void>((r) => setTimeout(r, 0));
 
     const wrappedCode = wrapScript(code, mode);
     const startTime = performance.now();
 
     try {
-      // Execute the script in a Web Worker background thread for true non-blocking execution
-      // The Worker is terminated on timeout, so the main thread never hangs
+      // Use a Web Worker to run the script on a background thread, truly achieving non-blocking execution
+      // After the timeout the Worker is terminated; the main thread will not freeze
       const workerResult = await executeInWorker(
         {
           script: wrappedCode,
@@ -39,7 +39,7 @@ export function useScriptDebug(mode: ScriptEditorMode) {
           event: mockContext?.event ?? undefined,
         },
         5000,
-        // Real-time API callback: sync graphic operations from the Worker to the page
+        // Live API callback: sync graphic operations from the Worker to the page
         (method, args) => {
           const page = pageStore.currentPage;
           if (!page) return;
