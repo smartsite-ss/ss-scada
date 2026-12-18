@@ -51,10 +51,12 @@ vi.mock('@scada-editor/core', () => ({
   }),
 }));
 
-// Mock window and document
+// Mock window and document. Keep `createElement` backed by the real jsdom document so DOM-based
+// tests can dispatch events and define element properties; the remaining document APIs stay stubbed.
+const realDocument = global.document;
 Object.defineProperty(global, 'document', {
   value: {
-    createElement: vi.fn(),
+    createElement: vi.fn((tagName: string) => realDocument.createElement(tagName)),
     addEventListener: vi.fn(),
     removeEventListener: vi.fn(),
     querySelector: vi.fn(),
@@ -69,6 +71,8 @@ Object.defineProperty(global, 'window', {
     removeEventListener: vi.fn(),
     requestAnimationFrame: vi.fn((cb) => setTimeout(cb, 0)),
     cancelAnimationFrame: vi.fn(),
+    setTimeout: (...args: Parameters<typeof setTimeout>) => setTimeout(...args),
+    clearTimeout: (id: ReturnType<typeof setTimeout>) => clearTimeout(id),
   },
   writable: true,
 });
