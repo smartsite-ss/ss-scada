@@ -213,8 +213,12 @@ function makeArchive(dir, platform = hostPlatform(), log = () => {}) {
     );
   }
 
+  // GNU tar parses a Windows absolute path (F:\...) as "host:path" and fails with
+  // "Cannot connect to F: resolve failed". cwd is `parent`, so hand tar a relative
+  // archive name on non-Linux hosts; keep the absolute `out` for the existsSync checks.
+  const archiveArg = process.platform === 'linux' ? out : path.basename(out);
   const attempts = isLinuxTarget
-    ? [['tar', ['-czf', out, '-C', parent, base]]]
+    ? [['tar', ['-czf', archiveArg, '-C', parent, base]]]
     : [
         // bsdtar shipped with Windows 10+ understands -a (extension decides the format)
         ['tar', ['-a', '-c', '-f', out, '-C', parent, base]],

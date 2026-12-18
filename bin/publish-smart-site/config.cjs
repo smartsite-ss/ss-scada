@@ -77,7 +77,7 @@ const DATA_EXCLUDE_DIRS = [
 /** User data directories: additionally excluded with --no-user-data (suitable for a "first install" delivery) */
 const DATA_USER_DIRS = ['db', 'projects', 'plugin-configs', 'graphic-plugins'];
 /** Runtime files: WAL / logs / RDB are never packaged (the target rebuilds WAL frames, avoiding cross-machine SQLite state) */
-const DATA_EXCLUDE_FILES = ['*.db-wal', '*.db-shm', '*.db-journal', '*.log', 'dump.rdb'];
+const DATA_EXCLUDE_FILES = ['*.db-wal', '*.db-shm', '*.db-journal', '*.log', 'dump.rdb', '.ss-instance.lock'];
 
 // ───────── A05 compliance hard exclusions (v7 "SCADA screen replica risk list and handling ledger" §3) ─────────
 // Replica evidence paths/files never enter a release package; matched by NAME at any depth (no robocopy /XD path semantics).

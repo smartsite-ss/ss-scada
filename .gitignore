@@ -72,6 +72,8 @@ ss-run/ss/data/logs/
 ss-run/ss/data/db/
 # Windows 单包发布产物（publish-smart-site.cjs 输出，含 269MB zip 与运行库）
 ss-run/ss-win/
+# Linux 单包发布产物（打包测试用，含 tar.gz 与运行库，仅本地保留、不上传远程）
+ss-run/ss-linux/
 # 基础服务三件套（redis/influxdb/nanomq 二进制，仅本地存在，打包时随包复制）
 ss-run/ss/base_services/
 
