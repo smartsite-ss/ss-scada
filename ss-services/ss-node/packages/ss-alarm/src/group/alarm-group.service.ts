@@ -110,10 +110,11 @@ export class AlarmGroupService {
   async batchAcknowledge(groupId: string, userId: string): Promise<number> {
     const group = await this.findOneGroup(groupId);
 
-    const _allGroupIds = await this.collectDescendantIds(groupId);
-
+    // AlarmRecord has no groupId column, so records cannot be narrowed to this
+    // group. Restrict to the group's project to avoid acknowledging active
+    // alarms of every project.
     const records = await this.alarmRecordRepo.find({
-      where: { status: AlarmStatus.ACTIVE },
+      where: { status: AlarmStatus.ACTIVE, projectId: group.projectId },
     });
 
     const now = new Date();
@@ -134,8 +135,8 @@ export class AlarmGroupService {
   async getGroupStats(groupId: string): Promise<AlarmGroupStats> {
     const group = await this.findOneGroup(groupId);
 
-    const _allGroupIds = await this.collectDescendantIds(groupId);
-
+    // AlarmRecord has no groupId column; scope stats to the group's project
+    // so the numbers do not aggregate alarms across all projects.
     const stats: AlarmGroupStats = {
       groupId: group.id,
       groupName: group.name,
@@ -147,7 +148,7 @@ export class AlarmGroupService {
     };
 
     const records = await this.alarmRecordRepo.find({
-      where: { status: AlarmStatus.ACTIVE },
+      where: { status: AlarmStatus.ACTIVE, projectId: group.projectId },
     });
 
     for (const record of records) {

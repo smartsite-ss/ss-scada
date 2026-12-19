@@ -2,7 +2,7 @@
 // https://smartsite.top/
 // Contact: zkxxa@qq.com, zcwebms@gmail.com
 
-import { Injectable, Logger, Inject } from '@nestjs/common';
+import { Injectable, Logger, Inject, OnApplicationBootstrap } from '@nestjs/common';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Script, ScriptStatus, ScriptTriggerType } from './entities/script.entity';
@@ -14,7 +14,7 @@ export type ScriptEventType =
   'alarm.triggered' | 'alarm.cleared' | 'tag.change' | 'device.status' | 'system.startup';
 
 @Injectable()
-export class ScriptEventService {
+export class ScriptEventService implements OnApplicationBootstrap {
   private readonly logger = new Logger(ScriptEventService.name);
 
   private eventScripts = new Map<ScriptEventType, Script[]>();
@@ -61,6 +61,23 @@ export class ScriptEventService {
     this.logger.log(`Loaded event scripts for ${eventMap.size} event types`);
   }
 
+  /**
+   * Load event scripts on startup and fire system.startup once the whole
+   * application (including emit hooks) is initialized. Runs after every
+   * module's onModuleInit, so the event is observable by the event log.
+   */
+  async onApplicationBootstrap(): Promise<void> {
+    try {
+      await this.loadEventScripts();
+    } catch (error) {
+      this.logger.warn(`Failed to load event scripts on startup: ${error.message}`);
+      return;
+    }
+    this.eventBusService.emit('system.startup', {
+      timestamp: new Date().toISOString(),
+    });
+  }
+
   private setupEventListeners(): void {
     this.eventBusService.on('alarm.triggered', (data) => {
       this.handleEvent('alarm.triggered', {
@@ -90,6 +107,14 @@ export class ScriptEventService {
       this.handleEvent('device.status', {
         event: 'device.status',
         deviceData: data,
+        timestamp: new Date().toISOString(),
+      });
+    });
+
+    this.eventBusService.on('system.startup', (data) => {
+      this.handleEvent('system.startup', {
+        event: 'system.startup',
+        startupData: data,
         timestamp: new Date().toISOString(),
       });
     });

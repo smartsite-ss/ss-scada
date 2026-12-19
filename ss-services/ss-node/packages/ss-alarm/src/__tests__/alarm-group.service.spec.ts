@@ -3,6 +3,13 @@
 // Contact: zkxxa@qq.com, zcwebms@gmail.com
 
 // ============================================================
+// @nestjs/typeorm loads uuid@9 ESM which jest cannot parse on this machine
+// ============================================================
+jest.mock('@nestjs/typeorm', () => ({
+  getRepositoryToken: (entity: any) => `Repository/${entity?.name ?? 'unknown'}`,
+}));
+
+// ============================================================
 // Mock @ss-node/ss-device -- its entity file imports DataTag
 // ============================================================
 jest.mock('@ss-node/ss-device', () => ({
@@ -280,6 +287,9 @@ describe('AlarmGroupService', () => {
       const result = await service.batchAcknowledge('group-001', 'user-001');
 
       expect(result).toBe(2);
+      expect(mockRecordRepo.find).toHaveBeenCalledWith({
+        where: { status: AlarmStatus.ACTIVE, projectId: 'project-001' },
+      });
       expect(mockRecordRepo.save).toHaveBeenCalledTimes(2);
     });
   });
@@ -300,6 +310,9 @@ describe('AlarmGroupService', () => {
 
       const stats = await service.getGroupStats('group-001');
 
+      expect(mockRecordRepo.find).toHaveBeenCalledWith({
+        where: { status: AlarmStatus.ACTIVE, projectId: 'project-001' },
+      });
       expect(stats.groupId).toBe('group-001');
       expect(stats.total).toBe(3);
       expect(stats[AlarmLevel.WARNING]).toBe(2);
