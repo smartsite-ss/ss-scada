@@ -21,6 +21,11 @@ const EDITOR_ROOT = resolve(PLUGINS_ROOT, "..", "..");
 const CATEGORIES_PATH = join(PLUGINS_ROOT, "categories.json");
 const OUTPUT_DIR = join(PLUGINS_ROOT, "dist-plugins");
 const ENV_PRODUCTION_PATH = join(EDITOR_ROOT, "apps", "web", ".env.production");
+// Plugins only need a handful of runtime helpers from @scada-editor/system
+// (useTagValue, TagBindingEditor, dataQueryApi, ...). Pointing the bare
+// specifier at the narrow entry keeps the whole system barrel (~3 MB of views
+// + echarts + leaflet + monaco loader) out of every plugin bundle.
+const SYSTEM_PLUGIN_ENTRY = join(EDITOR_ROOT, "packages", "system", "src", "plugin-entry.ts");
 
 (function loadEnvFile() {
   if (!existsSync(ENV_PRODUCTION_PATH)) return;
@@ -118,6 +123,11 @@ function copyBuildToOutput(pluginDir, category, pluginName, version) {
   if (!existsSync(srcDist)) return;
 
   var destDist = join(OUTPUT_DIR, category, pluginName, version);
+  // Replace, don't merge: stale chunks/css from earlier builds (e.g. shared
+  // inlined into every plugin) would otherwise linger in dist-plugins forever.
+  if (existsSync(destDist)) {
+    require("fs").rmSync(destDist, { recursive: true, force: true });
+  }
   mkdirSync(destDist, { recursive: true });
   copyDirRecursive(srcDist, destDist);
 
@@ -272,6 +282,11 @@ async function buildPluginAsync(pluginDir, category, pluginName) {
         configFile: false,
         root: pluginDir,
         plugins: [vuePluginFn()],
+        resolve: {
+          alias: {
+            "@scada-editor/system": SYSTEM_PLUGIN_ENTRY,
+          },
+        },
         build: {
           lib: {
             entry: resolve(pluginDir, "index.ts"),
@@ -290,6 +305,7 @@ async function buildPluginAsync(pluginDir, category, pluginName) {
               "@vue/devtools-api",
               "@scada-editor/plugin-sdk",
               "@scada-editor/core",
+              "@scada-editor/shared",
             ],
             output: {
               assetFileNames: "assets/[name]-[hash][extname]",
@@ -314,10 +330,11 @@ async function buildPluginAsync(pluginDir, category, pluginName) {
         "import { resolve } from 'path';",
         "export default defineConfig({",
         "  plugins: [vue()],",
+        "  resolve: { alias: { '@scada-editor/system': " + JSON.stringify(SYSTEM_PLUGIN_ENTRY) + " } },",
         "  build: {",
         "    lib: { entry: resolve(__dirname, 'index.ts'), formats: ['es'], fileName: () => 'index.mjs' },",
         "    outDir: resolve(__dirname, 'dist'),",
-        "    rollupOptions: { external: ['vue','vue-i18n','pinia','vue-demi','@vue/devtools-api','@scada-editor/plugin-sdk','@scada-editor/core'] },",
+        "    rollupOptions: { external: ['vue','vue-i18n','pinia','vue-demi','@vue/devtools-api','@scada-editor/plugin-sdk','@scada-editor/core','@scada-editor/shared'] },",
         "    target: 'es2020', minify: 'esbuild', sourcemap: false,",
         "  },",
         "});",

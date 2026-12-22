@@ -102,6 +102,20 @@ Smart Site 是一套面向工业场景的开源 SCADA 平台：**组态编辑器
 .\bin\start-scada.bat  # 仅组态编辑器（前端 5174 / 后端 4100）
 ```
 
+### 🐳 Docker 快速体验（合一镜像）
+
+从腾讯云 TCR 拉取已发布的在线镜像并启动（Linux / amd64，已内置 **ss-node + Web + Redis + InfluxDB + 测试工程**）：
+
+```bash
+docker login ccr.ccs.tencentyun.com --username=100020902208   # 密码为 TCR 控制台访问凭证
+docker pull ccr.ccs.tencentyun.com/smarts/smart-site-o:latest
+docker run -d --name smart-site-o --restart unless-stopped -p 18082:4200 \
+  -v smart-site-o-data:/app/data -v smart-site-o-influx:/var/lib/influxdb2 -v smart-site-o-redis:/var/lib/redis \
+  ccr.ccs.tencentyun.com/smarts/smart-site-o:latest
+```
+
+浏览器访问 `http://<服务器IP>:18082`，默认账号 `admin / admin`。完整 Docker 发布、参数与升级说明见 [`ss-run/docker/README.md`](./ss-run/docker/README.md)。
+
 ## 社区与支持
 
 问题、缺陷与功能建议请提交 [Issue（Gitee）](https://gitee.com/stuhu/ss-scada/issues) 或 [Issue（GitHub）](https://github.com/smartsite-ss/ss-scada/issues)，欢迎提交 Pull Request。

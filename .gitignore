@@ -142,3 +142,6 @@ bin/publish-release/**
 bin/release-notes/**
 
 docs-e/**
+
+# Docker build directory (local only, not uploaded to git)
+ss-run/docker/

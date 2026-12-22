@@ -16,6 +16,7 @@
     "strictBindCallApply": false,
     "forceConsistentCasingInFileNames": false,
     "noFallthroughCasesInSwitch": false,
+    "noEmitOnError": false,
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "types": ["node", "jest"]

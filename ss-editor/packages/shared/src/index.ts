@@ -10,15 +10,9 @@ export { default as SsLoading } from './SsLoading.vue';
 // Cron expression editor control
 export { default as CronExpressionInput } from './components/CronExpressionInput.vue';
 
-// Dictionary UI controls
-export { default as DictSelector } from './components/DictSelector.vue';
-export { default as DictLabel } from './components/DictLabel.vue';
-
 // Time range picker
 export { default as TimeRangePicker } from './components/TimeRangePicker.vue';
 export type { TimeRange } from './components/TimeRangePicker.types';
-export { useDict } from './composables/useDict';
-export type { DictItem, DictTable, DictOption } from './composables/useDict';
 
 // SmartTable generic data-table components
 export { default as SmartTable } from './smart-table/SmartTable.vue';

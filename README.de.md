@@ -95,6 +95,20 @@ Typische SCADA-Aufgaben:
 .\bin\start-scada.bat  # Nur HMI-Editor (Frontend 5174 / Backend 4100)
 ```
 
+### 🐳 Docker-Schnellstart (All-in-One-Image)
+
+Veröffentlichtes Image aus Tencent Cloud TCR ziehen und starten (Linux / amd64; enthält **ss-node + Web + Redis + InfluxDB + Demo-Projekt**):
+
+```bash
+docker login ccr.ccs.tencentyun.com --username=100020902208   # Passwort: TCR-Zugangsdaten
+docker pull ccr.ccs.tencentyun.com/smarts/smart-site-o:latest
+docker run -d --name smart-site-o --restart unless-stopped -p 18082:4200 \
+  -v smart-site-o-data:/app/data -v smart-site-o-influx:/var/lib/influxdb2 -v smart-site-o-redis:/var/lib/redis \
+  ccr.ccs.tencentyun.com/smarts/smart-site-o:latest
+```
+
+Anschließend `http://<Server-IP>:18082` öffnen (Standardkonto `admin / admin`). Vollständige Anleitung: [`ss-run/docker/README.md`](./ss-run/docker/README.md).
+
 ## Community und Support
 
 Fehler und Funktionswünsche bitte als [Issue (Gitee)](https://gitee.com/stuhu/ss-scada/issues) oder [Issue (GitHub)](https://github.com/smartsite-ss/ss-scada/issues) melden. Pull Requests sind willkommen.

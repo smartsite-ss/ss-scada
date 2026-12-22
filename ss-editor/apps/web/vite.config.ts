@@ -18,6 +18,7 @@ const SHARED_DEPS = [
   '@vue/devtools-api',
   '@scada-editor/core',
   '@scada-editor/plugin-sdk',
+  '@scada-editor/shared',
   'three',
 ];
 
@@ -38,6 +39,7 @@ const SHARED_DEP_OUTPUT: Record<string, string> = {
   '@vue/devtools-api': 'vue-devtools-api/index.js',
   '@scada-editor/core': 'scada-core.esm.js',
   '@scada-editor/plugin-sdk': 'scada-plugin-sdk.esm.js',
+  '@scada-editor/shared': 'scada-shared.esm.js',
   'three': 'three.esm.js',
 };
 
@@ -161,7 +163,16 @@ export default defineConfig(({ command, mode }) => {
             JSON.stringify(importMap, null, 2) +
             '\n</script>';
 
-          return html.replace('</head>', '  ' + scriptTag + '\n  </head>');
+          // '@scada-editor/shared' is bundled once (packages/shared/dist, built by
+          // `vite build` in packages/shared) and shared with directory plugins via
+          // the import map, so plugins never inline echarts/xlsx/html2canvas.
+          const sharedCssLink =
+            '<link rel="stylesheet" crossorigin href="' + appBase + 'assets/scada-shared.css">';
+
+          return html.replace(
+            '</head>',
+            '  ' + scriptTag + '\n  ' + sharedCssLink + '\n  </head>',
+          );
         },
         async writeBundle() {
           if (!isProd) return;
@@ -181,6 +192,14 @@ export default defineConfig(({ command, mode }) => {
               src = resolve(__dirname, '..', '..', 'packages', 'core', 'dist', 'index.es.js');
             } else if (dep === '@scada-editor/plugin-sdk') {
               src = resolve(__dirname, '..', '..', 'packages', 'plugin-sdk', 'dist', 'index.js');
+            } else if (dep === '@scada-editor/shared') {
+              const distDir = resolve(__dirname, '..', '..', 'packages', 'shared', 'dist');
+              src = resolve(distDir, 'index.es.js');
+              const cssSrc = resolve(distDir, 'scada-shared.css');
+              const cssFallback = resolve(distDir, 'style.css');
+              const cssPick = existsSync(cssSrc) ? cssSrc : cssFallback;
+              if (existsSync(cssPick)) copyFileSync(cssPick, join(distAssets, 'scada-shared.css'));
+              else console.warn('  [shared-deps] WARN: scada-shared.css not found');
             } else if (dep === '@vue/devtools-api') {
               const relativePath = SHARED_DEP_FILES[dep];
               if (relativePath) {
