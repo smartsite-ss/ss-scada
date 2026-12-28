@@ -6,6 +6,7 @@ import { describe, it, expect, beforeEach, afterAll, beforeAll, vi } from 'vites
 import { BasePage } from '../../graphic-editing/graphic/base/BasePage';
 import { BaseGraphic } from '@scada-editor/plugin-sdk';
 import { GraphicFactory } from '../../graphic-editing/graphic/factory/GraphicFactory';
+import { InterpageTransferService } from '../../services/InterpageTransferService';
 import { eventBus, Events } from '../../utils/event/eventBus';
 import { SelectionMode } from '../../types';
 
@@ -93,6 +94,11 @@ describe('Page switching interaction', () => {
 
       const json = sourceGraphic.toJSON();
       const newGraphic = GraphicFactory.createGraphicFromJSON(json);
+      // fromJSON preserves IDs for binding stability; a cross-page copy must reassign them.
+      new InterpageTransferService().reassignIds(
+        [newGraphic],
+        targetPage.graphics.map((g) => g.id),
+      );
       const { x, y } = newGraphic.getPosition();
       newGraphic.setPosition(x + 20, y + 20);
       targetPage.addGraphic(newGraphic as any);

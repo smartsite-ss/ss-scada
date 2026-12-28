@@ -51,25 +51,23 @@ vi.mock('@scada-editor/core', () => ({
   }),
 }));
 
-// Mock window and document
-Object.defineProperty(global, 'document', {
-  value: {
-    createElement: vi.fn(),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    querySelector: vi.fn(),
-    querySelectorAll: vi.fn(),
-  },
+// Preserve the real jsdom document/window so imported dependencies (e.g. axios
+// reading window.location.href) and DOM-based suites keep working. Only mock
+// APIs that jsdom does not implement.
+Object.defineProperty(global.window, 'requestAnimationFrame', {
+  value: vi.fn((cb: FrameRequestCallback) => setTimeout(() => cb(Date.now()), 0) as unknown as number),
   writable: true,
 });
-
-Object.defineProperty(global, 'window', {
-  value: {
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    requestAnimationFrame: vi.fn((cb) => setTimeout(cb, 0)),
-    cancelAnimationFrame: vi.fn(),
-  },
+Object.defineProperty(global.window, 'cancelAnimationFrame', {
+  value: vi.fn((id: number) => clearTimeout(id as unknown as ReturnType<typeof setTimeout>)),
+  writable: true,
+});
+Object.defineProperty(global, 'requestAnimationFrame', {
+  value: global.window.requestAnimationFrame,
+  writable: true,
+});
+Object.defineProperty(global, 'cancelAnimationFrame', {
+  value: global.window.cancelAnimationFrame,
   writable: true,
 });
 

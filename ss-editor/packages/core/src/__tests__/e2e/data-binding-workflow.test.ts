@@ -228,14 +228,22 @@ describe('E2E: Data Binding Workflow', () => {
     it('should bind data tags to a graphic', () => {
       pageStore.addPage('DataBind Page');
       const label = graphicStore.addGraphic('label', 100, 100, 200, 40);
+      const currentPage = pageStore.currentPage;
+      const updated = currentPage!.graphics.find((g: any) => g.id === label!.id)!;
+      // v3.1: DataPanel.onDataSourceSelected owns the dataSource config fields;
+      // bindDataHelper only synchronizes subscriptions and marks the page dirty.
+      updated.dataSource = {
+        enabled: true,
+        dataSource: 'device://modbus-001',
+        dataField: 'temperature',
+      };
 
       graphicStore.bindData(label!.id, 'device://modbus-001', 'temperature');
 
-      const currentPage = pageStore.currentPage;
-      const updated = currentPage!.graphics.find((g: any) => g.id === label!.id)!;
       expect(updated.dataSource.enabled).toBe(true);
       expect(updated.dataSource.dataSource).toBe('device://modbus-001');
       expect(updated.dataSource.dataField).toBe('temperature');
+      expect(currentPage!.dirty).toBe(true);
     });
 
     it('should unbind data', () => {
@@ -258,16 +266,20 @@ describe('E2E: Data Binding Workflow', () => {
       const pressLabel = graphicStore.addGraphic('label', 10, 60, 200, 40);
       const flowLabel = graphicStore.addGraphic('label', 10, 110, 200, 40);
 
-      graphicStore.bindData(tempLabel!.id, 'device://plc-001', 'temperature');
-      graphicStore.bindData(pressLabel!.id, 'device://plc-001', 'pressure');
-      graphicStore.bindData(flowLabel!.id, 'device://plc-001', 'flowRate');
-
       const currentPage = pageStore.currentPage;
       const graphics = currentPage!.graphics;
 
       const temp = graphics.find((g: any) => g.id === tempLabel!.id)!;
       const press = graphics.find((g: any) => g.id === pressLabel!.id)!;
       const flow = graphics.find((g: any) => g.id === flowLabel!.id)!;
+      // DataSource config is set by DataPanel, then bindData synchronizes subscriptions
+      temp.dataSource = { enabled: true, dataSource: 'device://plc-001', dataField: 'temperature' };
+      press.dataSource = { enabled: true, dataSource: 'device://plc-001', dataField: 'pressure' };
+      flow.dataSource = { enabled: true, dataSource: 'device://plc-001', dataField: 'flowRate' };
+
+      graphicStore.bindData(tempLabel!.id, 'device://plc-001', 'temperature');
+      graphicStore.bindData(pressLabel!.id, 'device://plc-001', 'pressure');
+      graphicStore.bindData(flowLabel!.id, 'device://plc-001', 'flowRate');
 
       expect(temp.dataSource.dataField).toBe('temperature');
       expect(press.dataSource.dataField).toBe('pressure');
@@ -514,8 +526,8 @@ describe('E2E: Data Binding Workflow', () => {
       });
 
       expect(scriptStore.registeredScripts.length).toBe(1);
-      // activeScriptCount is computed, mock computes eagerly as 0
-      expect(scriptStore.activeScriptCount).toBe(0);
+      // activeScriptCount is a computed getter counting enabled scripts
+      expect(scriptStore.activeScriptCount).toBe(1);
     });
 
     it('should execute a simple script and return results', () => {

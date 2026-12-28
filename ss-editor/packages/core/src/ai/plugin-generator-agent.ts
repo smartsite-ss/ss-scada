@@ -94,6 +94,31 @@ const CATEGORY_KEYWORDS: Record<string, string> = {
   按钮: 'form',
 };
 
+const CATEGORY_KEYWORDS_EN: Record<string, string> = {
+  valve: 'industrial',
+  pump: 'industrial',
+  motor: 'industrial',
+  sensor: 'industrial',
+  meter: 'industrial',
+  switch: 'industrial',
+  lamp: 'industrial',
+  pipe: 'industrial',
+  level: 'industrial',
+  temperature: 'industrial',
+  pressure: 'industrial',
+  flow: 'industrial',
+  industrial: 'industrial',
+  gauge: 'industrial',
+  tank: 'industrial',
+  chart: 'chart',
+  trend: 'chart',
+  report: 'chart',
+  form: 'form',
+  input: 'form',
+  button: 'form',
+  login: 'form',
+};
+
 // ============================================================
 // Constants: drawing guidance for the 5 render backends
 // ============================================================
@@ -237,6 +262,10 @@ export class PluginGeneratorAgent {
   }
 
   private _inferCategory(input: string): string {
+    const lower = input.toLowerCase();
+    for (const [kw, cat] of Object.entries(CATEGORY_KEYWORDS_EN)) {
+      if (new RegExp(`\\b${kw}\\b`).test(lower)) return cat;
+    }
     for (const [kw, cat] of Object.entries(CATEGORY_KEYWORDS)) {
       if (input.includes(kw)) return cat;
     }

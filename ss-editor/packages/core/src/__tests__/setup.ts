@@ -51,29 +51,23 @@ vi.mock('@scada-editor/core', () => ({
   }),
 }));
 
-// Mock window and document. Keep `createElement` backed by the real jsdom document so DOM-based
-// tests can dispatch events and define element properties; the remaining document APIs stay stubbed.
-const realDocument = global.document;
-Object.defineProperty(global, 'document', {
-  value: {
-    createElement: vi.fn((tagName: string) => realDocument.createElement(tagName)),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    querySelector: vi.fn(),
-    querySelectorAll: vi.fn(),
-  },
+// Preserve the real jsdom document/window so DOM-based suites (SVG, Canvas, ThemeManager,
+// keyboard service, i18n) can use documentElement, createElementNS, dispatchEvent,
+// performance.now, timers, etc. Only mock APIs that jsdom does not implement.
+Object.defineProperty(global.window, 'requestAnimationFrame', {
+  value: vi.fn((cb: FrameRequestCallback) => setTimeout(() => cb(Date.now()), 0) as unknown as number),
   writable: true,
 });
-
-Object.defineProperty(global, 'window', {
-  value: {
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    requestAnimationFrame: vi.fn((cb) => setTimeout(cb, 0)),
-    cancelAnimationFrame: vi.fn(),
-    setTimeout: (...args: Parameters<typeof setTimeout>) => setTimeout(...args),
-    clearTimeout: (id: ReturnType<typeof setTimeout>) => clearTimeout(id),
-  },
+Object.defineProperty(global.window, 'cancelAnimationFrame', {
+  value: vi.fn((id: number) => clearTimeout(id as unknown as ReturnType<typeof setTimeout>)),
+  writable: true,
+});
+Object.defineProperty(global, 'requestAnimationFrame', {
+  value: global.window.requestAnimationFrame,
+  writable: true,
+});
+Object.defineProperty(global, 'cancelAnimationFrame', {
+  value: global.window.cancelAnimationFrame,
   writable: true,
 });
 

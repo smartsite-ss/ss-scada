@@ -170,8 +170,8 @@ describe('HistoricalTrendView', () => {
       const wrapper = await mountHistoricalTrendView();
       await flushPromises();
 
-      // projectStore.fetchProjects() defaults to pageSize=20
-      expect(mockProjectApi.list).toHaveBeenCalledWith({ page: 1, pageSize: 20, keyword: undefined });
+      // projectStore.fetchProjects() defaults to pageSize=20 (second arg is an optional request config)
+      expect(mockProjectApi.list.mock.calls[0][0]).toEqual({ page: 1, pageSize: 20, keyword: undefined });
       const vm = wrapper.vm as any;
       expect(vm.projectStore.projects.length).toBe(2);
       expect(vm.projectStore.projects[0].projectId).toBe('proj-1');

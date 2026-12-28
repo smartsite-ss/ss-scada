@@ -5,6 +5,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { setActivePinia, createPinia } from 'pinia';
 import { usePageDataSourceStore } from '../../stores/pageDataSource.store';
+import { useWsStore } from '../../stores/ws.store';
 import type { DataSourceRecord } from '../../api/modules/dataSource.api';
 
 const mockDataSource: DataSourceRecord = {
@@ -995,8 +996,9 @@ describe('usePageDataSourceStore', () => {
         type: 'tag',
         properties: { tagIds: ['tag-1', 'tag-2'] },
       });
-      store.addVariables([
-        { ...mockVariable, currentValue: 123, quality: 'good', lastUpdate: Date.now() },
+      // Edit mode reads real-time snapshots from wsStore, not the static variables table
+      useWsStore().tagValues = new Map([
+        ['tag-1', { tagId: 'tag-1', tagName: 'tag-1', value: 123, quality: 'good', timestamp: Date.now() }],
       ]);
 
       const result = await store.fetchDataSourceData('ds-1');
@@ -1028,7 +1030,9 @@ describe('usePageDataSourceStore', () => {
         type: 'device',
         properties: { tagIds: ['tag-1'] },
       });
-      store.addVariables([{ ...mockVariable, currentValue: 99 }]);
+      useWsStore().tagValues = new Map([
+        ['tag-1', { tagId: 'tag-1', tagName: 'tag-1', value: 99, quality: 'good', timestamp: Date.now() }],
+      ]);
 
       const result = await store.fetchDataSourceData('ds-1');
       expect(result.items).toHaveLength(1);

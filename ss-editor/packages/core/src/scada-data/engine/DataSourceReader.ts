@@ -142,6 +142,7 @@ export function buildSourceSummary(
     if (quality === null) {
       quality = s.quality;
     } else if (s.quality !== 'good') {
+      quality = s.quality;
       break; // worst candidate already found, no need to continue
     }
   }

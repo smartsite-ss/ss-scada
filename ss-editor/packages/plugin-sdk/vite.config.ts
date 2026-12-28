@@ -28,8 +28,11 @@ export default defineConfig({
   build: {
     lib: {
       entry: './src/index.ts',
-      name: 'ScadaEditorUI',
-      fileName: (format) => `index.${format}.js`,
+      formats: ['es', 'umd'],
+      name: 'ScadaEditorPluginSDK',
+      // Match package.json exports (import: dist/index.js, require: dist/index.umd.cjs)
+      // and the web shell's shared-deps copy path.
+      fileName: (format) => (format === 'es' ? 'index.js' : 'index.umd.cjs'),
     },
     rollupOptions: {
       external: ['vue', 'vue-router', '@scada-editor/core', '@scada-editor/plugin-sdk', '@scada-editor/system', 'pinia', 'vue-i18n', '@monaco-editor/loader'],

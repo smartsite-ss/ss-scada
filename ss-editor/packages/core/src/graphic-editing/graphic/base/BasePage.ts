@@ -34,6 +34,7 @@ import { BindingEngine } from './BindingEngine';
 import { EnterAnimationEngine } from '../../../animations/EnterAnimationEngine';
 import { LoopAnimationEngine } from '../../../animations/LoopAnimationEngine';
 import { safeCopyObject } from '../../../utils/core';
+import { v4 as uuidv4 } from 'uuid';
 
 /**
  * Page base class
@@ -714,11 +715,24 @@ export class BasePage implements IPage {
     this.markDirty();
   }
 
+  private generateUniqueGraphicId(): string {
+    let id = uuidv4();
+    while (this._graphics.some((g) => g.id === id)) {
+      id = uuidv4();
+    }
+    return id;
+  }
+
   duplicateGraphic(id: string): IGraphic | null {
     const graphic = this.findGraphicById(id);
     if (!graphic) return null;
 
     const newGraphic = GraphicFactory.createGraphicFromJSON(graphic.toJSON());
+    // BaseGraphic.fromJSON preserves the source ID to keep bindings stable on load;
+    // a duplicate must get a fresh ID so selection, history and groups track it independently.
+    const newId = this.generateUniqueGraphicId();
+    newGraphic.id = newId;
+    newGraphic.config.id = newId;
     const { x, y } = newGraphic.getPosition();
     newGraphic.setPosition(x + BasePage.DUPLICATE_OFFSET, y + BasePage.DUPLICATE_OFFSET);
 
@@ -757,6 +771,9 @@ export class BasePage implements IPage {
 
     for (const member of members) {
       const newGraphic = GraphicFactory.createGraphicFromJSON(member.toJSON());
+      const newMemberId = this.generateUniqueGraphicId();
+      newGraphic.id = newMemberId;
+      newGraphic.config.id = newMemberId;
       const { x, y } = newGraphic.getPosition();
       newGraphic.setPosition(x + BasePage.DUPLICATE_OFFSET, y + BasePage.DUPLICATE_OFFSET);
 

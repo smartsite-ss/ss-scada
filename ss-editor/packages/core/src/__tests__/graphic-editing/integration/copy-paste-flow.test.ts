@@ -61,7 +61,10 @@ describe('Copy-paste integration tests', () => {
     const pastedData = clipboardManager.getData();
     expect(pastedData.length).toBe(1);
 
-    const newGraphics = transferService.deserializeGraphics(pastedData);
+    const newGraphics = transferService.reassignIds(
+      transferService.deserializeGraphics(pastedData),
+      page.graphics.map((g) => g.id),
+    );
     expect(newGraphics.length).toBe(1);
     expect(newGraphics[0].id).not.toBe('src-g');
     expect(newGraphics[0].config.name).toBe('Source Graphic');

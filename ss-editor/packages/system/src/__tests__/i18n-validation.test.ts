@@ -131,6 +131,8 @@ describe('i18n Validation', () => {
         'Socket ID', 'i18n Key', 'Token', 'Bucket', 'API Key',
         // Fixed system health status label
         'SYSTEM READY',
+        // Technical acronyms / format names
+        'MCP', 'HTML',
       ];
       const unallowed = pureEnglishValues.filter(v => !allowedEnglish.includes(v));
       expect(unallowed).toEqual([]);

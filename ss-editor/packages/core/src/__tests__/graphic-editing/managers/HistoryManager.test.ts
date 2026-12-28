@@ -16,6 +16,7 @@ import {
 } from '../../../graphic-editing/managers/HistoryManager';
 import { BasePage } from '../../../graphic-editing/graphic/base/BasePage';
 import { BaseGraphic, GraphicFactory } from '@scada-editor/plugin-sdk';
+import { i18n } from '../../../locales';
 
 class TestShape extends BaseGraphic {
   constructor(x: number, y: number, width: number, height: number) {
@@ -136,13 +137,14 @@ describe('HistoryManager', () => {
     const change = new AddGraphicChange(page, graphic as any);
     historyManager.saveChange(change);
 
-    expect(historyManager.getUndoDescription()).toBe('history.addGraphic');
+    const expectedDescription = i18n.global.t('history.addGraphic');
+    expect(historyManager.getUndoDescription()).toBe(expectedDescription);
     expect(historyManager.getRedoDescription()).toBeNull();
 
     historyManager.undo();
 
     expect(historyManager.getUndoDescription()).toBeNull();
-    expect(historyManager.getRedoDescription()).toBe('history.addGraphic');
+    expect(historyManager.getRedoDescription()).toBe(expectedDescription);
   });
 
   it('should get stats', () => {

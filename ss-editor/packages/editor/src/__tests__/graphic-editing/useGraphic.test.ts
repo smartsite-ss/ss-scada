@@ -25,6 +25,7 @@ let mockCurrentPage: any;
 
 vi.mock('@scada-editor/core', () => ({
   showAlert: vi.fn(),
+  registerLocaleMessages: vi.fn(),
   useGraphicStore: () => ({
     get graphics() { return state.graphics; },
     selectedGraphic: { id: 'graphic-1', type: 'rectangle' },
@@ -139,6 +140,9 @@ vi.mock('@scada-editor/core', () => ({
     global: {
       t: vi.fn().mockReturnValue('test'),
     },
+  },
+  ScadaDataManager: {
+    eventBus: { on: vi.fn(() => vi.fn()) },
   },
   MessageService: {
     showDeleteSuccess: vi.fn(),

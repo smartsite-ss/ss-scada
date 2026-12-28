@@ -203,13 +203,15 @@ describe('🧪 Plugin add/modify black-box test (graphic.store)', () => {
     it('cut should remove from page and be restorable via paste', () => {
       addGraphics(page, 2);
       page.selectGraphic('bb-0'); store.cut(); expect(page.graphics.length).toBe(1); store.paste(); expect(page.graphics.length).toBe(2); }); }); /* ================================================================ * §8 Data binding bindData / unbindData / applyData * ================================================================ */ describe('§8 Data binding', () => {
-    it('bindData should bind data source and field', () => {
+    it('bindData should mark the page dirty without rewriting dataSource config', () => {
       addGraphics(page, 1);
-      store.bindData('bb-0', 'sensor-a', 'temperature.value');
+      page.clearDirty();
       const g = store.getGraphicById('bb-0');
-      expect(g!.dataSource.enabled).toBe(true);
-      expect(g!.dataSource.dataSource).toBe('sensor-a');
-      expect(g!.dataSource.dataField).toBe('temperature.value');
+      const before = { ...g!.dataSource };
+      store.bindData('bb-0', 'sensor-a', 'temperature.value');
+      expect(page.dirty).toBe(true);
+      // v3.1: dataSource config is managed centrally by DataPanel.onDataSourceSelected
+      expect(g!.dataSource).toEqual(before);
     });
 
     it('unbindData should unbind', () => {

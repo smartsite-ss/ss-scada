@@ -7,13 +7,14 @@ import { ERROR_CODE_I18N_KEY, mapErrorCodeToI18n } from '../error-codes';
 
 describe('error-codes', () => {
   describe('ERROR_CODE_I18N_KEY', () => {
-    it('should contain all 17 error codes', () => {
+    it('should contain all 19 error codes', () => {
       const expectedCodes = [
         'DATA_001', 'DATA_002', 'DATA_003', 'DATA_004',
         'DEV_001', 'DEV_002', 'DEV_003',
         'ALM_001', 'ALM_002',
         'SYS_001', 'SYS_002', 'SYS_003',
         'AUTH_001', 'AUTH_002', 'AUTH_003',
+        'FORBIDDEN', 'UNAUTHORIZED',
         'VALIDATION_001', 'NOT_FOUND_001',
       ];
       expect(Object.keys(ERROR_CODE_I18N_KEY).sort()).toEqual(expectedCodes.sort());
