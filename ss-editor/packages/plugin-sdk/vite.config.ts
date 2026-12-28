@@ -5,8 +5,12 @@
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import { resolve } from 'path';
-// @ts-expect-error: CJS module without type declarations
-import { vitePluginBundledPlugins } from '../plugins/scripts/vite-plugin-bundled-plugins.cjs';
+import { createRequire } from 'module';
+// Load the CJS plugin via createRequire: in ESM config packages ("type": "module"),
+// Vite bundles vite.config.ts to .mjs and a static import of this .cjs would inline
+// its require("fs") into esbuild's ESM __require shim ("Dynamic require ... not supported").
+const _require = createRequire(import.meta.url);
+const { vitePluginBundledPlugins } = _require('../plugins/scripts/vite-plugin-bundled-plugins.cjs');
 
 export default defineConfig({
   plugins: [
