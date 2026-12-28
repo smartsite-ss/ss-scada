@@ -39,8 +39,12 @@ vi.mock('@scada-editor/shared', () => ({
 
 // ======================== Mock messageBox ========================
 const mockShowError = vi.fn();
+const mockShowSuccess = vi.fn();
+const mockShowConfirm = vi.fn(() => true);
 vi.mock('../utils/messageBox', () => ({
   showError: mockShowError,
+  showSuccess: mockShowSuccess,
+  showConfirm: mockShowConfirm,
 }));
 
 // ======================== Mock APIs ========================
@@ -683,6 +687,195 @@ describe('HistoricalTrendView', () => {
       const d = new Date('2026-01-05T03:07:00');
       const result = vm.toLocalDatetime(d);
       expect(result).toBe('2026-01-05T03:07');
+    });
+  });
+
+  describe('P2 tag-history interpolation, presets and query-scheme branches', () => {
+    beforeEach(() => {
+      vi.clearAllMocks();
+      mockShowConfirm.mockResolvedValue(true);
+      mockProjectApi.list.mockResolvedValue({ data: mockProjects });
+      mockDeviceApi.list.mockResolvedValue({ data: mockDevices });
+      mockDeviceApi.getById.mockResolvedValue({ data: mockDeviceDetail() });
+      mockDataQueryApi.queryTrend.mockResolvedValue({ data: { data: mockTrendData } });
+      mockTrendQuerySchemeApi.list.mockResolvedValue([]);
+    });
+
+    function setupSelection(vm: any) {
+      vm.selectedProjectId = 'proj-1';
+      vm.selectedDeviceId = 'dev-1';
+      vm.allTags = mockTags;
+      vm.selectedTagIds = ['tag-1'];
+      vm.startTime = '2026-07-22T10:00';
+      vm.endTime = '2026-07-22T11:00';
+    }
+
+    it('computes 6h and 7d preset ranges relative to now', async () => {
+      const wrapper = await mountHistoricalTrendView();
+      await flushPromises();
+      const vm = wrapper.vm as any;
+
+      for (const [preset, deltaMs] of [['6h', 21600000], ['7d', 604800000]] as const) {
+        const before = Date.now();
+        vm.presetRange = preset;
+        vm.applyPresetRange();
+        const elapsed = new Date(vm.startTime).getTime();
+        const end = new Date(vm.endTime).getTime();
+        // toLocalDatetime truncates to the minute, so allow up to 60s of rounding
+        expect(elapsed).toBeLessThanOrEqual(before - deltaMs + 1000);
+        expect(elapsed).toBeGreaterThanOrEqual(before - deltaMs - 61000);
+        expect(end).toBeGreaterThanOrEqual(elapsed);
+      }
+      wrapper.unmount();
+    });
+
+    it('omits interval for raw interpolation and includes it for linear/step modes', async () => {
+      const wrapper = await mountHistoricalTrendView();
+      await flushPromises();
+      const vm = wrapper.vm as any;
+      setupSelection(vm);
+
+      vm.interpolationMode = 'raw';
+      vm.interpolationInterval = 1000;
+      await vm.queryTrendData();
+      expect(mockDataQueryApi.queryTrend.mock.calls[0][0].interval).toBeUndefined();
+      expect(mockDataQueryApi.queryTrend.mock.calls[0][0].interpolation).toBe('raw');
+      expect(mockDataQueryApi.queryTrend.mock.calls[0][0].maxPoints).toBe(2000);
+
+      vm.interpolationMode = 'linear';
+      vm.interpolationInterval = 60000;
+      await vm.queryTrendData();
+      expect(mockDataQueryApi.queryTrend.mock.calls[1][0].interval).toBe(60000);
+
+      vm.interpolationMode = 'step';
+      vm.interpolationInterval = 300000;
+      await vm.queryTrendData();
+      expect(mockDataQueryApi.queryTrend.mock.calls[2][0].interpolation).toBe('step');
+      wrapper.unmount();
+    });
+
+    it('does not query when selectedTagIds is empty and resets zoom on successful query', async () => {
+      const wrapper = await mountHistoricalTrendView();
+      await flushPromises();
+      const vm = wrapper.vm as any;
+      setupSelection(vm);
+      vm.selectedTagIds = [];
+      vm.zoomRange = { start: 1, end: 2 };
+
+      await vm.queryTrendData();
+      expect(mockDataQueryApi.queryTrend).not.toHaveBeenCalled();
+
+      vm.selectedTagIds = ['tag-1'];
+      await vm.queryTrendData();
+      expect(vm.zoomRange).toBeNull();
+      expect(vm.chartSeries).toHaveLength(2);
+      wrapper.unmount();
+    });
+
+    it('ignores scheme save with blank name or missing device', async () => {
+      const wrapper = await mountHistoricalTrendView();
+      await flushPromises();
+      const vm = wrapper.vm as any;
+      vm.selectedProjectId = 'proj-1';
+
+      vm.schemeName = '   ';
+      await vm.saveScheme();
+      expect(mockTrendQuerySchemeApi.create).not.toHaveBeenCalled();
+
+      vm.schemeName = 'Daily Trend';
+      await vm.saveScheme();
+      expect(mockTrendQuerySchemeApi.create).not.toHaveBeenCalled();
+      wrapper.unmount();
+    });
+
+    it('saves a query scheme with interpolation settings and reloads the list', async () => {
+      mockTrendQuerySchemeApi.create.mockResolvedValueOnce({ id: 'scheme-1' });
+      mockTrendQuerySchemeApi.list.mockResolvedValueOnce([{ id: 'scheme-1', name: 'Daily Trend' }]);
+
+      const wrapper = await mountHistoricalTrendView();
+      await flushPromises();
+      const vm = wrapper.vm as any;
+      setupSelection(vm);
+      vm.interpolationMode = 'linear';
+      vm.interpolationInterval = 60000;
+      vm.presetRange = 'custom';
+      vm.schemeName = '  Daily Trend  ';
+      vm.showSaveDialog = true;
+
+      await vm.saveScheme();
+
+      expect(mockTrendQuerySchemeApi.create).toHaveBeenCalledWith(expect.objectContaining({
+        name: 'Daily Trend',
+        tagIds: ['tag-1'],
+        interpolationMode: 'linear',
+        interpolationInterval: 60000,
+        presetRange: 'custom',
+      }));
+      expect(vm.showSaveDialog).toBe(false);
+      expect(vm.schemeName).toBe('');
+      expect(vm.selectedSchemeId).toBe('scheme-1');
+      expect(mockShowSuccess).toHaveBeenCalled();
+      wrapper.unmount();
+    });
+
+    it('backfills scheme parameters and tolerates malformed tagIds JSON', async () => {
+      mockTrendQuerySchemeApi.list.mockResolvedValueOnce([
+        { id: 'scheme-bad', deviceId: 'dev-1', tagIds: '{not-json', interpolationMode: 'step' },
+      ]);
+
+      const wrapper = await mountHistoricalTrendView();
+      await flushPromises();
+      const vm = wrapper.vm as any;
+      setupSelection(vm);
+      vm.schemes = [{ id: 'scheme-bad', deviceId: 'dev-1', tagIds: '{not-json', interpolationMode: 'step' }];
+
+      vm.selectedSchemeId = 'scheme-bad';
+      await vm.onSchemeChange();
+
+      expect(vm.selectedTagIds).toEqual([]);
+      expect(vm.interpolationMode).toBe('step');
+      wrapper.unmount();
+    });
+
+    it('deletes a scheme only after confirmation and handles delete errors', async () => {
+      mockTrendQuerySchemeApi.list.mockResolvedValue([{ id: 'scheme-1', name: 'S1' }]);
+      mockTrendQuerySchemeApi.delete.mockResolvedValueOnce(undefined);
+
+      const wrapper = await mountHistoricalTrendView();
+      await flushPromises();
+      const vm = wrapper.vm as any;
+      setupSelection(vm);
+      vm.selectedSchemeId = 'scheme-1';
+
+      mockShowConfirm.mockResolvedValueOnce(false);
+      await vm.deleteScheme();
+      expect(mockTrendQuerySchemeApi.delete).not.toHaveBeenCalled();
+
+      await vm.deleteScheme();
+      expect(mockTrendQuerySchemeApi.delete).toHaveBeenCalledWith('scheme-1');
+      expect(vm.selectedSchemeId).toBe('');
+      expect(mockShowSuccess).toHaveBeenCalled();
+
+      mockTrendQuerySchemeApi.delete.mockRejectedValueOnce(new Error('Permission denied'));
+      vm.selectedSchemeId = 'scheme-1';
+      await vm.deleteScheme();
+      expect(mockShowError).toHaveBeenCalledWith('Permission denied');
+      wrapper.unmount();
+    });
+
+    it('surfaces trend query failures via showError and resets loading', async () => {
+      mockDataQueryApi.queryTrend.mockRejectedValueOnce({ response: { data: { message: 'Query timeout' } } });
+
+      const wrapper = await mountHistoricalTrendView();
+      await flushPromises();
+      const vm = wrapper.vm as any;
+      setupSelection(vm);
+
+      await vm.queryTrendData();
+
+      expect(mockShowError).toHaveBeenCalledWith('Query timeout');
+      expect(vm.queryLoading).toBe(false);
+      wrapper.unmount();
     });
   });
 });

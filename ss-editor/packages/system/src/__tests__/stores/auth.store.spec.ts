@@ -317,4 +317,147 @@ describe('useAuthStore', () => {
       expect(store.isAdmin).toBe(false);
     });
   });
+
+  describe('P2 login, registration and token lifecycle branches', () => {
+    it('propagates login rejection and resets loading without marking session restored', async () => {
+      const { authApi } = await import('../../api/modules/auth.api');
+      (authApi.login as any).mockRejectedValueOnce(new Error('Invalid credentials'));
+
+      const store = useAuthStore();
+      await expect(store.login({ username: 'u', password: 'wrong' })).rejects.toThrow('Invalid credentials');
+      expect(store.loading).toBe(false);
+      expect(store.isAuthenticated).toBe(false);
+      expect(store.sessionRestored).toBe(false);
+    });
+
+    it('propagates registration rejection and resets loading', async () => {
+      const { authApi } = await import('../../api/modules/auth.api');
+      (authApi.register as any).mockRejectedValueOnce(new Error('Email already registered'));
+
+      const store = useAuthStore();
+      await expect(store.register({ username: 'u', password: '123456', email: 'dup@test.com' }))
+        .rejects.toThrow('Email already registered');
+      expect(store.loading).toBe(false);
+      expect(store.user).toBeNull();
+    });
+
+    it('stores Bearer-mode accessToken and refreshToken when the login body provides them', async () => {
+      const { authApi } = await import('../../api/modules/auth.api');
+      const { userApi } = await import('../../api/modules/user.api');
+      (authApi.login as any).mockResolvedValueOnce({
+        data: { accessToken: 'at-1', refreshToken: 'rt-1', user: { id: '1', username: 'desktop', role: 'user' } },
+      });
+      (userApi.getProfile as any).mockResolvedValueOnce({
+        data: { id: '1', username: 'desktop', role: 'user', roleEntity: { code: 'user', permissions: ['device:view'], menuIds: ['device'] } },
+      });
+
+      const store = useAuthStore();
+      const result = await store.login({ username: 'desktop', password: 'pw' });
+
+      expect(result).toBe(true);
+      expect(store.token).toBe('at-1');
+      expect(store.refreshToken).toBe('rt-1');
+      expect(store.permissions).toEqual(['device:view']);
+    });
+
+    it('passes the Bearer refreshToken to authApi.logout and still clears state when logout fails', async () => {
+      const { authApi } = await import('../../api/modules/auth.api');
+      (authApi.login as any).mockResolvedValueOnce({
+        data: { accessToken: 'at-2', refreshToken: 'rt-2', user: { id: '2', username: 'u2', role: 'admin' } },
+      });
+      (authApi.logout as any).mockRejectedValueOnce(new Error('Network error'));
+
+      const store = useAuthStore();
+      await store.login({ username: 'u2', password: 'pw' });
+      await store.logout();
+
+      expect(authApi.logout).toHaveBeenCalledWith('rt-2');
+      expect(store.user).toBeNull();
+      expect(store.token).toBeNull();
+      expect(store.refreshToken).toBeNull();
+      expect(store.permissions).toEqual([]);
+      expect(store.sessionRestored).toBe(false);
+    });
+
+    it('passes undefined to logout in Cookie mode', async () => {
+      const { authApi } = await import('../../api/modules/auth.api');
+      (authApi.logout as any).mockResolvedValueOnce(undefined);
+
+      const store = useAuthStore();
+      store.initDebugSession();
+      await store.logout();
+
+      expect(authApi.logout).toHaveBeenCalledWith(undefined);
+    });
+
+    it('establishes an httpOnly session via loginWithWechat and loads permissions', async () => {
+      const { userApi } = await import('../../api/modules/user.api');
+      (userApi.getProfile as any).mockResolvedValueOnce({
+        data: {
+          id: '3', username: 'wechat', role: 'viewer',
+          roleEntity: { code: 'viewer', permissions: ['device:view'], menuIds: ['device'] },
+        },
+      });
+
+      const store = useAuthStore();
+      const result = await store.loginWithWechat({
+        id: '3', username: 'wechat', displayName: 'WeChat User', role: 'viewer',
+      });
+
+      expect(result).toBe(true);
+      expect(store.token).toBe('httpOnly');
+      expect(store.user?.username).toBe('wechat');
+      expect(store.menuIds).toEqual(['device']);
+      expect(store.sessionRestored).toBe(true);
+    });
+
+    it('grants *:* to an admin profile whose roleEntity permissions are null', async () => {
+      const { userApi } = await import('../../api/modules/user.api');
+      (userApi.getProfile as any).mockResolvedValueOnce({
+        data: {
+          id: '4', username: 'admin2', role: 'admin',
+          roleEntity: { code: 'admin', permissions: null, menuIds: null },
+        },
+      });
+
+      const store = useAuthStore();
+      await store.restoreSession();
+
+      expect(store.permissions).toEqual(['*:*']);
+      expect(store.menuIds).toEqual([]);
+      expect(store.isAdmin).toBe(true);
+    });
+
+    it('falls back to roleApi.getRole when profile only contains roleId', async () => {
+      const { userApi } = await import('../../api/modules/user.api');
+      const { roleApi } = await import('../../api/modules/role.api');
+      (userApi.getProfile as any).mockResolvedValueOnce({
+        data: { id: '5', username: 'legacy', role: 'operator', roleId: 'r-9' },
+      });
+      (roleApi.getRole as any).mockResolvedValueOnce({
+        data: { id: 'r-9', code: 'operator', permissions: ['alarm:view'], menuIds: ['alarms'] },
+      });
+
+      const store = useAuthStore();
+      await store.restoreSession();
+
+      expect(roleApi.getRole).toHaveBeenCalledWith('r-9');
+      expect(store.permissions).toEqual(['alarm:view']);
+      expect(store.menuIds).toEqual(['alarms']);
+    });
+
+    it('clears permissions when profile lacks role data for a non-admin user', async () => {
+      const { userApi } = await import('../../api/modules/user.api');
+      (userApi.getProfile as any).mockResolvedValueOnce({
+        data: { id: '6', username: 'guest', role: 'guest' },
+      });
+
+      const store = useAuthStore();
+      await store.restoreSession();
+
+      expect(store.permissions).toEqual([]);
+      expect(store.menuIds).toEqual([]);
+      expect(store.isAdmin).toBe(false);
+    });
+  });
 });

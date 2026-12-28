@@ -258,4 +258,224 @@ describe('canvas-page template.store', () => {
       expect(store.systemTemplates).toHaveLength(1);
     });
   });
+
+  // ─── P2 boundary / exception / integration branches ───
+
+  describe('P2 template store boundary and fallback branches', () => {
+    beforeEach(() => {
+      localStorage.clear();
+    });
+
+    it('fetchConfig accepts only reference/copy modes and survives network errors', async () => {
+      fetchSpy.mockResolvedValueOnce(mockFetchResponse({ templateMode: 'copy' }) as any);
+      await store.fetchConfig();
+      expect(store.configMode).toBe('copy');
+
+      fetchSpy.mockResolvedValueOnce(mockFetchResponse({ templateMode: 'unexpected' }) as any);
+      await store.fetchConfig();
+      expect(store.configMode).toBe('copy');
+
+      fetchSpy.mockRejectedValueOnce(new Error('offline'));
+      await expect(store.fetchConfig()).resolves.toBeUndefined();
+      expect(store.configMode).toBe('copy');
+    });
+
+    it('loadTemplates falls back to built-in and localStorage user templates when the API is unavailable', async () => {
+      const localUser = { ...mockTemplateInfo, id: 'local-1', source: 'user' as const };
+      const localBuiltin = { ...mockTemplateInfo, id: 'local-builtin', source: 'builtin' as const };
+      localStorage.setItem('ss-canvas-page-templates', JSON.stringify([localUser, localBuiltin]));
+
+      fetchSpy.mockRejectedValue(new Error('offline'));
+      await store.loadTemplates();
+
+      expect(store.isLoading).toBe(false);
+      expect(store.builtinTemplates.length).toBeGreaterThan(0);
+      expect(store.systemTemplates.some(t => t.id === 'local-1')).toBe(true);
+      expect(store.systemTemplates.some(t => t.id === 'local-builtin')).toBe(false);
+      expect(store.projectTemplates).toEqual([]);
+    });
+
+    it('loadTemplates loads system and project templates in parallel and applies the config mode', async () => {
+      const systemTpl = { ...mockTemplateInfo, id: 'sys-1', source: 'user' as const };
+      const projectTpl = { ...mockTemplateInfo, id: 'proj-1', source: 'user' as const };
+      fetchSpy.mockImplementation(async (url: any) => {
+        if (String(url).endsWith('/config')) {
+          return mockFetchResponse({ templateMode: 'copy' }) as any;
+        }
+        if (String(url).includes('/projects/p-1/')) {
+          return mockFetchResponse({ success: true, templates: [projectTpl] }) as any;
+        }
+        return mockFetchResponse({ success: true, templates: [systemTpl] }) as any;
+      });
+
+      await store.loadTemplates('p-1');
+
+      expect(store.isLoading).toBe(false);
+      expect(store.configMode).toBe('copy');
+      expect(store.systemTemplates.map(t => t.id)).toEqual(['sys-1']);
+      expect(store.projectTemplates.map(t => t.id)).toEqual(['proj-1']);
+      expect(store.allTemplates.map(t => t.id)).toEqual(['proj-1', 'sys-1']);
+    });
+
+    it('filteredTemplates matches category and case-insensitive keyword across name, description and tags', () => {
+      store.systemTemplates = [
+        { ...mockTemplateInfo, id: 't1', name: 'Alpha Dashboard', category: 'dashboard', description: 'Overview', tags: ['ops'] },
+        { ...mockTemplateInfo, id: 't2', name: 'Beta Screen', category: 'custom', description: 'Pressure monitor', tags: ['pump'] },
+        { ...mockTemplateInfo, id: 't3', name: 'Gamma', category: 'dashboard', description: '', tags: ['ALPHA-tag'] },
+      ];
+
+      store.setCategory('dashboard');
+      expect(store.filteredTemplates.map(t => t.id)).toEqual(['t1', 't3']);
+
+      store.setSearchKeyword('pressure');
+      expect(store.filteredTemplates.map(t => t.id)).toEqual([]);
+
+      store.setCategory('all');
+      expect(store.filteredTemplates.map(t => t.id)).toEqual(['t2']);
+
+      store.setSearchKeyword('alpha');
+      expect(store.filteredTemplates.map(t => t.id)).toEqual(['t1', 't3']);
+
+      store.setSearchKeyword('');
+      expect(store.filteredTemplates).toHaveLength(3);
+    });
+
+    it('findTemplate and isProjectTemplate distinguish project and system templates', () => {
+      store.systemTemplates = [{ ...mockTemplateInfo, id: 'sys-1', source: 'user' as const }];
+      store.projectTemplates = [{ ...mockTemplateInfo, id: 'proj-1', source: 'user' as const }];
+
+      expect(store.findTemplate('proj-1')?.id).toBe('proj-1');
+      expect(store.findTemplate('sys-1')?.id).toBe('sys-1');
+      expect(store.findTemplate('missing')).toBeUndefined();
+      expect(store.isProjectTemplate('proj-1')).toBe(true);
+      expect(store.isProjectTemplate('sys-1')).toBe(false);
+      expect(store.hasUserTemplates).toBe(true);
+    });
+
+    it('duplicateTemplate returns null for unknown ids and deep-clones graphics at the same level', async () => {
+      expect(await store.duplicateTemplate('missing')).toBeNull();
+
+      store.setCurrentProjectId('p-1');
+      store.projectTemplates = [{
+        ...mockTemplateInfo,
+        id: 'proj-1',
+        source: 'user' as const,
+        graphics: [{ type: 'rect', nested: { value: 1 } }],
+      }];
+      fetchSpy.mockResolvedValueOnce(mockFetchResponse({ success: true, data: { ...mockTemplateInfo, id: 'dup-1', source: 'user' } }) as any);
+
+      const duplicate = await store.duplicateTemplate('proj-1');
+      expect(duplicate?.id).toBe('dup-1');
+      expect(fetchSpy.mock.calls[0][0]).toBe('/api/v1/projects/p-1/canvas-templates');
+      expect(store.projectTemplates[0].id).toBe('dup-1');
+      const body = JSON.parse(fetchSpy.mock.calls[0][1]?.body as string);
+      expect(body.name).toBe('测试模板 (副本)');
+      expect(body.graphics[0].nested.value).toBe(1);
+      expect(body.graphics[0]).not.toBe(store.projectTemplates[0].graphics[0]);
+    });
+
+    it('promoteToSystem returns null without a project context or when the API rejects', async () => {
+      store.setCurrentProjectId(null);
+      expect(await store.promoteToSystem('tpl-1')).toBeNull();
+      expect(fetchSpy).not.toHaveBeenCalled();
+
+      store.setCurrentProjectId('p-1');
+      fetchSpy.mockResolvedValueOnce(mockFetchError('Forbidden') as any);
+      expect(await store.promoteToSystem('tpl-1')).toBeNull();
+
+      fetchSpy.mockResolvedValueOnce(mockFetchResponse({ success: false }) as any);
+      expect(await store.promoteToSystem('tpl-1')).toBeNull();
+
+      const promoted = { ...mockTemplateInfo, id: 'tpl-1', source: 'user' as const };
+      fetchSpy.mockResolvedValueOnce(mockFetchResponse({ success: true, data: promoted }) as any);
+      expect(await store.promoteToSystem('tpl-1')).toEqual(promoted);
+      expect(store.systemTemplates[0].id).toBe('tpl-1');
+    });
+
+    it('updateTemplate falls back to local mutation on API failure and returns false for unknown ids', async () => {
+      store.systemTemplates = [{ ...mockTemplateInfo, id: 'sys-1', source: 'user' as const }];
+      fetchSpy.mockResolvedValueOnce(mockFetchError('Server Error') as any);
+
+      expect(await store.updateTemplate('sys-1', { name: 'Renamed' })).toBe(true);
+      expect(store.systemTemplates[0].name).toBe('Renamed');
+      expect(JSON.parse(localStorage.getItem('ss-canvas-page-templates') || '[]')[0].name).toBe('Renamed');
+
+      expect(await store.updateTemplate('missing', { name: 'Nope' })).toBe(false);
+    });
+
+    it('deleteTemplate removes templates from the correct level on both API success and failure', async () => {
+      store.setCurrentProjectId('p-1');
+      store.systemTemplates = [{ ...mockTemplateInfo, id: 'sys-1', source: 'user' as const }];
+      store.projectTemplates = [{ ...mockTemplateInfo, id: 'proj-1', source: 'user' as const }];
+
+      fetchSpy.mockResolvedValueOnce(mockFetchResponse({}) as any);
+      expect(await store.deleteTemplate('proj-1')).toBe(true);
+      expect(store.projectTemplates).toEqual([]);
+      expect(fetchSpy.mock.calls[0][0]).toBe('/api/v1/projects/p-1/canvas-templates/proj-1');
+
+      fetchSpy.mockResolvedValueOnce(mockFetchError('Server Error') as any);
+      expect(await store.deleteTemplate('sys-1')).toBe(true);
+      expect(store.systemTemplates).toEqual([]);
+      expect(localStorage.getItem('ss-canvas-page-templates')).toBe('[]');
+    });
+
+    it('exportTemplate returns null for unknown ids and strips metadata for built-in templates', async () => {
+      expect(await store.exportTemplate('missing')).toBeNull();
+
+      store.systemTemplates = [{ ...mockTemplateInfo, id: 'builtin-1', source: 'builtin' as const }];
+      const builtinJson = await store.exportTemplate('builtin-1');
+      expect(builtinJson).not.toBeNull();
+      const parsed = JSON.parse(builtinJson!);
+      expect(parsed.name).toBe('测试模板');
+      expect(parsed.source).toBe('user');
+      expect(parsed.id).toBeUndefined();
+      expect(parsed.createdAt).toBeUndefined();
+      expect(fetchSpy).not.toHaveBeenCalled();
+    });
+
+    it('exportTemplate prefers the user export endpoint and falls back to local serialization', async () => {
+      store.systemTemplates = [{ ...mockTemplateInfo, id: 'user-1', source: 'user' as const }];
+      fetchSpy.mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        text: () => Promise.resolve('{"name":"From Server"}'),
+      } as any);
+      expect(await store.exportTemplate('user-1')).toBe('{"name":"From Server"}');
+      expect(fetchSpy.mock.calls[0][0]).toBe('/api/v1/canvas-templates/user-1/export');
+
+      fetchSpy.mockRejectedValueOnce(new Error('offline'));
+      const fallback = await store.exportTemplate('user-1');
+      expect(JSON.parse(fallback!).name).toBe('测试模板');
+    });
+
+    it('importTemplate rejects malformed JSON and required-field gaps, then falls back to local import', async () => {
+      expect(await store.importTemplate('{not-json')).toBeNull();
+      expect(await store.importTemplate('{}')).toBeNull();
+      expect(await store.importTemplate(JSON.stringify({ name: 'No Config', graphics: [] }))).toBeNull();
+      expect(await store.importTemplate(JSON.stringify({ name: 'No Graphics', pageConfig: mockPageConfig }))).toBeNull();
+      expect(fetchSpy).not.toHaveBeenCalled();
+
+      fetchSpy.mockRejectedValueOnce(new Error('offline'));
+      const payload = JSON.stringify({ name: 'Imported', pageConfig: mockPageConfig, graphics: [] });
+      const imported = await store.importTemplate(payload);
+      expect(imported?.name).toBe('Imported');
+      expect(store.systemTemplates[0].id).toBe(imported?.id);
+      expect(localStorage.getItem('ss-canvas-page-templates')).toContain('Imported');
+    });
+
+    it('fetchFromApi unwraps both global interceptor and bare success envelopes and rejects bad formats', async () => {
+      const tpls = [{ ...mockTemplateInfo, id: 'a', source: 'user' as const }];
+      fetchSpy.mockResolvedValueOnce(mockFetchResponse({ code: 0, data: { success: true, templates: tpls } }) as any);
+      expect(await store.fetchFromApi('/api/v1/canvas-templates')).toEqual(tpls);
+
+      fetchSpy.mockResolvedValueOnce(mockFetchResponse({ success: true, templates: tpls }) as any);
+      expect(await store.fetchFromApi('/api/v1/canvas-templates')).toEqual(tpls);
+
+      fetchSpy.mockResolvedValueOnce(mockFetchResponse({ success: true, templates: 'not-an-array' }) as any);
+      await expect(store.fetchFromApi('/api/v1/canvas-templates')).rejects.toThrow();
+
+      fetchSpy.mockResolvedValueOnce(mockFetchError('HTTP 500') as any);
+      await expect(store.fetchFromApi('/api/v1/canvas-templates')).rejects.toThrow('HTTP 500');
+    });
+  });
 });

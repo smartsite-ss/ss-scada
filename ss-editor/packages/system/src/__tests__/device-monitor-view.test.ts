@@ -561,4 +561,80 @@ describe('DeviceMonitorView', () => {
       expect(mockWsStore.unsubscribeTags).toHaveBeenCalled();
     });
   });
+
+  describe('P2 status and diagnostic boundary branches', () => {
+    it('maps all five device statuses and falls back to unknown status verbatim', async () => {
+      const wrapper = await mountMonitorView();
+      const vm = wrapper.vm as any;
+
+      for (const status of ['offline', 'connecting', 'online', 'degraded', 'error']) {
+        expect(vm.deviceStatusLabel(status)).toContain('status');
+        expect(vm.deviceStatusLabel(status)).not.toBe(status);
+      }
+      expect(vm.deviceStatusLabel('half-open')).toBe('half-open');
+      expect(vm.deviceStatusLabel('')).toBe('');
+      wrapper.unmount();
+    });
+
+    it('handles formatPeriod and formatTime boundary values', async () => {
+      const wrapper = await mountMonitorView();
+      const vm = wrapper.vm as any;
+
+      expect(vm.formatPeriod(999)).toBe('999ms');
+      expect(vm.formatPeriod(1000)).toBe('1.0s');
+      expect(vm.formatPeriod(59999)).toBe('60.0s');
+      expect(vm.formatPeriod(60000)).toBe('1.0min');
+      expect(vm.formatPeriod(-1)).toBe('-');
+      expect(vm.formatPeriod(undefined)).toBe('-');
+
+      expect(vm.formatTime('invalid-date')).toBe('-');
+      expect(vm.formatTime(new Date('2026-07-17T10:00:00.000Z'))).toMatch(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/);
+      expect(vm.formatTime(0)).toMatch(/^\d{4}-\d{2}-\d{2}/);
+      expect(vm.formatErrorTime(undefined)).toBe('-');
+      wrapper.unmount();
+    });
+
+    it('masks sensitive connection fields and handles null/boolean values', async () => {
+      const wrapper = await mountMonitorView();
+      const vm = wrapper.vm as any;
+
+      expect(vm.maskSensitive('password', 'secret')).toBe('***');
+      expect(vm.maskSensitive('apiKey', 'sk-1')).toBe('***');
+      expect(vm.maskSensitive('host', null)).toBe('-');
+      expect(vm.maskSensitive('enabled', true)).toBe('common.yes');
+      expect(vm.maskSensitive('enabled', false)).toBe('common.no');
+      expect(vm.maskSensitive('port', 502)).toBe('502');
+      wrapper.unmount();
+    });
+
+    it('maps direction and alarm-level labels with fallback for unknown values', async () => {
+      const wrapper = await mountMonitorView();
+      const vm = wrapper.vm as any;
+
+      expect(vm.getDirectionLabel()).toBe('-');
+      expect(vm.getDirectionLabel('read')).toBe('R');
+      expect(vm.getDirectionLabel('write')).toBe('W');
+      expect(vm.getDirectionLabel('read-write')).toBe('R/W');
+      expect(vm.getDirectionLabel('custom')).toBe('custom');
+      expect(vm.alarmLevelLabel('critical')).toContain('Critical');
+      expect(vm.alarmLevelLabel('unknown-level')).toBe('unknown-level');
+      wrapper.unmount();
+    });
+
+    it('survives device detail load failure without crashing', async () => {
+      const wrapper = await mountMonitorView();
+      await flushPromises();
+      const vm = wrapper.vm as any;
+      vm.selectedDeviceId = 'dev-1';
+      vm.projectId = 'proj-1';
+      mockDeviceApi.getById.mockRejectedValue(new Error('Device not found'));
+
+      await expect(vm.loadDeviceDetail()).resolves.toBeUndefined();
+      await flushPromises();
+      expect(vm.device).toBeNull();
+      expect(vm.deviceTags).toEqual([]);
+      expect(vm.detailLoading).toBe(false);
+      wrapper.unmount();
+    });
+  });
 });

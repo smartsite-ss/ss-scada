@@ -176,4 +176,51 @@ describe('VersionGuard', () => {
     const ctx = createMockExecutionContext('/api/v2/projects');
     expect(() => guard.canActivate(ctx)).toThrow();
   });
+
+  it('should reject unsupported version with HTTP 400 status', () => {
+    const ctx = createMockExecutionContext('/api/v9/devices');
+    expect(() => guard.canActivate(ctx)).toThrow(
+      expect.objectContaining({ status: 400 }),
+    );
+  });
+
+  it('should allow a supported version followed by a query string', () => {
+    const ctx = createMockExecutionContext('/api/v1/projects?page=1&pageSize=20');
+    expect(guard.canActivate(ctx)).toBe(true);
+  });
+
+  it('should reject deprecated versions even when middleware marks them', () => {
+    const originalDeprecated = [...API_VERSION_CONFIG.deprecated];
+    (API_VERSION_CONFIG as any).deprecated = ['v0'];
+    try {
+      const ctx = createMockExecutionContext('/api/v0/projects');
+      expect(() => guard.canActivate(ctx)).toThrow();
+    } finally {
+      (API_VERSION_CONFIG as any).deprecated = originalDeprecated;
+    }
+  });
+});
+
+describe('VersionMiddleware edge cases', () => {
+  it('should restore deprecated list and still call next on partial version-like segments', () => {
+    const middleware = new VersionMiddleware();
+    const res = createMockResponse();
+    const next = jest.fn();
+
+    middleware.use(createMockRequest('/api/v1-preview/projects'), res, next);
+
+    expect(next).toHaveBeenCalledTimes(1);
+    expect((res as any)._headers['Deprecation']).toBeUndefined();
+  });
+
+  it('should not write Deprecation headers when deprecated list is empty', () => {
+    const middleware = new VersionMiddleware();
+    const res = createMockResponse();
+    const next = jest.fn();
+
+    middleware.use(createMockRequest('/api/v0/projects'), res, next);
+
+    expect(res.setHeader).not.toHaveBeenCalled();
+    expect(next).toHaveBeenCalledTimes(1);
+  });
 });

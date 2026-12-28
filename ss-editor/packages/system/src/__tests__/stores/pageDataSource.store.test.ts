@@ -1436,4 +1436,112 @@ describe('usePageDataSourceStore', () => {
       expect(store.error).toBeNull();
     });
   });
+
+  describe('P2 page-list binding and cascade branches', () => {
+    beforeEach(() => {
+      vi.clearAllMocks();
+    });
+
+    it('rebinds an existing graphic from variable to data source and back', () => {
+      const store = usePageDataSourceStore();
+      store.initGroup('page-p2-1');
+      store.bindGraphicToVariable('g1', 'Gauge', 'gauge', 'tag-1');
+      store.bindGraphicToDataSource('g1', 'Gauge', 'gauge', 'ds-1');
+
+      expect(store.getBindingByGraphicId('g1')).toMatchObject({
+        dataSourceId: 'ds-1',
+        tagId: 'ds-1',
+        graphicName: 'Gauge',
+      });
+      expect(store.graphicBindings).toHaveLength(1);
+
+      store.bindGraphicToVariable('g1', 'Gauge Renamed', 'gauge', 'tag-2');
+      expect(store.getBindingByGraphicId('g1')?.tagId).toBe('tag-2');
+      expect(store.getBindingsByTagId('tag-2')).toHaveLength(1);
+      expect(store.getBindingsByTagId('tag-1')).toHaveLength(0);
+    });
+
+    it('preserves existing binding scripts when only one script field is updated', () => {
+      const store = usePageDataSourceStore();
+      store.initGroup('page-p2-2');
+      store.bindGraphicToVariable('g1', 'Chart', 'chart', 'tag-1');
+      store.updateBindingScripts('g1', { filterScript: 'return true;', driverScript: 'return 2;' });
+      store.updateBindingScripts('g1', { filterScript: 'return false;' });
+
+      expect(store.getBindingByGraphicId('g1')?.filterScript).toBe('return false;');
+      expect(store.getBindingByGraphicId('g1')?.driverScript).toBe('return 2;');
+    });
+
+    it('records execution status for success and zero-elapsed failure', () => {
+      const store = usePageDataSourceStore();
+      store.initGroup('page-p2-3');
+      store.bindGraphicToVariable('g1', 'Lamp', 'lamp', 'tag-1');
+
+      store.updateBindingExecutionStatus('g1', true, 12.5);
+      expect(store.getBindingByGraphicId('g1')?.lastExecution).toMatchObject({
+        success: true,
+        elapsed: 12.5,
+      });
+
+      store.updateBindingExecutionStatus('g1', false, 0);
+      expect(store.getBindingByGraphicId('g1')?.lastExecution).toMatchObject({
+        success: false,
+        elapsed: 0,
+      });
+
+      // Unknown graphic id should not throw
+      expect(() => store.updateBindingExecutionStatus('unknown', false, 0)).not.toThrow();
+    });
+
+    it('computes unbindedGraphicIds and getUnboundGraphics with partially and fully bound graphics', () => {
+      const store = usePageDataSourceStore();
+      store.initGroup('page-p2-4');
+      const allGraphics = [
+        { id: 'g1', name: 'A', type: 'text' },
+        { id: 'g2', name: 'B', type: 'gauge' },
+      ];
+
+      expect(store.getUnboundGraphics(allGraphics)).toEqual(allGraphics);
+      // unbindedGraphicIds derives its set from graphicBindings itself, so it stays empty
+      expect(store.unbindedGraphicIds).toEqual([]);
+
+      store.bindGraphicToVariable('g1', 'A', 'text', 'tag-1');
+      expect(store.getUnboundGraphics(allGraphics)).toEqual([allGraphics[1]]);
+
+      store.bindGraphicToVariable('g2', 'B', 'gauge', 'tag-2');
+      expect(store.getUnboundGraphics(allGraphics)).toEqual([]);
+    });
+
+    it('removes a data source and all of its variables', () => {
+      const store = usePageDataSourceStore();
+      store.initGroup('page-p2-5');
+      store.addDataSource({ id: 'ds-1', name: 'HTTP', type: 'http', url: '/api' } as any);
+      store.addDataSource({ id: 'ds-2', name: 'WS', type: 'websocket', url: '/ws' } as any);
+      store.addVariables([
+        { tagId: 't1', dataSourceId: 'ds-1', name: 'T1' } as any,
+        { tagId: 't2', dataSourceId: 'ds-2', name: 'T2' } as any,
+      ]);
+
+      store.removeDataSource('ds-1');
+
+      expect(store.dataSources.map((d) => d.id)).toEqual(['ds-2']);
+      expect(store.variables.map((v) => v.tagId)).toEqual(['t2']);
+      expect(store.getVariablesByDataSourceId('ds-1')).toEqual([]);
+    });
+
+    it('persists the current group to a page object and restores it via fromJSON', () => {
+      const store = usePageDataSourceStore();
+      store.initGroup('page-p2-6');
+      store.addDataSource({ id: 'ds-1', name: 'HTTP' } as any);
+      const page: { dataSource?: any } = {};
+
+      store.persistToPage(page);
+      expect(page.dataSource?.pageId).toBe('page-p2-6');
+
+      store.clearGroup();
+      store.fromJSON(page.dataSource);
+      expect(store.currentGroup?.pageId).toBe('page-p2-6');
+      expect(store.dataSources).toHaveLength(1);
+    });
+  });
 });

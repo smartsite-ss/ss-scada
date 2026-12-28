@@ -617,4 +617,138 @@ describe('useTemplateStore', () => {
       expect(store.allTags).toEqual([]);
     });
   });
+
+  describe('P2 lifecycle counters and exception branches', () => {
+    beforeEach(() => {
+      vi.clearAllMocks();
+    });
+
+    it('computes draftCount and publishedCount across mixed statuses', async () => {
+      const { templateApi } = await import('../api/modules/template.api');
+      (templateApi.list as any).mockResolvedValueOnce({
+        data: {
+          data: [
+            mockTemplate({ id: 't1', status: 'draft' }),
+            mockTemplate({ id: 't2', status: 'draft' }),
+            mockTemplate({ id: 't3', status: 'published' }),
+            mockTemplate({ id: 't4', status: 'deprecated' }),
+          ],
+          pagination: { ...mockPagination, total: 4 },
+        },
+      });
+
+      const store = useTemplateStore();
+      await store.fetchTemplates();
+
+      expect(store.draftCount).toBe(2);
+      expect(store.publishedCount).toBe(1);
+      expect(store.hasTemplates).toBe(true);
+    });
+
+    it('forms the complete draft -> published -> deprecated lifecycle on currentTemplate', async () => {
+      const { templateApi } = await import('../api/modules/template.api');
+      const draft = mockTemplate({ id: 't1', status: 'draft', version: '1.0.0' });
+      const published = { ...draft, status: 'published', version: '1.1.0' };
+      const deprecated = { ...published, status: 'deprecated' };
+
+      (templateApi.list as any).mockResolvedValueOnce({
+        data: { data: [draft], pagination: { ...mockPagination, total: 1 } },
+      });
+      (templateApi.getById as any).mockResolvedValueOnce({ data: draft });
+      (templateApi.publish as any).mockResolvedValueOnce({ data: published });
+      (templateApi.deprecate as any).mockResolvedValueOnce({ data: deprecated });
+
+      const store = useTemplateStore();
+      await store.fetchTemplates();
+      await store.fetchTemplate('t1');
+      expect(store.currentTemplate?.status).toBe('draft');
+
+      await store.publishTemplate('t1');
+      expect(store.templates[0].status).toBe('published');
+      expect(store.currentTemplate?.status).toBe('published');
+      expect(store.publishedCount).toBe(1);
+
+      await store.deprecateTemplate('t1');
+      expect(store.templates[0].status).toBe('deprecated');
+      expect(store.currentTemplate?.status).toBe('deprecated');
+      expect(store.publishedCount).toBe(0);
+    });
+
+    it('sets error and rethrows when publishing or deprecating is rejected', async () => {
+      const { templateApi } = await import('../api/modules/template.api');
+      (templateApi.publish as any).mockRejectedValueOnce({ response: { data: { message: 'Only draft can publish' } } });
+      (templateApi.deprecate as any).mockRejectedValueOnce({ response: { data: { message: 'Only published can deprecate' } } });
+
+      const store = useTemplateStore();
+      await expect(store.publishTemplate('t1')).rejects.toBeTruthy();
+      expect(store.error).toBe('Only draft can publish');
+
+      await expect(store.deprecateTemplate('t1')).rejects.toBeTruthy();
+      expect(store.error).toBe('Only published can deprecate');
+    });
+
+    it('clamps pagination total at zero when deleting a template repeatedly', async () => {
+      const { templateApi } = await import('../api/modules/template.api');
+      (templateApi.list as any).mockResolvedValueOnce({
+        data: { data: [mockTemplate({ id: 't1' })], pagination: { ...mockPagination, total: 1 } },
+      });
+      (templateApi.delete as any).mockResolvedValue(undefined);
+
+      const store = useTemplateStore();
+      await store.fetchTemplates();
+      await store.deleteTemplate('t1');
+      expect(store.pagination.total).toBe(0);
+      expect(store.hasTemplates).toBe(false);
+
+      await store.deleteTemplate('t1');
+      expect(store.pagination.total).toBe(0);
+    });
+
+    it('sets error and clears currentTemplate when fetchTemplate receives malformed variables JSON', async () => {
+      const { templateApi } = await import('../api/modules/template.api');
+      (templateApi.getById as any).mockResolvedValueOnce({
+        data: mockTemplate({ id: 't1', variables: '{invalid json' as any }),
+      });
+
+      const store = useTemplateStore();
+      await store.fetchTemplate('t1');
+
+      expect(store.currentTemplate).toBeNull();
+      expect(store.error).toBeTruthy();
+      expect(store.loading).toBe(false);
+    });
+
+    it('returns partial apply and sync results and propagates failures', async () => {
+      const { templateApi } = await import('../api/modules/template.api');
+      (templateApi.apply as any).mockResolvedValueOnce({
+        data: { deviceId: 'd1', templateVersion: '1.0.0', created: 2, skipped: 1, errors: [{ name: 'bad', message: 'invalid address' }] },
+      });
+      (templateApi.sync as any).mockResolvedValueOnce({
+        data: { totalDevices: 3, synced: 2, skipped: 0, errors: [{ deviceId: 'd3', message: 'offline' }] },
+      });
+
+      const store = useTemplateStore();
+      const applyResult = await store.applyTemplate('t1', { projectId: 'p1', deviceId: 'd1' });
+      expect(applyResult.created).toBe(2);
+      expect(applyResult.errors).toHaveLength(1);
+
+      const syncResult = await store.syncTemplate('t1', { projectId: 'p1', deviceIds: ['d1', 'd2', 'd3'] });
+      expect(syncResult.totalDevices).toBe(3);
+      expect(syncResult.errors[0].deviceId).toBe('d3');
+
+      (templateApi.apply as any).mockRejectedValueOnce({ response: { data: { message: 'Device not found' } } });
+      await expect(store.applyTemplate('t1', { projectId: 'p1', deviceId: 'missing' })).rejects.toBeTruthy();
+      expect(store.error).toBe('Device not found');
+    });
+
+    it('rethrows clone failures and sets a localized fallback error', async () => {
+      const { templateApi } = await import('../api/modules/template.api');
+      (templateApi.clone as any).mockRejectedValueOnce(new Error('network down'));
+
+      const store = useTemplateStore();
+      await expect(store.cloneTemplate('t1')).rejects.toThrow('network down');
+      expect(store.error).toBeTruthy();
+      expect(store.loading).toBe(false);
+    });
+  });
 });

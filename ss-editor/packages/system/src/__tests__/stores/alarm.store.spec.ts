@@ -20,6 +20,10 @@ vi.mock('../../api/modules/alarm.api', () => ({
     addSuppressionRule: vi.fn(),
     getEscalationRules: vi.fn(),
     exportReport: vi.fn(),
+    batchAcknowledge: vi.fn(),
+    batchClear: vi.fn(),
+    getStatsByDevice: vi.fn(),
+    getStatsByTag: vi.fn(),
   },
 }));
 
@@ -200,6 +204,102 @@ describe('useAlarmStore', () => {
 
       store.clearError();
       expect(store.error).toBeNull();
+    });
+  });
+
+  describe('P2 realtime alarm and batch operation branches', () => {
+    beforeEach(() => {
+      vi.clearAllMocks();
+    });
+
+    it('computes realtimeCount from isActive rather than status', async () => {
+      const { alarmApi } = await import('../../api/modules/alarm.api');
+      (alarmApi.getRecords as any).mockResolvedValueOnce({
+        data: [
+          { ...mockRecord('r1', 'active'), isActive: true },
+          { ...mockRecord('r2', 'acknowledged'), isActive: true },
+          { ...mockRecord('r3', 'shelved'), isActive: true },
+          { ...mockRecord('r4', 'cleared'), isActive: false },
+          { ...mockRecord('r5', 'active'), isActive: false },
+        ],
+      });
+
+      const store = useAlarmStore();
+      await store.fetchRecords('proj-1', { isActive: true });
+
+      expect(alarmApi.getRecords).toHaveBeenCalledWith('proj-1', { isActive: true });
+      expect(store.realtimeCount).toBe(3);
+      expect(store.activeCount).toBe(2);
+    });
+
+    it('forwards isActive filter and clears records on empty response', async () => {
+      const { alarmApi } = await import('../../api/modules/alarm.api');
+      (alarmApi.getRecords as any).mockResolvedValueOnce({ data: [] });
+
+      const store = useAlarmStore();
+      await store.fetchRecords('proj-1', { isActive: true, level: 'critical' });
+
+      expect(store.records).toEqual([]);
+      expect(store.realtimeCount).toBe(0);
+      expect(store.activeCount).toBe(0);
+    });
+
+    it('batch acknowledges and clears only matching records', async () => {
+      const { alarmApi } = await import('../../api/modules/alarm.api');
+      (alarmApi.getRecords as any).mockResolvedValueOnce({
+        data: [
+          { ...mockRecord('r1', 'active'), isActive: true },
+          { ...mockRecord('r2', 'active'), isActive: true },
+          { ...mockRecord('r3', 'active'), isActive: true },
+        ],
+      });
+      (alarmApi.batchAcknowledge as any).mockResolvedValueOnce({ data: 1 });
+      (alarmApi.batchClear as any).mockResolvedValueOnce({ data: 1 });
+
+      const store = useAlarmStore();
+      await store.fetchRecords('proj-1');
+      await store.batchAcknowledgeAlarms('proj-1', ['r1', 'missing']);
+      expect(store.records[0].status).toBe('acknowledged');
+      expect(store.records[1].status).toBe('active');
+
+      await store.batchClearAlarms('proj-1', ['r2']);
+      expect(store.records[1].status).toBe('cleared');
+      expect(store.records[2].status).toBe('active');
+    });
+
+    it('propagates batch operation errors and sets error message', async () => {
+      const { alarmApi } = await import('../../api/modules/alarm.api');
+      (alarmApi.batchAcknowledge as any).mockRejectedValueOnce({ response: { data: { message: 'Forbidden' } } });
+
+      const store = useAlarmStore();
+      await expect(store.batchAcknowledgeAlarms('proj-1', ['r1'])).rejects.toBeTruthy();
+      expect(store.error).toBe('Forbidden');
+    });
+
+    it('does not mutate records when acknowledging an unknown record id', async () => {
+      const { alarmApi } = await import('../../api/modules/alarm.api');
+      (alarmApi.getRecords as any).mockResolvedValueOnce({ data: [mockRecord('r1', 'active')] });
+      (alarmApi.acknowledge as any).mockResolvedValueOnce({ data: mockRecord('unknown', 'acknowledged') });
+
+      const store = useAlarmStore();
+      await store.fetchRecords('proj-1');
+      await store.acknowledgeAlarm('proj-1', 'unknown');
+
+      expect(store.records).toHaveLength(1);
+      expect(store.records[0].status).toBe('active');
+    });
+
+    it('loads device and tag statistics with empty-array fallback', async () => {
+      const { alarmApi } = await import('../../api/modules/alarm.api');
+      (alarmApi.getStatsByDevice as any).mockResolvedValueOnce({ data: [{ deviceId: 'd1', count: 2 }] });
+      (alarmApi.getStatsByTag as any).mockResolvedValueOnce({ data: [] });
+
+      const store = useAlarmStore();
+      await store.fetchStatsByDevice('proj-1');
+      await store.fetchStatsByTag('proj-1');
+
+      expect(store.statsByDevice).toHaveLength(1);
+      expect(store.statsByTag).toEqual([]);
     });
   });
 });

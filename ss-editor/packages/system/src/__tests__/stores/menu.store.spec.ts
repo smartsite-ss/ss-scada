@@ -369,4 +369,66 @@ describe('useMenuStore', () => {
       expect(result[0].children![0].children![0].id).toBe('leaf');
     });
   });
+
+  describe('P2 shell boundary and subsystem branches', () => {
+    it('passes subsystem query param when currentSubsystem is set', async () => {
+      const store = useMenuStore();
+      store.setSubsystem('scada');
+      vi.mocked(client.get).mockResolvedValueOnce({ data: mockMenuItems });
+
+      await store.loadMenu();
+
+      expect(client.get).toHaveBeenCalledWith('/system/menu', { params: { subsystem: 'scada' } });
+      expect(store.items).toEqual(mockMenuItems);
+      expect(store.loaded).toBe(true);
+    });
+
+    it('omits params when subsystem is cleared back to null', async () => {
+      const store = useMenuStore();
+      store.setSubsystem('scada');
+      store.setSubsystem(null);
+      vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
+
+      await store.loadMenu();
+
+      expect(client.get).toHaveBeenCalledWith('/system/menu', { params: {} });
+    });
+
+    it('keeps existing items when the response payload is not an array', async () => {
+      const store = useMenuStore();
+      store.items = mockMenuItems.slice(0, 1);
+      vi.mocked(client.get).mockResolvedValueOnce({ data: { code: 200, data: null } });
+
+      await store.loadMenu();
+
+      expect(store.items).toEqual(mockMenuItems.slice(0, 1));
+      expect(store.loaded).toBe(true);
+      expect(store.error).toBeNull();
+    });
+
+    it('recovers from a previous load failure and clears the error on the next success', async () => {
+      const store = useMenuStore();
+      vi.mocked(client.get).mockRejectedValueOnce(new Error('temporary outage'));
+      await store.loadMenu();
+      expect(store.error).toBe('temporary outage');
+
+      vi.mocked(client.get).mockResolvedValueOnce({ data: mockMenuItems });
+      await store.loadMenu();
+
+      expect(store.error).toBeNull();
+      expect(store.loaded).toBe(true);
+      expect(store.items).toEqual(mockMenuItems);
+    });
+
+    it('filters nested children by role without mutating the source menu tree', () => {
+      const store = useMenuStore();
+      const result = store.filterByRole(mockMenuItems, 'user' as SystemRole);
+      expect(result.find((m) => m.id === 'system')).toBeUndefined();
+
+      const adminResult = store.filterByRole(mockMenuItems, 'admin' as SystemRole);
+      const systemMenu = adminResult.find((m) => m.id === 'system');
+      expect(systemMenu?.children).toHaveLength(1);
+      expect(mockMenuItems[2].children).toHaveLength(1);
+    });
+  });
 });

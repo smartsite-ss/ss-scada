@@ -209,3 +209,101 @@ describe('i18n Validation', () => {
     });
   });
 });
+
+// ======================== P2: 15 locales & page copy map ========================
+
+const LOCALE_CODES = [
+  'zh-CN', 'en-US', 'zh-TW', 'ja-JP', 'ko-KR', 'th-TH', 'de-DE',
+  'fr-FR', 'ru-RU', 'pt-BR', 'id-ID', 'vi-VN', 'es-MX', 'tr-TR', 'ms-MY',
+] as const;
+
+const ALL_LOCALES: Record<string, any> = {
+  'zh-CN': zhCN,
+  'en-US': enUS,
+  'zh-TW': (await import('../locales/zh-TW.json')).default,
+  'ja-JP': (await import('../locales/ja-JP.json')).default,
+  'ko-KR': (await import('../locales/ko-KR.json')).default,
+  'th-TH': (await import('../locales/th-TH.json')).default,
+  'de-DE': (await import('../locales/de-DE.json')).default,
+  'fr-FR': (await import('../locales/fr-FR.json')).default,
+  'ru-RU': (await import('../locales/ru-RU.json')).default,
+  'pt-BR': (await import('../locales/pt-BR.json')).default,
+  'id-ID': (await import('../locales/id-ID.json')).default,
+  'vi-VN': (await import('../locales/vi-VN.json')).default,
+  'es-MX': (await import('../locales/es-MX.json')).default,
+  'tr-TR': (await import('../locales/tr-TR.json')).default,
+  'ms-MY': (await import('../locales/ms-MY.json')).default,
+};
+
+const LOGIN_COPY_KEYS = ['username', 'password', 'login', 'register'];
+
+describe('P2 locale switching and page copy map branches', () => {
+  it('ships all 15 declared locales with a system section', () => {
+    expect(LOCALE_CODES).toHaveLength(15);
+    for (const code of LOCALE_CODES) {
+      expect(ALL_LOCALES[code], `locale ${code} should exist`).toBeDefined();
+      expect(ALL_LOCALES[code].system, `locale ${code} should define system section`).toBeDefined();
+    }
+  });
+
+  it('provides complete login-page copy in every locale', () => {
+    for (const code of LOCALE_CODES) {
+      const login = ALL_LOCALES[code].system.login;
+      for (const key of LOGIN_COPY_KEYS) {
+        expect(typeof login[key], `${code} system.login.${key} should be a string`).toBe('string');
+        expect(login[key].trim().length, `${code} system.login.${key} should not be blank`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('provides navigation, theme and brand copy in every locale', () => {
+    for (const code of LOCALE_CODES) {
+      expect(ALL_LOCALES[code].system.brand, `${code} brand`).toBe('Smart Scada');
+      for (const key of NAV_KEYS) {
+        expect(typeof ALL_LOCALES[code].system.nav[key], `${code} nav.${key}`).toBe('string');
+      }
+      for (const theme of THEME_NAMES) {
+        expect(typeof ALL_LOCALES[code].system.layout.theme[theme], `${code} theme.${theme}`).toBe('string');
+      }
+    }
+  });
+
+  it('has no empty or null values in any of the 15 locales', () => {
+    for (const code of LOCALE_CODES) {
+      const values = getAllValues(ALL_LOCALES[code]);
+      expect(values.length, `${code} should have translations`).toBeGreaterThan(3000);
+      const empty = values.filter((v) => v === '' || v === null || v === undefined);
+      expect(empty, `${code} should have no empty translations`).toEqual([]);
+    }
+  });
+
+  it('keeps all 15 locales aligned with en-US except the two known alarm-field gaps', () => {
+    const enKeys = new Set(getKeys(enUS));
+    const knownMissingKeys = new Set([
+      'system.deviceTemplate.alarmSetpoint',
+      'system.deviceTemplate.alarmRate',
+    ]);
+
+    for (const code of LOCALE_CODES) {
+      const localeKeys = new Set(getKeys(ALL_LOCALES[code]));
+      const missing = [...enKeys].filter((k) => !localeKeys.has(k) && !knownMissingKeys.has(k));
+      const extra = [...localeKeys].filter((k) => !enKeys.has(k));
+      expect(missing, `${code} should not miss page copy keys`).toEqual([]);
+      expect(extra, `${code} should not add unexpected keys`).toEqual([]);
+    }
+  });
+
+  it('registers exactly 15 locales via setupSystemLocales', async () => {
+    const registerLocaleMessages = vi.fn();
+    vi.doMock('@scada-editor/core', () => ({ registerLocaleMessages }));
+    const { setupSystemLocales } = await import('../locales/index');
+    setupSystemLocales();
+    vi.doUnmock('@scada-editor/core');
+
+    expect(registerLocaleMessages).toHaveBeenCalledTimes(15);
+    expect(registerLocaleMessages.mock.calls.map((c) => c[0]).sort()).toEqual([...LOCALE_CODES].sort());
+    for (const [, messages] of registerLocaleMessages.mock.calls) {
+      expect(messages.system).toBeDefined();
+    }
+  });
+});

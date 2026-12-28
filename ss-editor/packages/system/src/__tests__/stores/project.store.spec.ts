@@ -15,6 +15,8 @@ vi.mock('../../api/modules/project.api', () => ({
     delete: vi.fn(),
     exportProject: vi.fn(),
     importProject: vi.fn(),
+    diagnose: vi.fn(),
+    initResources: vi.fn(),
   },
 }));
 
@@ -225,6 +227,104 @@ describe('useProjectStore', () => {
       const store = useProjectStore();
       await store.fetchProjects(5);
       expect(store.hasMore).toBe(false);
+    });
+  });
+
+  describe('P2 CRUD boundary, toggle, diagnosis and repair branches', () => {
+    beforeEach(() => {
+      vi.clearAllMocks();
+    });
+
+    it('forwards includeDisabled and keyword to projectApi.list and updates searchKeyword', async () => {
+      const { projectApi } = await import('../../api/modules/project.api');
+      (projectApi.list as any).mockResolvedValueOnce({
+        data: [{ projectId: 'p1', projectName: 'Plant' }],
+        pagination: { page: 1, pageSize: 20, total: 1, totalPages: 1 },
+      });
+
+      const store = useProjectStore();
+      await store.fetchProjects(1, 20, 'Plant', true);
+
+      expect(projectApi.list).toHaveBeenCalledWith({ page: 1, pageSize: 20, keyword: 'Plant' }, true);
+      expect(store.searchKeyword).toBe('Plant');
+      expect(store.hasProjects).toBe(true);
+      expect(store.hasMore).toBe(false);
+    });
+
+    it('keeps searchKeyword unchanged when keyword is undefined', async () => {
+      const { projectApi } = await import('../../api/modules/project.api');
+      (projectApi.list as any).mockResolvedValueOnce({ data: [], pagination: undefined });
+
+      const store = useProjectStore();
+      await store.fetchProjects(1, 10, 'previous');
+      await store.fetchProjects(1, 10);
+
+      expect(store.searchKeyword).toBe('previous');
+      expect(store.pagination).toEqual({ page: 1, pageSize: 20, total: 0, totalPages: 0 });
+    });
+
+    it('uses server error message when create fails and rethrows', async () => {
+      const { projectApi } = await import('../../api/modules/project.api');
+      (projectApi.create as any).mockRejectedValueOnce({ response: { data: { message: 'Name already exists' } } });
+
+      const store = useProjectStore();
+      await expect(store.createProject({ projectName: 'dup' })).rejects.toBeTruthy();
+      expect(store.error).toBe('Name already exists');
+      expect(store.projects).toEqual([]);
+      expect(store.loading).toBe(false);
+    });
+
+    it('toggles enabled state on both list and currentProject', async () => {
+      const { projectApi } = await import('../../api/modules/project.api');
+      (projectApi.list as any).mockResolvedValueOnce({
+        data: [{ projectId: 'p1', enabled: true }],
+        pagination: { page: 1, pageSize: 20, total: 1, totalPages: 1 },
+      });
+      (projectApi.getById as any).mockResolvedValueOnce({ data: { projectId: 'p1', enabled: true } });
+      (projectApi.update as any).mockResolvedValueOnce({ data: { projectId: 'p1', enabled: false } });
+
+      const store = useProjectStore();
+      await store.fetchProjects();
+      await store.fetchProject('p1');
+      await store.toggleProjectEnabled('p1', false);
+
+      expect(projectApi.update).toHaveBeenCalledWith('p1', { enabled: false });
+      expect(store.projects[0].enabled).toBe(false);
+      expect(store.currentProject?.enabled).toBe(false);
+    });
+
+    it('returns null and sets error when fetchProject fails', async () => {
+      const { projectApi } = await import('../../api/modules/project.api');
+      (projectApi.getById as any).mockRejectedValueOnce(new Error('404'));
+
+      const store = useProjectStore();
+      await expect(store.fetchProject('missing')).resolves.toBeNull();
+      expect(store.error).toBeTruthy();
+      expect(store.loading).toBe(false);
+    });
+
+    it('stores diagnosis result and records null on diagnosis failure', async () => {
+      const { projectApi } = await import('../../api/modules/project.api');
+      (projectApi.diagnose as any).mockResolvedValueOnce({ health: 'degraded', missing: ['rtdb'] });
+      (projectApi.diagnose as any).mockRejectedValueOnce(new Error('diagnose failed'));
+
+      const store = useProjectStore();
+      expect(await store.diagnoseProject('p1')).toEqual({ health: 'degraded', missing: ['rtdb'] });
+      expect(store.diagnosingProjects['p1']?.health).toBe('degraded');
+
+      await expect(store.diagnoseProject('p1')).rejects.toThrow('diagnose failed');
+      expect(store.diagnosingProjects['p1']).toBeNull();
+    });
+
+    it('forwards targeted resources to initProjectResources', async () => {
+      const { projectApi } = await import('../../api/modules/project.api');
+      (projectApi.initResources as any).mockResolvedValueOnce({ initialized: ['db'], skipped: [], warnings: [] });
+
+      const store = useProjectStore();
+      const result = await store.initProjectResources('p1', ['db']);
+
+      expect(projectApi.initResources).toHaveBeenCalledWith('p1', ['db']);
+      expect(result?.initialized).toEqual(['db']);
     });
   });
 });

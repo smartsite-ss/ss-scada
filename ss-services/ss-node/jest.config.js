@@ -9,6 +9,9 @@ module.exports = {
   roots: ['<rootDir>/__tests__', '<rootDir>/packages', '<rootDir>/apps'],
 
   moduleNameMapper: {
+    // Local pnpm store's uuid@9.0.1 CJS entry requires ESM-only dist/*.js files;
+    // map to a self-contained CJS shim so Jest can load @nestjs/typeorm and ss-sdk.
+    '^uuid$': '<rootDir>/__tests__/uuid-shim.cjs',
     '^@/(.*)$': '<rootDir>/packages/ss-core/src/$1',
     // ss-collector-* packages are nested under packages/ss-collector/; must be matched first
     '^@ss-node/(ss-collector-sdk|ss-collector-modbus|ss-collector-mqtt|ss-collector-opcua|ss-collector-s7|ss-collector-virtual)$':
