@@ -18,6 +18,8 @@ export class BindingEngine {
       return;
     }
 
+    this.detach(graphic.id);
+
     const bindings = this.getBindings(graphic);
     if (!bindings || bindings.length === 0) return;
 
@@ -39,14 +41,15 @@ export class BindingEngine {
         target.onDataChanged?.({ field: binding.targetPath, value: finalValue, source: source.id });
       };
 
-      eventBus.on(Events.GRAPHIC_UPDATED, (payload: { graphicId: string }) => {
+      const listener = (payload: { graphicId: string }) => {
         if (payload.graphicId === source.id) {
           handler();
         }
-      });
+      };
+      eventBus.on(Events.GRAPHIC_UPDATED, listener);
 
       const dispose = () => {
-        eventBus.off(Events.GRAPHIC_UPDATED, handler as any);
+        eventBus.off(Events.GRAPHIC_UPDATED, listener);
       };
       disposers.push(dispose);
 

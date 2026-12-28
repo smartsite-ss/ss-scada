@@ -54,11 +54,11 @@
       ref="wrapperRef"
       class="canvas-wrapper"
       :class="canvasWrapperClass"
-      @mousedown="showControls ? handleMouseDown : null"
-      @mousemove="showControls ? handleMouseMove : null"
-      @mouseup="showControls ? handleMouseUp : null"
-      @mouseleave="showControls ? handleMouseUp : null"
-      @wheel.passive="showControls ? handleWheel : null"
+      @mousedown="showControls ? handleMouseDown($event) : null"
+      @mousemove="showControls ? handleMouseMove($event) : null"
+      @mouseup="showControls ? handleMouseUp() : null"
+      @mouseleave="showControls ? handleMouseUp() : null"
+      @wheel.passive="showControls ? handleWheel($event) : null"
       @contextmenu.prevent="handleContextMenu"
     >
       <div class="canvas-content-area">

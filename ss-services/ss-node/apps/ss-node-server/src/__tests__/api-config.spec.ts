@@ -177,10 +177,17 @@ describe('VersionGuard', () => {
     expect(() => guard.canActivate(ctx)).toThrow();
   });
 
-  it('should reject unsupported version with HTTP 400 status', () => {
+  it('should reject unsupported version with HTTP 410 Gone status and error code', () => {
     const ctx = createMockExecutionContext('/api/v9/devices');
     expect(() => guard.canActivate(ctx)).toThrow(
-      expect.objectContaining({ status: 400 }),
+      expect.objectContaining({
+        status: 410,
+        response: expect.objectContaining({
+          statusCode: 410,
+          code: 'UNSUPPORTED_API_VERSION',
+          message: expect.stringContaining("API version 'v9' is no longer supported"),
+        }),
+      }),
     );
   });
 

@@ -501,8 +501,8 @@ export class BasePage implements IPage {
     if (autoZIndex) {
       graphic.config.zIndex = this.graphics.length;
     }
-    this._injectPageContext(graphic);
     this.graphics.push(graphic);
+    this._injectPageContext(graphic);
     if (recordHistory) {
       const change = new AddGraphicChange(this, graphic);
       this.historyManager.saveChange(change);
